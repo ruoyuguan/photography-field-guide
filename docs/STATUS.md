@@ -1,6 +1,6 @@
 # 当前项目状态
 
-更新于 2026-11-30（Asia/Shanghai）。早期阶段的验收记录按当时的版本和范围保留。中文排版与 D11 批次先在隔离副本 `audit-current` 中施工和验收，随后同步到正式开发目录，以 `8052887` 提交并推送至 `origin/main`，由 [GitHub Pages 工作流 #6](https://github.com/ruoyuguan/photography-field-guide/actions/runs/46409616186) 发布。D13 随后以 `cf6aaf7` 提交并同步至 `origin/main`；本次未另行核查其 Pages 部署。D14 与 D15 直接在正式目录实现，已提交并同步至 `origin/main`；本次未核查或执行 Pages 部署。
+更新于 2026-11-30（Asia/Shanghai）。早期阶段的验收记录按当时的版本和范围保留。中文排版与 D11 批次先在隔离副本 `audit-current` 中施工和验收，随后同步到正式开发目录，以 `8052887` 提交并推送至 `origin/main`，由 [GitHub Pages 工作流 #6](https://github.com/ruoyuguan/photography-field-guide/actions/runs/46409616186) 发布。D13 已以 `cf6aaf7` 随 [GitHub Pages 工作流 #7](https://github.com/ruoyuguan/photography-field-guide/actions/runs/46413809421) 发布，中英文用途页均已公网复核。D14 与 D15 直接在正式目录实现，已提交、同步至 `origin/main` 并纳入当前 Pages 发布。
 
 ## 目录与版本
 
@@ -25,7 +25,7 @@ Pages 工作流限定摄影仓库的 `main` 分支，采用手动触发。首发
 - 旧 `dist` 曾出现 120 份带空格编号的 HTML 副本。旧产物已整体保留，干净重建后只有 138 份正常 HTML、0 份编号副本；根路径 smoke、产物检查和全站可见标记扫描再次通过。未把编号副本计为站点页面，也未将其归因为 Astro 的正常行为。
 - 本批以 `8052887ae2e910c9141063a8a59b550a27f8c5ee` 推送，Pages 工作流 #6 的 build／deploy 均成功，中英文首页及双语 `/cameras/exposure-control/` 公网返回 HTTP 200。本批未做真实读者试用；用户暂不安排读者证据，它不作为当前开发前置。
 
-## D13 用途与专业领域（2026-11-30，已提交并同步远端，Pages 未复核）
+## D13 用途与专业领域（2026-11-30，已发布）
 
 - 双语 `/cameras/applications/` 从目的、主体与接触、运动、现场条件、输出和责任六个问题展开，把纪实、街头、人像、商业、时尚、风景、建筑、野生动物、体育、航拍、科学成像、天文摄影、显微成像、机器视觉、监控成像和电影摄影共 16 类名称转化为任务说明。
 - 四个实例分别讨论街区记录、野生鸟类、夜空与机器视觉测量；三组原生 `<details>` 自测的六个选项均提供独立解释，关闭 JavaScript 后仍可阅读。六篇相关教程和 C1–C4 练习入口已实际往返检查。
@@ -33,9 +33,9 @@ Pages 工作流限定摄影仓库的 `main` 分支，采用手动触发。首发
 - 在 Node.js 24.22.1 和 pnpm 10.34.9 下，`format:check`、100 项单测、根路径和 `/photography-field-guide` 的 140 页构建、`test:smoke` 与 `test:build` 均通过。类型检查为 0 errors、0 warnings、5 个既有 ScrewFast hints；干净产物为 140 份正常 HTML、0 份带空格编号副本。
 - 完整 Chrome 回归无页面异常。新页检查包括双语搜索、分类键盘入口、16 个用途与四个实例计数、全部选项反馈、六个教程与四个练习链接、深层语言切换、无 JavaScript、320／390／683 px 布局，以及 390 × 844 中文深色触控。
 - 人工查看了 `phase-d13-chrome/applications-zh-1366x768.png` 和 `applications-check-zh-dark-390x844.png`：桌面任务卡排列正常，手机自测反馈完整可见，没有横向裁切。截图目录为 `/Users/ruoyu/Documents/kimi/tasks/2026-10-28/13-30-24-c1663a01/phase-d13-chrome`。
-- 本批未做真实读者试用，自动测试和人工截图检查不代表读者验证。改动已以 `cf6aaf7` 提交并同步至 `origin/main`；本次未另行核查其 Pages 部署。
+- 本批未做真实读者试用，自动测试和人工截图检查不代表读者验证。改动已以 `cf6aaf7` 提交并同步至 `origin/main`，由 [Pages 工作流 #7](https://github.com/ruoyuguan/photography-field-guide/actions/runs/46413809421) 发布；中英文 `/cameras/applications/` 均已实际打开复核。
 
-## D14 特殊成像（2026-11-30，已提交并同步远端，Pages 未复核）
+## D14 特殊成像（2026-11-30，已发布）
 
 - 双语 `/cameras/specialized-imaging/` 以波段、空间与方向、距离、时间响应、扫描与运动五个问题组织四组共 17 类系统。每组分别说明测量对象和解释边界，并连接数码成像、快门速度、ISO 和等效焦距四篇教程。
 - 三组原生 `<details>` 自测的六个选项均有独立反馈，无 JavaScript 时也可展开比较。内容区分近红外反射与热辐射、紫外反射与紫外诱导可见发光、多光谱与高光谱、深度输出与 ToF 方法、高速逐帧与异步事件、线扫描与 TDI、门控强度与公制深度、光子事件与亮度变化事件。
@@ -43,9 +43,9 @@ Pages 工作流限定摄影仓库的 `main` 分支，采用手动触发。首发
 - 在 Node.js 24.22.1 和 pnpm 10.34.9 下，`format:check`、100 项单测、根路径和 `/photography-field-guide` 的 142 页构建、`test:smoke` 与 `test:build` 均通过。类型检查为 0 errors、0 warnings、5 个既有 ScrewFast hints。
 - 分类专项与完整 Chrome 回归均无页面异常。新页检查包括双语五个问题、四个分组、17 个字段与六个选项反馈、四篇教程往返、分类键盘入口、真实 Pagefind 搜索、深层语言切换、无 JavaScript、320／390／683 px 布局，以及 390 × 844 中文深色触控。
 - 人工查看了 `specialized-imaging-zh-1366x768.png` 和 `specialized-check-zh-dark-390x844.png`：桌面长文与五个问题排列正常，手机自测反馈完整可见，没有横向裁切。截图目录为 `/Users/ruoyu/Documents/kimi/tasks/2026-10-28/13-30-24-c1663a01/audit-evidence/2026-11-30-d14-specialized-imaging/taxonomy`。
-- 本批未做真实读者试用或全面 WCAG 审核，自动测试和人工截图检查不代表读者验证。改动已提交并同步至 `origin/main`；本次未核查或执行 Pages 部署。
+- 本批未做真实读者试用或全面 WCAG 审核，自动测试和人工截图检查不代表读者验证。改动已提交并同步至 `origin/main`；已纳入当前 Pages 发布。
 
-## D15 文件与后期（2026-11-30，已提交并同步远端，Pages 未复核）
+## D15 文件与后期（2026-11-30，已发布）
 
 - 双语 `/cameras/workflow/` 以拍摄、显影、主文件、交付和保存五个阶段组织四组共 16 个文件与工作流概念，说明每项记录、转换和恢复条件，并连接 RAW／JPEG／EXIF、胶片模拟、轻量后期、备份与导出四篇教程。
 - 三组原生 `<details>` 自测的六个选项均有独立反馈，无 JavaScript 时也可展开比较。内容明确区分 RAW 与无损保证、DNG 线性转换与可逆性、HEIF 容器与编码、TIFF 与 RAW、色彩空间与配置、胶片模拟与真实胶片、Log 与 RAW，以及技术 LUT 与创意 LUT。
@@ -53,7 +53,7 @@ Pages 工作流限定摄影仓库的 `main` 分支，采用手动触发。首发
 - 在 Node.js 24.22.1 和 pnpm 10.34.9 下，`format:check`、100 项单测、根路径和 `/photography-field-guide` 的 144 页构建、`test:smoke` 与 `test:build` 均通过。类型检查为 0 errors、0 warnings、5 个既有 ScrewFast hints。
 - 分类专项与完整 Chrome 回归均无页面异常。新页检查包括双语五个阶段、五个引导问题、四个分组、16 个字段与六个选项反馈、四篇教程往返、分类键盘入口、真实 Pagefind 搜索、深层语言切换、无 JavaScript、320／390／683 px 布局，以及 390 × 844 中文深色触控。
 - 人工查看了 `workflow-zh-1366x768.png` 和 `workflow-check-zh-dark-390x844.png`：桌面长文与五阶段卡片排列正常，手机自测反馈完整可见，没有裁切、重叠或横向溢出。截图目录为 `/Users/ruoyu/Documents/kimi/tasks/2026-10-28/13-30-24-c1663a01/audit-evidence/2026-11-30-d15-workflow/taxonomy`。
-- 本批未做真实读者试用或全面 WCAG 审核，自动测试和人工截图检查不代表读者验证。改动与 D14 一起提交并同步至 `origin/main`；本次未核查或执行 Pages 部署。
+- 本批未做真实读者试用或全面 WCAG 审核，自动测试和人工截图检查不代表读者验证。改动与 D14 一起提交并同步至 `origin/main`；已纳入当前 Pages 发布。
 
 ## 依赖维护核查（2026-11-30）
 

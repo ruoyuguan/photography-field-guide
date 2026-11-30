@@ -28,7 +28,7 @@ AI assistants supported the development of this project. The project owner direc
 - Camera and lens guides, three precisely scoped external gallery links, and 13 curated resources.
 - Localized navigation, language switching, documentation search, 404 pages, metadata, and root / subpath deployment checks.
 
-The current source includes 79 structured records and 144 HTML routes. The camera taxonomy and classification challenge through D11 are available on [GitHub Pages](https://ruoyuguan.github.io/photography-field-guide/cameras/). D13 is committed and synchronized with `origin/main` at `cf6aaf7`; this local review does not verify its Pages deployment. The D14 and D15 guides are committed and synchronized with `origin/main`; this review does not verify or perform a Pages deployment. See the [current project status](docs/STATUS.md), [taxonomy coverage plan](docs/CAMERA_TAXONOMY_PLAN.md), and [first-batch taxonomy review](docs/CAMERA_TAXONOMY_REVIEW.md). The [C6 integration review](docs/C6_INTEGRATION_REVIEW.md) records that earlier batch.
+The current source includes 79 structured records and 144 HTML routes. The camera taxonomy and classification challenge are available on [GitHub Pages](https://ruoyuguan.github.io/photography-field-guide/cameras/). D13 was published in Pages run #7 at `cf6aaf7`; the current Pages release also includes the D14 and D15 guides. See the [current project status](docs/STATUS.md), [taxonomy coverage plan](docs/CAMERA_TAXONOMY_PLAN.md), and [first-batch taxonomy review](docs/CAMERA_TAXONOMY_REVIEW.md). The [C6 integration review](docs/C6_INTEGRATION_REVIEW.md) records that earlier batch.
 
 ### Routes
 

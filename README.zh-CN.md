@@ -28,7 +28,7 @@ AI 助手为本项目的开发提供支持。项目负责人主导工作，并�
 - 相机与镜头指南、三个范围明确的外部样片链接，以及 13 个精选资源。
 - 本地化导航、语言切换、文档搜索、404 页面、元数据，以及根路径／子路径部署检查。
 
-当前源码包含 79 条结构化记录和 144 个 HTML 路由。相机分类与分类挑战截至 D11 已发布至 [GitHub Pages](https://ruoyuguan.github.io/photography-field-guide/zh-cn/cameras/)。D13 已以 `cf6aaf7` 提交并同步至 `origin/main`，本次本地检查未核查其 Pages 部署。D14 与 D15 指南已提交并同步至 `origin/main`；本次未核查或执行 Pages 部署。参见 [当前项目状态](docs/STATUS.md)、[相机分类覆盖计划](docs/CAMERA_TAXONOMY_PLAN.md) 与 [分类首批验收](docs/CAMERA_TAXONOMY_REVIEW.md)。既有 [C6 集成审查](docs/C6_INTEGRATION_REVIEW.md) 记录当时的检查。
+当前源码包含 79 条结构化记录和 144 个 HTML 路由。相机分类与分类挑战已发布至 [GitHub Pages](https://ruoyuguan.github.io/photography-field-guide/zh-cn/cameras/)。D13 已以 `cf6aaf7` 随 Pages 工作流 #7 发布；当前 Pages 版本也包含 D14 与 D15 指南。参见 [当前项目状态](docs/STATUS.md)、[相机分类覆盖计划](docs/CAMERA_TAXONOMY_PLAN.md) 与 [分类首批验收](docs/CAMERA_TAXONOMY_REVIEW.md)。既有 [C6 集成审查](docs/C6_INTEGRATION_REVIEW.md) 记录当时的检查。
 
 ### 路由
 
