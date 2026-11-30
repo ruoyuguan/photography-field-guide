@@ -2,6 +2,7 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import MainLayout from '@layouts/MainLayout.astro';
 import PageHeader from '@components/directory/PageHeader.astro';
+import ApplicationsGuide from '@components/directory/ApplicationsGuide.astro';
 import CameraFormGuide from '@components/directory/CameraFormGuide.astro';
 import ClassificationChallenge from '@components/directory/ClassificationChallenge.astro';
 import ExposureControlGuide from '@components/directory/ExposureControlGuide.astro';
@@ -254,6 +255,9 @@ const cameraExamples = exampleIds.flatMap(id =>
               )}
               {dimension.id === 'form-factor' && (
                 <CameraFormGuide locale={locale} />
+              )}
+              {dimension.id === 'applications' && (
+                <ApplicationsGuide locale={locale} />
               )}
             </>
           ) : (

@@ -187,6 +187,22 @@ const EXPECTATIONS = {
     `href="${withBase('/zh-cn/gear/fujifilm-x-t5/#classification')}"`,
     `href="${withBase('/zh-cn/gear/fujifilm-xf16-50/')}"`,
   ],
+  '/cameras/applications/': [
+    'Start with the photographic brief',
+    'data-application-field="documentary"',
+    'data-application-field="cinematography"',
+    'name="application-check-wildlife-distance"',
+    `href="${withBase('/learn/field-practice/neighborhood-story/')}"`,
+    `href="${withBase('/practice/neighborhood-story/')}"`,
+  ],
+  '/zh-cn/cameras/applications/': [
+    '先写清拍摄任务',
+    'data-application-field="documentary"',
+    'data-application-field="cinematography"',
+    'name="application-check-wildlife-distance"',
+    `href="${withBase('/zh-cn/learn/field-practice/neighborhood-story/')}"`,
+    `href="${withBase('/zh-cn/practice/neighborhood-story/')}"`,
+  ],
   '/glossary/dslr/': [
     `href="${withBase('/cameras/#classification-challenge-format-and-viewfinder')}"`,
   ],

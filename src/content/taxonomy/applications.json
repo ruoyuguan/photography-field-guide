@@ -3,30 +3,76 @@
   "order": 13,
   "title": {
     "en": "Photographic applications",
-    "zh-cn": "摄影用途"
+    "zh-cn": "摄影用途与专业领域"
   },
   "question": {
-    "en": "What is the image for?",
-    "zh-cn": "影像用于什么目的？"
+    "en": "What must the image accomplish?",
+    "zh-cn": "这张照片要完成什么任务？"
   },
   "summary": {
-    "en": "A subject or professional field describes the task.",
-    "zh-cn": "题材或专业领域描述拍摄任务。"
+    "en": "Translate a subject or professional field into purpose, working conditions, output and responsibility before choosing equipment.",
+    "zh-cn": "先明确目的、工作条件、输出与责任，再把题材或专业领域转化为可执行的拍摄任务。"
   },
   "boundary": {
-    "en": "Portrait, documentary, science and cinema can overlap. A purpose does not uniquely determine format or optical architecture.",
-    "zh-cn": "人像、纪实、科学成像与电影可以交叉，用途不能唯一决定画幅或光学结构。"
+    "en": "Application labels overlap and do not define mutually exclusive camera types or quality tiers. The same camera can serve several tasks. Wildlife welfare, access, privacy and measurement validity place limits that composition or camera settings cannot remove.",
+    "zh-cn": "用途标签可以交叉，不代表互斥的相机类型或画质等级，同一台相机可以服务多项任务。动物福祉、准入、隐私和测量有效性构成边界，构图或相机参数不能消除这些限制。"
   },
-  "detailed": false,
+  "detailed": true,
   "explanation": {
-    "en": [],
-    "zh-cn": []
+    "en": [
+      "A useful brief begins with what the image must accomplish, not with a genre label or a promised piece of equipment. Define the subject and responsible access, motion and timing, available light and working conditions, required output, and obligations to people, animals or a measurement process. These constraints make an actual limitation visible before you change equipment.",
+      "Documentary, street, portrait, commercial and fashion work can all concern people and communication, while landscape, architecture, wildlife, sports and aerial work bring different positions, timing and access. Scientific imaging, astrophotography, microscopy, machine vision, surveillance and cinematography extend the same task-first reasoning into evidence, automated decisions and moving images. None of these labels uniquely determines sensor format, focal length or price.",
+      "Documentary work records a selected view of people, places or events rather than a neutral, context-free truth. Audubon’s bird-photography guidance treats behavior change as a sign of excessive proximity and calls for backing away. NASA’s skywatching advice supports a test-based approach to stability and exposure rather than one universal night-sky setting.",
+      "When an image supports inspection or measurement, visual appeal is not validation. Machine-vision acceptance testing needs a specified setup, known references, and accuracy and repeatability tests under representative conditions. A small test should therefore inspect the result required by the task: a connected story, an undisturbed subject, a usable sky exposure or a traceable measurement."
+    ],
+    "zh-cn": [
+      "有用的拍摄任务不从题材名称或预想器材开始，而先回答影像要完成什么。明确主体与负责任的接触条件、运动与时机、可用光线与现场条件、必须交付的结果，以及对人物、动物或测量流程承担的责任。这样可以在更换器材前发现真正的限制。",
+      "纪实、街头、人像、商业与时尚都可以围绕人物和传达展开；风景、建筑、野生动物、体育与航拍则带来不同的机位、时机与准入条件。科学成像、天文摄影、显微成像、机器视觉、监控成像和电影摄影，把同一套任务优先的思路延伸到证据、自动判断与连续影像。任何一个标签都不能唯一决定画幅、焦距或价格。",
+      "纪实摄影记录的是经过选择的人物、地点或事件，并非脱离语境的中立真相。Audubon 的鸟类摄影指南把行为改变视为距离过近的信号，并要求后退。NASA 的观星建议支持围绕稳定支撑与曝光做测试，而不是套用一个通用夜空参数。",
+      "当影像用于检测或测量时，视觉吸引力不能代替验证。机器视觉验收需要明确的装置、已知参照，以及在有代表性的条件下测试准确度与重复性。小规模测试应检查任务真正需要的结果：相互关联的故事、未受干扰的主体、可用的夜空曝光，或可追踪的测量。"
+    ]
   },
-  "relatedDimensionIds": ["form-factor", "specialized-imaging"],
-  "termIds": [],
-  "articleKeys": ["what-is-photography", "neighborhood-story"],
+  "relatedDimensionIds": ["lens-system", "form-factor", "specialized-imaging"],
+  "termIds": ["field-of-view", "shutter-speed", "autofocus", "depth-of-field"],
+  "articleKeys": [
+    "what-is-photography",
+    "understanding-light",
+    "subject-and-background",
+    "shutter-speed",
+    "autofocus",
+    "neighborhood-story"
+  ],
   "toolIds": [],
-  "lastReviewed": "2026-11-05",
-  "sources": [],
+  "lastReviewed": "2026-11-30",
+  "sources": [
+    {
+      "url": "https://www.tate.org.uk/art/art-terms/d/documentary-photography",
+      "title": "Tate — Documentary photography",
+      "locator": "Documentary photography",
+      "accessedOn": "2026-11-30",
+      "supports": "The documentary record and reporting context, and the need to acknowledge selection and the photographer’s point of view."
+    },
+    {
+      "url": "https://www.audubon.org/photography/awards/audubons-guide-ethical-bird-photography-and-videography",
+      "title": "Audubon’s Guide to Ethical Bird Photography and Videography",
+      "locator": "The welfare of the subject; maintain a respectful distance",
+      "accessedOn": "2026-11-30",
+      "supports": "Bird welfare takes priority; altered behavior can signal excessive proximity, so the photographer should back away and follow local rules."
+    },
+    {
+      "url": "https://science.nasa.gov/skywatching/",
+      "title": "NASA — Skywatching Tips",
+      "locator": "Skywatching tips and astrophotography guidance",
+      "accessedOn": "2026-11-30",
+      "supports": "Stable support, exposure choices and incremental experiments for recording night-sky subjects."
+    },
+    {
+      "url": "https://www.automate.org/vision/industry-insights/machine-vision-application-analysis-and-implementation-part-5a-considerations-in-acceptance-testing-for-gaging-and-part-location-applications",
+      "title": "A3 — Machine Vision Application Analysis and Implementation, Part 5A",
+      "locator": "Considerations in Acceptance Testing for Gaging and Part Location Applications",
+      "accessedOn": "2026-11-30",
+      "supports": "Complete-system acceptance using known references, representative conditions, and accuracy and repeatability tests."
+    }
+  ],
   "reviewStatus": "published"
 }

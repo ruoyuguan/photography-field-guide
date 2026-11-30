@@ -1072,6 +1072,129 @@ export async function checkTaxonomy({
       'OK camera form kit masses and common scale, bilingual options, search and gear links'
     );
 
+    const applicationChoice = (scenario, choice) =>
+      `[data-application-case="${scenario}"] [data-application-choice="${choice}"]`;
+    async function readApplicationChoice(scenario, choice, expected) {
+      const selector = applicationChoice(scenario, choice);
+      await toggleSummary(`${selector} > summary`);
+      const feedback = await evaluate(
+        `document.querySelector('${selector} > p').innerText`
+      );
+      assert.ok(feedback.includes(expected), feedback);
+    }
+    for (const prefix of ['', '/zh-cn']) {
+      const applications = `${prefix}/cameras/applications/`;
+      const lessons = [
+        `${prefix}/learn/getting-started/what-is-photography/`,
+        `${prefix}/learn/composition/understanding-light/`,
+        `${prefix}/learn/composition/subject-and-background/`,
+        `${prefix}/learn/exposure/shutter-speed/`,
+        `${prefix}/learn/image-quality/autofocus/`,
+        `${prefix}/learn/field-practice/neighborhood-story/`,
+      ];
+      await navigate(`${prefix}/cameras/`);
+      await enter(`#applications a[href="${applications}"]`);
+      await atCaseLink(applications);
+      for (const [selector, expected] of [
+        ['[data-application-constraint]', 6],
+        ['[data-application-group]', 4],
+        ['[data-application-field]', 16],
+        ['[data-application-example]', 4],
+      ])
+        assert.equal(
+          await evaluate(`document.querySelectorAll('${selector}').length`),
+          expected
+        );
+      assert.ok(
+        await evaluate(
+          `document.querySelector('main').innerText.includes(${JSON.stringify(prefix ? '先写清拍摄任务' : 'Start with the photographic brief')})`
+        )
+      );
+      for (const [scenario, choice, expected] of [
+        [
+          'shared-camera',
+          'separate-categories',
+          prefix
+            ? '同一台相机可以支持两项任务'
+            : 'One camera can support both tasks',
+        ],
+        [
+          'shared-camera',
+          'define-briefs',
+          prefix
+            ? '拍故事时观察关系与语境'
+            : 'For the story, observe relationships',
+        ],
+        [
+          'wildlife-distance',
+          'keep-approaching',
+          prefix
+            ? '不能消除拍摄者造成的干扰'
+            : 'does not remove the disturbance',
+        ],
+        [
+          'wildlife-distance',
+          'back-away',
+          prefix
+            ? '行为改变视为距离过近的信号'
+            : 'change in behavior as a sign',
+        ],
+        [
+          'measurement',
+          'vivid-image',
+          prefix ? '不能证明测量' : 'do not demonstrate that a measurement',
+        ],
+        [
+          'measurement',
+          'calibration',
+          prefix
+            ? '已知参照和有代表性的零件'
+            : 'known references and representative parts',
+        ],
+      ])
+        await readApplicationChoice(scenario, choice, expected);
+      assert.deepEqual(
+        await evaluate(
+          `[...document.querySelectorAll('[data-application-choice][open]')].map(details => details.dataset.applicationChoice)`
+        ),
+        ['define-briefs', 'back-away', 'calibration']
+      );
+      for (const path of lessons) {
+        await enter(`main a[href="${path}"]`);
+        await atCaseLink(path);
+        await navigate(applications);
+      }
+      for (const id of ['light', 'subject', 'story', 'review']) {
+        const practice = `${prefix}/practice/${{ light: 'light-direction', subject: 'subject-background', story: 'neighborhood-story', review: 'photo-review' }[id]}/`;
+        await enter(`[data-application-practice="${id}"]`);
+        await atCaseLink(practice);
+        await navigate(applications);
+      }
+    }
+    await navigate('/cameras/applications/');
+    await click('.language-picker summary');
+    await click('.language-picker a[href="/zh-cn/cameras/applications/"]');
+    await atCaseLink('/zh-cn/cameras/applications/');
+    await capture(
+      call,
+      evaluate,
+      'applications-zh-1366x768',
+      '#application-brief'
+    );
+    await search(
+      '/learn/',
+      'photographic applications wildlife',
+      '/cameras/applications/'
+    );
+    await search(
+      '/zh-cn/learn/',
+      '摄影用途与专业领域',
+      '/zh-cn/cameras/applications/'
+    );
+    console.log(
+      'OK application briefs, all16 fields, bilingual native feedback, six lessons, four practices and search'
+    );
+
     await search('/learn/', 'DSLR', '/glossary/dslr/');
     await search('/zh-cn/learn/', '单反', '/zh-cn/glossary/slr/');
     await search(
@@ -1188,6 +1311,8 @@ export async function checkTaxonomy({
         '/zh-cn/cameras/exposure-control/',
         '/cameras/form-factor/',
         '/zh-cn/cameras/form-factor/',
+        '/cameras/applications/',
+        '/zh-cn/cameras/applications/',
         '/zh-cn/glossary/prime-lens/',
         '/zh-cn/gear/fujifilm-gfx100rf/',
         '/zh-cn/gear/nikon-d200/',
@@ -1309,6 +1434,17 @@ export async function checkTaxonomy({
         prefix ? '还要带上镜头' : 'the lens still has to fit'
       );
       await readFormChoice('small-bag', 'assembled-kit', '797 g');
+      await navigate(`${prefix}/cameras/applications/`);
+      await readApplicationChoice(
+        'wildlife-distance',
+        'keep-approaching',
+        prefix ? '不能消除拍摄者造成的干扰' : 'does not remove the disturbance'
+      );
+      await readApplicationChoice(
+        'wildlife-distance',
+        'back-away',
+        prefix ? '行为改变视为距离过近的信号' : 'change in behavior as a sign'
+      );
       await navigate(`${prefix}/tools/format-comparison/`);
       assert.equal(
         await evaluate(
@@ -1492,6 +1628,21 @@ export async function checkTaxonomy({
       evaluate,
       'camera-forms-check-zh-dark-390x844',
       '[data-camera-form-case="small-bag"]'
+    );
+    await navigate('/zh-cn/cameras/applications/');
+    const mobileApplicationChoice = applicationChoice(
+      'wildlife-distance',
+      'back-away'
+    );
+    await tap(call, evaluate, `${mobileApplicationChoice} > summary`);
+    await until(`document.querySelector('${mobileApplicationChoice}').open &&
+      document.querySelector('${mobileApplicationChoice} > p').innerText.includes('行为改变视为距离过近的信号')`);
+    await noOverflow('/zh-cn/cameras/applications/ at 390x844');
+    await capture(
+      call,
+      evaluate,
+      'applications-check-zh-dark-390x844',
+      '[data-application-case="wildlife-distance"]'
     );
     await call('Emulation.setTouchEmulationEnabled', { enabled: false });
     console.log(

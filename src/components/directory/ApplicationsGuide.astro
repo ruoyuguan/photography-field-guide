@@ -1,0 +1,206 @@
+---
+import { applicationsCopy } from '@copy/applications';
+import { localePath, type MarketingLocale } from '@utils/locale';
+
+interface Props {
+  locale: MarketingLocale;
+}
+
+const { locale } = Astro.props;
+const t = applicationsCopy[locale];
+---
+
+<section
+  id="application-brief"
+  aria-labelledby="application-brief-title"
+  class="mt-8 border-t border-neutral-300 pt-7 dark:border-neutral-700"
+>
+  <h2
+    id="application-brief-title"
+    tabindex="-1"
+    class="scroll-mt-28 text-2xl font-bold"
+  >
+    {t.title}
+  </h2>
+  <p class="mt-3 max-w-3xl leading-7 text-neutral-700 dark:text-neutral-300">
+    {t.intro}
+  </p>
+
+  <section aria-labelledby="application-constraints" class="mt-8">
+    <h3 id="application-constraints" class="scroll-mt-28 text-xl font-bold">
+      {t.constraintsTitle}
+    </h3>
+    <p class="mt-3 leading-7 text-neutral-700 dark:text-neutral-300">
+      {t.constraintsIntro}
+    </p>
+    <ol class="mt-5 grid gap-4 md:grid-cols-2">
+      {t.constraints.map((constraint, index) => (
+        <li
+          data-application-constraint={constraint.id}
+          class="min-w-0 rounded-xl border border-neutral-300 bg-white p-4 dark:border-neutral-600 dark:bg-neutral-950"
+        >
+          <p class="text-xs font-bold tracking-wide text-amber-700 dark:text-amber-300">
+            {String(index + 1).padStart(2, '0')} · {constraint.title}
+          </p>
+          <h4 class="mt-2 font-semibold leading-7">{constraint.question}</h4>
+          <p class="mt-2 text-sm leading-7 text-neutral-700 dark:text-neutral-300">
+            {constraint.example}
+          </p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section aria-labelledby="application-fields" class="mt-10">
+    <h3 id="application-fields" class="scroll-mt-28 text-xl font-bold">
+      {t.fieldsTitle}
+    </h3>
+    <p class="mt-3 max-w-3xl leading-7 text-neutral-700 dark:text-neutral-300">
+      {t.fieldsIntro}
+    </p>
+    <div class="mt-5 space-y-5">
+      {t.groups.map(group => (
+        <section
+          aria-labelledby={`application-group-${group.id}`}
+          data-application-group={group.id}
+          class="rounded-xl border border-neutral-300 bg-neutral-100 p-4 sm:p-5 dark:border-neutral-600 dark:bg-neutral-800/70"
+        >
+          <h4 id={`application-group-${group.id}`} class="text-lg font-bold">
+            {group.title}
+          </h4>
+          <p class="mt-2 text-sm leading-7 text-neutral-700 dark:text-neutral-300">
+            {group.intro}
+          </p>
+          <dl class="mt-4 grid gap-4 md:grid-cols-2">
+            {group.fields.map(field => (
+              <div
+                data-application-field={field.id}
+                class="min-w-0 rounded-lg bg-white p-4 dark:bg-neutral-950"
+              >
+                <dt class="font-semibold leading-7">{field.name}</dt>
+                <dd class="mt-1 text-sm leading-7 text-neutral-700 dark:text-neutral-300">
+                  {field.task}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      ))}
+    </div>
+  </section>
+
+  <section aria-labelledby="application-briefs" class="mt-10">
+    <h3 id="application-briefs" class="scroll-mt-28 text-xl font-bold">
+      {t.briefsTitle}
+    </h3>
+    <p class="mt-3 leading-7 text-neutral-700 dark:text-neutral-300">
+      {t.briefsIntro}
+    </p>
+    <div class="mt-5 grid gap-4 md:grid-cols-2">
+      {t.briefs.map(brief => (
+        <article
+          data-application-example={brief.id}
+          class="min-w-0 rounded-xl border border-neutral-300 bg-white p-4 dark:border-neutral-600 dark:bg-neutral-950"
+        >
+          <h4 class="text-lg font-bold leading-7">{brief.title}</h4>
+          <dl class="mt-3 space-y-3 text-sm leading-7">
+            <div>
+              <dt class="font-semibold text-amber-800 dark:text-amber-300">
+                {t.conditionLabel}
+              </dt>
+              <dd class="mt-1 text-neutral-700 dark:text-neutral-300">
+                {brief.condition}
+              </dd>
+            </div>
+            <div>
+              <dt class="font-semibold text-amber-800 dark:text-amber-300">
+                {t.startLabel}
+              </dt>
+              <dd class="mt-1 text-neutral-700 dark:text-neutral-300">
+                {brief.start}
+              </dd>
+            </div>
+            <div>
+              <dt class="font-semibold text-amber-800 dark:text-amber-300">
+                {t.limitLabel}
+              </dt>
+              <dd class="mt-1 text-neutral-700 dark:text-neutral-300">
+                {brief.limit}
+              </dd>
+            </div>
+          </dl>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section aria-labelledby="application-check" class="mt-10 max-w-3xl">
+    <h3
+      id="application-check"
+      tabindex="-1"
+      class="scroll-mt-28 text-xl font-bold"
+    >
+      {t.practiceTitle}
+    </h3>
+    <p class="mt-3 leading-7 text-neutral-700 dark:text-neutral-300">
+      {t.practiceIntro}
+    </p>
+    <div class="mt-4 grid gap-4">
+      {t.cases.map(scenario => (
+        <article
+          aria-labelledby={`application-case-${scenario.id}`}
+          data-application-case={scenario.id}
+          class="min-w-0 rounded-xl border border-neutral-300 bg-neutral-100 p-3 sm:p-4 dark:border-neutral-600 dark:bg-neutral-800/70"
+        >
+          <h4
+            id={`application-case-${scenario.id}`}
+            class="font-semibold leading-7"
+          >
+            {scenario.prompt}
+          </h4>
+          <div class="mt-3 space-y-2">
+            {scenario.choices.map(choice => (
+              <details
+                name={`application-check-${scenario.id}`}
+                data-application-choice={choice.id}
+                class="rounded-lg border border-neutral-300 bg-white open:border-amber-600 dark:border-neutral-600 dark:bg-neutral-950 dark:open:border-amber-400"
+              >
+                <summary class="min-h-11 cursor-pointer rounded-lg px-3 py-2 font-medium leading-7 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600 dark:focus-visible:outline-amber-400">
+                  {choice.label}
+                </summary>
+                <p class="border-t border-neutral-200 px-3 py-2 leading-7 text-neutral-700 dark:border-neutral-700 dark:text-neutral-300">
+                  <strong>{choice.result}</strong> {choice.feedback}
+                </p>
+              </details>
+            ))}
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <nav
+    aria-labelledby="application-next"
+    class="mt-10 rounded-xl bg-amber-50 p-5 dark:bg-amber-400/10"
+  >
+    <h3 id="application-next" class="text-lg font-bold">
+      {t.nextTitle}
+    </h3>
+    <p class="mt-2 leading-7 text-neutral-700 dark:text-neutral-300">
+      {t.nextIntro}
+    </p>
+    <ul class="mt-4 grid gap-3 sm:grid-cols-2">
+      {t.practiceLinks.map(link => (
+        <li>
+          <a
+            data-application-practice={link.id}
+            href={localePath(locale, link.path)}
+            class="inline-block font-semibold text-amber-800 underline underline-offset-4 dark:text-amber-300"
+          >
+            {link.label} →
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</section>
