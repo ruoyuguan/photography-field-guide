@@ -12,6 +12,8 @@ import FocusDistanceGuide from '@components/directory/FocusDistanceGuide.astro';
 import InstantRecordingComparison from '@components/directory/InstantRecordingComparison.astro';
 import ShutterTimingComparison from '@components/directory/ShutterTimingComparison.astro';
 import SourceLinks from '@components/directory/SourceLinks.astro';
+import SpecializedImagingGuide from '@components/directory/SpecializedImagingGuide.astro';
+import WorkflowGuide from '@components/directory/WorkflowGuide.astro';
 import { flashSyncCopy } from '@copy/flash-sync';
 import { taxonomyCopy } from '@copy/taxonomy';
 import {
@@ -259,6 +261,10 @@ const cameraExamples = exampleIds.flatMap(id =>
               {dimension.id === 'applications' && (
                 <ApplicationsGuide locale={locale} />
               )}
+              {dimension.id === 'specialized-imaging' && (
+                <SpecializedImagingGuide locale={locale} />
+              )}
+              {dimension.id === 'workflow' && <WorkflowGuide locale={locale} />}
             </>
           ) : (
             <details class="mt-5">

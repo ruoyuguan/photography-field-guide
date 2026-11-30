@@ -1195,6 +1195,327 @@ export async function checkTaxonomy({
       'OK application briefs, all16 fields, bilingual native feedback, six lessons, four practices and search'
     );
 
+    const specializedChoice = (scenario, choice) =>
+      `[data-specialized-case="${scenario}"] [data-specialized-choice="${choice}"]`;
+    async function readSpecializedChoice(scenario, choice, expected) {
+      const selector = specializedChoice(scenario, choice);
+      await toggleSummary(`${selector} > summary`);
+      const feedback = await evaluate(
+        `document.querySelector('${selector} > p').innerText`
+      );
+      for (const text of expected) assert.ok(feedback.includes(text), feedback);
+    }
+    const specializedFields = [
+      'panoramic',
+      'stereoscopic',
+      'light-field',
+      'infrared',
+      'thermal',
+      'ultraviolet',
+      'multispectral',
+      'hyperspectral',
+      'x-ray',
+      'time-of-flight',
+      'depth',
+      'event',
+      'high-speed',
+      'gated',
+      'photon-counting',
+      'line-scan',
+      'tdi',
+    ];
+    for (const prefix of ['', '/zh-cn']) {
+      const specialized = `${prefix}/cameras/specialized-imaging/`;
+      const lessons = [
+        `${prefix}/learn/getting-started/digital-camera-works/`,
+        `${prefix}/learn/exposure/shutter-speed/`,
+        `${prefix}/learn/exposure/iso/`,
+        `${prefix}/learn/sensor-lens/equivalent-focal-length/`,
+      ];
+      await navigate(`${prefix}/cameras/`);
+      await enter(`#specialized-imaging a[href="${specialized}"]`);
+      await atCaseLink(specialized);
+      for (const [selector, expected] of [
+        ['[data-specialized-question]', 5],
+        ['[data-specialized-group]', 4],
+        ['[data-specialized-field]', 17],
+        ['[data-specialized-case]', 3],
+        ['[data-specialized-choice]', 6],
+      ])
+        assert.equal(
+          await evaluate(`document.querySelectorAll('${selector}').length`),
+          expected
+        );
+      assert.deepEqual(
+        await evaluate(
+          `[...document.querySelectorAll('[data-specialized-field]')].map(node => node.dataset.specializedField)`
+        ),
+        specializedFields
+      );
+      assert.ok(
+        await evaluate(
+          `document.querySelector('main').innerText.includes(${JSON.stringify(prefix ? '先看测量信息，再看图像效果' : 'Read the measurement before the image')})`
+        )
+      );
+      const feedback = prefix
+        ? {
+            'temperature-from-near-ir': [
+              '这混淆了不同的红外信号。',
+              '反射阳光的近红外测量',
+            ],
+            'reflectance-from-near-ir': ['这个方向合适。', '受控条件'],
+            'fixed-rate-high-speed': [
+              '这描述的是另一种数据模型。',
+              '异步事件流',
+            ],
+            'asynchronous-events': ['这个方向合适。', '独立、异步'],
+            'ordinary-line-scan': ['这遗漏了积分方法。', '空间采样'],
+            'synchronized-tdi': [
+              '这个方向合适。',
+              '累积同一运动物体的多次曝光',
+            ],
+          }
+        : {
+            'temperature-from-near-ir': [
+              'That mixes different infrared signals.',
+              'reflected sunlight',
+            ],
+            'reflectance-from-near-ir': ['That fits.', 'controlled conditions'],
+            'fixed-rate-high-speed': [
+              'That describes a different data model.',
+              'asynchronous event stream',
+            ],
+            'asynchronous-events': [
+              'That fits.',
+              'independently and asynchronously',
+            ],
+            'ordinary-line-scan': [
+              'That leaves out the integration method.',
+              'spatial sampling',
+            ],
+            'synchronized-tdi': [
+              'That fits.',
+              'accumulating multiple exposures',
+            ],
+          };
+      for (const [scenario, choices] of [
+        [
+          'spectral-leaf',
+          ['temperature-from-near-ir', 'reflectance-from-near-ir'],
+        ],
+        ['event-or-frame', ['fixed-rate-high-speed', 'asynchronous-events']],
+        ['moving-web', ['ordinary-line-scan', 'synchronized-tdi']],
+      ])
+        for (const choice of choices)
+          await readSpecializedChoice(scenario, choice, feedback[choice]);
+      assert.deepEqual(
+        await evaluate(
+          `[...document.querySelectorAll('[data-specialized-choice][open]')].map(details => details.dataset.specializedChoice)`
+        ),
+        ['reflectance-from-near-ir', 'asynchronous-events', 'synchronized-tdi']
+      );
+      for (const path of lessons) {
+        await enter(`main a[href="${path}"]`);
+        await atCaseLink(path);
+        await navigate(specialized);
+      }
+    }
+    await navigate('/cameras/specialized-imaging/');
+    await click('.language-picker summary');
+    await click(
+      '.language-picker a[href="/zh-cn/cameras/specialized-imaging/"]'
+    );
+    await atCaseLink('/zh-cn/cameras/specialized-imaging/');
+    await capture(
+      call,
+      evaluate,
+      'specialized-imaging-zh-1366x768',
+      '#specialized-measurement'
+    );
+    await search(
+      '/learn/',
+      'specialized imaging event',
+      '/cameras/specialized-imaging/'
+    );
+    await search(
+      '/zh-cn/learn/',
+      '特殊成像系统',
+      '/zh-cn/cameras/specialized-imaging/'
+    );
+    console.log(
+      'OK specialized-imaging five questions, seventeen fields, all bilingual feedback, four lessons, deep language switch and search'
+    );
+
+    const workflowChoice = (scenario, choice) =>
+      `[data-workflow-case="${scenario}"] [data-workflow-choice="${choice}"]`;
+    async function readWorkflowChoice(scenario, choice, expected) {
+      const selector = workflowChoice(scenario, choice);
+      await toggleSummary(`${selector} > summary`);
+      const feedback = await evaluate(
+        `document.querySelector('${selector} > p').innerText`
+      );
+      for (const text of expected) assert.ok(feedback.includes(text), feedback);
+    }
+    const workflowStages = [
+      'capture',
+      'develop',
+      'master',
+      'deliver',
+      'preserve',
+    ];
+    const workflowQuestions = [
+      'capture',
+      'container-codec',
+      'color-transform',
+      'master-delivery',
+      'process',
+    ];
+    const workflowGroups = [
+      'capture-containers',
+      'encoding-context',
+      'color-render',
+      'scanning-finishing',
+    ];
+    const workflowFields = [
+      'raw',
+      'dng',
+      'jpeg',
+      'heif',
+      'tiff',
+      'compression',
+      'metadata-exif',
+      'color-space',
+      'color-profile',
+      'white-balance',
+      'film-simulation',
+      'lut',
+      'log-video',
+      'film-scanning',
+      'digital-darkroom',
+      'computational-photography',
+    ];
+    for (const prefix of ['', '/zh-cn']) {
+      const workflow = `${prefix}/cameras/workflow/`;
+      const lessons = [
+        `${prefix}/learn/image-quality/raw-jpeg-exif/`,
+        `${prefix}/learn/image-quality/film-simulations/`,
+        `${prefix}/learn/workflow/lightweight-editing/`,
+        `${prefix}/learn/workflow/backup-and-export/`,
+      ];
+      await navigate(`${prefix}/cameras/`);
+      await enter(`#workflow a[href="${workflow}"]`);
+      await atCaseLink(workflow);
+      for (const [selector, expected] of [
+        ['[data-workflow-stage]', 5],
+        ['[data-workflow-question]', 5],
+        ['[data-workflow-group]', 4],
+        ['[data-workflow-field]', 16],
+        ['[data-workflow-case]', 3],
+        ['[data-workflow-choice]', 6],
+      ])
+        assert.equal(
+          await evaluate(`document.querySelectorAll('${selector}').length`),
+          expected
+        );
+      for (const [attribute, expected] of [
+        ['workflowStage', workflowStages],
+        ['workflowQuestion', workflowQuestions],
+        ['workflowGroup', workflowGroups],
+        ['workflowField', workflowFields],
+      ])
+        assert.deepEqual(
+          await evaluate(
+            `[...document.querySelectorAll('[data-${attribute.replace(/[A-Z]/g, letter => '-' + letter.toLowerCase())}')].map(node => node.dataset.${attribute})`
+          ),
+          expected
+        );
+      assert.ok(
+        await evaluate(
+          `document.querySelector('main').innerText.includes(${JSON.stringify(prefix ? '沿着影像流程看，不只看扩展名' : 'Follow the image, not just the file extension')})`
+        )
+      );
+      const feedback = prefix
+        ? {
+            'extension-proves-lossless': [
+              '这过度解读了扩展名。',
+              '无损压缩与有损压缩',
+            ],
+            'check-recording-method': ['这个方向合适。', '马赛克或线性数据'],
+            'heif-always-hevc': [
+              '这把容器与一种可能的编码混淆了。',
+              'HEVC、AVC 与 JPEG',
+            ],
+            'identify-container-and-codec': [
+              '这个方向合适。',
+              '封装方式、编码图像与支持要求',
+            ],
+            'any-lut-fixes-log': ['这遗漏了输入与目标条件。', 'LogC3 与 LogC4'],
+            'identify-transform': ['这个方向合适。', '实际源与目标设计的变换'],
+          }
+        : {
+            'extension-proves-lossless': [
+              'That reads too much into the extension.',
+              'lossless compressed and lossy compressed',
+            ],
+            'check-recording-method': ['That fits.', 'mosaic or linear data'],
+            'heif-always-hevc': [
+              'That confuses the container with one possible codec.',
+              'HEVC, AVC and JPEG',
+            ],
+            'identify-container-and-codec': [
+              'That fits.',
+              'wrapper from the encoded image',
+            ],
+            'any-lut-fixes-log': [
+              'That leaves out the input and target conditions.',
+              'LogC3 from LogC4',
+            ],
+            'identify-transform': [
+              'That fits.',
+              'actual source and destination',
+            ],
+          };
+      for (const [scenario, choices] of [
+        [
+          'raw-compression',
+          ['extension-proves-lossless', 'check-recording-method'],
+        ],
+        ['heif-codec', ['heif-always-hevc', 'identify-container-and-codec']],
+        ['log-lut', ['any-lut-fixes-log', 'identify-transform']],
+      ])
+        for (const choice of choices)
+          await readWorkflowChoice(scenario, choice, feedback[choice]);
+      assert.deepEqual(
+        await evaluate(
+          `[...document.querySelectorAll('[data-workflow-choice][open]')].map(details => details.dataset.workflowChoice)`
+        ),
+        [
+          'check-recording-method',
+          'identify-container-and-codec',
+          'identify-transform',
+        ]
+      );
+      for (const path of lessons) {
+        await enter(`main a[href="${path}"]`);
+        await atCaseLink(path);
+        await navigate(workflow);
+      }
+    }
+    await navigate('/cameras/workflow/');
+    await click('.language-picker summary');
+    await click('.language-picker a[href="/zh-cn/cameras/workflow/"]');
+    await atCaseLink('/zh-cn/cameras/workflow/');
+    await capture(call, evaluate, 'workflow-zh-1366x768', '#image-workflow');
+    await search('/learn/', 'image files workflow log', '/cameras/workflow/');
+    await search(
+      '/zh-cn/learn/',
+      '影像文件与工作流',
+      '/zh-cn/cameras/workflow/'
+    );
+    console.log(
+      'OK workflow five stages and questions, sixteen ordered fields, all bilingual feedback, four lessons, deep language switch and search'
+    );
+
     await search('/learn/', 'DSLR', '/glossary/dslr/');
     await search('/zh-cn/learn/', '单反', '/zh-cn/glossary/slr/');
     await search(
@@ -1313,6 +1634,10 @@ export async function checkTaxonomy({
         '/zh-cn/cameras/form-factor/',
         '/cameras/applications/',
         '/zh-cn/cameras/applications/',
+        '/cameras/specialized-imaging/',
+        '/zh-cn/cameras/specialized-imaging/',
+        '/cameras/workflow/',
+        '/zh-cn/cameras/workflow/',
         '/zh-cn/glossary/prime-lens/',
         '/zh-cn/gear/fujifilm-gfx100rf/',
         '/zh-cn/gear/nikon-d200/',
@@ -1445,6 +1770,44 @@ export async function checkTaxonomy({
         'back-away',
         prefix ? '行为改变视为距离过近的信号' : 'change in behavior as a sign'
       );
+      await navigate(`${prefix}/cameras/specialized-imaging/`);
+      assert.equal(
+        await evaluate(
+          `document.querySelectorAll('[data-specialized-choice]').length`
+        ),
+        6
+      );
+      await readSpecializedChoice('event-or-frame', 'fixed-rate-high-speed', [
+        prefix
+          ? '这描述的是另一种数据模型。'
+          : 'That describes a different data model.',
+        prefix ? '异步事件流' : 'asynchronous event stream',
+      ]);
+      await readSpecializedChoice('event-or-frame', 'asynchronous-events', [
+        prefix ? '这个方向合适。' : 'That fits.',
+        prefix ? '独立、异步' : 'independently and asynchronously',
+      ]);
+      await noOverflow(
+        `${prefix}/cameras/specialized-imaging/ without JavaScript`
+      );
+      await navigate(`${prefix}/cameras/workflow/`);
+      assert.equal(
+        await evaluate(
+          `document.querySelectorAll('[data-workflow-choice]').length`
+        ),
+        6
+      );
+      await readWorkflowChoice('log-lut', 'any-lut-fixes-log', [
+        prefix
+          ? '这遗漏了输入与目标条件。'
+          : 'That leaves out the input and target conditions.',
+        prefix ? 'LogC3 与 LogC4' : 'LogC3 from LogC4',
+      ]);
+      await readWorkflowChoice('log-lut', 'identify-transform', [
+        prefix ? '这个方向合适。' : 'That fits.',
+        prefix ? '实际源与目标设计的变换' : 'actual source and destination',
+      ]);
+      await noOverflow(`${prefix}/cameras/workflow/ without JavaScript`);
       await navigate(`${prefix}/tools/format-comparison/`);
       assert.equal(
         await evaluate(
@@ -1643,6 +2006,36 @@ export async function checkTaxonomy({
       evaluate,
       'applications-check-zh-dark-390x844',
       '[data-application-case="wildlife-distance"]'
+    );
+    await navigate('/zh-cn/cameras/specialized-imaging/');
+    const mobileSpecializedChoice = specializedChoice(
+      'event-or-frame',
+      'asynchronous-events'
+    );
+    await tap(call, evaluate, `${mobileSpecializedChoice} > summary`);
+    await until(`document.querySelector('${mobileSpecializedChoice}').open &&
+      document.querySelector('${mobileSpecializedChoice} > p').innerText.includes('独立、异步')`);
+    await noOverflow('/zh-cn/cameras/specialized-imaging/ at 390x844');
+    await capture(
+      call,
+      evaluate,
+      'specialized-check-zh-dark-390x844',
+      '[data-specialized-case="event-or-frame"]'
+    );
+    await navigate('/zh-cn/cameras/workflow/');
+    const mobileWorkflowChoice = workflowChoice(
+      'log-lut',
+      'identify-transform'
+    );
+    await tap(call, evaluate, `${mobileWorkflowChoice} > summary`);
+    await until(`document.querySelector('${mobileWorkflowChoice}').open &&
+      document.querySelector('${mobileWorkflowChoice} > p').innerText.includes('实际源与目标设计的变换')`);
+    await noOverflow('/zh-cn/cameras/workflow/ at 390x844');
+    await capture(
+      call,
+      evaluate,
+      'workflow-check-zh-dark-390x844',
+      '[data-workflow-case="log-lut"]'
     );
     await call('Emulation.setTouchEmulationEnabled', { enabled: false });
     console.log(

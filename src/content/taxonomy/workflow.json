@@ -17,10 +17,20 @@
     "en": "RAW does not promise lossless compression. Film simulation is not film. Log encoding and a LUT serve different roles.",
     "zh-cn": "RAW 不保证无损压缩。胶片模拟不等于胶片，Log 编码与 LUT 的作用不同。"
   },
-  "detailed": false,
+  "detailed": true,
   "explanation": {
-    "en": [],
-    "zh-cn": []
+    "en": [
+      "A useful image workflow distinguishes five jobs: capture, develop, master, deliver and preserve. A raw sensor record and a rendered camera JPEG contain different kinds of information; a small delivery file and a recovery master likewise serve different purposes. Naming these stages prevents a convenient preview from silently replacing the original or the editing context needed to reproduce a result.",
+      "Read the actual container, codec and compression rather than trusting an extension. Camera raw modes can be uncompressed, losslessly compressed or lossy. DNG conversion has mosaic, linear, compression and metadata choices. HEIF is a container that can carry more than one encoding, while TIFF wraps different raster encodings. Lossless and lossy describe the compression behavior, not a general ranking of every workflow.",
+      "Color decisions also need separate names. White balance adjusts a rendering for the light or creative intent; film simulation supplies a manufacturer's look. A color space defines a color context, and an ICC profile supports managed interpretation and transforms. A LUT maps input to output values for a defined purpose, whereas Log is scene-based video encoding that requires an appropriate tone and target-color transform for display.",
+      "Film scanning, digital-darkroom editing and computational photography are processes, not file formats. Archival scanning distinguishes minimally adjusted masters from access derivatives. Nondestructive editors can store instructions without altering the original, while multi-frame computational pipelines may align, merge and tone-map several captures. Preserve the original and the relevant processing context, then export copies for specific destinations and inspect their metadata before sharing."
+    ],
+    "zh-cn": [
+      "实用的影像工作流应区分五项任务：拍摄、显影、主文件、交付与保存。RAW 传感器记录与已渲染的相机 JPEG 含有不同种类的信息；较小的交付文件与用于恢复的主文件同样服务于不同目的。把这些阶段说清楚，能避免方便观看的预览悄悄替代原片，或丢失重现结果所需的编辑上下文。",
+      "应检查实际容器、编码与压缩，而不是相信扩展名。相机 RAW 模式可以不压缩、无损压缩或有损压缩；DNG 转换涉及马赛克、线性、压缩与元数据选择；HEIF 容器可以承载多种编码，TIFF 也能包裹不同栅格编码。无损与有损描述的是压缩行为，不是所有工作流的统一等级。",
+      "色彩决定也要分开命名。白平衡针对光源或创意意图调整渲染，胶片模拟提供厂商定义的风格；色彩空间定义色彩上下文，ICC 配置支持受管理的解释与变换。LUT 按明确目的把输入值映射为输出值，Log 则是场景编码的视频信号，显示时需要适当的影调与目标色彩变换。",
+      "胶片扫描、数字暗房编辑与计算摄影是处理过程，不是文件格式。档案扫描区分尽量少调整的主文件与访问派生文件；非破坏编辑器可以不改动原片而保存指令；多帧计算流程可以对齐、合并并影调映射多次拍摄。应保留原片与相关处理上下文，再为特定目的地导出副本，并在分享前检查元数据。"
+    ]
   },
   "relatedDimensionIds": ["color-sampling", "exposure-control", "film-process"],
   "termIds": ["raw", "jpeg", "film-simulation", "lut", "exif"],
@@ -31,7 +41,92 @@
     "backup-and-export"
   ],
   "toolIds": [],
-  "lastReviewed": "2026-11-05",
-  "sources": [],
+  "lastReviewed": "2026-11-30",
+  "sources": [
+    {
+      "url": "https://www.adobe.com/creativecloud/file-types/image/comparison/jpeg-vs-raw.html",
+      "title": "Adobe — JPEG vs. RAW files",
+      "locator": "What is a JPEG file?; File sizes; Editing and sharing; RAW + JPEG",
+      "accessedOn": "2026-11-30",
+      "supports": "JPEG is a lossy, widely supported rendered raster format, while raw workflows preserve sensor-oriented capture data for development; RAW + JPEG records both."
+    },
+    {
+      "url": "https://fujifilm-dsc.com/en/manual/x-t5/menu_shooting/image_quality_setting/",
+      "title": "FUJIFILM X-T5 Owner’s Manual — IMAGE QUALITY SETTING",
+      "locator": "RAW RECORDING; SELECT JPEG/HEIF; FILM SIMULATION; WHITE BALANCE; COLOR SPACE",
+      "accessedOn": "2026-11-30",
+      "supports": "This camera separately offers uncompressed, lossless and lossy raw recording, JPEG or HEIF output, film-simulation palettes, white-balance controls and color-space choices."
+    },
+    {
+      "url": "https://helpx.adobe.com/camera-raw/desktop/dng-and-file-formats/adobe-dng-converter.html",
+      "title": "Adobe — Adobe DNG Converter",
+      "locator": "Specify compatibility preferences; Appendix: Raw files and DNG; Why convert to the DNG format?",
+      "accessedOn": "2026-11-30",
+      "supports": "DNG is an openly published raw specification; mosaic and linear data, uncompressed output and embedded originals are explicit choices, and some proprietary metadata may be omitted."
+    },
+    {
+      "url": "https://www.loc.gov/preservation/digital/formats/fdd/fdd000525.shtml",
+      "title": "Library of Congress — High Efficiency Image File (HEIF) Format",
+      "locator": "Identification and description; File type signifiers; Notes",
+      "accessedOn": "2026-11-30",
+      "supports": "HEIF is a container for images, sequences and metadata, with HEVC, AVC and JPEG among its supported encodings; HEIC and HEIX are HEVC-specific brands."
+    },
+    {
+      "url": "https://www.loc.gov/preservation/digital/formats/fdd/fdd000022.shtml",
+      "title": "Library of Congress — TIFF, Revision 6.0",
+      "locator": "Identification and description; Quality and functionality factors",
+      "accessedOn": "2026-11-30",
+      "supports": "TIFF is a tag-based wrapper for different raster bitstream encodings, compression schemes and color representations; the wrapper alone does not determine the encoding."
+    },
+    {
+      "url": "https://www.loc.gov/preservation/digital/formats/fdd/fdd000618.shtml",
+      "title": "Library of Congress — Exchangeable Image File Format (Exif) Family",
+      "locator": "Identification and description; Normal rendering; Notes",
+      "accessedOn": "2026-11-30",
+      "supports": "Exif embeds technical, time, copyright, geographic and thumbnail metadata in camera files; it supports GPS fields and is separate from typical image rendering."
+    },
+    {
+      "url": "https://www.color.org/getting-started/",
+      "title": "International Color Consortium — Getting Started with ICC Color Management",
+      "locator": "Background; Profile connection space; Rendering intents",
+      "accessedOn": "2026-11-30",
+      "supports": "Device profiles and a Profile Connection Space enable managed transforms, embedded profiles communicate interpretation, and gamut limits require rendering compromises."
+    },
+    {
+      "url": "https://helpx.adobe.com/photoshop/desktop/save-and-export/export-files-to-different-formats/export-color-lookup-tables.html",
+      "title": "Adobe — Export color lookup tables in Photoshop",
+      "locator": "Export color lookup tables; Available export formats",
+      "accessedOn": "2026-11-30",
+      "supports": "A LUT can save a color grade or effect for use across compatible applications; export formats and the document's color mode affect the result."
+    },
+    {
+      "url": "https://www.arri.com/en/learn/camera-systems/image-science/log-c",
+      "title": "ARRI — Log C",
+      "locator": "What is Log(arithmic) C encoding?; What is the difference between LogC3 and LogC4?; From Log C to display",
+      "accessedOn": "2026-11-30",
+      "supports": "Log C is scene-based encoding with an ARRI wide-gamut color space; display requires tone mapping and target-color conversion, and LogC3 and LogC4 use distinct transforms."
+    },
+    {
+      "url": "https://www.archives.gov/files/digitization/fadgi-2016-rev-1.pdf",
+      "title": "FADGI — Technical Guidelines for Digitizing Cultural Heritage Materials",
+      "locator": "File Formats: Master File Format; Access File Formats; File Compression; Photographic negatives",
+      "accessedOn": "2026-11-30",
+      "supports": "Digitisation guidance distinguishes use-neutral archival or production masters from access derivatives and addresses sampling, color, adjustments and compression."
+    },
+    {
+      "url": "https://helpx.adobe.com/lightroom-classic/desktop/help/applying-adjustments-develop-module-basic.html",
+      "title": "Adobe — Edit photos in the Develop module",
+      "locator": "Nondestructive editing; Develop module controls; Soft-proof images",
+      "accessedOn": "2026-11-30",
+      "supports": "Lightroom Classic stores edits as instructions without altering the original raw, JPEG or TIFF file; export applies those adjustments to a rendered output."
+    },
+    {
+      "url": "https://research.google/pubs/burst-photography-for-high-dynamic-range-and-low-light-imaging-on-mobile-cameras/",
+      "title": "Google Research — Burst Photography for High Dynamic Range and Low-Light Imaging on Mobile Cameras",
+      "locator": "Abstract",
+      "accessedOn": "2026-11-30",
+      "supports": "A computational pipeline captures Bayer raw bursts, aligns and merges frames to reduce noise and increase dynamic range, then applies HDR tone mapping."
+    }
+  ],
   "reviewStatus": "published"
 }

@@ -203,6 +203,66 @@ const EXPECTATIONS = {
     `href="${withBase('/zh-cn/learn/field-practice/neighborhood-story/')}"`,
     `href="${withBase('/zh-cn/practice/neighborhood-story/')}"`,
   ],
+  '/cameras/specialized-imaging/': [
+    'Five questions before interpreting the output',
+    'data-specialized-field="panoramic"',
+    'data-specialized-field="light-field"',
+    'data-specialized-field="thermal"',
+    'data-specialized-field="time-of-flight"',
+    'data-specialized-field="event"',
+    'data-specialized-field="tdi"',
+    'data-specialized-field="photon-counting"',
+    'name="specialized-check-spectral-leaf"',
+    `href="${withBase('/learn/getting-started/digital-camera-works/')}"`,
+    'https://science.nasa.gov/earth/earth-observatory/how-to-interpret-a-false-color-satellite-image/',
+  ],
+  '/zh-cn/cameras/specialized-imaging/': [
+    '解读输出之前的五个问题',
+    'data-specialized-field="panoramic"',
+    'data-specialized-field="light-field"',
+    'data-specialized-field="thermal"',
+    'data-specialized-field="time-of-flight"',
+    'data-specialized-field="event"',
+    'data-specialized-field="tdi"',
+    'data-specialized-field="photon-counting"',
+    'name="specialized-check-spectral-leaf"',
+    `href="${withBase('/zh-cn/learn/getting-started/digital-camera-works/')}"`,
+    'https://pmc.ncbi.nlm.nih.gov/articles/PMC9414578/',
+  ],
+  '/cameras/workflow/': [
+    'Follow the image, not just the file extension',
+    'Five questions before choosing a file',
+    'data-workflow-stage="preserve"',
+    'data-workflow-field="dng"',
+    'data-workflow-field="metadata-exif"',
+    'data-workflow-field="log-video"',
+    'data-workflow-field="computational-photography"',
+    'name="workflow-check-raw-compression"',
+    'That reads too much into the extension.',
+    'That leaves out the input and target conditions.',
+    `href="${withBase('/learn/image-quality/raw-jpeg-exif/')}"`,
+    `href="${withBase('/learn/image-quality/film-simulations/')}"`,
+    `href="${withBase('/learn/workflow/lightweight-editing/')}"`,
+    `href="${withBase('/learn/workflow/backup-and-export/')}"`,
+    'https://www.arri.com/en/learn/camera-systems/image-science/log-c',
+  ],
+  '/zh-cn/cameras/workflow/': [
+    '沿着影像流程看，不只看扩展名',
+    '选择文件之前的五个问题',
+    'data-workflow-stage="preserve"',
+    'data-workflow-field="dng"',
+    'data-workflow-field="metadata-exif"',
+    'data-workflow-field="log-video"',
+    'data-workflow-field="computational-photography"',
+    'name="workflow-check-raw-compression"',
+    '这过度解读了扩展名。',
+    '这遗漏了输入与目标条件。',
+    `href="${withBase('/zh-cn/learn/image-quality/raw-jpeg-exif/')}"`,
+    `href="${withBase('/zh-cn/learn/image-quality/film-simulations/')}"`,
+    `href="${withBase('/zh-cn/learn/workflow/lightweight-editing/')}"`,
+    `href="${withBase('/zh-cn/learn/workflow/backup-and-export/')}"`,
+    'https://research.google/pubs/burst-photography-for-high-dynamic-range-and-low-light-imaging-on-mobile-cameras/',
+  ],
   '/glossary/dslr/': [
     `href="${withBase('/cameras/#classification-challenge-format-and-viewfinder')}"`,
   ],
@@ -465,6 +525,20 @@ const EXPECTATIONS = {
   ],
   '/zh-cn/about/': ['关于这个项目', '质量原则与科学边界', '仅提供链接'],
 };
+const WORKFLOW_COUNTS = {
+  'data-workflow-stage=': 5,
+  'data-workflow-question=': 5,
+  'data-workflow-group=': 4,
+  'data-workflow-field=': 16,
+  'data-workflow-case=': 3,
+  'data-workflow-choice=': 6,
+};
+const EXPECTED_COUNTS = Object.fromEntries(
+  ['/cameras/workflow/', '/zh-cn/cameras/workflow/'].map(route => [
+    route,
+    WORKFLOW_COUNTS,
+  ])
+);
 const FORBIDDEN = [
   'Equip Your Projects',
   'Construction Industry Blog',
@@ -547,6 +621,15 @@ try {
       needle => !html.includes(needle)
     );
     const forbidden = FORBIDDEN.filter(needle => html.includes(needle));
+    for (const [attribute, expected] of Object.entries(
+      EXPECTED_COUNTS[route] ?? {}
+    )) {
+      const actual = html.split(attribute).length - 1;
+      if (actual !== expected)
+        errors.push(
+          `${route}: ${attribute} expected ${expected}, got ${actual}`
+        );
+    }
     if (missing.length || forbidden.length)
       errors.push(
         `${route}: missing [${missing.join(', ')}], forbidden [${forbidden.join(', ')}]`

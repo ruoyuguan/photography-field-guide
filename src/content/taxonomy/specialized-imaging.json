@@ -10,23 +10,123 @@
     "zh-cn": "系统测量什么信息？"
   },
   "summary": {
-    "en": "Consider spectral, spatial and temporal information as additional descriptions.",
-    "zh-cn": "把光谱、空间与时间信息作为额外描述。"
+    "en": "Separate wavelength, spatial and directional sampling, depth, temporal response and scanning before comparing specialized systems.",
+    "zh-cn": "比较特殊系统前，先分清波段、空间与方向采样、深度、时间响应和扫描方式。"
   },
   "boundary": {
-    "en": "Infrared, depth, event and line-scan describe different measurement approaches, not positions on a consumer-camera ladder.",
-    "zh-cn": "红外、深度、事件与线扫描描述不同测量方式，不是消费相机的优劣等级。"
+    "en": "These labels can overlap and do not form a consumer-camera quality ladder. A depth map is not a method by itself; infrared reflectance is not a thermal-temperature image; an event stream is not a fixed-rate video; line scanning and TDI are not synonyms. Spectral colors may be mappings of measurements, and scientific, X-ray or active-illumination workflows need appropriate calibration, safety and operating controls.",
+    "zh-cn": "这些名称可以交叉，不构成消费相机的画质等级。深度图本身不是一种测量方法，红外反射不等于热温度图，事件流不等于固定帧率视频，线扫描与 TDI 也不是同义词。光谱图像的颜色可能只是数据映射；科学、X 射线或主动照明流程需要适当的校准、安全与操作控制。"
   },
-  "detailed": false,
+  "detailed": true,
   "explanation": {
-    "en": [],
-    "zh-cn": []
+    "en": [
+      "A specialized imaging label answers a measurement question rather than promising a better ordinary camera. Ask which wavelengths the system records, how it samples positions and ray directions, whether it estimates distance, how it responds over time, and whether motion or a scanning sequence builds the image. One instrument can combine several of these descriptions.",
+      "Panoramic stitching aligns and blends overlapping views, while stereoscopic geometry uses separated viewpoints to infer depth from disparity. A plenoptic light-field design can retain directional information for computational refocusing or viewpoint synthesis within its design limits. None of these labels alone guarantees an accurate depth map, and depth is an output that can come from several measurement methods.",
+      "Spectral descriptions also need exact conditions. NASA distinguishes near-infrared reflection from thermally emitted longwave infrared, and explains that false colors map measurements into display colors. Reflected ultraviolet and ultraviolet-induced visible luminescence are different procedures. Multispectral and hyperspectral systems should be identified by their actual band responses and sampling, not by a universal band-count cutoff; X-ray imaging uses a different source-and-detector regime rather than a visible-light filter effect.",
+      "Temporal and spatial sampling create further distinctions. High-speed cameras still produce a sequence of frames, whereas an event camera asynchronously reports per-pixel brightness changes. A line-scan system builds a second image dimension through relative motion; TDI adds synchronized integration of repeated exposures of the same moving object. Gated cameras accept light during selected time windows, and photon-counting systems register discrete photon events. Each has calibration, noise, saturation or synchronization limits that a striking visualization cannot remove."
+    ],
+    "zh-cn": [
+      "特殊成像标签回答的是测量问题，并不承诺一台更好的普通相机。应询问系统记录哪些波段、怎样采样位置与光线方向、是否估计距离、怎样随时间响应，以及图像是否由运动或扫描序列构成。同一台仪器可以同时具有其中几种描述。",
+      "全景拼接把重叠视图对齐并混合，立体视觉利用分开的视点，由视差推断深度。光场设计可以保留方向信息，在设计允许的范围内进行计算重聚焦或视点合成。这些名称本身都不保证深度图准确；深度是一种输出，可以来自多种测量方法。",
+      "光谱描述也需要确切条件。NASA 区分近红外反射与以热形式发射的长波红外，并解释假彩色怎样把测量映射为显示颜色。反射紫外与紫外诱导可见发光是不同流程。多光谱与高光谱系统应按实际波段响应和采样识别，而不是套用普适的波段数量界线；X 射线成像采用不同的源与探测器体系，不是给可见光相机加一种滤镜。",
+      "时间与空间采样带来更多区别。高速相机仍输出逐帧序列，事件相机则异步报告每个像素的亮度变化。线扫描通过相对运动构成图像的第二维，TDI 进一步同步累积同一运动物体的多次曝光。门控相机只在选定时间窗内接收入光，光子计数系统记录离散光子事件。校准、噪声、饱和或同步限制不会因可视化醒目而消失。"
+    ]
   },
   "relatedDimensionIds": ["applications", "sensor-technology"],
-  "termIds": [],
-  "articleKeys": [],
+  "termIds": ["sensor", "shutter-speed", "image-noise", "field-of-view"],
+  "articleKeys": [
+    "digital-camera-works",
+    "shutter-speed",
+    "iso",
+    "equivalent-focal-length"
+  ],
   "toolIds": [],
-  "lastReviewed": "2026-11-05",
-  "sources": [],
+  "lastReviewed": "2026-11-30",
+  "sources": [
+    {
+      "url": "https://www.cs.ubc.ca/~lowe/papers/07brown.pdf",
+      "title": "Brown and Lowe — Automatic Panoramic Image Stitching using Invariant Features",
+      "locator": "Introduction; Feature Matching; Multi-Band Blending",
+      "accessedOn": "2026-11-30",
+      "supports": "Panoramic stitching matches overlapping images, estimates geometry and blends them; parallax, motion, exposure differences and registration affect the result."
+    },
+    {
+      "url": "https://graphics.stanford.edu/talks/lightfields-uncc-10jun08-public.pdf",
+      "title": "Stanford — Light Field Sensing, Marc Levoy",
+      "locator": "Conventional versus light field camera; digital refocusing",
+      "accessedOn": "2026-11-30",
+      "supports": "A plenoptic camera uses a microlens array to sample directional information and can computationally synthesize focus and views within its design."
+    },
+    {
+      "url": "https://www.ti.com/lit/pdf/sloa190",
+      "title": "Texas Instruments — Time-of-Flight Camera: An Introduction",
+      "locator": "Theory of Operation; Point Cloud; Stereo Vision vs. TOF",
+      "accessedOn": "2026-11-30",
+      "supports": "ToF estimates distance from modulated active illumination and its reflection; stereo uses separated viewpoints and disparity; ambient light and other conditions affect depth measurements."
+    },
+    {
+      "url": "https://science.nasa.gov/earth/earth-observatory/how-to-interpret-a-false-color-satellite-image/",
+      "title": "NASA Earth Observatory — How to Interpret a False-Color Satellite Image",
+      "locator": "Wavelengths and spectral bands; Near infrared; Thermal or longwave infrared",
+      "accessedOn": "2026-11-30",
+      "supports": "Near-infrared reflection differs from thermally emitted longwave infrared; false colors map selected measurements into visible display channels."
+    },
+    {
+      "url": "https://conservation-wiki.com/wiki/Ultraviolet_radiation_imaging",
+      "title": "AIC Imaging Working Group — Ultraviolet Radiation Imaging",
+      "locator": "What is UV imaging?; Health and Safety; Techniques",
+      "accessedOn": "2026-11-30",
+      "supports": "Reflected ultraviolet and ultraviolet-induced visible luminescence record different signals and require suitable filtration, equipment and safety precautions."
+    },
+    {
+      "url": "https://www.usgs.gov/centers/eros/eo-1-sensors",
+      "title": "USGS — EO-1 Sensors",
+      "locator": "Advanced Land Imager; Hyperion",
+      "accessedOn": "2026-11-30",
+      "supports": "The multispectral ALI and hyperspectral Hyperion demonstrate instrument-specific band responses; Hyperion provides contiguous spectral sampling rather than a universal band-count definition."
+    },
+    {
+      "url": "https://www.teledynedalsa.com/en/learn/knowledge-center/tdi-primer/",
+      "title": "Teledyne DALSA — TDI Primer",
+      "locator": "How Does TDI Work?",
+      "accessedOn": "2026-11-30",
+      "supports": "TDI accumulates multiple exposures of the same moving object to increase effective integration, requiring motion synchronized with the exposures."
+    },
+    {
+      "url": "https://web.mit.edu/nnf/education/Group_Praxis/PK_intro.pdf",
+      "title": "MIT — Intro to High Speed Imaging with Phantom V5",
+      "locator": "How Phantom works; Imaging Tips",
+      "accessedOn": "2026-11-30",
+      "supports": "A frame-based high-speed example demonstrates exposure choices and tradeoffs among frame rate, resolution and recording memory."
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9414578/",
+      "title": "Zhang et al. — EVtracker: An Event-Driven Spatiotemporal Method for Dynamic Object Tracking",
+      "locator": "Abstract; Event-Based Vision; Methodology",
+      "accessedOn": "2026-11-30",
+      "supports": "Event pixels asynchronously report brightness changes with position, timestamp and polarity rather than capturing a conventional fixed-rate image sequence."
+    },
+    {
+      "url": "https://www.nibib.nih.gov/science-education/science-topics/x-rays",
+      "title": "NIBIB — X-rays",
+      "locator": "X-ray imaging research and tomosynthesis",
+      "accessedOn": "2026-11-30",
+      "supports": "X-ray projection and multi-image reconstruction are distinct outputs; ionizing-radiation imaging requires attention to dose, instrumentation and qualified procedures."
+    },
+    {
+      "url": "https://light.princeton.edu/wp-content/uploads/2022/04/gated2gated.pdf",
+      "title": "Walia et al. — Gated2Gated: Self-Supervised Depth Estimation from Gated Images",
+      "locator": "Gated Imaging",
+      "accessedOn": "2026-11-30",
+      "supports": "A synchronized camera and pulsed source capture photons within selected time gates; the resulting intensities require an imaging model for depth interpretation."
+    },
+    {
+      "url": "https://hep.hamamatsu.com/eu/en/tech-in-a-nutshell/pmt-in-a-nutshell/photon-counting-concept-key-differences-and-advantages.html",
+      "title": "Hamamatsu — Photon Counting: Concept, Key Differences and Advantages",
+      "locator": "Principle of photon counting; Limitations and challenges",
+      "accessedOn": "2026-11-30",
+      "supports": "Photon counting registers discrete photon events using a threshold and appropriate detector; dead time, saturation and dark counts remain relevant."
+    }
+  ],
   "reviewStatus": "published"
 }
