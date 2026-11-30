@@ -43,7 +43,7 @@ Pages 工作流限定摄影仓库的 `main` 分支，采用手动触发。首发
 - 在 Node.js 24.22.1 和 pnpm 10.34.9 下，`format:check`、100 项单测、根路径和 `/photography-field-guide` 的 142 页构建、`test:smoke` 与 `test:build` 均通过。类型检查为 0 errors、0 warnings、5 个既有 ScrewFast hints。
 - 分类专项与完整 Chrome 回归均无页面异常。新页检查包括双语五个问题、四个分组、17 个字段与六个选项反馈、四篇教程往返、分类键盘入口、真实 Pagefind 搜索、深层语言切换、无 JavaScript、320／390／683 px 布局，以及 390 × 844 中文深色触控。
 - 人工查看了 `specialized-imaging-zh-1366x768.png` 和 `specialized-check-zh-dark-390x844.png`：桌面长文与五个问题排列正常，手机自测反馈完整可见，没有横向裁切。截图目录为 `/Users/ruoyu/Documents/kimi/tasks/2026-10-28/13-30-24-c1663a01/audit-evidence/2026-11-30-d14-specialized-imaging/taxonomy`。
-- 本批未做真实读者试用或全面 WCAG 审核，自动测试和人工截图检查不代表读者验证。改动已提交并同步至 `origin/main`；已纳入当前 Pages 发布。
+- 本批未做真实读者试用或全面 WCAG 审核，自动测试和人工截图检查不代表读者验证。改动已提交并同步至 `origin/main`；由 [Pages 工作流 #8](https://github.com/ruoyuguan/photography-field-guide/actions/runs/46436203762) 发布。
 
 ## D15 文件与后期（2026-11-30，已发布）
 
@@ -53,7 +53,7 @@ Pages 工作流限定摄影仓库的 `main` 分支，采用手动触发。首发
 - 在 Node.js 24.22.1 和 pnpm 10.34.9 下，`format:check`、100 项单测、根路径和 `/photography-field-guide` 的 144 页构建、`test:smoke` 与 `test:build` 均通过。类型检查为 0 errors、0 warnings、5 个既有 ScrewFast hints。
 - 分类专项与完整 Chrome 回归均无页面异常。新页检查包括双语五个阶段、五个引导问题、四个分组、16 个字段与六个选项反馈、四篇教程往返、分类键盘入口、真实 Pagefind 搜索、深层语言切换、无 JavaScript、320／390／683 px 布局，以及 390 × 844 中文深色触控。
 - 人工查看了 `workflow-zh-1366x768.png` 和 `workflow-check-zh-dark-390x844.png`：桌面长文与五阶段卡片排列正常，手机自测反馈完整可见，没有裁切、重叠或横向溢出。截图目录为 `/Users/ruoyu/Documents/kimi/tasks/2026-10-28/13-30-24-c1663a01/audit-evidence/2026-11-30-d15-workflow/taxonomy`。
-- 本批未做真实读者试用或全面 WCAG 审核，自动测试和人工截图检查不代表读者验证。改动与 D14 一起提交并同步至 `origin/main`；已纳入当前 Pages 发布。
+- 本批未做真实读者试用或全面 WCAG 审核，自动测试和人工截图检查不代表读者验证。改动与 D14 一起提交并同步至 `origin/main`；由 [Pages 工作流 #8](https://github.com/ruoyuguan/photography-field-guide/actions/runs/46436203762) 发布。
 
 ## 依赖维护核查（2026-11-30）
 

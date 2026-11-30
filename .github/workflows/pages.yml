@@ -1,11 +1,8 @@
 name: Publish photography MVP to GitHub Pages
 
-# Release trigger: restore manual-only behavior after this deployment.
+# Local preparation only: pushing or changing visibility does not publish.
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - main
 
 permissions:
   contents: read
