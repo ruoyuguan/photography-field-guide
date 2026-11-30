@@ -871,6 +871,112 @@ export async function checkTaxonomy({
       'OK focusing guide and both-language option feedback, independent cases, links and search'
     );
 
+    const exposureChoice = (scenario, choice) =>
+      `[data-exposure-case="${scenario}"] [data-exposure-choice="${choice}"]`;
+    async function readExposureChoice(scenario, choice, expected) {
+      const selector = exposureChoice(scenario, choice);
+      await toggleSummary(`${selector} > summary`);
+      const feedback = await evaluate(
+        `document.querySelector('${selector} > p').innerText`
+      );
+      assert.ok(feedback.includes(expected), feedback);
+    }
+    for (const prefix of ['', '/zh-cn']) {
+      const exposure = `${prefix}/cameras/exposure-control/`;
+      const links = [
+        `${prefix}/learn/exposure/pasm-modes/`,
+        `${prefix}/learn/exposure/exposure-compensation/`,
+        `${prefix}/learn/exposure/shutter-speed/`,
+        `${prefix}/learn/exposure/iso/`,
+        `${prefix}/tools/exposure-stops/`,
+      ];
+      await navigate(`${prefix}/cameras/`);
+      await enter(`#exposure-control a[href="${exposure}"]`);
+      await atCaseLink(exposure);
+      assert.equal(
+        await evaluate(
+          `document.querySelectorAll('[data-exposure-control]').length`
+        ),
+        5
+      );
+      assert.equal(
+        await evaluate(
+          `document.querySelectorAll('[data-exposure-scenario]').length`
+        ),
+        2
+      );
+      await readExposureChoice(
+        'moving-blur',
+        'stabilize-only',
+        prefix ? '不能凝固行走的人' : 'cannot freeze the walking person'
+      );
+      await readExposureChoice(
+        'moving-blur',
+        'subject-shutter',
+        prefix ? '先按想记录的运动效果' : 'Choose a shutter time'
+      );
+      await readExposureChoice(
+        'automatic-target',
+        'positive-compensation',
+        prefix ? '正补偿要求更亮' : 'requests a brighter target'
+      );
+      await readExposureChoice(
+        'automatic-target',
+        'negative-compensation',
+        prefix ? '负补偿要求更暗' : 'requests a darker automatic target'
+      );
+      await readExposureChoice(
+        'moving-bracket',
+        'identical-frames',
+        prefix ? '不同时刻拍摄' : 'captured at different times'
+      );
+      await readExposureChoice(
+        'moving-bracket',
+        'review-alternatives',
+        prefix ? '提供备选或后期合成素材' : 'alternatives or material'
+      );
+      assert.deepEqual(
+        await evaluate(
+          `[...document.querySelectorAll('[data-exposure-choice][open]')].map(details => details.dataset.exposureChoice)`
+        ),
+        ['subject-shutter', 'negative-compensation', 'review-alternatives']
+      );
+      for (const path of links) {
+        await enter(`main a[href="${path}"]`);
+        await atCaseLink(path);
+        await navigate(exposure);
+      }
+      await navigate(exposure);
+      assert.ok(
+        await evaluate(
+          `document.querySelector('main').innerText.includes(${JSON.stringify(prefix ? '手动曝光并不等于整台相机都是纯机械的' : 'Manual exposure therefore does not mean an entirely mechanical camera')})`
+        )
+      );
+    }
+    await navigate('/cameras/exposure-control/');
+    await click('.language-picker summary');
+    await click('.language-picker a[href="/zh-cn/cameras/exposure-control/"]');
+    await atCaseLink('/zh-cn/cameras/exposure-control/');
+    await capture(
+      call,
+      evaluate,
+      'exposure-control-zh-1366x768',
+      '#exposure-control-guide'
+    );
+    await search(
+      '/learn/',
+      'exposure control stabilization',
+      '/cameras/exposure-control/'
+    );
+    await search(
+      '/zh-cn/learn/',
+      '曝光 控制 防抖',
+      '/zh-cn/cameras/exposure-control/'
+    );
+    console.log(
+      'OK exposure control guide, bilingual native feedback, direct routes, learning links, language switching and search'
+    );
+
     const formChoice = (scenario, choice) =>
       `[data-camera-form-case="${scenario}"] [data-camera-form-choice="${choice}"]`;
     async function readFormChoice(scenario, choice, expected) {
@@ -1078,6 +1184,8 @@ export async function checkTaxonomy({
         '/zh-cn/cameras/shutter/',
         '/cameras/focusing/',
         '/zh-cn/cameras/focusing/',
+        '/cameras/exposure-control/',
+        '/zh-cn/cameras/exposure-control/',
         '/cameras/form-factor/',
         '/zh-cn/cameras/form-factor/',
         '/zh-cn/glossary/prime-lens/',
@@ -1177,6 +1285,22 @@ export async function checkTaxonomy({
         'pentax-zone',
         'nearer-preset',
         prefix ? '选较近的距离档' : 'Turn the zone ring'
+      );
+      await navigate(`${prefix}/cameras/exposure-control/`);
+      await readExposureChoice(
+        'moving-blur',
+        'stabilize-only',
+        prefix ? '不能凝固行走的人' : 'cannot freeze the walking person'
+      );
+      await readExposureChoice(
+        'moving-blur',
+        'subject-shutter',
+        prefix ? '先按想记录的运动效果' : 'Choose a shutter time'
+      );
+      assert.ok(
+        await evaluate(
+          `document.querySelector('[data-exposure-control="hardware"]').innerText.includes(${JSON.stringify(prefix ? '电子控制' : 'electronically controls')})`
+        )
       );
       await navigate(`${prefix}/cameras/form-factor/`);
       await readFormChoice(
@@ -1341,6 +1465,21 @@ export async function checkTaxonomy({
       evaluate,
       'focusing-check-zh-dark-390x844',
       '[data-focus-case="approaching"]'
+    );
+    await navigate('/zh-cn/cameras/exposure-control/');
+    const mobileExposureChoice = exposureChoice(
+      'moving-blur',
+      'subject-shutter'
+    );
+    await tap(call, evaluate, `${mobileExposureChoice} > summary`);
+    await until(`document.querySelector('${mobileExposureChoice}').open &&
+      document.querySelector('${mobileExposureChoice} > p').innerText.includes('先按想记录的运动效果')`);
+    await noOverflow('/zh-cn/cameras/exposure-control/ at 390x844');
+    await capture(
+      call,
+      evaluate,
+      'exposure-control-check-zh-dark-390x844',
+      '[data-exposure-case="moving-blur"]'
     );
     await navigate('/zh-cn/cameras/form-factor/');
     const mobileFormChoice = formChoice('small-bag', 'assembled-kit');

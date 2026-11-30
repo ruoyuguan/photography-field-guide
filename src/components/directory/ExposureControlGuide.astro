@@ -1,0 +1,153 @@
+---
+import { exposureControlCopy } from '@copy/exposure-control';
+import type { MarketingLocale } from '@utils/locale';
+
+interface Props {
+  locale: MarketingLocale;
+}
+
+const { locale } = Astro.props;
+const t = exposureControlCopy[locale];
+---
+
+<section
+  id="exposure-control-guide"
+  aria-labelledby="exposure-control-guide-title"
+  class="mt-8 border-t border-neutral-300 pt-7 dark:border-neutral-700"
+>
+  <h2
+    id="exposure-control-guide-title"
+    tabindex="-1"
+    class="scroll-mt-28 text-2xl font-bold"
+  >
+    {t.title}
+  </h2>
+  <p class="mt-3 max-w-3xl leading-7 text-neutral-700 dark:text-neutral-300">
+    {t.intro}
+  </p>
+  <div class="mt-5 overflow-x-auto rounded-xl border border-neutral-300 bg-white dark:border-neutral-600 dark:bg-neutral-950">
+    <table class="w-full border-collapse text-left text-sm leading-7">
+      <caption class="p-4 text-left text-base font-bold">
+        {t.tableCaption}
+      </caption>
+      <thead class="bg-neutral-100 dark:bg-neutral-900">
+        <tr>
+          <th scope="col" class="w-1/4 min-w-28 px-4 py-3 align-top">
+            {t.controlLabel}
+          </th>
+          <th scope="col" class="px-4 py-3 align-top">
+            {t.decisionLabel}
+          </th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-neutral-200 dark:divide-neutral-700">
+        {t.controls.map(control => (
+          <tr data-exposure-control={control.id}>
+            <th scope="row" class="px-4 py-4 align-top font-semibold">
+              {control.title}
+            </th>
+            <td class="px-4 py-4 text-neutral-700 dark:text-neutral-300">
+              {control.body}
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <aside class="mt-5 rounded-xl bg-amber-50 p-5 dark:bg-amber-400/10">
+    <h3 class="text-lg font-bold">{t.separateTitle}</h3>
+    <p class="mt-2 leading-7 text-neutral-700 dark:text-neutral-300">
+      {t.separateBody}
+    </p>
+  </aside>
+
+  <section aria-labelledby="exposure-scenarios" class="mt-8">
+    <h3 id="exposure-scenarios" class="scroll-mt-28 text-xl font-bold">
+      {t.scenariosTitle}
+    </h3>
+    <p class="mt-3 leading-7 text-neutral-700 dark:text-neutral-300">
+      {t.scenariosIntro}
+    </p>
+    <div class="mt-4 grid gap-4 md:grid-cols-2">
+      {t.scenarios.map(scenario => (
+        <article
+          data-exposure-scenario={scenario.id}
+          class="min-w-0 rounded-xl border border-neutral-300 bg-white p-4 dark:border-neutral-600 dark:bg-neutral-950"
+        >
+          <h4 class="text-lg font-bold leading-7">{scenario.title}</h4>
+          <dl class="mt-3 space-y-3 text-sm leading-7">
+            <div>
+              <dt class="font-semibold text-amber-800 dark:text-amber-300">
+                {t.priorityLabel}
+              </dt>
+              <dd class="mt-1 text-neutral-700 dark:text-neutral-300">
+                {scenario.priority}
+              </dd>
+            </div>
+            <div>
+              <dt class="font-semibold text-amber-800 dark:text-amber-300">
+                {t.cameraLabel}
+              </dt>
+              <dd class="mt-1 text-neutral-700 dark:text-neutral-300">
+                {scenario.camera}
+              </dd>
+            </div>
+            <div>
+              <dt class="font-semibold text-amber-800 dark:text-amber-300">
+                {t.checkLabel}
+              </dt>
+              <dd class="mt-1 text-neutral-700 dark:text-neutral-300">
+                {scenario.check}
+              </dd>
+            </div>
+          </dl>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section aria-labelledby="exposure-control-check" class="mt-8 max-w-3xl">
+    <h3
+      id="exposure-control-check"
+      tabindex="-1"
+      class="scroll-mt-28 text-xl font-bold"
+    >
+      {t.practiceTitle}
+    </h3>
+    <p class="mt-3 leading-7 text-neutral-700 dark:text-neutral-300">
+      {t.practiceIntro}
+    </p>
+    <div class="mt-4 grid gap-4">
+      {t.cases.map(scenario => (
+        <article
+          aria-labelledby={`exposure-case-${scenario.id}`}
+          data-exposure-case={scenario.id}
+          class="min-w-0 rounded-xl border border-neutral-300 bg-neutral-100 p-3 sm:p-4 dark:border-neutral-600 dark:bg-neutral-800/70"
+        >
+          <h4
+            id={`exposure-case-${scenario.id}`}
+            class="font-semibold leading-7"
+          >
+            {scenario.prompt}
+          </h4>
+          <div class="mt-3 space-y-2">
+            {scenario.choices.map(choice => (
+              <details
+                name={`exposure-check-${scenario.id}`}
+                data-exposure-choice={choice.id}
+                class="rounded-lg border border-neutral-300 bg-white open:border-amber-600 dark:border-neutral-600 dark:bg-neutral-950 dark:open:border-amber-400"
+              >
+                <summary class="min-h-11 cursor-pointer rounded-lg px-3 py-2 font-medium leading-7 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600 dark:focus-visible:outline-amber-400">
+                  {choice.label}
+                </summary>
+                <p class="border-t border-neutral-200 px-3 py-2 leading-7 text-neutral-700 dark:border-neutral-700 dark:text-neutral-300">
+                  <strong>{choice.result}</strong> {choice.feedback}
+                </p>
+              </details>
+            ))}
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+</section>

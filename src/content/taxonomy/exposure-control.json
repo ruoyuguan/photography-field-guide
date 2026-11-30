@@ -14,19 +14,104 @@
     "zh-cn": "把硬件与曝光操作、防抖行为分开。"
   },
   "boundary": {
-    "en": "P/A/S/M are operating modes. IBIS addresses camera movement, not subject movement. ISO alone does not add incoming photons.",
-    "zh-cn": "P/A/S/M 是操作模式。机身防抖针对相机运动，不能冻结主体；只提高 ISO 不会增加入射光子。"
+    "en": "P/A/S/M are operating modes, not shutter mechanisms. Manual exposure can use electronically controlled hardware. IBIS addresses some camera movement, not subject movement. ISO alone does not add incoming photons. Compensation, bracketing and dynamic-range options have model-specific behavior and limits.",
+    "zh-cn": "P/A/S/M 是操作模式，不是快门机构；手动曝光也可以使用电子控制硬件。机身防抖针对部分相机运动，不能冻结主体；只提高 ISO 不会增加入射光子。曝光补偿、包围拍摄和动态范围选项的行为及限制因机型而异。"
   },
-  "detailed": false,
+  "detailed": true,
   "explanation": {
-    "en": [],
-    "zh-cn": []
+    "en": [
+      "Exposure control has several independent layers. Mechanical and electronic describe how hardware operates; P, A, S and M divide decisions about aperture and shutter speed between photographer and camera. The Canon AE-1 offers manual metered exposure with electronically controlled shutter speeds, while the Nikon FM3A combines electronic control in A with mechanical control in M. Manual exposure therefore does not mean an entirely mechanical camera.",
+      "In P, the camera selects aperture and shutter speed. In A you select aperture, in S you select shutter speed, and in M you directly select both. ISO remains a separate choice: supported cameras can use Auto ISO in M, so manual exposure need not fix all three exposure settings. Automatic ranges and warning displays still have camera- and lens-specific limits.",
+      "Metering informs an exposure proposal; exposure compensation requests a brighter or darker automatic target. Its effect depends on which variables remain automatic. ISO changes output mapping rather than adding photons. White balance changes color rendering, while a camera’s Dynamic Range setting must be interpreted as that model’s capture or processing behavior, not as a universal measurement.",
+      "IBIS and lens OIS compensate for some camera motion but cannot freeze a moving subject or guarantee a sharp handheld result. AE bracketing records different exposures across frames, so movement can prevent identical framing. Some other bracketing options process copies from one shot instead of making several optical exposures; check the specific camera manual."
+    ],
+    "zh-cn": [
+      "曝光控制包含几个相互独立的层次。机械和电子描述硬件怎样工作，P、A、S、M 则在拍摄者与相机之间分配光圈和快门的决定权。Canon AE-1 在电子控制全部快门速度的同时提供手动测光曝光；Nikon FM3A 把 A 模式的电子控制与 M 模式的机械控制结合起来。因此，手动曝光并不等于整台相机都是纯机械的。",
+      "P 由相机选择光圈和快门，A 由你选择光圈，S 由你选择快门，M 由你直接选择两者。ISO 仍是独立选项：支持的相机可以在 M 模式下使用 Auto ISO，所以手动曝光不一定固定全部三个曝光参数。自动范围和警告显示仍有具体相机与镜头的限制。",
+      "测光为曝光建议提供依据，曝光补偿要求更亮或更暗的自动目标；实际效果取决于哪些变量仍是自动。ISO 改变输出映射，不会增加光子。白平衡改变颜色呈现；相机的“动态范围”设置应按该机型的捕获或处理行为理解，不是通用测量值。",
+      "机身防抖和镜头光学防抖补偿部分相机运动，不能凝固移动主体，也不能保证手持照片清晰。自动曝光包围跨多帧改变曝光，运动可能让构图不一致；其他一些包围选项则从一次拍摄处理出副本，并非进行多次光学曝光。请核对具体相机说明书。"
+    ]
   },
   "relatedDimensionIds": ["shutter", "focusing", "workflow"],
-  "termIds": ["exposure-mode", "iso", "ibis"],
-  "articleKeys": ["pasm-modes", "iso", "shutter-speed"],
+  "termIds": [
+    "exposure-mode",
+    "iso",
+    "ibis",
+    "metering",
+    "exposure-compensation"
+  ],
+  "articleKeys": [
+    "pasm-modes",
+    "exposure-compensation",
+    "shutter-speed",
+    "iso"
+  ],
   "toolIds": ["exposure-stops"],
-  "lastReviewed": "2026-11-05",
-  "sources": [],
+  "lastReviewed": "2026-11-30",
+  "sources": [
+    {
+      "url": "https://fujifilm-dsc.com/en/manual/x-t5/taking_photo/shooting_mode/",
+      "title": "Fujifilm X-T5 Owner’s Manual — P, S, A, and M Modes",
+      "locator": "Mode P; Mode S; Mode A; Mode M",
+      "accessedOn": "2026-11-30",
+      "supports": "The division of aperture and shutter-speed control, direct control in M, and automatic-range warnings."
+    },
+    {
+      "url": "https://fujifilm-dsc.com/en/manual/x-t5/taking_photo/exposure/",
+      "title": "Fujifilm X-T5 Owner’s Manual — Exposure Compensation",
+      "locator": "Exposure Compensation",
+      "accessedOn": "2026-11-30",
+      "supports": "Mode-dependent compensation and limits on preview accuracy."
+    },
+    {
+      "url": "https://fujifilm-dsc.com/en/manual/x-t5/menu_shooting/shooting_setting/",
+      "title": "Fujifilm X-T5 Owner’s Manual — Shooting Setting",
+      "locator": "SHUTTER TYPE; IS MODE; ISO AUTO SETTING",
+      "accessedOn": "2026-11-30",
+      "supports": "Mechanical and electronic shutter choices, image-stabilization behavior and lens-switch priority, and configurable Auto ISO limits."
+    },
+    {
+      "url": "https://fujifilm-x.com/global/products/cameras/x-t5/specifications/",
+      "title": "Fujifilm X-T5 — Specifications",
+      "locator": "Image Stabilizer",
+      "accessedOn": "2026-11-30",
+      "supports": "The five-axis sensor-shift stabilization mechanism in this specific camera."
+    },
+    {
+      "url": "https://fujifilm-dsc.com/en/manual/x-t5/taking_photo/bracketing/",
+      "title": "Fujifilm X-T5 Owner’s Manual — Bracketing",
+      "locator": "AE BKT; ISO BKT; FILM SIMULATION BKT; WHITE BALANCE BKT; DYNAMIC RANGE BKT; FOCUS BKT",
+      "accessedOn": "2026-11-30",
+      "supports": "Which bracketing modes take multiple shots and which process additional copies from one shot, including dynamic-range restrictions."
+    },
+    {
+      "url": "https://www.cambridgeincolour.com/tutorials/camera-metering.htm",
+      "title": "Cambridge in Colour — Camera Metering & Exposure",
+      "locator": "Incident vs. reflected light; metering options; exposure compensation",
+      "accessedOn": "2026-11-30",
+      "supports": "Reflected-light metering, scene-region weighting and compensation as an offset to an automatic exposure target."
+    },
+    {
+      "url": "https://www.cambridgeincolour.com/tutorials/digital-exposure-techniques.htm",
+      "title": "Cambridge in Colour — Digital Exposure Techniques",
+      "locator": "Camera histograms; highlight clipping; auto exposure bracketing",
+      "accessedOn": "2026-11-30",
+      "supports": "The purpose and limits of reviewing highlights and using exposure-bracketed frames."
+    },
+    {
+      "url": "https://global.canon/en/c-museum/product/film93.html",
+      "title": "Canon Camera Museum — AE-1",
+      "locator": "Shutter; Exposure Control",
+      "accessedOn": "2026-11-30",
+      "supports": "Electronically controlled shutter speeds together with shutter-priority AE and manual match-needle metering."
+    },
+    {
+      "url": "https://imaging.nikon.com/imaging/information/chronicle/history-fm3a/",
+      "title": "Nikon — FM3A Hybrid Shutter",
+      "locator": "Implementation of a hybrid shutter; Major Specifications of FM3A",
+      "accessedOn": "2026-11-30",
+      "supports": "Electronic shutter control in aperture-priority mode and mechanical control in manual exposure mode."
+    }
+  ],
   "reviewStatus": "published"
 }

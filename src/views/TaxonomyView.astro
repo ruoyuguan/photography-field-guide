@@ -4,6 +4,7 @@ import MainLayout from '@layouts/MainLayout.astro';
 import PageHeader from '@components/directory/PageHeader.astro';
 import CameraFormGuide from '@components/directory/CameraFormGuide.astro';
 import ClassificationChallenge from '@components/directory/ClassificationChallenge.astro';
+import ExposureControlGuide from '@components/directory/ExposureControlGuide.astro';
 import FilmProcessComparison from '@components/directory/FilmProcessComparison.astro';
 import FlashSyncComparison from '@components/directory/FlashSyncComparison.astro';
 import FocusDistanceGuide from '@components/directory/FocusDistanceGuide.astro';
@@ -247,6 +248,9 @@ const cameraExamples = exampleIds.flatMap(id =>
               )}
               {dimension.id === 'focusing' && (
                 <FocusDistanceGuide locale={locale} />
+              )}
+              {dimension.id === 'exposure-control' && (
+                <ExposureControlGuide locale={locale} />
               )}
               {dimension.id === 'form-factor' && (
                 <CameraFormGuide locale={locale} />

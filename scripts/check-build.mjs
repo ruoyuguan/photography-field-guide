@@ -177,16 +177,8 @@ for (const file of htmlFiles) {
   const html = await text(file);
   const route = routeForFile(file);
   const where = `HTML ${route}`;
-  if (
-    [
-      '/zh-cn/learn/composition/understanding-light/',
-      '/zh-cn/learn/composition/subject-and-background/',
-      '/zh-cn/learn/field-practice/neighborhood-story/',
-      '/zh-cn/learn/field-practice/photo-review/',
-    ].includes(route) &&
-    visibleText(html).includes('**')
-  )
-    fail(`${where}: visible Markdown emphasis delimiters in the lesson.`);
+  if (visibleText(html).includes('**'))
+    fail(`${where}: visible Markdown emphasis delimiters.`);
   if (/<li>(?:<p>)?\*\*“/.test(html))
     errors.push(`${file}: visible Markdown emphasis delimiters in a list item`);
   for (const attribute of ['href', 'src']) {
