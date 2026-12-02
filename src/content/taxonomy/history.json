@@ -14,19 +14,119 @@
     "zh-cn": "通过历史理解名称与兼容性，不把年代当作优劣排名。"
   },
   "boundary": {
-    "en": "New formats and architectures coexist with older systems. A film-era reference in a name does not make actual formats identical.",
-    "zh-cn": "新画幅和结构会与旧系统共存，名称沿用胶片时代的参照不表示实际规格完全相同。"
+    "en": "New formats and architectures coexist with older systems. A prototype, patent, commercial launch and widespread adoption are different milestones; a film-era reference in a name does not make actual formats identical.",
+    "zh-cn": "新画幅和结构会与旧系统共存。实验原型、专利、商业发布与广泛普及是不同节点；名称沿用胶片时代的参照，也不表示实际规格完全相同。"
   },
-  "detailed": false,
+  "detailed": true,
   "explanation": {
-    "en": [],
-    "zh-cn": []
+    "en": [
+      "Camera history is a network of solutions to different photographic problems, not a single ladder in which every new system eliminates the previous one. Large-format sheet film, 120 roll film and 135 cartridges package recording material differently. Rangefinders and reflex cameras provide different viewing and focusing paths. Film and digital sensors record differently, while computational photography adds processing to image formation. These axes can combine rather than replace one another.",
+      "Dates need precise labels. A working prototype demonstrates feasibility, a patent records a legal claim, a public announcement introduces a product, and a commercial release makes it available. Popularity usually develops through later products, prices, workflows and communities. The 1914 Ur-Leica and the 1975 Kodak digital-camera prototype therefore must not be confused with their later production or market milestones.",
+      "System milestones also need scope. Nikon’s own history places earlier 35mm SLRs before the 1959 Nikon F, whose importance lay in its mature system and accessories. Canon’s AE-1 documents electronic shutter-priority auto-exposure, while Konica Minolta presents the C35AF as an autofocus milestone; metering automation and autofocus are not the same invention. Panasonic’s G1 marks a mirrorless interchangeable-lens system, but it does not make every DSLR, film SLR or rangefinder cease to function.",
+      "Sensor and format names likewise carry history without fixing one universal specification. CCD-based prototypes predate widespread CMOS adoption, and NASA records both earlier CMOS attempts and the 1990s active-pixel work that supported broader commercialisation. Digital medium format includes sensors larger than 36 × 24 mm but does not reproduce every 120 film frame. Mobile HDR+ combines aligned bursts rather than simply making one physical exposure longer. Read the system, recording conditions and intended use together."
+    ],
+    "zh-cn": [
+      "相机史是针对不同摄影问题形成的方案网络，不是一架每出现新系统就淘汰旧系统的单线阶梯。大画幅页片、120 卷片和 135 暗盒以不同方式封装记录材料；旁轴与反光相机提供不同的取景和对焦光路；胶片与数字传感器采用不同记录方式；计算摄影又把处理加入成像过程。这些维度可以组合，而不是彼此替代。",
+      "日期需要准确标签。可工作的原型证明可行性，专利记录法律权利，公开发布介绍产品，商业上市让产品进入市场。普及则往往经由后续产品、价格、工作流与社群逐渐形成。因此，1914 年 Ur-Leica 原型和 1975 年柯达数码相机原型，都不能与之后的量产或市场节点混为一谈。",
+      "系统节点也需要限定范围。尼康自己的史料把早期 35mm 单反列在 1959 年 Nikon F 之前，后者的重要性在于成熟的系统与附件。佳能 AE-1 记录的是电子控制快门优先自动曝光，柯尼卡美能达则把 C35AF 作为自动对焦节点；测光自动化与自动对焦不是同一项发明。松下 G1 标志无反可换镜系统的发展，但不会让每台数码单反、胶片单反或旁轴立即失去功能。",
+      "传感器与画幅名称同样承载历史，却不固定为单一规格。基于 CCD 的原型早于 CMOS 的广泛采用，NASA 同时记录了更早的 CMOS 尝试，以及 20 世纪 90 年代推动后续商业化的有源像素研究。数码中画幅包含大于 36×24mm 的传感器，但不等于复现每一种 120 胶片画框。手机 HDR+ 合并对齐后的连拍，而不是简单延长一次物理曝光。应把系统、记录条件与使用目的放在一起阅读。"
+    ]
   },
   "relatedDimensionIds": ["recording-medium", "format", "optical-architecture"],
-  "termIds": [],
-  "articleKeys": ["sensor-formats"],
-  "toolIds": [],
-  "lastReviewed": "2026-11-05",
-  "sources": [],
+  "termIds": ["slr", "dslr", "mirrorless", "ccd", "cmos"],
+  "articleKeys": [
+    "sensor-formats",
+    "camera-viewfinding",
+    "digital-camera-works",
+    "autofocus"
+  ],
+  "toolIds": ["format-comparison"],
+  "lastReviewed": "2026-12-02",
+  "sources": [
+    {
+      "url": "https://www.kodak.com/en/company/page/milestones/",
+      "title": "Kodak — Milestones",
+      "locator": "1889 — The first commercial transparent roll film; 1891 — daylight-loading camera",
+      "accessedOn": "2026-12-02",
+      "supports": "Commercial transparent roll film reached the market in 1889, and daylight-loading cameras followed as a separate handling development; flexible film belongs to a longer history rather than one camera launch."
+    },
+    {
+      "url": "https://collection.sciencemuseumgroup.org.uk/objects/co8205056/kodak-retina-type-117-35mm-camera",
+      "title": "Science Museum Group — Kodak Retina (Type 117)",
+      "locator": "Object description; daylight loading 135 cartridges",
+      "accessedOn": "2026-12-02",
+      "supports": "The 1934 Kodak Retina Type 117 used 35mm film for 24 × 36mm frames and was the first camera to use daylight-loading 135 cartridges, a packaging milestone distinct from the earlier use of 35mm cine film in still cameras."
+    },
+    {
+      "url": "https://leica-camera.com/en-int/press/100-years-leica-witness-century-1925-2025-1",
+      "title": "Leica Camera — 100 Years of Leica: Witness to a Century (1925–2025)",
+      "locator": "Ur-Leica prototype; Leica I launch; interchangeable lenses and Leica II",
+      "accessedOn": "2026-12-02",
+      "supports": "Leica dates the Ur-Leica prototype to 1914, the public launch of the series-produced Leica I to 1925, interchangeable-lens development to 1930 and the Leica II with a rangefinder to 1932."
+    },
+    {
+      "url": "https://imaging.nikon.com/imaging/information/chronicle/history-f/",
+      "title": "Nikon — Debut of Nikon F",
+      "locator": "Design philosophy of single-lens reflex camera Nikon F system; Introduction of Nikon F on the market",
+      "accessedOn": "2026-12-02",
+      "supports": "Nikon identifies the 1936 Kine-Exakta and later SLR refinements before the Nikon F, announced in March 1959 and sold domestically from June; the F system combined a quick-return mirror, automatic diaphragm, interchangeable finders, lenses and accessories."
+    },
+    {
+      "url": "https://global.canon/en/c-museum/product/film93.html",
+      "title": "Canon Camera Museum — AE-1",
+      "locator": "Marketed April 1976; Outline; Exposure Control",
+      "accessedOn": "2026-12-02",
+      "supports": "The AE-1 was marketed in April 1976 with microcomputer-centred control and TTL shutter-speed-priority auto-exposure, illustrating electronic exposure automation rather than an autofocus milestone."
+    },
+    {
+      "url": "https://www.konicaminolta.com/global-en/corporate/history-timeline02.html",
+      "title": "Konica Minolta — History: 1960–1979",
+      "locator": "1977 — Konica C35AF launched",
+      "accessedOn": "2026-12-02",
+      "supports": "Konica Minolta records the C35AF launch in 1977 and calls it the world's first autofocus camera; the guide treats that as the manufacturer's scoped claim and uses it as a commercial autofocus milestone."
+    },
+    {
+      "url": "https://spectrum.ieee.org/first-digital-camera-history",
+      "title": "IEEE Spectrum — The First Digital Camera Was the Size of a Toaster",
+      "locator": "Completing a difficult task; IEEE Milestone plaque",
+      "accessedOn": "2026-12-02",
+      "supports": "Steven Sasson's self-contained portable prototype used a 100 × 100-pixel CCD and digital cassette storage in December 1975; it was patented in 1978 but never put into production, separating prototype, patent and commercialisation."
+    },
+    {
+      "url": "https://science.nasa.gov/science-research/science-enabling-technology/technology-highlights/technology-originally-developed-for-space-missions-now-integral-to-everyday-life/",
+      "title": "NASA — Technology Originally Developed for Space Missions Now Integral to Everyday Life",
+      "locator": "CMOS image sensor history; A new technology emerges; The next steps",
+      "accessedOn": "2026-12-02",
+      "supports": "NASA describes CCD use in the 1980s, JPL work beginning after Fossum joined in 1990, active-pixel CMOS noise reduction and the 1995 Photobit technology licence, showing a research and transfer sequence rather than one invention date."
+    },
+    {
+      "url": "https://www.nikon.com/company/corporate/history/frontier/08/",
+      "title": "Nikon — The D1 Camera: Transforming Professional Workplaces into the Digital Era",
+      "locator": "1999 release; Professional workplace changes; Conveying images faster and more accurately",
+      "accessedOn": "2026-12-02",
+      "supports": "Nikon dates the D1 digital SLR release to 1999 and documents its professional workflow effects, including immediate review, raw shooting and faster transmission; its influence is not framed as the beginning of every digital camera."
+    },
+    {
+      "url": "https://www.panasonic.com/global/consumer/lumix/philosophy/history/2008.html",
+      "title": "Panasonic — LUMIX History: 2008",
+      "locator": "LUMIX DMC-G1; Micro Four Thirds System",
+      "accessedOn": "2026-12-02",
+      "supports": "Panasonic unveiled the DMC-G1 in September 2008 as a digital single-lens mirrorless camera; removing the mirror box enabled full-time live view and marked the launch of the Micro Four Thirds system."
+    },
+    {
+      "url": "https://www.fujifilm.com/es/en/about/brand/story/neverstop/imaging",
+      "title": "FUJIFILM — Imaging",
+      "locator": "X-series and GFX-series Digital Cameras",
+      "accessedOn": "2026-12-02",
+      "supports": "FUJIFILM released the GFX 50S medium-format mirrorless camera in February 2017 with a 43.8 × 32.9mm sensor approximately 1.7 times the area of 36 × 24mm, providing a modern example rather than the start of digital medium format."
+    },
+    {
+      "url": "https://research.google/blog/hdr-low-light-and-high-dynamic-range-photography-in-the-google-camera-app/",
+      "title": "Google Research — HDR+: Low Light and High Dynamic Range Photography in the Google Camera App",
+      "locator": "Capturing low-light scenes; Capturing high dynamic range scenes",
+      "accessedOn": "2026-12-02",
+      "supports": "The 2014 HDR+ implementation captures a rapid burst, aligns the frames and combines them, using short exposures to reduce blur and multi-frame averaging to reduce noise and expand usable dynamic range."
+    }
+  ],
   "reviewStatus": "published"
 }

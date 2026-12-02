@@ -263,6 +263,42 @@ const EXPECTATIONS = {
     `href="${withBase('/zh-cn/learn/workflow/backup-and-export/')}"`,
     'https://research.google/pubs/burst-photography-for-high-dynamic-range-and-low-light-imaging-on-mobile-cameras/',
   ],
+  '/cameras/history/': [
+    'Read camera history as branching systems',
+    'Fourteen milestones, each with its own meaning',
+    'Nine routes that still intersect',
+    'data-history-era="roll-film"',
+    'data-history-era="gfx-50s"',
+    'data-history-topic="sheet-roll-cartridge"',
+    'data-history-topic="computational-photography"',
+    'name="history-check-prototype-release"',
+    'That confuses a prototype with a product launch.',
+    'That turns a product milestone into an unsupported extinction claim.',
+    `href="${withBase('/learn/sensor-lens/sensor-formats/')}"`,
+    `href="${withBase('/learn/sensor-lens/camera-viewfinding/')}"`,
+    `href="${withBase('/learn/getting-started/digital-camera-works/')}"`,
+    `href="${withBase('/learn/image-quality/autofocus/')}"`,
+    `href="${withBase('/tools/format-comparison/')}"`,
+    'https://spectrum.ieee.org/first-digital-camera-history',
+  ],
+  '/zh-cn/cameras/history/': [
+    '把相机史读成分支并行的系统',
+    '十四个节点，各自具有不同含义',
+    '九条仍然交汇的主线',
+    'data-history-era="roll-film"',
+    'data-history-era="gfx-50s"',
+    'data-history-topic="sheet-roll-cartridge"',
+    'data-history-topic="computational-photography"',
+    'name="history-check-prototype-release"',
+    '这把原型与产品上市混淆了。',
+    '这把产品节点变成了没有依据的消亡结论。',
+    `href="${withBase('/zh-cn/learn/sensor-lens/sensor-formats/')}"`,
+    `href="${withBase('/zh-cn/learn/sensor-lens/camera-viewfinding/')}"`,
+    `href="${withBase('/zh-cn/learn/getting-started/digital-camera-works/')}"`,
+    `href="${withBase('/zh-cn/learn/image-quality/autofocus/')}"`,
+    `href="${withBase('/zh-cn/tools/format-comparison/')}"`,
+    'https://research.google/blog/hdr-low-light-and-high-dynamic-range-photography-in-the-google-camera-app/',
+  ],
   '/glossary/dslr/': [
     `href="${withBase('/cameras/#classification-challenge-format-and-viewfinder')}"`,
   ],
@@ -533,11 +569,23 @@ const WORKFLOW_COUNTS = {
   'data-workflow-case=': 3,
   'data-workflow-choice=': 6,
 };
+const HISTORY_COUNTS = {
+  'data-history-era=': 14,
+  'data-history-topic=': 9,
+  'data-history-case=': 3,
+  'data-history-choice=': 6,
+};
 const EXPECTED_COUNTS = Object.fromEntries(
-  ['/cameras/workflow/', '/zh-cn/cameras/workflow/'].map(route => [
-    route,
-    WORKFLOW_COUNTS,
-  ])
+  [
+    ['/cameras/workflow/', '/zh-cn/cameras/workflow/'].map(route => [
+      route,
+      WORKFLOW_COUNTS,
+    ]),
+    ['/cameras/history/', '/zh-cn/cameras/history/'].map(route => [
+      route,
+      HISTORY_COUNTS,
+    ]),
+  ].flat()
 );
 const FORBIDDEN = [
   'Equip Your Projects',

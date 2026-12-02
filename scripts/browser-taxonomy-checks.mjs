@@ -1516,6 +1516,173 @@ export async function checkTaxonomy({
       'OK workflow five stages and questions, sixteen ordered fields, all bilingual feedback, four lessons, deep language switch and search'
     );
 
+    const historyChoice = (scenario, choice) =>
+      `[data-history-case="${scenario}"] [data-history-choice="${choice}"]`;
+    async function readHistoryChoice(scenario, choice, expected) {
+      const selector = historyChoice(scenario, choice);
+      await toggleSummary(`${selector} > summary`);
+      const feedback = await evaluate(
+        `document.querySelector('${selector} > p').innerText`
+      );
+      for (const text of expected) assert.ok(feedback.includes(text), feedback);
+    }
+    const historyEras = [
+      'roll-film',
+      'ur-leica',
+      'leica-i',
+      'leica-ii',
+      'retina-135',
+      'nikon-f',
+      'kodak-digital-prototype',
+      'canon-ae1',
+      'konica-c35af',
+      'cmos-active-pixel',
+      'nikon-d1',
+      'lumix-g1',
+      'hdr-plus',
+      'gfx-50s',
+    ];
+    const historyTopics = [
+      'sheet-roll-cartridge',
+      'film-slr',
+      'rangefinder',
+      'automation',
+      'early-digital',
+      'cmos',
+      'dslr-mirrorless',
+      'digital-medium-format',
+      'computational-photography',
+    ];
+    const historyFeedback = prefix =>
+      prefix
+        ? {
+            'prototype-proves-release': [
+              '这把原型与产品上市混淆了。',
+              '从未投入生产',
+            ],
+            'verify-release-separately': [
+              '这个方向合适。',
+              '1914 年 Ur-Leica 与 1925 年 Leica I',
+            ],
+            'mirrorless-erases-systems': [
+              '这把产品节点变成了没有依据的消亡结论。',
+              '仍提供不同操作与兼容性',
+            ],
+            'compare-coexisting-systems': [
+              '这个方向合适。',
+              '完整相机与摄影任务',
+            ],
+            'newer-erases-meaning': [
+              '这把普及程度与摄影意义混淆了。',
+              '持续存在的科学成像语境',
+            ],
+            'choose-by-process': ['这个方向合适。', 'HDR+ 多帧合并'],
+          }
+        : {
+            'prototype-proves-release': [
+              'That confuses a prototype with a product launch.',
+              'never put into production',
+            ],
+            'verify-release-separately': [
+              'That fits.',
+              '1914 Ur-Leica and 1925 Leica I',
+            ],
+            'mirrorless-erases-systems': [
+              'That turns a product milestone into an unsupported extinction claim.',
+              'Optical viewing, DSLRs, film SLRs and coupled rangefinders',
+            ],
+            'compare-coexisting-systems': ['That fits.', 'photographic task'],
+            'newer-erases-meaning': [
+              'That confuses prevalence with photographic meaning.',
+              'continuing scientific imaging contexts',
+            ],
+            'choose-by-process': ['That fits.', 'HDR+ multi-frame merging'],
+          };
+    for (const prefix of ['', '/zh-cn']) {
+      const history = `${prefix}/cameras/history/`;
+      const lessons = [
+        `${prefix}/learn/sensor-lens/sensor-formats/`,
+        `${prefix}/learn/sensor-lens/camera-viewfinding/`,
+        `${prefix}/learn/getting-started/digital-camera-works/`,
+        `${prefix}/learn/image-quality/autofocus/`,
+      ];
+      await navigate(`${prefix}/cameras/`);
+      await enter(`#history a[href="${history}"]`);
+      await atCaseLink(history);
+      for (const [selector, expected] of [
+        ['[data-history-era]', 14],
+        ['[data-history-topic]', 9],
+        ['[data-history-case]', 3],
+        ['[data-history-choice]', 6],
+      ])
+        assert.equal(
+          await evaluate(`document.querySelectorAll('${selector}').length`),
+          expected
+        );
+      for (const [attribute, expected] of [
+        ['historyEra', historyEras],
+        ['historyTopic', historyTopics],
+      ])
+        assert.deepEqual(
+          await evaluate(
+            `[...document.querySelectorAll('[data-${attribute.replace(/[A-Z]/g, letter => '-' + letter.toLowerCase())}')].map(node => node.dataset.${attribute})`
+          ),
+          expected
+        );
+      assert.ok(
+        await evaluate(
+          `document.querySelector('main').innerText.includes(${JSON.stringify(prefix ? '把相机史读成分支并行的系统' : 'Read camera history as branching systems')})`
+        )
+      );
+      const feedback = historyFeedback(prefix);
+      for (const [scenario, choices] of [
+        [
+          'prototype-release',
+          ['prototype-proves-release', 'verify-release-separately'],
+        ],
+        [
+          'systems-coexist',
+          ['mirrorless-erases-systems', 'compare-coexisting-systems'],
+        ],
+        ['technology-value', ['newer-erases-meaning', 'choose-by-process']],
+      ])
+        for (const choice of choices)
+          await readHistoryChoice(scenario, choice, feedback[choice]);
+      assert.deepEqual(
+        await evaluate(
+          `[...document.querySelectorAll('[data-history-choice][open]')].map(details => details.dataset.historyChoice)`
+        ),
+        [
+          'verify-release-separately',
+          'compare-coexisting-systems',
+          'choose-by-process',
+        ]
+      );
+      for (const path of lessons) {
+        await enter(`main a[href="${path}"]`);
+        await atCaseLink(path);
+        await navigate(history);
+      }
+      const tool = `${prefix}/tools/format-comparison/`;
+      await enter(`main a[href="${tool}"]`);
+      await atCaseLink(tool);
+      await navigate(history);
+    }
+    await navigate('/cameras/history/');
+    await click('.language-picker summary');
+    await click('.language-picker a[href="/zh-cn/cameras/history/"]');
+    await atCaseLink('/zh-cn/cameras/history/');
+    await capture(call, evaluate, 'history-zh-1366x768', '#system-history');
+    await search(
+      '/learn/',
+      'camera systems history prototype',
+      '/cameras/history/'
+    );
+    await search('/zh-cn/learn/', '系统与历史', '/zh-cn/cameras/history/');
+    console.log(
+      'OK history fourteen ordered milestones, nine topics, all bilingual feedback, four lessons, format tool, deep language switch and search'
+    );
+
     await search('/learn/', 'DSLR', '/glossary/dslr/');
     await search('/zh-cn/learn/', '单反', '/zh-cn/glossary/slr/');
     await search(
@@ -1638,6 +1805,8 @@ export async function checkTaxonomy({
         '/zh-cn/cameras/specialized-imaging/',
         '/cameras/workflow/',
         '/zh-cn/cameras/workflow/',
+        '/cameras/history/',
+        '/zh-cn/cameras/history/',
         '/zh-cn/glossary/prime-lens/',
         '/zh-cn/gear/fujifilm-gfx100rf/',
         '/zh-cn/gear/nikon-d200/',
@@ -1808,6 +1977,38 @@ export async function checkTaxonomy({
         prefix ? '实际源与目标设计的变换' : 'actual source and destination',
       ]);
       await noOverflow(`${prefix}/cameras/workflow/ without JavaScript`);
+      await navigate(`${prefix}/cameras/history/`);
+      assert.equal(
+        await evaluate(
+          `document.querySelectorAll('[data-history-choice]').length`
+        ),
+        6
+      );
+      const feedback = historyFeedback(prefix);
+      for (const [scenario, choices] of [
+        [
+          'prototype-release',
+          ['prototype-proves-release', 'verify-release-separately'],
+        ],
+        [
+          'systems-coexist',
+          ['mirrorless-erases-systems', 'compare-coexisting-systems'],
+        ],
+        ['technology-value', ['newer-erases-meaning', 'choose-by-process']],
+      ])
+        for (const choice of choices)
+          await readHistoryChoice(scenario, choice, feedback[choice]);
+      assert.deepEqual(
+        await evaluate(
+          `[...document.querySelectorAll('[data-history-choice][open]')].map(details => details.dataset.historyChoice)`
+        ),
+        [
+          'verify-release-separately',
+          'compare-coexisting-systems',
+          'choose-by-process',
+        ]
+      );
+      await noOverflow(`${prefix}/cameras/history/ without JavaScript`);
       await navigate(`${prefix}/tools/format-comparison/`);
       assert.equal(
         await evaluate(
@@ -2036,6 +2237,21 @@ export async function checkTaxonomy({
       evaluate,
       'workflow-check-zh-dark-390x844',
       '[data-workflow-case="log-lut"]'
+    );
+    await navigate('/zh-cn/cameras/history/');
+    const mobileHistoryChoice = historyChoice(
+      'prototype-release',
+      'verify-release-separately'
+    );
+    await tap(call, evaluate, `${mobileHistoryChoice} > summary`);
+    await until(`document.querySelector('${mobileHistoryChoice}').open &&
+      document.querySelector('${mobileHistoryChoice} > p').innerText.includes('1914 年 Ur-Leica 与 1925 年 Leica I')`);
+    await noOverflow('/zh-cn/cameras/history/ at 390x844');
+    await capture(
+      call,
+      evaluate,
+      'history-check-zh-dark-390x844',
+      '[data-history-case="prototype-release"]'
     );
     await call('Emulation.setTouchEmulationEnabled', { enabled: false });
     console.log(

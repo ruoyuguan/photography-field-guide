@@ -9,6 +9,7 @@ import ExposureControlGuide from '@components/directory/ExposureControlGuide.ast
 import FilmProcessComparison from '@components/directory/FilmProcessComparison.astro';
 import FlashSyncComparison from '@components/directory/FlashSyncComparison.astro';
 import FocusDistanceGuide from '@components/directory/FocusDistanceGuide.astro';
+import HistoryGuide from '@components/directory/HistoryGuide.astro';
 import InstantRecordingComparison from '@components/directory/InstantRecordingComparison.astro';
 import ShutterTimingComparison from '@components/directory/ShutterTimingComparison.astro';
 import SourceLinks from '@components/directory/SourceLinks.astro';
@@ -265,6 +266,7 @@ const cameraExamples = exampleIds.flatMap(id =>
                 <SpecializedImagingGuide locale={locale} />
               )}
               {dimension.id === 'workflow' && <WorkflowGuide locale={locale} />}
+              {dimension.id === 'history' && <HistoryGuide locale={locale} />}
             </>
           ) : (
             <details class="mt-5">

@@ -1,6 +1,6 @@
 # 当前项目状态
 
-更新于 2026-11-30（Asia/Shanghai）。早期阶段的验收记录按当时的版本和范围保留。中文排版与 D11 批次先在隔离副本 `audit-current` 中施工和验收，随后同步到正式开发目录，以 `8052887` 提交并推送至 `origin/main`，由 [GitHub Pages 工作流 #6](https://github.com/ruoyuguan/photography-field-guide/actions/runs/46409616186) 发布。D13 已以 `cf6aaf7` 随 [GitHub Pages 工作流 #7](https://github.com/ruoyuguan/photography-field-guide/actions/runs/46413809421) 发布，中英文用途页均已公网复核。D14 与 D15 直接在正式目录实现，已提交、同步至 `origin/main` 并纳入当前 Pages 发布。
+更新于 2026-12-02（Asia/Shanghai）。早期阶段的验收记录按当时的版本和范围保留。中文排版与 D11 批次先在隔离副本 `audit-current` 中施工和验收，随后同步到正式开发目录，以 `8052887` 提交并推送至 `origin/main`，由 [GitHub Pages 工作流 #6](https://github.com/ruoyuguan/photography-field-guide/actions/runs/46409616186) 发布。D13 已以 `cf6aaf7` 随 [GitHub Pages 工作流 #7](https://github.com/ruoyuguan/photography-field-guide/actions/runs/46413809421) 发布，中英文用途页均已公网复核。D14 与 D15 直接在正式目录实现，已提交、同步至 `origin/main` 并纳入当前 Pages 发布。D16 已在本地实现和验收，尚未提交、推送或部署，公网尚未包含该专题。
 
 ## 目录与版本
 
@@ -12,7 +12,7 @@ Pages 工作流限定摄影仓库的 `main` 分支，采用手动触发。首发
 
 - 48 份中英 Learn 文档，包含 23 组主题教程和一组导览。
 - 79 条结构化记录，包括 42 个术语、16 个相机知识维度、13 个资源、4 台相机、1 支镜头和 3 条样片范围记录。
-- 144 个静态 HTML 页面，英文默认，中文位于 `/zh-cn/`。三个工具分别解释等效焦距、曝光档位和画幅尺寸。
+- 146 个静态 HTML 页面，英文默认，中文位于 `/zh-cn/`。16 个相机知识维度均有双语详情；三个工具分别解释等效焦距、曝光档位和画幅尺寸。
 - 六个双语练习任务依次覆盖光线、主体与背景、城市三张照片、筛选复盘、备份导出和轻量后期。目录建议基于当前浏览器的完成状态，读者可以直接进入任意任务。
 
 ## 中文排版与 D11（2026-11-30，已发布）
@@ -54,6 +54,16 @@ Pages 工作流限定摄影仓库的 `main` 分支，采用手动触发。首发
 - 分类专项与完整 Chrome 回归均无页面异常。新页检查包括双语五个阶段、五个引导问题、四个分组、16 个字段与六个选项反馈、四篇教程往返、分类键盘入口、真实 Pagefind 搜索、深层语言切换、无 JavaScript、320／390／683 px 布局，以及 390 × 844 中文深色触控。
 - 人工查看了 `workflow-zh-1366x768.png` 和 `workflow-check-zh-dark-390x844.png`：桌面长文与五阶段卡片排列正常，手机自测反馈完整可见，没有裁切、重叠或横向溢出。截图目录为 `/Users/ruoyu/Documents/kimi/tasks/2026-10-28/13-30-24-c1663a01/audit-evidence/2026-11-30-d15-workflow/taxonomy`。
 - 本批未做真实读者试用或全面 WCAG 审核，自动测试和人工截图检查不代表读者验证。改动与 D14 一起提交并同步至 `origin/main`；由 [Pages 工作流 #8](https://github.com/ruoyuguan/photography-field-guide/actions/runs/46436203762) 发布。
+
+## D16 系统与历史（2026-12-02，本地已验收，未发布）
+
+- 双语 `/cameras/history/` 以 14 个时间线节点和九条系统主线展开大画幅与 120／135、胶片单反、旁轴、自动曝光与自动对焦、早期数码／CCD、CMOS、DSLR 到现代无反、数码中画幅，以及手机计算摄影。内容强调不同系统的组合与共存，不把历史写成新技术依次淘汰旧技术的直线。
+- 三组原生 `<details>` 自测的六个选项均有独立反馈，无 JavaScript 时也可展开比较。内容区分原型、专利、公开发布、商业上市、技术转移与后续采用，并连接画幅、取景光路、数码成像、自动对焦四篇教程及画幅比较工具。
+- Kodak、Science Museum Group、Leica、Nikon、Canon、Konica Minolta、IEEE、NASA、Panasonic、FUJIFILM 与 Google Research 的 12 条来源均于 2026-12-02 实际打开阅读，按具体支持范围记录；厂商“世界第一”只按声明范围表述，不据此补写未经核查的绝对优先权。
+- 在 Node.js 24.22.1 和 pnpm 10.34.9 下，`format:check`、100 项单测、根路径和 `/photography-field-guide` 的 146 页构建、`test:smoke` 与 `test:build` 均通过。类型检查为 0 errors、0 warnings、5 个既有 ScrewFast hints。
+- 分类专项与完整 Chrome 回归均无页面异常。新页检查包括 14 个有序节点、九条主线、六个选项反馈、四篇教程与画幅工具往返、分类键盘入口、真实 Pagefind 双语搜索、深层语言切换、无 JavaScript 全部反馈、320／390／683 px 布局，以及 390 × 844 中文深色触控。
+- 人工查看了 `history-zh-1366x768.png` 和 `history-check-zh-dark-390x844.png`：桌面时间线与正文清晰，手机自测反馈完整可见，没有裁切、重叠或横向溢出。截图目录为 `/Users/ruoyu/Documents/kimi/tasks/2026-10-28/13-30-24-c1663a01/audit-evidence/2026-12-02-d16-history`。
+- 本批未做真实读者试用或全面 WCAG 审核，自动测试和人工截图检查不代表读者验证。改动仅保存在本地，尚未提交、推送或部署；当前公网版本不包含 D16。
 
 ## 依赖维护核查（2026-11-30）
 
