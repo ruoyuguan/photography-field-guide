@@ -9,18 +9,23 @@ draft: false
 prerequisites: [digital-camera-works]
 relatedConcepts: [raw, jpeg, exif, iso]
 relatedTools: []
-lastReviewed: '2026-10-28'
+lastReviewed: '2026-12-24'
 sources:
   - url: 'https://www.adobe.com/creativecloud/file-types/image/comparison/jpeg-vs-raw.html'
     title: 'JPEG vs. RAW — Adobe'
     locator: 'Compression, editing, and file-use comparison'
-    accessedOn: '2026-10-28'
+    accessedOn: '2026-12-24'
     supports: 'RAW workflows preserve data for later development, while JPEG provides a processed, broadly usable image with different compression and editing trade-offs.'
   - url: 'https://helpx.adobe.com/lightroom-classic/desktop/organize-photos-in-lightroom-classic/metadata-basics-actions.html'
     title: 'Metadata basics and actions — Adobe Lightroom Classic'
     locator: 'Metadata editing; EXIF; GPS'
-    accessedOn: '2026-10-28'
+    accessedOn: '2026-12-24'
     supports: 'Metadata can be inspected and edited, and location metadata has privacy implications when sharing.'
+  - url: 'https://fujifilm-x.com/global/products/cameras/x-t5/specifications/'
+    title: 'FUJIFILM X-T5 Specifications — FUJIFILM'
+    locator: 'File Format Of Still Image'
+    accessedOn: '2026-12-24'
+    supports: 'The official X-T5 specification lists JPEG, HEIF, RAW, and TIFF as still-image formats, with TIFF limited to in-camera RAW conversion.'
 sidebar:
   order: 1
 ---
@@ -40,7 +45,7 @@ A camera menu may offer RAW, JPEG, HEIF, or other outputs, while photo software 
 
 RAW is a family of camera-specific formats, not one universal file type. It often needs conversion before sharing. JPEG applies processed color and tone plus lossy compression; repeated edits and saves can accumulate losses. HEIF support and features depend on the producing camera and receiving software.
 
-## Example settings, three outputs
+## One exposure, different kinds of information
 
 Suppose the camera used **F4, 1/125 s, ISO 400**. Saving RAW plus JPEG does not create two different incoming-light exposures. The RAW development and in-camera JPEG rendering can later diverge in white balance, contrast, sharpening, and noise reduction. EXIF may record those nominal settings alongside both files, but fields can be missing, changed, or stripped.
 
@@ -50,7 +55,7 @@ Suppose the camera used **F4, 1/125 s, ISO 400**. Saving RAW plus JPEG does not 
 
 RAW can provide more freedom for later white balance and tonal development, depending on the capture and software. It usually requires more storage and a processing step. JPEG may be preferable when immediate delivery, small files, and compatibility matter. Choose the workflow rather than assuming one format is universally superior.
 
-The X-T5's specification lists JPEG, HEIF, RAW, and TIFF as still-image formats. That list does not imply each format stores the same information or behaves identically.
+The X-T5's specification lists JPEG, HEIF, RAW, and TIFF as still-image formats, with TIFF limited to in-camera RAW conversion. That list does not imply each format stores the same information or behaves identically.
 
 ## EXIF, learning, and privacy
 
@@ -76,3 +81,4 @@ Continue with [Dynamic Range and Histograms](../../exposure/dynamic-range-histog
 
 - [Adobe: JPEG vs. RAW](https://www.adobe.com/creativecloud/file-types/image/comparison/jpeg-vs-raw.html)
 - [Adobe Lightroom Classic: Metadata basics and actions](https://helpx.adobe.com/lightroom-classic/desktop/organize-photos-in-lightroom-classic/metadata-basics-actions.html)
+- [FUJIFILM: X-T5 Specifications](https://fujifilm-x.com/global/products/cameras/x-t5/specifications/), especially File Format Of Still Image and the TIFF limitation. Accessed 2026-12-24.

@@ -165,7 +165,7 @@ export const photoReviewMission: PracticeMission = {
         correctChoiceId: 'purpose-and-evidence',
         hint: '分开两个问题：“这张是否符合我的用途？”“我能否看清这种用途需要的内容？”再想一想你的选择能否重新修改。',
         correct:
-          '表达适配度与技术证据回答的是不同问题。可撤销的候选标记让你同时比较两者，又不提前毁掉有用的证据。',
+          '照片对本次用途的贡献与技术证据回答的是不同问题。可撤销的候选标记让你同时比较两者，又不提前毁掉有用的证据。',
         incorrect:
           '锐利程度不能独自决定照片的贡献，立即删除又会失去帮助下一次拍摄的证据。应结合用途、技术检查与可撤销的筛选。',
         explanation:
@@ -206,7 +206,7 @@ export const photoReviewMission: PracticeMission = {
         ],
       },
       reflection: {
-        title: '用证据闭合学习路径，而不是打分',
+        title: '用照片支持你的复盘，而不是打分',
         intro:
           '只勾选能用自己的照片支持的陈述。没有自动审美判断，也不要求保留固定数量。',
         checks: [
@@ -218,7 +218,7 @@ export const photoReviewMission: PracticeMission = {
           {
             id: 'review-technical-purpose',
             label:
-              '我区分了技术可用性与表达适配度，并检查观察到的问题是否真的妨碍本次用途。',
+              '我区分了技术可用性与照片对本次用途的贡献，并检查观察到的问题是否真的妨碍本次用途。',
           },
           {
             id: 'choose-next-change',

@@ -113,16 +113,16 @@ import ImageQualityChain from '@components/learn/ImageQualityChain.astro';
 
 分清以下操作：
 
-- <strong>向上放大采样</strong>
+- <strong>放大图像（上采样）</strong>
   通过插值产生更多输出像素，不会重新创造缺失的场景细节。
-- <strong>向下缩小采样</strong>
+- <strong>缩小图像（下采样）</strong>
   可能让某些缺陷在较小输出中不明显，同时也会丢弃细微采样信息。
 - <strong>压缩与平台缩放</strong>
   可能在原始拍摄之后，另行改变细微反差、噪声和边缘。
 - <strong>100% 查看</strong>
   有助于检查处理，但实际物理尺寸取决于显示器和查看器。它不是判断照片是否适合用途的唯一标准。
 
-公平比较应使用相同输出尺寸与观看距离。画质还包括<strong>影调、颜色、动态范围、噪声、伪影，以及重要内容是否保留</strong>。分辨率只是判断的一部分。阅读[动态范围与直方图](../../exposure/dynamic-range-histograms/)判断影调保留，再读[RAW、JPEG、HEIF 与 EXIF](../raw-jpeg-exif/)，分清捕获数据、已呈现文件与元数据。
+公平比较应使用相同输出尺寸与观看距离。画质还包括<strong>影调、颜色、动态范围、噪声、伪影，以及重要内容是否保留</strong>。分辨率只是判断的一部分。阅读[动态范围与直方图](../../exposure/dynamic-range-histograms/)判断影调保留，再读[RAW、JPEG、HEIF 与 EXIF](../raw-jpeg-exif/)，分清捕获数据、处理后的文件与元数据。
 
 ## 动手试：一个静止场景，每次改一项
 
@@ -152,9 +152,9 @@ import ImageQualityChain from '@components/learn/ImageQualityChain.astro';
 
 </details>
 
-## 继续学习闭环
+## 复盘后，再拍一次
 
-把这次实验的一小组照片带到[照片筛选与复盘](../../field-practice/photo-review/)，再打开<strong>[筛选、复盘、再拍](../../../practice/photo-review/)</strong>。比较表达贡献与技术可用性，并为下一次尝试选择一个条件。任务无需读取你的照片，也不会给审美评分。
+把这次实验的一小组照片带到[照片筛选与复盘](../../field-practice/photo-review/)，再打开<strong>[筛选、复盘、再拍](../../../practice/photo-review/)</strong>。比较每张照片增添了什么、技术上是否满足用途，并为下一次尝试选择一个条件。任务无需读取你的照片，也不会给审美评分。
 
 在删除或分享之前，通过[安全备份与导出](../../workflow/backup-and-export/)保护完整拍摄集。如果编辑副本，[轻量后期](../../workflow/lightweight-editing/)让明暗、白平衡和裁切分别比较；这些操作都不能代替对细节损失的诊断。
 

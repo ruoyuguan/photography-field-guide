@@ -353,22 +353,22 @@ export const applicationsCopy: Record<MarketingLocale, ApplicationsCopy> = {
       {
         id: 'light',
         path: '/practice/light-direction/',
-        label: 'C1 · See light and investigate its direction',
+        label: 'See light and investigate its direction',
       },
       {
         id: 'subject',
         path: '/practice/subject-background/',
-        label: 'C2 · Separate subject and background decisions',
+        label: 'Separate subject and background decisions',
       },
       {
         id: 'story',
         path: '/practice/neighborhood-story/',
-        label: 'C3 · Tell a place in three photographs',
+        label: 'Tell a place in three photographs',
       },
       {
         id: 'review',
         path: '/practice/photo-review/',
-        label: 'C4 · Select and review against your intention',
+        label: 'Select and review against your intention',
       },
     ],
   },
@@ -658,22 +658,22 @@ export const applicationsCopy: Record<MarketingLocale, ApplicationsCopy> = {
       {
         id: 'light',
         path: '/practice/light-direction/',
-        label: 'C1 · 看懂光线并判断方向',
+        label: '看懂光线并判断方向',
       },
       {
         id: 'subject',
         path: '/practice/subject-background/',
-        label: 'C2 · 分开处理主体与背景',
+        label: '分开处理主体与背景',
       },
       {
         id: 'story',
         path: '/practice/neighborhood-story/',
-        label: 'C3 · 用三张照片讲一个地方',
+        label: '用三张照片讲一个地方',
       },
       {
         id: 'review',
         path: '/practice/photo-review/',
-        label: 'C4 · 按拍摄意图筛选与复盘',
+        label: '按拍摄意图筛选与复盘',
       },
     ],
   },

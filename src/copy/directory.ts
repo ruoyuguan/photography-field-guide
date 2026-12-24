@@ -206,7 +206,7 @@ const zhCN: DirectoryCopy = {
     intro:
       '可用两种语言及别名检索。每个术语都链接到完整解释，而不是停在一行定义。',
     query: '搜索术语与别名',
-    placeholder: '试试裁切系数、ISO、EXIF……',
+    placeholder: '试试画幅系数、ISO、EXIF……',
     showing: '显示 {total} 个术语中的 {shown} 个',
     empty: '没有匹配的术语，请尝试中文或英文别名。',
     misconception: '常见误区',

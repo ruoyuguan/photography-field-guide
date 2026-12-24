@@ -40,7 +40,7 @@ export const backupAndExportMission: PracticeMission = {
           {
             id: 'export-replaces-originals',
             label:
-              'Back up only the C4 shortlisted export JPEGs, leaving the other original files on the working drive alone.',
+              'Back up only the shortlisted export JPEGs, leaving the other original files on the working drive alone.',
             explanation:
               'This choice protects the shortlist instead of the complete capture set. The other originals still have only one working-drive copy; an export may also omit capture data, especially when made from RAW. Back up the retained originals, then treat the selected JPEGs as separate delivery copies.',
           },
@@ -74,7 +74,7 @@ export const backupAndExportMission: PracticeMission = {
             id: 'retain-and-check-backup',
             title: 'Retain the complete shoot and check recovery',
             detail:
-              'Copy rather than move the originals, keeping the card or source intact. Include all captured formats, not only the C4 shortlist. Make a backup on separate physical storage, check coverage, and recover a representative sample into a separate folder without overwriting working files. Open that recovered sample in compatible software. Sample checks do not prove every file is intact; do not delete or format anything for this task.',
+              'Copy rather than move the originals, keeping the card or source intact. Include all captured formats, not only the shortlist. Make a backup on separate physical storage, check coverage, and recover a representative sample into a separate folder without overwriting working files. Open that recovered sample in compatible software. Sample checks do not prove every file is intact; do not delete or format anything for this task.',
           },
           {
             id: 'export-for-purpose',
@@ -150,8 +150,7 @@ export const backupAndExportMission: PracticeMission = {
           },
           {
             id: 'export-replaces-originals',
-            label:
-              '只备份 C4 精选照片的导出 JPEG，其他原文件仍只放在工作盘上。',
+            label: '只备份 精选照片的导出 JPEG，其他原文件仍只放在工作盘上。',
             explanation:
               '这个选项保护的是精选交付文件，而非完整拍摄集。其余原片仍只有工作盘上的一份；导出还可能遗漏拍摄数据，尤其是从 RAW 生成时。应备份保留的原片，再把精选 JPEG 作为单独的交付副本。',
           },
@@ -185,7 +184,7 @@ export const backupAndExportMission: PracticeMission = {
             id: 'retain-and-check-backup',
             title: '保留完整拍摄，并检查恢复',
             detail:
-              '复制而非移动原片，保留卡或来源不变。包含全部实际拍摄格式，而非只保存 C4 候选。在分开的物理存储设备上建立备份，检查覆盖范围，再把代表性样本恢复到另一个文件夹，不覆盖工作文件。用兼容软件打开恢复的样本。抽样不证明所有文件都完整；不要为完成本任务删除或格式化任何内容。',
+              '复制而非移动原片，保留卡或来源不变。包含全部实际拍摄格式，而非只保存 候选。在分开的物理存储设备上建立备份，检查覆盖范围，再把代表性样本恢复到另一个文件夹，不覆盖工作文件。用兼容软件打开恢复的样本。抽样不证明所有文件都完整；不要为完成本任务删除或格式化任何内容。',
           },
           {
             id: 'export-for-purpose',

@@ -9,22 +9,22 @@ draft: false
 prerequisites: [raw-jpeg-exif, backup-and-export]
 relatedConcepts: [raw, jpeg, exposure-compensation, white-balance]
 relatedTools: []
-lastReviewed: '2026-10-29'
+lastReviewed: '2026-12-24'
 sources:
   - url: 'https://helpx.adobe.com/lightroom-classic/desktop/help/applying-adjustments-develop-module-basic.html'
     title: 'Edit photos in the Develop module — Adobe Lightroom Classic'
     locator: 'The Develop module; Before/After and History'
-    accessedOn: '2026-10-29'
+    accessedOn: '2026-12-24'
     supports: 'Lightroom Classic 将编辑保存为指令，而不改动原文件；前后对照与历史记录支持可撤销检查。其他软件需要单独核实。'
   - url: 'https://helpx.adobe.com/lightroom-classic/desktop/process-and-develop-photos/image-tone-color.html'
     title: 'Work with image tone and color — Adobe Lightroom Classic'
     locator: 'Set the white balance; Adjust overall image tonal scale; Preview highlight and shadow clipping'
-    accessedOn: '2026-10-29'
+    accessedOn: '2026-12-24'
     supports: '曝光控制改变整体呈现亮度；白平衡选择与高光／阴影溢出检查是不同决定；显示溢出的区域可能缺少细节。'
   - url: 'https://helpx.adobe.com/lightroom-classic/desktop/help/crop-rotate-straighten.html'
     title: 'Crop and straighten photos — Adobe Lightroom Classic'
     locator: 'Crop a photo'
-    accessedOn: '2026-10-29'
+    accessedOn: '2026-12-24'
     supports: '裁切边界重新选择画面；锁定长宽比和旋转是独立控制，不能代替判断照片应该强调什么。'
 sidebar:
   order: 2
@@ -41,13 +41,13 @@ import LightweightEditingModel from '@components/learn/LightweightEditingModel.a
 
 <strong>简短回答：</strong>不一定。先说清用途，再问三个小问题：
 <strong>
-  重要内容的明暗是否容易辨认？颜色是否服务表达意图？取景是否支持主体？
+  重要主体是否看得清？颜色是否符合你的意图？画面取舍是否突出了主体？
 </strong>
-每次只比较一个变化，保留来源，并在实际使用的尺寸下检查结果。相机 JPEG
+每次只比较一个变化，保留原文件，并在实际使用的尺寸下检查结果。相机 JPEG
 可以是很好的起点；RAW 是一种选择，不是入场门槛。
 
 <strong>从这里开始：</strong>
-选一张已经复盘并备份的照片。[安全备份与导出](../backup-and-export/)说明如何保留来源。在自己信任的本地软件中操作；本站不会打开、上传或修改你的照片。
+选一张已经复盘并备份的照片。[安全备份与导出](../backup-and-export/)说明如何完整保留原文件。在自己信任的本地软件中操作；本站不会打开、上传或修改你的照片。
 
 <LightweightEditingModel locale="zh-cn" />
 
@@ -61,7 +61,7 @@ import LightweightEditingModel from '@components/learn/LightweightEditingModel.a
 
 先看重要主体，再看需要保留的亮部与暗部。小幅调整曝光或影调，可能让偏暗的主体更容易阅读；也可能让亮部更显眼，或暴露之前不明显的噪声。
 
-编辑器中的曝光控制作用于<strong>已经渲染的图像</strong>，不会倒回去给拍摄增加光子，也不会改变已经记录的运动或景深。拍摄时的亮度决定可回看[曝光补偿](../../exposure/exposure-compensation/)。
+曝光调整可以改变已捕获数据的显影方式，也可以改变已有图像的明暗；具体作用在哪一步，取决于文件和软件。它不会倒回去给拍摄增加光子，也不会改变已经记录的运动或景深。拍摄时的亮度决定可回看[曝光补偿](../../exposure/exposure-compensation/)。
 
 如果正在编辑的文件中，一块高光已经完全空白，可能已经没有形状可以恢复。RAW 与已渲染 JPEG 的显影余地不同，但两者都不保证无限恢复。应检查实际文件，不要假设“高光”滑块能重建每扇窗户或每片天空。
 
@@ -141,7 +141,7 @@ Lightroom Classic 是一个具体例子：其说明文档将 Develop 编辑描�
 
 ## 资料来源
 
-以下页面均于 2026-10-29 实际打开。它们用于说明软件行为示例；原创对照插图与三步练习并非 Adobe 教程或样片的复制。
+以下页面均于 2026-12-24 实际打开。它们用于说明软件行为示例；原创对照插图与三步练习并非 Adobe 教程或样片的复制。
 
 - [Adobe：在 Develop 模块中编辑照片（英文）](https://helpx.adobe.com/lightroom-classic/desktop/help/applying-adjustments-develop-module-basic.html)，尤其是非破坏性指令与前后对照。
 - [Adobe：处理图像影调与颜色（英文）](https://helpx.adobe.com/lightroom-classic/desktop/process-and-develop-photos/image-tone-color.html)，尤其是曝光、白平衡与高光／阴影溢出预览。

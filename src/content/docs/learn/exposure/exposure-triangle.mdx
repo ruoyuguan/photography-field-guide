@@ -9,17 +9,17 @@ draft: false
 prerequisites: [sensor-formats]
 relatedConcepts: []
 relatedTools: [exposure-stops]
-lastReviewed: '2026-10-28'
+lastReviewed: '2026-12-24'
 sources:
   - url: 'https://www.cambridgeincolour.com/tutorials/camera-exposure.htm'
     title: 'Camera Exposure: Aperture, ISO & Shutter Speed — Cambridge in Colour'
     locator: 'Exposure Triangle; Aperture; Shutter Speed'
-    accessedOn: '2026-10-28'
+    accessedOn: '2026-12-24'
     supports: 'The roles of aperture and shutter duration, plus their relationships with depth of field and motion blur. Its simplified ISO “sensor sensitivity” language is not used as evidence for photon collection.'
   - url: 'https://www.cambridgeincolour.com/tutorials/camera-sensors.htm'
     title: 'How a Camera Sensor Works — Cambridge in Colour'
     locator: 'Opening explanation of photosites and photon collection'
-    accessedOn: '2026-10-28'
+    accessedOn: '2026-12-24'
     supports: 'Sensors collect photons during the exposure and turn the resulting signal into digital values; changing output processing does not retroactively admit more light.'
 sidebar:
   order: 7
@@ -31,29 +31,29 @@ Aperture, shutter speed, and ISO are often grouped as the **exposure triangle**.
 
 Aperture is the opening through which light passes. The f-number is approximately the lens focal length divided by the entrance-pupil diameter.
 
-- A **lower f-number**, such as f/1.8, usually admits more light per unit time than f/5.6.
+- For the same lens, focus setting, and scene, a **lower f-number** such as f/1.8 delivers more light per unit area per unit time than f/5.6. When comparing different lenses, transmission and other conditions also matter.
 - Aperture also influences **depth of field** and background blur, together with focal length, focus distance, sensor size, and background distance.
 
 ## Shutter speed
 
 Shutter speed controls how long the sensor collects light during the exposure.
 
-- A **slower shutter speed** admits more light but can increase motion blur.
-- A **faster shutter speed** admits less light but can freeze movement more effectively.
+- With the aperture and scene unchanged, a **longer exposure time** collects more light but can increase motion blur.
+- A **shorter exposure time** collects less light but usually reduces motion blur.
 
 ## ISO
 
-ISO changes how strongly the captured signal is amplified or processed into the final image.
+ISO is a standardized sensitivity setting. Changing it can affect how the captured signal is amplified, processed, and rendered into an image.
 
 - Higher ISO can make the image brighter.
 - Higher ISO does **not** allow more light through the lens.
-- At a fixed aperture and shutter speed, raising ISO does not increase the number of photons that reached the sensor.
+- With the scene, aperture, and shutter speed fixed, raising ISO does not increase the number of photons that reached the sensor.
 
 ## A warning about “equivalent aperture”
 
 Crop factor must not be applied directly to your exposure settings. Moving a 50 mm f/1.8 lens to an APS-C camera does not change its marked focal length or f-number, and you do not need to multiply shutter speed or ISO by the crop factor to obtain a normal exposure.
 
-Other equivalence discussions—such as depth of field, total light, or noise—require their own conditions and should be explained separately from exposure brightness.
+Light per unit area and the total light collected across the whole sensor are different quantities; total light also depends on sensor area. Other equivalence discussions—such as depth of field or noise—require their own conditions and should be explained separately from exposure brightness.
 
 **Try it yourself:** compare two settings with the [exposure stops calculator](../../../tools/exposure-stops/). Start by changing only ISO and watch the light-exposure result remain unchanged.
 
