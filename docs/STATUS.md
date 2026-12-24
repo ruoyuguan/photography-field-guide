@@ -1,6 +1,6 @@
 # 当前项目状态
 
-更新于 2026-12-24（Asia/Shanghai）。早期阶段的验收记录按当时的版本和范围保留。中文排版与 D11 批次先在隔离副本 `audit-current` 中施工和验收，随后同步到正式开发目录，以 `8052887` 提交并推送至 `origin/main`，由 [GitHub Pages 工作流 #6](https://github.com/ruoyuguan/photography-field-guide/actions/runs/46409616186) 发布。D13 已以 `cf6aaf7` 随 [GitHub Pages 工作流 #7](https://github.com/ruoyuguan/photography-field-guide/actions/runs/46413809421) 发布，中英文用途页均已公网复核。D14 与 D15 直接在正式目录实现，已提交、同步至 `origin/main` 并纳入当前 Pages 发布。D16 已以 `0d25c0f` 提交并同步至 `origin/main`，由 [GitHub Pages 工作流 #9](https://github.com/ruoyuguan/photography-field-guide/actions/runs/46791490719) 发布，中英文专题页均已公网复核。D04 历史画幅第一组已保存为本地检查点 `67b74fe`；基础学习闭环审查及“分辨率与真实画质”双语专题已保存为本地检查点 `84a75d8`。两者均尚未推送或部署。当前“动态范围与直方图”双语专题已完成本地验收，改动尚未提交、推送或部署；公网仍为此前已发布版本。
+更新于 2026-12-24（Asia/Shanghai）。早期阶段的验收记录按当时的版本和范围保留。中文排版与 D11 批次先在隔离副本 `audit-current` 中施工和验收，随后同步到正式开发目录，以 `8052887` 提交并推送至 `origin/main`，由 [GitHub Pages 工作流 #6](https://github.com/ruoyuguan/photography-field-guide/actions/runs/46409616186) 发布。D13 已以 `cf6aaf7` 随 [GitHub Pages 工作流 #7](https://github.com/ruoyuguan/photography-field-guide/actions/runs/46413809421) 发布，中英文用途页均已公网复核。D14 与 D15 直接在正式目录实现，已提交、同步至 `origin/main` 并纳入当前 Pages 发布。D16 已以 `0d25c0f` 提交并同步至 `origin/main`，由 [GitHub Pages 工作流 #9](https://github.com/ruoyuguan/photography-field-guide/actions/runs/46791490719) 发布，中英文专题页均已公网复核。D04 历史画幅第一组、基础学习闭环审查及“分辨率与真实画质”专题、“动态范围与直方图”专题分别保存为 `67b74fe`、`84a75d8` 和 `c3352e0`，三批已一并推送至 `origin/main`，由 [Pages 运行 51609662555](https://github.com/ruoyuguan/photography-field-guide/actions/runs/51609662555) 完成 build 与 deploy。公开中英文动态范围专题及真实画质、D04 页面均已实际读取复核；本地 HEAD 与 `origin/main` 均为 `c3352e012a3e986e0c15b61427fb1ee4c8ee18c8`。
 
 ## 目录与版本
 
@@ -24,7 +24,7 @@ Pages 工作流限定摄影仓库的 `main` 分支，采用手动触发。首发
 - 在 Node.js 24.22.1 和 pnpm 10.34.9 下，`format:check`、101 项单测、根路径和 `/photography-field-guide` 的 146 页构建、`test:smoke` 与 `test:build` 均通过。类型检查为 0 errors、0 warnings、5 个既有 ScrewFast hints；最终 `dist` 已恢复根路径配置。
 - 分类专项与完整 Chrome 回归均无页面异常，覆盖四种画框的浏览器实测比例、双语六项反馈、四类学习往返、锚点焦点与可见位置、100 组画幅组合、真实 Pagefind 搜索、深层语言切换、无 JavaScript、320／390／683 px 布局及 390 × 844 中文深色触控。验收中修正了相对链接的测试匹配和 Pagefind 异步占位等待；未改动 D14／D15 内容或放宽其目标断言。
 - 人工查看了 `film-formats-zh-1366x768.png`、`film-formats-zh-dark-390x844.png` 与 `film-format-check-zh-dark-390x844.png`：画框共同比例、中文长文、展开反馈与手机布局清晰，无横向溢出。截图目录为 `/Users/ruoyu/Documents/kimi/tasks/2026-10-28/13-30-24-c1663a01/audit-evidence/2026-12-24-d04-film-formats/full-browser`。
-- 本批未做真实读者试用或全面 WCAG 审核，自动测试和人工截图检查不代表读者验证。D04 已保存为本地提交 `67b74fe`，尚未推送或部署，公网仍为此前已发布版本；其余历史画幅继续保留在覆盖计划中。
+- 本批未做真实读者试用或全面 WCAG 审核，自动测试和人工截图检查不代表读者验证。D04 已保存为本地提交 `67b74fe`，已推送至 `origin/main`，并由 Pages 运行 `51609662555` 发布；公开对应内容已复核；其余历史画幅继续保留在覆盖计划中。
 
 ## 基础学习闭环审查与分辨率专题（2026-12-24，本地已验收）
 
@@ -35,7 +35,7 @@ Pages 工作流限定摄影仓库的 `main` 分支，采用手动触发。首发
 - 在 Node.js 24.22.1 和 pnpm 10.34.9 下，`format:check`、101 项单测、根路径和 `/photography-field-guide` 的 148 页构建、`test:smoke` 与 `test:build` 均通过。类型检查为 0 errors、0 warnings、5 个既有 hints；最终 `dist` 已恢复根路径配置。
 - 完整 Chrome 回归无页面异常，覆盖中英内容、五阶段链路、1366 × 768 首屏简答、键盘展开、双向深层语言切换、真实 Pagefind 搜索 `resolution`／`真实画质`、专题与 C4 及复盘教程往返、无 JavaScript、320／390／683 px 布局，以及 390 × 844 中文深色可信触控。
 - 人工查看了 `resolution-chain-en-1366x768.png`、`resolution-chain-zh-dark-390x844.png` 与 `resolution-check-zh-dark-390x844.png`：英文无硬断词，中文链路、展开答案和手机布局清晰，无横向溢出。证据目录为 `/Users/ruoyu/Documents/kimi/tasks/2026-10-28/13-30-24-c1663a01/audit-evidence/2026-12-24-resolution-image-quality`。
-- 本批未做真实读者试用或全面 WCAG 审核。专题与文档已保存为本地提交 `84a75d8`，尚未推送或部署，公网仍为此前已发布版本。代表设备档案暂缓；后续依据闭环审查、问题库和已有内容完整度选择缺口，不以页面数量作为完成度。
+- 本批未做真实读者试用或全面 WCAG 审核。专题与文档已保存为本地提交 `84a75d8`，已推送至 `origin/main`，并由 Pages 运行 `51609662555` 发布；公开对应内容已复核。代表设备档案暂缓；后续依据闭环审查、问题库和已有内容完整度选择缺口，不以页面数量作为完成度。
 
 ## 动态范围与直方图专题（2026-12-24，本地已验收）
 
@@ -47,7 +47,7 @@ Pages 工作流限定摄影仓库的 `main` 分支，采用手动触发。首发
 - 在 Node.js 24.22.1 和 pnpm 10.34.9 下，`format:check`、101 项单测、根路径和 `/photography-field-guide` 的 150 页构建、`test:smoke` 与 `test:build` 均通过。类型检查为 0 errors、0 warnings、5 个既有 hints；最终 `dist` 已恢复根路径配置。
 - 专项及完整 Chrome 回归无页面异常，覆盖中英内容、三个图示、1366 × 768 首屏简答、原生键盘展开、双向深层语言切换、真实 Pagefind 搜索 `histogram`／`直方图`、双语“专题 → C4 → 复盘教程 → 专题”往返、无 JavaScript、320／390／683 px 布局，以及 390 × 844 中文深色可信触控。
 - 人工查看了 `histogram-examples-en-1366x768.png`、`histogram-examples-zh-dark-390x844.png` 与 `histogram-check-zh-dark-390x844.png`，并浏览完整回归的 71 张截图索引：图示、中文长文、展开答案与手机布局清晰，未发现新增横向裁切、重叠或不可读结果。证据目录为 `/Users/ruoyu/Documents/kimi/tasks/2026-10-28/13-30-24-c1663a01/audit-evidence/2026-12-24-dynamic-range-histograms`。
-- 验收中修正了新专题五组相对链接及对应断言，没有放宽既有目标。本批未做真实读者试用或全面 WCAG 审核；改动尚未提交、推送或部署，公网仍为此前已发布版本。后续继续依据闭环审查和问题库选择已有体系中的缺口。
+- 验收中修正了新专题五组相对链接及对应断言，没有放宽既有目标。本批未做真实读者试用或全面 WCAG 审核；改动已保存为 `c3352e0` 并推送至 `origin/main`，由 Pages 运行 `51609662555` 发布，中英文公开专题均已实际读取复核。后续继续依据闭环审查和问题库选择已有体系中的缺口。
 
 ## 中文排版与 D11（2026-11-30，已发布）
 
