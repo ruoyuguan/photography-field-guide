@@ -43,6 +43,7 @@
   "articleKeys": [
     "pasm-modes",
     "exposure-compensation",
+    "metering-modes",
     "shutter-speed",
     "iso"
   ],

@@ -1,0 +1,150 @@
+---
+title: Metering Modes and Auto ISO
+description: Choose what the camera measures and which exposure settings remain automatic, then check the important tones and actual parameters.
+translationKey: metering-modes
+category: exposure
+difficulty: beginner
+reviewStatus: published
+draft: false
+prerequisites: [pasm-modes, exposure-compensation, iso]
+relatedConcepts: [metering, exposure-compensation, exposure-mode, exposure, iso]
+relatedTools: [exposure-stops]
+lastReviewed: '2026-12-24'
+sources:
+  - url: 'https://www.cambridgeincolour.com/tutorials/camera-metering.htm'
+    title: 'Camera Metering — Cambridge in Colour'
+    locator: 'Incident vs. reflected light; Metering options; Exposure compensation'
+    accessedOn: '2026-12-24'
+    supports: 'Reflected-light metering, subject reflectance, regional weighting, common metering families, and compensation as an offset to the metered target.'
+  - url: 'https://fujifilm-dsc.com/en/manual/x-t5/taking_photo/photometry/'
+    title: 'Metering — FUJIFILM X-T5 Owner’s Manual'
+    locator: 'PHOTOMETRY; MULTI; CENTER WEIGHTED; SPOT; AVERAGE'
+    accessedOn: '2026-12-24'
+    supports: 'The X-T5 metering choices, their documented behavior, the model-specific spot area, and detection-setting conditions.'
+  - url: 'https://fujifilm-dsc.com/en/manual/x-t5/menu_shooting/af_mf_setting/'
+    title: 'AF/MF SETTING — FUJIFILM X-T5 Owner’s Manual'
+    locator: 'INTERLOCK SPOT AE & FOCUS AREA'
+    accessedOn: '2026-12-24'
+    supports: 'The optional X-T5 link between the current focus frame and SPOT or MULTI metering; this is not a universal default.'
+  - url: 'https://fujifilm-dsc.com/en/manual/x-t5/taking_photo/iso/'
+    title: 'Sensitivity — FUJIFILM X-T5 Owner’s Manual'
+    locator: 'AUTO; DEFAULT SENSITIVITY; MAX. SENSITIVITY; MIN. SHUTTER SPEED'
+    accessedOn: '2026-12-24'
+    supports: 'X-T5 Auto ISO presets and limits, minimum-shutter behavior at the ISO limit, and the automatic minimum-shutter option.'
+sidebar:
+  order: 7
+head:
+  - tag: meta
+    attrs:
+      data-pagefind-meta: search_aliases[content]
+      content: metering modes photometry evaluative matrix multi center weighted spot average auto ISO minimum shutter exposure target
+---
+
+import MeteringModeMaps from '@components/learn/MeteringModeMaps.astro';
+
+The autofocus point is on a person, yet the bright background still makes the person dark. Would spot metering fix it? And if M mode uses Auto ISO, which part is still manual?
+
+**Short answer:** metering chooses how the camera evaluates the scene; P/A/S/M and Auto ISO decide which settings may change in response. Start with multi or evaluative metering when appropriate, use exposure compensation to adjust the automatic target, and inspect the actual aperture, shutter, ISO, and important detail. A spot-reading location and a focus point are separate unless your camera explicitly links them.
+
+<MeteringModeMaps locale="en" />
+
+## Metering supplies a proposal, not an exposure command
+
+An in-camera reflective meter measures light returning from the scene. A pale coat and a black coat under the same illumination return different amounts of light, and neither measurement tells the camera how light or dark you want the coat to appear. The metered proposal also depends on the regions and algorithm in use.
+
+Keep the chain separate:
+
+1. **Measurement:** which regions contribute, and how are they weighted or interpreted?
+2. **Target:** is exposure compensation asking for a brighter or darker automatic result?
+3. **Control allocation:** in P/A/S/M, which of aperture, shutter, and ISO remain automatic?
+4. **Captured result:** did the camera reach the requested settings, and did important highlights, shadows, motion, and depth of field survive?
+
+Changing the metering mode can change the proposed settings without changing the light itself. It does not add illumination, move focus, or guarantee a particular JPEG pixel value.
+
+## What the common mode families mean
+
+Names and implementations vary by manufacturer. **Evaluative, matrix, and multi** generally describe multi-region analysis; **partial** is usually a larger local area than spot, but its exact definition belongs to the camera manual. Do not assume that modes sharing a label share an algorithm or metering area.
+
+- **Multi / evaluative / matrix:** a practical general starting point. Watch what the algorithm does when a very bright or dark region dominates the frame.
+- **Center-weighted:** useful when you want the whole frame to contribute while emphasizing the center. Off-center subjects may require reframing, a different mode, or a deliberate override.
+- **Spot:** useful when a small, identified region should drive the reading. You must still decide what tone that region should have; metering a white wall is not the same instruction as metering a mid-tone card.
+- **Average:** where available, gives a broad whole-frame reading. Fixed framing and illumination can make results easier to repeat, but subject reflectance and composition still influence the reading.
+
+No mode is always most accurate. The useful question is **“which evidence should influence this exposure, and what will I do if the proposal misses my intention?”**
+
+## Focus and metering are not automatically the same point
+
+Autofocus chooses a distance; metering evaluates light. A small focus box on the screen does not prove that the same small area controls exposure.
+
+For a documented **X-T5 example**, **G AF/MF SETTING → INTERLOCK SPOT AE & FOCUS AREA** can be set **ON** to meter the current focus frame when **SPOT** or **MULTI** is selected. It has **ON/OFF** options, so “spot follows the focus point” is not a universal default. The X-T5 PHOTOMETRY manual also states that the selected photometry option takes effect when **FACE/EYE DETECTION SETTING** and **SUBJECT DETECTION SETTING** are **OFF**. Check your own model, detection settings, and firmware instead of transferring this behavior to every camera.
+
+When metering and recomposition are separate operations, check whether exposure lock is needed and which control provides it. A recomposed frame may produce a new reading if the measured region or lighting changes.
+
+## Compensation changes the target; modes allocate the response
+
+| Starting configuration                  | What a different metered target commonly changes            | What still needs your attention                                          |
+| --------------------------------------- | ----------------------------------------------------------- | ------------------------------------------------------------------------ |
+| A with fixed ISO                        | Shutter time                                                | Motion, camera shake, and available shutter range                        |
+| S with fixed ISO                        | Aperture                                                    | Depth of field and the lens aperture limit                               |
+| P with fixed ISO                        | Aperture–shutter combination                                | Both rendering trade-offs and program behavior                           |
+| M with fixed aperture, shutter, and ISO | No automatic exposure variable remains                      | You adjust settings directly; use the indicator and image as evidence    |
+| M with Auto ISO, where supported        | ISO can vary while you directly choose aperture and shutter | Model-specific compensation behavior, ISO limits, and highlight headroom |
+
+The table is a control model, not a universal menu specification. Flash, customized controls, exposure lock, safety shift, and automatic-range limits can alter behavior. **Exposure compensation does not select the metering area; the metering mode does not select the exposure mode.**
+
+[Exposure Compensation](../exposure-compensation/) explains why positive and negative values change an automatic target. [P, A, S, and M](../pasm-modes/) explains control of aperture and shutter. [ISO](../iso/) explains why changing only ISO does not add photons when the scene, aperture, and shutter stay fixed.
+
+## Auto ISO still needs limits and a fallback decision
+
+Auto ISO is not an independent shooting mode. It adds an automatic variable within the options your camera provides. A minimum-shutter option can express a preferred threshold, but you need to know what happens when the camera reaches its maximum ISO or another physical limit.
+
+For the **X-T5**, **A SHOOTING SETTING → ISO AUTO SETTING** provides **DEFAULT SENSITIVITY**, **MAX. SENSITIVITY**, and **MIN. SHUTTER SPEED**, with separate **AUTO1**, **AUTO2**, and **AUTO3** configurations. The manual says sensitivity rises above the default when the required shutter would otherwise be slower than the selected minimum. It also says the camera **may select a slower shutter speed if the picture would still be underexposed at maximum sensitivity**. Thus the minimum is not an absolute guarantee.
+
+With **MIN. SHUTTER SPEED = AUTO**, the camera chooses the threshold automatically; the manual says this automatic minimum is not affected by the image-stabilization option. For moving subjects, neither that automatic choice nor stabilization substitutes for a shutter time chosen for the motion.
+
+Before relying on Auto ISO, decide:
+
+- Which aperture or shutter effect matters most?
+- What maximum ISO or output limitation are you willing to accept for this purpose?
+- If the automatic range is exhausted, should you allow a slower shutter, a wider aperture, a darker result, added light, or a different technique?
+
+## Try it: predict, photograph, and explain
+
+Use a safe, static subject against a brighter background. Keep the camera position, framing, focus distance, lighting, and white balance consistent. Use A mode with fixed ISO if your camera allows it.
+
+1. **Predict before changing modes.** Start with your normal multi/evaluative option at 0 EV. Record aperture, shutter, ISO, and which details matter. Predict what center-weighted and a documented spot area will measure.
+2. **Make a controlled set.** Change only the metering mode and photograph each available option you want to compare. Keep the reading region identifiable; do not claim the spot followed focus unless the manual and settings establish that link. Record the actual settings after every frame.
+3. **Compare evidence, not just average brightness.** Inspect the subject and important background tones together with the histogram. If the result misses your intention, return to the most understandable mode and make a separate exposure-compensation comparison.
+4. **Test your Auto ISO constraints.** If supported, choose a base/maximum range and minimum shutter appropriate to a stationary experiment. Make the required exposure change gradually and record when ISO rises and what happens near the maximum. Do not use a moving person as a guaranteed-shutter test.
+5. **Write one causal explanation.** For example: “With the same framing, the smaller reading region gave the bright background less influence, so the camera selected a longer shutter. That brightened the subject but also changed highlight detail.” Use your actual observation instead.
+
+No single set proves a universal mode ranking. It shows how your camera responded under these recorded conditions.
+
+<details data-metering-check="focus-link">
+<summary>Self-check: if the focus box is on a face, is spot metering necessarily reading that face?</summary>
+
+No. Focus area and metering area are separate concepts. Some cameras offer an explicit link, subject-aware exposure, or center-only behavior; the X-T5 has a specific INTERLOCK setting with its own conditions. Check the manual and test the actual configuration.
+
+</details>
+
+<details data-metering-check="minimum-shutter">
+<summary>Self-check: does an Auto ISO minimum shutter setting guarantee that no frame will use a slower speed?</summary>
+
+Not universally. On the X-T5, the manual explicitly allows a slower speed when the image would still be underexposed at maximum sensitivity. Other cameras require their own documentation. Inspect the actual shutter and resulting motion rather than treating a menu threshold as a promise.
+
+</details>
+
+## Continue the learning loop
+
+Review the comparison in **[Select, review, reshoot](../../../practice/photo-review/)** and its [review lesson](../../field-practice/photo-review/). Record which region influenced the reading, which setting automation changed, and which important tone or motion trade-off appeared. The mission does not read your photographs or score their appearance.
+
+Continue with [Dynamic Range and Histograms](../dynamic-range-histograms/) to inspect important highlight and shadow detail, or revisit the broader [Exposure, control, and stabilization guide](../../../cameras/exposure-control/) to place these decisions beside stabilization and bracketing.
+
+## Sources
+
+- [Cambridge in Colour: Camera Metering](https://www.cambridgeincolour.com/tutorials/camera-metering.htm), especially reflected versus incident light, regional weighting, common metering families, and exposure compensation. Accessed 2026-12-24. Its scene-specific compensation numbers are not adopted as universal rules here.
+- [FUJIFILM X-T5 Owner’s Manual: Metering](https://fujifilm-dsc.com/en/manual/x-t5/taking_photo/photometry/), especially PHOTOMETRY and the four documented metering options. Accessed 2026-12-24.
+- [FUJIFILM X-T5 Owner’s Manual: AF/MF Setting](https://fujifilm-dsc.com/en/manual/x-t5/menu_shooting/af_mf_setting/), especially INTERLOCK SPOT AE & FOCUS AREA. Accessed 2026-12-24.
+- [FUJIFILM X-T5 Owner’s Manual: Sensitivity](https://fujifilm-dsc.com/en/manual/x-t5/taking_photo/iso/), especially AUTO and minimum-shutter behavior at the sensitivity limit. Accessed 2026-12-24.
+
+These sources support the definitions and documented X-T5 behavior. The diagrams, decision model, exercise, and self-checks are original. No third-party photographs, diagrams, or EXIF are reproduced or hotlinked.

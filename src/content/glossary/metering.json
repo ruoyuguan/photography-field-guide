@@ -21,7 +21,7 @@
     "en": "A bright subject occupying much of the frame can influence an automatic exposure proposal, so review the result and compensate deliberately.",
     "zh-cn": "占据大部分画面的明亮主体可能影响自动曝光建议，因此要检查结果并有意进行补偿。"
   },
-  "articleKey": "exposure-compensation",
+  "articleKey": "metering-modes",
   "relatedTerms": ["exposure", "exposure-compensation", "exposure-mode"],
   "sources": [
     {

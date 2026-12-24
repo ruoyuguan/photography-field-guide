@@ -22,6 +22,7 @@ const LOCALIZED_ROUTES = [
   '/learn/exposure/exposure-stops/',
   '/learn/exposure/pasm-modes/',
   '/learn/exposure/exposure-compensation/',
+  '/learn/exposure/metering-modes/',
   '/learn/exposure/dynamic-range-histograms/',
   '/learn/exposure/exposure-triangle/',
   '/learn/image-quality/raw-jpeg-exif/',

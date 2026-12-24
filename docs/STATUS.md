@@ -1,6 +1,6 @@
 # 当前项目状态
 
-更新于 2026-12-24（Asia/Shanghai）。早期阶段的验收记录按当时的版本和范围保留。中文排版与 D11 批次先在隔离副本 `audit-current` 中施工和验收，随后同步到正式开发目录，以 `8052887` 提交并推送至 `origin/main`，由 [GitHub Pages 工作流 #6](https://github.com/ruoyuguan/photography-field-guide/actions/runs/46409616186) 发布。D13 已以 `cf6aaf7` 随 [GitHub Pages 工作流 #7](https://github.com/ruoyuguan/photography-field-guide/actions/runs/46413809421) 发布，中英文用途页均已公网复核。D14 与 D15 直接在正式目录实现，已提交、同步至 `origin/main` 并纳入当前 Pages 发布。D16 已以 `0d25c0f` 提交并同步至 `origin/main`，由 [GitHub Pages 工作流 #9](https://github.com/ruoyuguan/photography-field-guide/actions/runs/46791490719) 发布，中英文专题页均已公网复核。D04 历史画幅第一组、基础学习闭环审查及“分辨率与真实画质”专题、“动态范围与直方图”专题分别保存为 `67b74fe`、`84a75d8` 和 `c3352e0`，三批已一并推送至 `origin/main`，由 [Pages 运行 51609662555](https://github.com/ruoyuguan/photography-field-guide/actions/runs/51609662555) 完成 build 与 deploy。公开中英文动态范围专题及真实画质、D04 页面均已实际读取复核；本地 HEAD 与 `origin/main` 均为 `c3352e012a3e986e0c15b61427fb1ee4c8ee18c8`。
+更新于 2026-12-24（Asia/Shanghai）。早期阶段的验收记录按当时的版本和范围保留。中文排版与 D11 批次先在隔离副本 `audit-current` 中施工和验收，随后同步到正式开发目录，以 `8052887` 提交并推送至 `origin/main`，由 [GitHub Pages 工作流 #6](https://github.com/ruoyuguan/photography-field-guide/actions/runs/46409616186) 发布。D13 已以 `cf6aaf7` 随 [GitHub Pages 工作流 #7](https://github.com/ruoyuguan/photography-field-guide/actions/runs/46413809421) 发布，中英文用途页均已公网复核。D14 与 D15 直接在正式目录实现，已提交、同步至 `origin/main` 并纳入当前 Pages 发布。D16 已以 `0d25c0f` 提交并同步至 `origin/main`，由 [GitHub Pages 工作流 #9](https://github.com/ruoyuguan/photography-field-guide/actions/runs/46791490719) 发布，中英文专题页均已公网复核。D04 历史画幅第一组、基础学习闭环审查及“分辨率与真实画质”专题、“动态范围与直方图”专题分别保存为 `67b74fe`、`84a75d8` 和 `c3352e0`，三批已一并推送至 `origin/main`，由 [Pages 运行 51609662555](https://github.com/ruoyuguan/photography-field-guide/actions/runs/51609662555) 完成 build 与 deploy。公开中英文动态范围专题及真实画质、D04 页面均已实际读取复核；公开内容版本仍为 `c3352e012a3e986e0c15b61427fb1ee4c8ee18c8`。随后的发布记录补记已保存为本地提交 `4598870`，尚未推送；“测光模式与自动 ISO”专题是其后的未提交本地改动。
 
 ## 目录与版本
 
@@ -10,9 +10,9 @@ Pages 工作流限定摄影仓库的 `main` 分支，采用手动触发。首发
 
 ## 当前本地实现
 
-- 52 份中英 Learn 文档，包含 25 组主题教程和一组导览。
+- 54 份中英 Learn 文档，包含 26 组主题教程和一组导览。
 - 79 条结构化记录，包括 42 个术语、16 个相机知识维度、13 个资源、4 台相机、1 支镜头和 3 条样片范围记录。
-- 150 个静态 HTML 页面，英文默认，中文位于 `/zh-cn/`。16 个相机知识维度均有双语详情；三个工具分别解释等效焦距、曝光档位和画幅尺寸。
+- 152 个静态 HTML 页面，英文默认，中文位于 `/zh-cn/`。16 个相机知识维度均有双语详情；三个工具分别解释等效焦距、曝光档位和画幅尺寸。
 - 六个双语练习任务依次覆盖光线、主体与背景、城市三张照片、筛选复盘、备份导出和轻量后期。目录建议基于当前浏览器的完成状态，读者可以直接进入任意任务。
 
 ## D04 历史画幅第一组（2026-12-24，本地检查点）
@@ -48,6 +48,18 @@ Pages 工作流限定摄影仓库的 `main` 分支，采用手动触发。首发
 - 专项及完整 Chrome 回归无页面异常，覆盖中英内容、三个图示、1366 × 768 首屏简答、原生键盘展开、双向深层语言切换、真实 Pagefind 搜索 `histogram`／`直方图`、双语“专题 → C4 → 复盘教程 → 专题”往返、无 JavaScript、320／390／683 px 布局，以及 390 × 844 中文深色可信触控。
 - 人工查看了 `histogram-examples-en-1366x768.png`、`histogram-examples-zh-dark-390x844.png` 与 `histogram-check-zh-dark-390x844.png`，并浏览完整回归的 71 张截图索引：图示、中文长文、展开答案与手机布局清晰，未发现新增横向裁切、重叠或不可读结果。证据目录为 `/Users/ruoyu/Documents/kimi/tasks/2026-10-28/13-30-24-c1663a01/audit-evidence/2026-12-24-dynamic-range-histograms`。
 - 验收中修正了新专题五组相对链接及对应断言，没有放宽既有目标。本批未做真实读者试用或全面 WCAG 审核；改动已保存为 `c3352e0` 并推送至 `origin/main`，由 Pages 运行 `51609662555` 发布，中英文公开专题均已实际读取复核。后续继续依据闭环审查和问题库选择已有体系中的缺口。
+
+## 测光模式与自动 ISO 专题（2026-12-24，本地已验收）
+
+- 完整度审查发现既有 P/A/S/M、曝光补偿、ISO 和直方图教程尚未连成“测光区域 → 补偿目标 → 自动参数 → 结果复核”的基础路径，Auto ISO 最低快门的限制也不够明确。本批因此补齐学习链，而不是增加代表设备档案。
+- 双语 `/learn/exposure/metering-modes/` 用四幅原创概念图区分多重／评价／矩阵、中央重点、点和平均测光，说明区域权重、主体反射率、对焦与测光的区别，以及 P/A/S/M 和固定／自动 ISO 的控制权。
+- X-T5 实例只按官方英文说明书写明测光选项、对焦联动开关及检测条件，以及 AUTO1／2／3、最高 ISO 和最低快门的限制。最低快门不是绝对保证；中文菜单名称为功能释义并保留英文。
+- 控制变量实验要求预测、逐帧记录实际参数并解释一个重要影调或运动取舍。两项原生 `<details>` 自测无 JavaScript 也可阅读。专题接入双语 Learn、P/A/S/M、曝光补偿、ISO、动态范围、D11 和 C4，没有新增任务、上传或进度存储。
+- Cambridge in Colour 测光教程与 FUJIFILM X-T5 三个说明书页面均于 2026-12-24 实际打开阅读；支持范围已写入 [重要网址汇总](REFERENCE_LINKS.md)，没有复制或热链第三方照片、图示或 EXIF。
+- 在 Node.js 24.22.1 和 pnpm 10.34.9 下，`format:check`、101 项单测、根路径和 `/photography-field-guide` 的 152 页构建、`test:smoke` 与 `test:build` 均通过。类型检查为 0 errors、0 warnings、5 个既有 hints；最终 `dist` 已恢复根路径并再次通过构建、smoke 和产物检查。
+- 专项及完整 Chrome 回归无页面异常，覆盖中英内容、四个图示、1366 × 768 首屏简答、键盘展开、双向深层语言切换、真实 Pagefind 搜索 `metering modes`／`测光模式`、双语 D11 及“专题 → C4 → 复盘教程 → 专题”往返、无 JavaScript、320／390／683 px 布局，以及 390 × 844 中文深色可信触控。
+- 人工查看了 `metering-modes-en-1366x768.png`、`metering-modes-zh-dark-390x844.png` 与 `metering-check-zh-dark-390x844.png`：图示、中文长文、展开答案与深色手机布局清晰，无横向裁切。验收实际修复了复盘教程返回入口和 13 处中文列表加粗标记，并新增原始 Markdown 防回归断言。证据目录为 `/Users/ruoyu/Documents/kimi/tasks/2026-10-28/13-30-24-c1663a01/audit-evidence/2026-12-24-metering-modes`。
+- 本批未做真实读者试用或全面 WCAG 审核。新专题及其文档尚未提交、推送或部署，公网未改变；此前发布记录补记已单独保存为本地提交 `4598870`，同样尚未推送。
 
 ## 中文排版与 D11（2026-11-30，已发布）
 

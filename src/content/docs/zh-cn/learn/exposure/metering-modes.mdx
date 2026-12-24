@@ -1,0 +1,152 @@
+---
+title: 测光模式与自动 ISO
+description: 选择相机如何测量场景、哪些曝光参数保持自动，再检查重要影调与实际参数。
+translationKey: metering-modes
+category: exposure
+difficulty: beginner
+reviewStatus: published
+draft: false
+prerequisites: [pasm-modes, exposure-compensation, iso]
+relatedConcepts: [metering, exposure-compensation, exposure-mode, exposure, iso]
+relatedTools: [exposure-stops]
+lastReviewed: '2026-12-24'
+sources:
+  - url: 'https://www.cambridgeincolour.com/tutorials/camera-metering.htm'
+    title: '相机测光——Cambridge in Colour'
+    locator: '入射光与反射光；测光选项；曝光补偿'
+    accessedOn: '2026-12-24'
+    supports: '反射式测光、主体反射率、区域权重、常见测光类别，以及补偿作为测光目标偏移。'
+  - url: 'https://fujifilm-dsc.com/en/manual/x-t5/taking_photo/photometry/'
+    title: '测光——FUJIFILM X-T5 官方说明书'
+    locator: 'PHOTOMETRY；MULTI；CENTER WEIGHTED；SPOT；AVERAGE'
+    accessedOn: '2026-12-24'
+    supports: 'X-T5 的测光选项、说明书描述的行为、该机型点测光面积及检测设置条件。'
+  - url: 'https://fujifilm-dsc.com/en/manual/x-t5/menu_shooting/af_mf_setting/'
+    title: 'AF/MF 设置——FUJIFILM X-T5 官方说明书'
+    locator: 'INTERLOCK SPOT AE & FOCUS AREA'
+    accessedOn: '2026-12-24'
+    supports: 'X-T5 可选择把当前对焦框联动到 SPOT 或 MULTI 测光；这不是通用默认行为。'
+  - url: 'https://fujifilm-dsc.com/en/manual/x-t5/taking_photo/iso/'
+    title: '感光度——FUJIFILM X-T5 官方说明书'
+    locator: 'AUTO；DEFAULT SENSITIVITY；MAX. SENSITIVITY；MIN. SHUTTER SPEED'
+    accessedOn: '2026-12-24'
+    supports: 'X-T5 自动 ISO 的预设与限制、达到 ISO 上限时的最低快门行为，以及自动最低快门选项。'
+sidebar:
+  order: 7
+head:
+  - tag: meta
+    attrs:
+      data-pagefind-meta: search_aliases[content]
+      content: 测光 测光模式 评价测光 矩阵测光 多重测光 中央重点 点测光 平均测光 自动 ISO 最低快门 曝光目标
+---
+
+import MeteringModeMaps from '@components/learn/MeteringModeMaps.astro';
+
+对焦点已经放在人身上，明亮背景却仍让人物很暗。换成点测光就能解决吗？如果 M 模式同时使用自动 ISO，究竟哪一部分仍然是手动？
+
+<strong>简短回答：</strong>测光决定相机怎样评估场景；P／A／S／M 与自动 ISO
+决定哪些参数可以随之改变。合适时可从多重／评价测光开始，用曝光补偿调整自动目标，再检查实际光圈、快门、ISO
+和重要细节。点测光位置与对焦点是两个概念，只有相机明确提供并启用联动时才可能一致。
+
+<MeteringModeMaps locale="zh-cn" />
+
+## 测光提供建议，不是直接下达曝光命令
+
+机内反射式测光测量从场景返回的光。同一件浅色外套和黑色外套在相同照明下反射的光不同，而这些测量都不知道你想让衣服呈现多亮或多暗。测光建议还取决于所纳入的区域和算法。
+
+把这条链分开看：
+
+1. **测量：** 哪些区域参与，分别获得怎样的权重或解释？
+2. **目标：** 曝光补偿是否正在请求更亮或更暗的自动结果？
+3. **控制权分配：** 在 P／A／S／M 中，光圈、快门和 ISO 哪些仍然自动？
+4. **捕获结果：** 相机是否达到了请求的设置，重要高光、阴影、运动与景深是否保留了所需信息？
+
+改变测光模式可能改变建议参数，却不会改变现场光线本身。它不会补光、移动焦点，也不保证某个具体 JPEG 像素值。
+
+## 常见测光类别分别表示什么
+
+不同厂商的名称和实现可能不同。**评价、矩阵和多重测光**通常指多区域分析；**局部测光**通常采用比点测光更大的局部范围，但确切定义应查对应相机说明书。不要因为名称相近，就默认它们具有相同算法或测光面积。
+
+- **多重／评价／矩阵测光：** 适合作为常见的一般起点。当很亮或很暗的区域占据画面时，要观察算法怎样反应。
+- **中央重点测光：** 需要整个画面参与、又希望强调中央时可以使用。主体偏离中央时，可能需要重新构图、换一种模式或主动修正。
+- **点测光：** 需要一个已明确的小区域主导读数时有用。仍要决定该区域应呈现什么影调；对白墙测光与对中间调灰卡测光不是同一个指令。
+- **平均测光：** 在提供此模式的相机上，给出覆盖全画面的读数。固定构图与照明时结果较易重复，但主体反射率和构图仍会影响读数。
+
+没有哪种模式永远最准确。真正有用的问题是：**“哪些证据应该影响这次曝光？如果建议不符合意图，我准备怎样调整？”**
+
+## 对焦和测光不会自动变成同一个点
+
+自动对焦选择距离，测光评估光线。屏幕上的小对焦框不能证明同一个小区也在控制曝光。
+
+以说明书中的 **X-T5 为例**，把 **G AF/MF SETTING → INTERLOCK SPOT AE & FOCUS AREA**（点测光与对焦区域联动）设为 **ON** 后，选择 **SPOT** 或 **MULTI** 时可对当前对焦框测光。该设置有 **ON／OFF**，所以“点测光跟随对焦点”不是通用默认值。X-T5 的 PHOTOMETRY 说明还指出，当 **FACE/EYE DETECTION SETTING**（人脸／眼睛检测）和 **SUBJECT DETECTION SETTING**（主体检测）都为 **OFF** 时，所选测光选项才会生效。请核对自己相机的型号、检测设置和固件，不要把这一行为直接套到所有相机上。
+
+如果测光与重新构图是两个操作，还要检查是否需要曝光锁定、由哪个控件提供。若测光区域或光线发生变化，重新构图后的画面可能得到新读数。
+
+## 补偿改变目标，拍摄模式分配响应
+
+| 起始配置                  | 不同测光目标通常会改变什么         | 仍需你检查什么                         |
+| ------------------------- | ---------------------------------- | -------------------------------------- |
+| A、固定 ISO               | 快门时间                           | 运动、相机抖动和可用快门范围           |
+| S、固定 ISO               | 光圈                               | 景深与镜头光圈极限                     |
+| P、固定 ISO               | 光圈—快门组合                      | 两种呈现取舍及程序行为                 |
+| M、光圈快门 ISO 均固定    | 不再剩下自动曝光变量               | 由你直接调整；结合指示与实际照片判断   |
+| M、自动 ISO（机型支持时） | 你直接选择光圈和快门，ISO 可以变化 | 机型相关的补偿行为、ISO 限制与高光余量 |
+
+表格是控制权模型，不是通用菜单规格。闪光、自定义控件、曝光锁定、安全偏移和自动范围限制都可能改变行为。**曝光补偿不选择测光区域；测光模式也不选择曝光模式。**
+
+[曝光补偿](../exposure-compensation/)解释正负值怎样改变自动目标；[P、A、S、M 模式](../pasm-modes/)解释光圈与快门的控制权；[ISO](../iso/)解释为什么场景、光圈和快门不变时，只改变 ISO 不会增加光子。
+
+## 自动 ISO 仍需要限制和耗尽后的决定
+
+自动 ISO 不是独立的拍摄模式。它在相机提供的选项内增加一个自动变量。最低快门选项可以表达偏好的阈值，但你需要知道相机达到最高 ISO 或其他物理极限后会怎样做。
+
+在 **X-T5** 上，**A SHOOTING SETTING → ISO AUTO SETTING** 提供 **DEFAULT SENSITIVITY**（默认感光度）、**MAX. SENSITIVITY**（最高感光度）和 **MIN. SHUTTER SPEED**（最低快门速度），并可分别保存 **AUTO1、AUTO2、AUTO3** 三组配置。说明书指出，若所需快门原本会慢于所选最低值，感光度会提高到默认值以上；同时也明确说明，**若在最高感光度下照片仍会欠曝，相机可能选择更慢的快门**。所以最低快门不是绝对保证。
+
+当 **MIN. SHUTTER SPEED = AUTO** 时，相机自动选择阈值；说明书指出，这个自动最低值不受防抖选项影响。对于运动主体，无论是自动选择还是防抖，都不能代替你根据运动效果选择快门时间。
+
+依赖自动 ISO 前，先决定：
+
+- 哪一种光圈或快门效果最重要？
+- 为了这次用途，你愿意接受怎样的最高 ISO 或输出限制？
+- 自动范围耗尽后，应该允许更慢快门、更大光圈、更暗结果，还是增加光线、改用其他技术？
+
+## 动手试：先预测，再拍摄并解释
+
+选择明亮背景前的一个安全静态主体。保持机位、构图、对焦距离、光线和白平衡一致。设备允许时，使用 A 模式与固定 ISO。
+
+1. **改变模式前先预测。** 从常用的多重／评价测光和 0 EV 开始。记录光圈、快门、ISO 以及重要细节。预测中央重点和说明书定义的点测光区域分别会测到哪里。
+2. **制作控制变量组。** 只改变测光模式，用想比较的选项各拍一张。保持测光区域可辨认；除非说明书和设置确立了联动，不要声称点测光跟随了对焦。每张之后记录实际参数。
+3. **比较证据，不只看平均亮度。** 把主体、重要背景影调和直方图一起检查。若结果不符合意图，回到自己最能理解的模式，再单独做一组曝光补偿比较。
+4. **测试自动 ISO 的约束。** 设备支持时，为静止实验选择默认／最高范围和最低快门。让所需曝光逐步变化，记录 ISO 何时提高、接近上限时发生什么。不要把移动人物当作最低快门的保证性测试。
+5. **写下一个因果解释。** 例如：“构图不变时，较小的测光区域降低了亮背景的影响，相机选择了更慢快门。主体因此更亮，但高光细节也随之变化。”请以实际观察替换这个示例。
+
+单一组照片不能证明通用的模式优劣，只能显示你的相机在这些已记录条件下怎样响应。
+
+<details data-metering-check="focus-link">
+<summary>自测：对焦框放在人脸上，点测光就一定在测人脸吗？</summary>
+
+不一定。对焦区域与测光区域是不同概念。有些相机提供明确联动、主体感知曝光或仅中央测光；X-T5 则有带具体条件的 INTERLOCK 设置。应查说明书并测试实际配置。
+
+</details>
+
+<details data-metering-check="minimum-shutter">
+<summary>自测：自动 ISO 的最低快门设置能保证任何一张都不用更慢速度吗？</summary>
+
+不能作普遍保证。X-T5 说明书明确允许在最高感光度仍会欠曝时使用更慢快门。其他相机需要查各自文档。应检查实际快门和运动结果，而不是把菜单阈值当成承诺。
+
+</details>
+
+## 继续学习闭环
+
+在<strong>[筛选、复盘、再拍](../../../practice/photo-review/)</strong>及其[复盘教程](../../field-practice/photo-review/)中检查这组照片。记录哪个区域影响了读数、自动系统改变了哪个设置，以及出现了哪种重要影调或运动取舍。任务不会读取你的照片，也不会评价外观分数。
+
+继续阅读[动态范围与直方图](../dynamic-range-histograms/)，检查重要高光和阴影细节；也可复习更完整的[曝光、控制与防抖指南](../../../cameras/exposure-control/)，把这些决定与防抖和包围拍摄放在一起理解。
+
+## 资料来源
+
+- [Cambridge in Colour：相机测光（英文）](https://www.cambridgeincolour.com/tutorials/camera-metering.htm)，重点是反射光与入射光、区域权重、常见测光类别和曝光补偿。访问日期：2026-12-24。本文没有把其中针对具体场景的补偿数字采用为通用规则。
+- [富士 X-T5 官方说明书：测光（英文）](https://fujifilm-dsc.com/en/manual/x-t5/taking_photo/photometry/)，重点是 PHOTOMETRY 与四种已记录测光选项。访问日期：2026-12-24。
+- [富士 X-T5 官方说明书：AF/MF 设置（英文）](https://fujifilm-dsc.com/en/manual/x-t5/menu_shooting/af_mf_setting/)，重点是 INTERLOCK SPOT AE & FOCUS AREA。访问日期：2026-12-24。
+- [富士 X-T5 官方说明书：感光度（英文）](https://fujifilm-dsc.com/en/manual/x-t5/taking_photo/iso/)，重点是 AUTO 与达到感光度上限时的最低快门行为。访问日期：2026-12-24。
+
+这些来源支持定义和已记录的 X-T5 行为。图示、决策模型、练习与自测为原创，没有复制或热链第三方照片、图示或 EXIF。中文菜单名称为功能释义并保留英文，未声称核验中文固件原文。

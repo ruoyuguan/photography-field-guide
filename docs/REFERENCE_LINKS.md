@@ -161,3 +161,16 @@ Photography Life 的 **How to Choose Between Similar Versions of a Photo** 在�
 | [FUJIFILM X-T5 Owner’s Manual：Image Quality Setting](https://fujifilm-dsc.com/en/manual/x-t5/menu_shooting/image_quality_setting/)      | DYNAMIC RANGE 的选项和 ISO 可用条件，以及 D RANGE PRIORITY 与 Tone Curve／Dynamic Range 的联动；不解释为通用新增档数 |
 
 本批只使用文本链接。三张直方图、排查表、控制变量实验和自测为原创概念内容，没有复制、下载或热链第三方照片、图表、测试图卡或 EXIF。中文菜单名称为功能释义，保留已核查的英文菜单名；未声称另行核验中文固件原文。
+
+## 测光模式与自动 ISO 专题核查（2026-12-24）
+
+本轮实际打开并阅读以下来源，供双语 `metering-modes` 文章按限定范围引用。文章核查日期不改写既有 Resources 集合的 `lastVerified`，也不把厂商单机型行为推广为所有相机的默认设置。
+
+| 来源                                                                                                                | 本轮支持的具体主张                                                                                                                      |
+| ------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| [Cambridge in Colour：Camera Metering](https://www.cambridgeincolour.com/tutorials/camera-metering.htm)             | 反射式测光、主体反射率、区域权重、常见测光类别，以及曝光补偿作为自动目标偏移；未把其场景补偿数字采用为通用规则                          |
+| [FUJIFILM X-T5 Owner’s Manual：Metering](https://fujifilm-dsc.com/en/manual/x-t5/taking_photo/photometry/)          | MULTI、CENTER WEIGHTED、SPOT、AVERAGE 四种选项，SPOT 在该机型说明书中的 2% 画面范围，以及人脸／眼睛和主体检测均关闭时所选测光生效的条件 |
+| [FUJIFILM X-T5 Owner’s Manual：AF/MF Setting](https://fujifilm-dsc.com/en/manual/x-t5/menu_shooting/af_mf_setting/) | INTERLOCK SPOT AE & FOCUS AREA 的 ON／OFF 选项；ON 时 SPOT 或 MULTI 可使用当前对焦框测光，这不是通用默认联动                            |
+| [FUJIFILM X-T5 Owner’s Manual：Sensitivity](https://fujifilm-dsc.com/en/manual/x-t5/taking_photo/iso/)              | AUTO1／2／3、默认与最高感光度、最低快门配置；达到最高 ISO 仍会欠曝时可能使用更慢快门，自动最低值不受防抖选项影响                        |
+
+本批只使用文本链接。四幅测光区域图、决策模型、控制变量实验和自测为原创概念内容，没有复制、下载或热链第三方照片、图示或 EXIF。中文菜单名称为功能释义并保留英文，未声称核验中文固件原文。
