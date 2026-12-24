@@ -20,22 +20,27 @@
   "detailed": true,
   "explanation": {
     "en": [
-      "APS-C is a family of dimensions; read the actual camera specification. The X-T5 uses 23.5 × 15.7 mm, while the GFX100RF uses 43.8 × 32.9 mm. The comparison tool uses stated representative image areas on one scale. Its diagonal crop factor does not change lens focal length or match both axes when aspect ratios differ."
+      "APS-C is a family of dimensions; read the actual camera specification. The X-T5 uses 23.5 × 15.7 mm, while the GFX100RF uses 43.8 × 32.9 mm. The comparison tool uses stated representative image areas on one scale. Its diagonal crop factor does not change lens focal length or match both axes when aspect ratios differ.",
+      "Film terminology separates packaging from the exposure gate. The 135, 120 and 220 designations are not exposure widths. A 120 or 220 roll can serve several nominal frame families, while the actual camera, back or mask determines the recorded dimensions. The PENTAX 645NII, for example, lists the same 56 × 41.5 mm image size for 120 and 220.",
+      "Nominal names such as 645, 6×6, 6×7 and 6×9 are not exact centimetre-to-millimetre conversions. The checked examples range from the GX680III 6×7 mask at 55 × 69 mm to the Mamiya 7 II at 56 × 69.5 mm under the same nominal 6×7 family. The GW690III original manual lists 56 × 82.6 mm for its nominal 6×9 frame. These are equipment-specific examples, not universal gate standards."
     ],
     "zh-cn": [
-      "APS-C 包含多种尺寸，应查具体相机规格。X-T5 使用 23.5 × 15.7 mm，GFX100RF 使用 43.8 × 32.9 mm。比较工具将注明来源的代表性成像区域放在同一比例尺下，对角线画幅系数不会改变镜头焦距，宽高比不同时也不保证两个方向视角同时相同。"
+      "APS-C 包含多种尺寸，应查具体相机规格。X-T5 使用 23.5 × 15.7 mm，GFX100RF 使用 43.8 × 32.9 mm。比较工具将注明来源的代表性成像区域放在同一比例尺下，对角线画幅系数不会改变镜头焦距，宽高比不同时也不保证两个方向视角同时相同。",
+      "胶片术语需要把包装与曝光窗口分开。135、120、220 中的数字不是曝光宽度。120 或 220 卷片可用于多种标称画框，实际记录尺寸由机身、后背或遮幅框决定。例如 PENTAX 645NII 对 120 和 220 都列出 56 × 41.5 mm 成像尺寸。",
+      "645、6×6、6×7、6×9 等标称名称不能直接按厘米精确换算成毫米。本次核查中，GX680III 的 6×7 遮幅框为 55 × 69 mm，Mamiya 7 II 的 6×7 画框则为 56 × 69.5 mm；GW690III 原版说明书为其标称 6×9 画框列出 56 × 82.6 mm。它们都是具体设备实例，不是通用曝光窗口标准。"
     ]
   },
   "relatedDimensionIds": [
     "lens-system",
     "sensor-technology",
     "color-sampling",
-    "film-process"
+    "film-process",
+    "history"
   ],
   "termIds": ["sensor", "full-frame", "aps-c", "crop-factor"],
   "articleKeys": ["sensor-formats", "equivalent-focal-length"],
   "toolIds": ["format-comparison", "crop-factor"],
-  "lastReviewed": "2026-11-05",
+  "lastReviewed": "2026-12-24",
   "sources": [
     {
       "url": "https://www.fujifilm-x.com/global/products/cameras/x-t5/specifications/",
@@ -50,6 +55,48 @@
       "locator": "Image Sensor; Lens; Viewfinder",
       "accessedOn": "2026-11-05",
       "supports": "43.8 × 32.9 mm sensor, single-focal-length built-in lens and electronic viewfinder; a counterexample to equating mirrorless with interchangeable lenses."
+    },
+    {
+      "url": "https://www.ricoh-imaging.co.jp/english/products/pentax17/feature/",
+      "title": "RICOH Imaging — PENTAX 17 Features",
+      "locator": "Half-size format",
+      "accessedOn": "2026-11-07",
+      "supports": "The same 35 mm film format supports a nominal 36 × 24 mm standard frame and the PENTAX 17's 17 × 24 mm half-frame in its normal horizontal hold."
+    },
+    {
+      "url": "https://www.ricoh-imaging.co.jp/english/products/filmcamera/medium/645n2/spec.html",
+      "title": "RICOH Imaging — PENTAX 645NII Specifications",
+      "locator": "Type; Film; Image size",
+      "accessedOn": "2026-12-24",
+      "supports": "Nominal 6×4.5 format; actual 56 × 41.5 mm image size; 15 or 16 exposures on 120 and 32 or 33 on 220 with the corresponding interchangeable film holder."
+    },
+    {
+      "url": "https://fujifilm.jp/personal/filmandcamera/filmcamera/mediumformat/gx680iii/specs.html",
+      "title": "FUJIFILM GX680III Specifications",
+      "locator": "使用フィルム; 画面サイズ; optional format masks",
+      "accessedOn": "2026-12-24",
+      "supports": "Actual 56 × 56 mm for the 6×6 mask, 55 × 69 mm for the 6×7 mask and 56 × 41.5 mm for the 6×4.5 mask, with documented 120 and 220 exposure counts."
+    },
+    {
+      "url": "https://www.galerie-photo.com/manuels/mamiya_7ii_instructions_manual.pdf#page=43",
+      "title": "Mamiya 7 II Instruction Manual — archival scan",
+      "locator": "PDF p.16, pressure plate; PDF p.43, Film Used and Actual Image Size",
+      "accessedOn": "2026-12-24",
+      "supports": "Original manual hosted by a third-party archive: 56 × 69.5 mm actual image size with 120 or 220, 10 or 20 exposures respectively, and the corresponding pressure-plate setting."
+    },
+    {
+      "url": "https://www.cameramanuals.org/fuji_pdf/fujifilm_gw690_iii.pdf#page=8",
+      "title": "Fujifilm GW690III Instruction Manual — archival scan",
+      "locator": "PDF p.8, Picture Size; PDF pp.9–10, film selector and pressure plate",
+      "accessedOn": "2026-12-24",
+      "supports": "Original manual hosted by a third-party archive: nominal 6×9 format with actual 56 × 82.6 mm picture size, 120/220 exposure settings, backing-paper difference and required pressure-plate setting."
+    },
+    {
+      "url": "https://thedarkroom.com/film-formats/220-film/",
+      "title": "The Darkroom — 220 Film Guide",
+      "locator": "220 vs 120; backing paper; camera compatibility",
+      "accessedOn": "2026-12-24",
+      "supports": "Independent lab reference for the same nominal film width, longer 220 roll, full-length 120 backing versus 220 backing at the ends, generally higher exposure capacity and the need for compatible equipment."
     }
   ],
   "reviewStatus": "published"

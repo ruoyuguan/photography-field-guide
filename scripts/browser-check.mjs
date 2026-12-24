@@ -429,7 +429,8 @@ try {
     })()`);
     const hasTarget = `[...document.querySelectorAll('dialog[open] .pagefind-ui__result-link')].some(a => new URL(a.href, location.origin).pathname === ${JSON.stringify(expectedPath)})`;
     await until(
-      `document.querySelectorAll('dialog[open] .pagefind-ui__result-link').length > 0`
+      `document.querySelectorAll('dialog[open] .pagefind-ui__result-link').length > 0 &&
+        !document.querySelector('dialog[open] .pagefind-ui__loading')`
     );
     let results = [];
     let match;
@@ -447,7 +448,8 @@ try {
       if (!hasMore) break;
       await click('dialog[open] .pagefind-ui__button');
       await until(
-        `${hasTarget} || document.querySelectorAll('dialog[open] .pagefind-ui__result-link').length > ${results.length}`
+        `(${hasTarget} || document.querySelectorAll('dialog[open] .pagefind-ui__result-link').length > ${results.length}) &&
+          !document.querySelector('dialog[open] .pagefind-ui__loading')`
       );
     }
     assert.ok(

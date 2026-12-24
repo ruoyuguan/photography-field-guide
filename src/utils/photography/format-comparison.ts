@@ -11,7 +11,10 @@ export const FORMAT_PRESETS = [
   { id: 'aps-c', widthMm: 23.5, heightMm: 15.7 },
   { id: 'full-frame', widthMm: 36, heightMm: 24 },
   { id: 'digital-medium', widthMm: 43.8, heightMm: 32.9 },
+  { id: 'film-645', widthMm: 56, heightMm: 41.5 },
   { id: 'film-6x6', widthMm: 56, heightMm: 56 },
+  { id: 'film-6x7', widthMm: 55, heightMm: 69 },
+  { id: 'film-6x9', widthMm: 56, heightMm: 82.6 },
   { id: 'film-4x5', widthMm: 120, heightMm: 96 },
   { id: 'film-half-frame', widthMm: 17, heightMm: 24 },
 ] as const;

@@ -73,6 +73,24 @@ test('film presets are image-area references rather than nominal sheet sizes', (
   );
 });
 
+test('historical roll-film presets preserve documented equipment dimensions', () => {
+  const expected = {
+    'film-645': [56, 41.5],
+    'film-6x6': [56, 56],
+    'film-6x7': [55, 69],
+    'film-6x9': [56, 82.6],
+  } as const;
+  for (const [id, [widthMm, heightMm]] of Object.entries(expected)) {
+    const preset = findFormat(id);
+    assert.ok(preset, id);
+    assert.equal(preset.widthMm, widthMm);
+    assert.equal(preset.heightMm, heightMm);
+    const result = compareFormats(frame, preset);
+    assert.ok(result.ok);
+    closeTo(result.value.b.areaMm2, widthMm * heightMm);
+  }
+});
+
 test('format comparison rejects nonfinite, nonpositive and out-of-range dimensions', () => {
   for (const n of [
     NaN,

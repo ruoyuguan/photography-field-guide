@@ -5,13 +5,14 @@ export const formatComparisonCopy = {
   en: {
     metaTitle: 'Sensor & film format comparison',
     description:
-      'Compare physical image areas at one shared scale, from Micro Four Thirds to medium-format and 4×5 film.',
+      'Compare physical image areas at one shared scale, from Micro Four Thirds and APS-C to documented roll-film frames and 4×5 film.',
     title: 'How big is the image area?',
     halfFrameTitle: 'Half-frame film and digital APS-C',
     halfFrameIntro:
       'Compare the Pentax 17 film frame with the Fujifilm X-T5 sensor. The starting outlines use each camera’s normal horizontal hold. The Pentax frame is vertical and the X-T5 frame is horizontal. Rotate either camera and its frame rotates with it.',
     openHalfFrame: 'Compare half-frame film with APS-C',
     backToPentax: 'Back to the Pentax 17 example',
+    filmGuide: 'Read Film labels are not frame dimensions',
     intro:
       'Choose two formats. The outlines share one scale, so twice the width really means twice the width. A format name describes an image area; it does not rank your photographs.',
     back: 'All tools',
@@ -35,7 +36,7 @@ export const formatComparisonCopy = {
     assumptions: 'How to read the comparison',
     notes: [
       'Full frame here is the nominal 36 × 24 mm reference. Actual digital sensors and usable recording areas vary; APS-C and digital medium format are families, not one universal size.',
-      'The 6×6 preset uses a 56 × 56 mm exposed frame, as specified for the Fujifilm GX680III 6×6 mask. 120 names a roll-film type; it does not mean a 120 mm frame. Other cameras and masks can differ.',
+      'The 645, 6×6, 6×7 and 6×9 presets are documented equipment examples, not universal gate standards: PENTAX 645NII uses 56 × 41.5 mm; the GX680III 6×6 and 6×7 masks use 56 × 56 and 55 × 69 mm; the GW690III manual specifies 56 × 82.6 mm. The Mamiya 7 II separately lists 56 × 69.5 mm for its 6×7 frame. The 120 and 220 names identify roll-film systems, not 120 or 220 mm frames.',
       'The 4×5 preset uses the 120 × 96 mm reference image area in Schneider’s XENAR lens brochure. It is not the 127 × 101.6 mm nominal sheet size. Film holders mask the sheet edges; measure your own gate for exact work.',
       'Area alone does not predict brightness, noise, detail, depth of field or aesthetic quality. Lens, exposure, technology, processing and output conditions also matter.',
       'Diagonal crop factor compares diagonals to 36 × 24 mm. With different aspect ratios, it cannot simultaneously match horizontal and vertical fields of view. It does not change a lens’s physical focal length.',
@@ -46,7 +47,7 @@ export const formatComparisonCopy = {
     continue: 'Continue with focal length & field of view',
     sources: 'Sources for the dimensions',
     checked:
-      'The original dimension references were checked on 2026-11-05. The Pentax 17 half-frame specification was checked on 2026-11-07.',
+      'The original dimension references were checked on 2026-11-05. The Pentax 17 half-frame specification was checked on 2026-11-07. The 645NII, GX680III 6×7, GW690III and Mamiya 7 II dimensions were checked on 2026-12-24.',
     error:
       'Choose two available formats. The previous comparison remains visible.',
     labels: {
@@ -66,9 +67,21 @@ export const formatComparisonCopy = {
         title: 'Digital medium format · 44×33 class',
         note: '43.8 × 32.9 mm, as specified for GFX100RF; digital medium format also includes other sizes.',
       },
+      'film-645': {
+        title: '120 / 220 film · PENTAX 645NII 645 example',
+        note: '56 × 41.5 mm actual image size, using the corresponding 120 or 220 film holder; other 645 equipment can differ.',
+      },
       'film-6x6': {
-        title: '120 film · 6×6 frame example',
+        title: '120 film · GX680III 6×6 mask example',
         note: '56 × 56 mm exposed frame, using the GX680III optional 6×6 mask as the reference.',
+      },
+      'film-6x7': {
+        title: '120 film · GX680III 6×7 mask example',
+        note: '55 × 69 mm exposed frame for this optional mask. The Mamiya 7 II lists a different 56 × 69.5 mm 6×7 frame.',
+      },
+      'film-6x9': {
+        title: '120 / 220 film · GW690III 6×9 example',
+        note: '56 × 82.6 mm actual picture size specified in the GW690III original manual; do not treat it as a universal 6×9 gate.',
       },
       'film-half-frame': {
         title: '35 mm film · half-frame example',
@@ -83,13 +96,14 @@ export const formatComparisonCopy = {
   'zh-cn': {
     metaTitle: '数码与胶片画幅比较',
     description:
-      '用统一比例比较 M43、APS-C、全画幅、数码中画幅、120 和 4×5 胶片的实际成像区域。',
+      '用统一比例比较 M43、APS-C、全画幅、数码中画幅、有资料支持的卷片画框和 4×5 胶片实际成像区域。',
     title: '成像区域究竟有多大？',
     halfFrameTitle: '胶片半格与数码 APS-C',
     halfFrameIntro:
       '对照 Pentax 17 的胶片曝光画面和富士 X-T5 的传感器。起始对照按两台相机正常横持时的方向绘制。Pentax 17 记录竖幅，X-T5 记录横幅。转动机身，画面方向也会随之改变。',
     openHalfFrame: '对照胶片半格与 APS-C',
     backToPentax: '返回 Pentax 17 案例',
+    filmGuide: '阅读《胶片编号不等于画框尺寸》',
     intro:
       '选择两个画幅。两条边框采用同一比例，宽度两倍就确实画成两倍。画幅名称描述成像区域，不是照片的等级。',
     back: '所有工具',
@@ -113,7 +127,7 @@ export const formatComparisonCopy = {
     assumptions: '这些数值可以说明什么？',
     notes: [
       '这里以标称 36 × 24 mm 作为全画幅参考。实际传感器和有效记录区域可能不同；APS-C 与数码中画幅都不是只有一种尺寸。',
-      '6×6 预设采用富士 GX680III 的 6×6 遮幅框所对应的 56 × 56 mm 实际曝光区域。120 是卷片规格名称，不是 120 mm 宽的画面；其他相机和遮幅框可能不同。',
+      '645、6×6、6×7、6×9 预设都是有资料支持的设备实例，不是通用曝光窗口标准：PENTAX 645NII 为 56 × 41.5 mm；GX680III 的 6×6 与 6×7 遮幅框分别为 56 × 56 和 55 × 69 mm；GW690III 说明书标明 56 × 82.6 mm。Mamiya 7 II 另行列出其 6×7 画框为 56 × 69.5 mm。120 与 220 是卷片系统名称，不是 120 或 220 mm 的画面。',
       '4×5 预设采用施耐德 XENAR 镜头资料中的 120 × 96 mm 成像区域参考，并非标称 127 × 101.6 mm 的整张胶片尺寸。片夹会遮住边缘；精确工作应测量自己的曝光窗口。',
       '仅凭面积无法预测画面亮度、噪声、细节、景深或审美效果；镜头、曝光、技术、处理及输出条件也会影响结果。',
       '裁切系数按对角线与 36 × 24 mm 比较。长宽比不同，就不能同时匹配水平和垂直视角；它不会改变镜头的物理焦距。',
@@ -124,7 +138,7 @@ export const formatComparisonCopy = {
     continue: '继续理解焦距与视角',
     sources: '尺寸依据',
     checked:
-      '原有尺寸资料于 2026-11-05 核查。Pentax 17 半格规格于 2026-11-07 核查。',
+      '原有尺寸资料于 2026-11-05 核查。Pentax 17 半格规格于 2026-11-07 核查。645NII、GX680III 6×7、GW690III 与 Mamiya 7 II 的尺寸于 2026-12-24 核查。',
     error: '请选择两个可用画幅；先前的比较仍保留。',
     labels: {
       'micro-four-thirds': {
@@ -143,9 +157,21 @@ export const formatComparisonCopy = {
         title: '数码中画幅（44×33 类）',
         note: '43.8 × 32.9 mm，采用 GFX100RF 的规格；数码中画幅还有其他尺寸。',
       },
+      'film-645': {
+        title: '120／220 胶片 · PENTAX 645NII 645 实例',
+        note: '配合对应 120 或 220 片夹时，实际成像尺寸为 56 × 41.5 mm；其他 645 设备可能不同。',
+      },
       'film-6x6': {
-        title: '120 胶片（6×6 曝光区域示例）',
+        title: '120 胶片 · GX680III 6×6 遮幅框实例',
         note: '56 × 56 mm，采用 GX680III 的选配 6×6 遮幅框实际曝光尺寸。',
+      },
+      'film-6x7': {
+        title: '120 胶片 · GX680III 6×7 遮幅框实例',
+        note: '此选配遮幅框的实际曝光尺寸为 55 × 69 mm。Mamiya 7 II 另行列出 56 × 69.5 mm 的 6×7 画框。',
+      },
+      'film-6x9': {
+        title: '120／220 胶片 · GW690III 6×9 实例',
+        note: 'GW690III 原版说明书标明实际画面为 56 × 82.6 mm；不应把它当作所有 6×9 设备的统一曝光窗口。',
       },
       'film-half-frame': {
         title: '35 mm 胶片（半格示例）',
@@ -181,8 +207,22 @@ export const formatDimensionSources = [
     url: 'https://www.ricoh-imaging.co.jp/english/products/pentax17/feature/',
   },
   {
-    title: 'Fujifilm GX680III · 6×6 format mask',
+    title: 'RICOH Imaging PENTAX 645NII · Film and Image size',
+    url: 'https://www.ricoh-imaging.co.jp/english/products/filmcamera/medium/645n2/spec.html',
+  },
+  {
+    title: 'Fujifilm GX680III · 6×6 and 6×7 format masks',
     url: 'https://fujifilm.jp/personal/filmandcamera/filmcamera/mediumformat/gx680iii/specs.html',
+  },
+  {
+    title:
+      'Mamiya 7 II instruction manual · p.43, Actual Image Size (archival scan)',
+    url: 'https://www.galerie-photo.com/manuels/mamiya_7ii_instructions_manual.pdf#page=43',
+  },
+  {
+    title:
+      'Fujifilm GW690III instruction manual · p.8, Picture Size (archival scan)',
+    url: 'https://www.cameramanuals.org/fuji_pdf/fujifilm_gw690_iii.pdf#page=8',
   },
   {
     title: 'Schneider XENAR brochure · p.2, 4×5 image area (archival scan)',

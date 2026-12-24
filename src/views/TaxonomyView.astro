@@ -7,6 +7,7 @@ import CameraFormGuide from '@components/directory/CameraFormGuide.astro';
 import ClassificationChallenge from '@components/directory/ClassificationChallenge.astro';
 import ExposureControlGuide from '@components/directory/ExposureControlGuide.astro';
 import FilmProcessComparison from '@components/directory/FilmProcessComparison.astro';
+import FilmFormatGuide from '@components/directory/FilmFormatGuide.astro';
 import FlashSyncComparison from '@components/directory/FlashSyncComparison.astro';
 import FocusDistanceGuide from '@components/directory/FocusDistanceGuide.astro';
 import HistoryGuide from '@components/directory/HistoryGuide.astro';
@@ -244,6 +245,7 @@ const cameraExamples = exampleIds.flatMap(id =>
               {dimension.id === 'film-process' && (
                 <FilmProcessComparison locale={locale} />
               )}
+              {dimension.id === 'format' && <FilmFormatGuide locale={locale} />}
               {dimension.id === 'shutter' && (
                 <>
                   <ShutterTimingComparison locale={locale} />

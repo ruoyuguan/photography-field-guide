@@ -527,6 +527,196 @@ export async function checkTaxonomy({
       'OK bilingual Pentax case, same-scale preset, localized round trip and deep-language switch'
     );
 
+    const filmFormatChoice = (scenario, choice) =>
+      `[data-film-format-case="${scenario}"] [data-film-format-choice="${choice}"]`;
+    async function readFilmFormatChoice(scenario, choice, expected) {
+      const selector = filmFormatChoice(scenario, choice);
+      await toggleSummary(`${selector} > summary`);
+      const feedback = await evaluate(
+        `document.querySelector('${selector} > p').innerText`
+      );
+      for (const text of expected) assert.ok(feedback.includes(text), feedback);
+    }
+    async function assertFilmFormatGuide(prefix) {
+      for (const [selector, expected] of [
+        ['[data-film-layer]', 3],
+        ['[data-film-roll]', 2],
+        ['[data-film-frame]', 4],
+        ['[data-film-format-case]', 3],
+        ['[data-film-format-choice]', 6],
+      ])
+        assert.equal(
+          await evaluate(`document.querySelectorAll('${selector}').length`),
+          expected
+        );
+      assert.deepEqual(
+        await evaluate(
+          `[...document.querySelectorAll('[data-film-frame]')].map(node => node.dataset.filmFrame)`
+        ),
+        ['film-645', 'film-6x6', 'film-6x7', 'film-6x9']
+      );
+      const frames = await evaluate(`(() => {
+        const read = card => {
+          const stage = card.querySelector('[data-film-frame-stage]').getBoundingClientRect();
+          const outline = card.querySelector('[data-film-frame-outline]').getBoundingClientRect();
+          return {
+            id: card.dataset.filmFrame,
+            widthMm: Number(card.dataset.filmWidth),
+            heightMm: Number(card.dataset.filmHeight),
+            stageWidth: stage.width,
+            width: outline.width,
+            height: outline.height,
+          };
+        };
+        return [...document.querySelectorAll('[data-film-frame]')].map(read);
+      })()`);
+      for (const frame of frames) {
+        assert.ok(frame.width > 0 && frame.height > 0);
+        closeTo(frame.width / frame.stageWidth, frame.widthMm / 56, 0.002);
+        closeTo(
+          frame.width / frame.height,
+          frame.widthMm / frame.heightMm,
+          0.002
+        );
+      }
+      assert.ok(
+        await evaluate(`(() => {
+          const main = document.querySelector('main').innerText;
+          return main.includes('56 × 41.5 mm') && main.includes('55 × 69 mm') &&
+            main.includes('56 × 69.5 mm') && main.includes('56 × 82.6 mm') &&
+            !document.querySelector('#film-frame-examples').innerText.includes('56 × 84 mm') &&
+            main.includes(${JSON.stringify(prefix ? '胶片编号不等于画框尺寸' : 'Film labels are not frame dimensions')});
+        })()`)
+      );
+      for (const url of [
+        'https://www.ricoh-imaging.co.jp/english/products/filmcamera/medium/645n2/spec.html',
+        'https://fujifilm.jp/personal/filmandcamera/filmcamera/mediumformat/gx680iii/specs.html',
+        'https://www.galerie-photo.com/manuels/mamiya_7ii_instructions_manual.pdf#page=43',
+        'https://www.cameramanuals.org/fuji_pdf/fujifilm_gw690_iii.pdf#page=8',
+        'https://thedarkroom.com/film-formats/220-film/',
+      ])
+        assert.ok(
+          await evaluate(
+            `[...document.querySelectorAll('main a')].some(link => link.getAttribute('href') === ${JSON.stringify(url)} && link.target === '_blank' && link.rel.includes('noopener'))`
+          ),
+          `Missing checked film-format source: ${url}`
+        );
+    }
+    const filmFormatFeedback = prefix =>
+      prefix
+        ? {
+            'larger-frame': ['这把卷片与曝光窗口混淆了。', '56 × 41.5 mm'],
+            'check-gate': ['这个方向合适。', '15／16 与 32／33'],
+            'exact-centimetres': [
+              '这把标称名称当成了精确曝光窗口尺寸。',
+              '56 × 69.5 mm',
+            ],
+            'actual-gate': ['这个方向合适。', '两个 6×7 实例尺寸不同'],
+            'both-known': ['这把三类独立信息合并了。', '具体片种及指定工艺'],
+            'identify-separately': ['这个方向合适。', '具体片种及其指定工艺'],
+          }
+        : {
+            'larger-frame': [
+              'That confuses the roll with the gate.',
+              '56 × 41.5 mm',
+            ],
+            'check-gate': ['That fits the evidence.', '15／16 versus 32／33'],
+            'exact-centimetres': [
+              'That treats a nominal name as an exact gate measurement.',
+              '56 × 69.5 mm',
+            ],
+            'actual-gate': [
+              'That fits the evidence.',
+              'different actual dimensions',
+            ],
+            'both-known': [
+              'That combines three separate pieces of information.',
+              'exact stock and specified process',
+            ],
+            'identify-separately': [
+              'That fits the evidence.',
+              'exact stock and its specified process',
+            ],
+          };
+    for (const prefix of ['', '/zh-cn']) {
+      const format = `${prefix}/cameras/format/`;
+      await navigate(`${prefix}/cameras/`);
+      await enter(`#format a[href="${format}"]`);
+      await atCaseLink(format);
+      await assertFilmFormatGuide(prefix);
+      const feedback = filmFormatFeedback(prefix);
+      for (const [scenario, choices] of [
+        ['roll-220', ['larger-frame', 'check-gate']],
+        ['nominal-6x7', ['exact-centimetres', 'actual-gate']],
+        ['stock-process', ['both-known', 'identify-separately']],
+      ])
+        for (const choice of choices)
+          await readFilmFormatChoice(scenario, choice, feedback[choice]);
+      assert.deepEqual(
+        await evaluate(
+          `[...document.querySelectorAll('[data-film-format-choice][open]')].map(details => details.dataset.filmFormatChoice)`
+        ),
+        ['check-gate', 'actual-gate', 'identify-separately']
+      );
+      for (const { path, back } of [
+        {
+          path: `${prefix}/learn/sensor-lens/sensor-formats/`,
+          back: `${format}#historical-film-formats`,
+        },
+        { path: `${prefix}/cameras/film-process/`, back: format },
+        { path: `${prefix}/cameras/history/`, back: format },
+        {
+          path: `${prefix}/tools/format-comparison/`,
+          back: `${format}#historical-film-formats`,
+        },
+      ]) {
+        try {
+          await enter(`main a[href="${path}"]`);
+          await atCaseLink(path);
+          const backHref = await evaluate(`(() => {
+            const expected = ${JSON.stringify(back)};
+            return [...document.querySelectorAll('main a')]
+              .find(link => link.pathname + link.hash === expected)
+              ?.getAttribute('href') ?? null;
+          })()`);
+          assert.ok(backHref, `Missing resolved return link: ${back}`);
+          await enter(`main a[href=${JSON.stringify(backHref)}]`);
+          await atCaseLink(back);
+          if (back.includes('#')) {
+            await until(
+              `document.activeElement.id === 'historical-film-formats'`
+            );
+            assert.ok(
+              await evaluate(`(() => {
+                const target = document.activeElement.getBoundingClientRect();
+                const headerBottom = document.querySelector('header.sticky')?.getBoundingClientRect().bottom ?? 0;
+                return target.top >= headerBottom + 4 && target.top < innerHeight - 16;
+              })()`)
+            );
+          }
+        } catch (error) {
+          error.message += ` (prefix=${JSON.stringify(prefix)}, path=${path}, back=${back})`;
+          throw error;
+        }
+      }
+    }
+    await navigate('/cameras/format/');
+    await click('.language-picker summary');
+    await click('.language-picker a[href="/zh-cn/cameras/format/"]');
+    await atCaseLink('/zh-cn/cameras/format/');
+    await assertFilmFormatGuide('/zh-cn');
+    await capture(
+      call,
+      evaluate,
+      'film-formats-zh-1366x768',
+      '#film-frame-examples'
+    );
+    await search('/learn/', 'PENTAX 645NII', '/cameras/format/');
+    await search('/zh-cn/learn/', '胶片编号', '/zh-cn/cameras/format/');
+    console.log(
+      'OK D04 film packaging, nominal names, four common-scale actual frames, all bilingual feedback, checked sources, four round trips, deep language switch and search'
+    );
+
     const recordingQuestion = '[data-recording-self-check] > summary';
     const recordingAnswer = '[data-recording-self-check] > p';
     async function assertRecordingFlows() {
@@ -1772,7 +1962,9 @@ export async function checkTaxonomy({
     await until(`document.documentElement.classList.contains('dark')`);
     if (await evaluate(`document.querySelector('[data-main-menu]').open`))
       await click('[data-main-menu] > summary');
-    await assertFormat(FORMAT_PRESETS[0], FORMAT_PRESETS[5]);
+    const sheetFilm = findFormat('film-4x5');
+    assert.ok(sheetFilm);
+    await assertFormat(FORMAT_PRESETS[0], sheetFilm);
     await noOverflow('/zh-cn/tools/format-comparison/ dark390x844');
     await capture(
       call,
@@ -1791,6 +1983,8 @@ export async function checkTaxonomy({
         '/zh-cn/cameras/lens-system/',
         '/zh-cn/cameras/recording-medium/',
         '/zh-cn/cameras/film-process/',
+        '/cameras/format/',
+        '/zh-cn/cameras/format/',
         '/cameras/shutter/',
         '/zh-cn/cameras/shutter/',
         '/cameras/focusing/',
@@ -1884,6 +2078,27 @@ export async function checkTaxonomy({
           `document.querySelector('${recordingAnswer}').innerText.includes(${JSON.stringify(prefix ? '机身内存' : 'internal memory')})`
         )
       );
+      await navigate(`${prefix}/cameras/format/`);
+      await assertFilmFormatGuide(prefix);
+      const noScriptFilmFeedback = filmFormatFeedback(prefix);
+      for (const [scenario, choices] of [
+        ['roll-220', ['larger-frame', 'check-gate']],
+        ['nominal-6x7', ['exact-centimetres', 'actual-gate']],
+        ['stock-process', ['both-known', 'identify-separately']],
+      ])
+        for (const choice of choices)
+          await readFilmFormatChoice(
+            scenario,
+            choice,
+            noScriptFilmFeedback[choice]
+          );
+      assert.deepEqual(
+        await evaluate(
+          `[...document.querySelectorAll('[data-film-format-choice][open]')].map(details => details.dataset.filmFormatChoice)`
+        ),
+        ['check-gate', 'actual-gate', 'identify-separately']
+      );
+      await noOverflow(`${prefix}/cameras/format/ without JavaScript`);
       await navigate(`${prefix}/cameras/film-process/`);
       await assertFilmComparison(prefix);
       await toggleSummary(filmQuestion);
@@ -2034,7 +2249,7 @@ export async function checkTaxonomy({
       );
       assert.ok(
         await evaluate(
-          `document.body.textContent.includes('120 × 96 mm') && document.body.textContent.includes('56 × 56 mm')`
+          `document.body.textContent.includes('120 × 96 mm') && document.body.textContent.includes('56 × 56 mm') && document.body.textContent.includes('56 × 41.5 mm') && document.body.textContent.includes('55 × 69 mm') && document.body.textContent.includes('56 × 82.6 mm')`
         )
       );
       await toggleSummary('[data-format-tool] details > summary');
@@ -2237,6 +2452,28 @@ export async function checkTaxonomy({
       evaluate,
       'workflow-check-zh-dark-390x844',
       '[data-workflow-case="log-lut"]'
+    );
+    await navigate('/zh-cn/cameras/format/');
+    await assertFilmFormatGuide('/zh-cn');
+    const mobileFilmFormatChoice = filmFormatChoice(
+      'nominal-6x7',
+      'actual-gate'
+    );
+    await tap(call, evaluate, `${mobileFilmFormatChoice} > summary`);
+    await until(`document.querySelector('${mobileFilmFormatChoice}').open &&
+      document.querySelector('${mobileFilmFormatChoice} > p').innerText.includes('两个 6×7 实例尺寸不同')`);
+    await noOverflow('/zh-cn/cameras/format/ at 390x844');
+    await capture(
+      call,
+      evaluate,
+      'film-formats-zh-dark-390x844',
+      '#film-frame-examples'
+    );
+    await capture(
+      call,
+      evaluate,
+      'film-format-check-zh-dark-390x844',
+      '[data-film-format-case="nominal-6x7"]'
     );
     await navigate('/zh-cn/cameras/history/');
     const mobileHistoryChoice = historyChoice(

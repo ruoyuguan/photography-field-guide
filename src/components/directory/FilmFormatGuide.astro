@@ -1,0 +1,258 @@
+---
+import { filmFormatsCopy } from '@copy/film-formats';
+import { localePath, type MarketingLocale } from '@utils/locale';
+import { findFormat } from '@utils/photography/format-comparison';
+
+interface Props {
+  locale: MarketingLocale;
+}
+
+const { locale } = Astro.props;
+const t = filmFormatsCopy[locale];
+const frames = t.frames.map(item => {
+  const format = findFormat(item.id);
+  if (!format) throw new Error(`Missing film format preset: ${item.id}`);
+  return { ...item, format };
+});
+const maxWidth = Math.max(...frames.map(({ format }) => format.widthMm));
+const maxHeight = Math.max(...frames.map(({ format }) => format.heightMm));
+const nextLinks = [
+  {
+    href: localePath(locale, '/tools/format-comparison/'),
+    label: t.nextTool,
+  },
+  {
+    href: localePath(locale, '/learn/sensor-lens/sensor-formats/'),
+    label: t.nextLesson,
+  },
+  {
+    href: localePath(locale, '/cameras/film-process/'),
+    label: t.nextProcess,
+  },
+  {
+    href: localePath(locale, '/cameras/history/'),
+    label: t.nextHistory,
+  },
+];
+---
+
+<section
+  aria-labelledby="historical-film-formats"
+  class="mt-8 border-t border-neutral-300 pt-7 dark:border-neutral-700"
+>
+  <h2
+    id="historical-film-formats"
+    tabindex="-1"
+    class="scroll-mt-28 text-2xl font-bold"
+  >
+    {t.title}
+  </h2>
+  <p class="mt-3 max-w-3xl leading-7 text-neutral-700 dark:text-neutral-300">
+    {t.intro}
+  </p>
+
+  <section aria-labelledby="film-format-layers" class="mt-8">
+    <h3 id="film-format-layers" class="scroll-mt-28 text-xl font-bold">
+      {t.layersTitle}
+    </h3>
+    <p class="mt-3 max-w-3xl leading-7 text-neutral-700 dark:text-neutral-300">
+      {t.layersIntro}
+    </p>
+    <div class="mt-5 grid gap-4 md:grid-cols-3">
+      {t.layers.map(layer => (
+        <article
+          data-film-layer={layer.id}
+          class="min-w-0 rounded-xl border border-neutral-300 bg-white p-4 dark:border-neutral-600 dark:bg-neutral-950"
+        >
+          <h4 class="text-base font-bold leading-7">{layer.title}</h4>
+          <p class="mt-2 text-sm font-semibold leading-6 text-amber-800 dark:text-amber-300">
+            {layer.examples}
+          </p>
+          <p class="mt-2 text-sm leading-7 text-neutral-700 dark:text-neutral-300">
+            {layer.detail}
+          </p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section
+    id="roll-film-120-220"
+    aria-labelledby="roll-film-title"
+    class="mt-10 scroll-mt-28"
+  >
+    <h3 id="roll-film-title" class="text-xl font-bold">
+      {t.rollsTitle}
+    </h3>
+    <p class="mt-3 max-w-3xl leading-7 text-neutral-700 dark:text-neutral-300">
+      {t.rollsIntro}
+    </p>
+    <div class="mt-5 grid gap-4 sm:grid-cols-2">
+      {t.rolls.map(roll => (
+        <article
+          data-film-roll={roll.id}
+          class="min-w-0 rounded-xl border border-neutral-300 bg-white p-4 dark:border-neutral-600 dark:bg-neutral-950"
+        >
+          <h4 class="text-lg font-bold">{roll.title}</h4>
+          <dl class="mt-3 space-y-3 text-sm leading-7 text-neutral-700 dark:text-neutral-300">
+            <div>
+              <dt class="font-semibold text-amber-800 dark:text-amber-300">
+                {t.constructionLabel}
+              </dt>
+              <dd class="mt-1">{roll.construction}</dd>
+            </div>
+            <div>
+              <dt class="font-semibold text-amber-800 dark:text-amber-300">
+                {t.consequenceLabel}
+              </dt>
+              <dd class="mt-1">{roll.consequence}</dd>
+            </div>
+          </dl>
+        </article>
+      ))}
+    </div>
+    <div class="mt-4 space-y-3 rounded-xl bg-neutral-100 p-4 dark:bg-neutral-800/70">
+      <p class="leading-7 text-neutral-700 dark:text-neutral-300">
+        {t.compatibility}
+      </p>
+      <p class="leading-7 text-neutral-700 dark:text-neutral-300">
+        {t.pentaxExample}
+      </p>
+    </div>
+  </section>
+
+  <section
+    id="film-frame-examples"
+    aria-labelledby="film-frames-title"
+    class="mt-10 scroll-mt-28"
+  >
+    <h3 id="film-frames-title" class="text-xl font-bold">
+      {t.framesTitle}
+    </h3>
+    <p class="mt-3 max-w-3xl leading-7 text-neutral-700 dark:text-neutral-300">
+      {t.framesIntro}
+    </p>
+    <figure class="mt-5" aria-describedby="film-frame-diagram-description">
+      <p id="film-frame-diagram-description" class="sr-only">
+        {t.diagramDescription}
+      </p>
+      <div
+        data-film-frame-diagram
+        class="grid grid-cols-2 gap-3 sm:grid-cols-4"
+      >
+        {frames.map(({ id, label, source, note, format }) => (
+          <article
+            data-film-frame={id}
+            data-film-width={format.widthMm}
+            data-film-height={format.heightMm}
+            class="min-w-0 rounded-xl border border-neutral-300 bg-white p-3 dark:border-neutral-600 dark:bg-neutral-950"
+          >
+            <h4 class="text-lg font-bold">{label}</h4>
+            <p class="mt-1 min-h-12 text-xs font-semibold leading-6 text-neutral-600 dark:text-neutral-400">
+              {source}
+            </p>
+            <div
+              data-film-frame-stage
+              aria-hidden="true"
+              class="mt-3 flex w-full items-start justify-center border-b border-neutral-200 pb-3 dark:border-neutral-700"
+              style={`aspect-ratio: ${maxWidth} / ${maxHeight};`}
+            >
+              <div
+                data-film-frame-outline
+                class="border-2 border-amber-700 bg-amber-100/40 dark:border-amber-300 dark:bg-amber-300/10"
+                style={`width: ${(format.widthMm / maxWidth) * 100}%; aspect-ratio: ${format.widthMm} / ${format.heightMm};`}
+              />
+            </div>
+            <p class="mt-3 text-sm font-bold tabular-nums">
+              {format.widthMm} × {format.heightMm} mm
+            </p>
+            <p class="mt-2 text-xs leading-6 text-neutral-600 dark:text-neutral-400">
+              {note}
+            </p>
+          </article>
+        ))}
+      </div>
+      <figcaption class="mt-3 text-sm leading-6 text-neutral-600 dark:text-neutral-400">
+        {t.orientation}
+      </figcaption>
+    </figure>
+    <div class="mt-5 grid gap-4 md:grid-cols-2">
+      <aside class="rounded-xl bg-amber-50 p-4 dark:bg-amber-400/10">
+        <h4 class="font-bold">{t.variationTitle}</h4>
+        <p class="mt-2 text-sm leading-7 text-neutral-700 dark:text-neutral-300">
+          {t.variationText}
+        </p>
+      </aside>
+      <aside class="rounded-xl bg-neutral-100 p-4 dark:bg-neutral-800/70">
+        <h4 class="font-bold">{t.standardTitle}</h4>
+        <p class="mt-2 text-sm leading-7 text-neutral-700 dark:text-neutral-300">
+          {t.standardText}
+        </p>
+      </aside>
+    </div>
+  </section>
+
+  <section aria-labelledby="film-format-check" class="mt-10 max-w-3xl">
+    <h3
+      id="film-format-check"
+      tabindex="-1"
+      class="scroll-mt-28 text-xl font-bold"
+    >
+      {t.practiceTitle}
+    </h3>
+    <p class="mt-3 leading-7 text-neutral-700 dark:text-neutral-300">
+      {t.practiceIntro}
+    </p>
+    <div class="mt-4 grid gap-4">
+      {t.cases.map(scenario => (
+        <article
+          aria-labelledby={`film-format-case-${scenario.id}`}
+          data-film-format-case={scenario.id}
+          class="min-w-0 rounded-xl border border-neutral-300 bg-neutral-100 p-3 sm:p-4 dark:border-neutral-600 dark:bg-neutral-800/70"
+        >
+          <h4
+            id={`film-format-case-${scenario.id}`}
+            class="font-semibold leading-7"
+          >
+            {scenario.prompt}
+          </h4>
+          <div class="mt-3 space-y-2">
+            {scenario.choices.map(choice => (
+              <details
+                name={`film-format-check-${scenario.id}`}
+                data-film-format-choice={choice.id}
+                class="rounded-lg border border-neutral-300 bg-white open:border-amber-600 dark:border-neutral-600 dark:bg-neutral-950 dark:open:border-amber-400"
+              >
+                <summary class="min-h-11 cursor-pointer rounded-lg px-3 py-2 font-medium leading-7 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600 dark:focus-visible:outline-amber-400">
+                  {choice.label}
+                </summary>
+                <p class="border-t border-neutral-200 px-3 py-2 leading-7 text-neutral-700 dark:border-neutral-700 dark:text-neutral-300">
+                  <strong>{choice.result}</strong> {choice.feedback}
+                </p>
+              </details>
+            ))}
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <aside class="mt-10 rounded-xl bg-amber-50 p-5 dark:bg-amber-400/10">
+    <h3 class="text-lg font-bold">{t.nextTitle}</h3>
+    <p class="mt-2 leading-7 text-neutral-700 dark:text-neutral-300">
+      {t.nextText}
+    </p>
+    <ul class="mt-4 flex flex-wrap gap-x-5 gap-y-3">
+      {nextLinks.map(link => (
+        <li>
+          <a
+            href={link.href}
+            class="font-semibold text-amber-700 underline underline-offset-4 dark:text-amber-300"
+          >
+            {link.label} →
+          </a>
+        </li>
+      ))}
+    </ul>
+  </aside>
+</section>

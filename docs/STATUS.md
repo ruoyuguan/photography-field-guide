@@ -1,6 +1,6 @@
 # 当前项目状态
 
-更新于 2026-12-02（Asia/Shanghai）。早期阶段的验收记录按当时的版本和范围保留。中文排版与 D11 批次先在隔离副本 `audit-current` 中施工和验收，随后同步到正式开发目录，以 `8052887` 提交并推送至 `origin/main`，由 [GitHub Pages 工作流 #6](https://github.com/ruoyuguan/photography-field-guide/actions/runs/46409616186) 发布。D13 已以 `cf6aaf7` 随 [GitHub Pages 工作流 #7](https://github.com/ruoyuguan/photography-field-guide/actions/runs/46413809421) 发布，中英文用途页均已公网复核。D14 与 D15 直接在正式目录实现，已提交、同步至 `origin/main` 并纳入当前 Pages 发布。D16 已以 `0d25c0f` 提交并同步至 `origin/main`，由 [GitHub Pages 工作流 #9](https://github.com/ruoyuguan/photography-field-guide/actions/runs/46791490719) 发布，中英文专题页均已公网复核。
+更新于 2026-12-24（Asia/Shanghai）。早期阶段的验收记录按当时的版本和范围保留。中文排版与 D11 批次先在隔离副本 `audit-current` 中施工和验收，随后同步到正式开发目录，以 `8052887` 提交并推送至 `origin/main`，由 [GitHub Pages 工作流 #6](https://github.com/ruoyuguan/photography-field-guide/actions/runs/46409616186) 发布。D13 已以 `cf6aaf7` 随 [GitHub Pages 工作流 #7](https://github.com/ruoyuguan/photography-field-guide/actions/runs/46413809421) 发布，中英文用途页均已公网复核。D14 与 D15 直接在正式目录实现，已提交、同步至 `origin/main` 并纳入当前 Pages 发布。D16 已以 `0d25c0f` 提交并同步至 `origin/main`，由 [GitHub Pages 工作流 #9](https://github.com/ruoyuguan/photography-field-guide/actions/runs/46791490719) 发布，中英文专题页均已公网复核。D04 历史画幅第一组已于 2026-12-24 在本地实现并完成验收，尚未提交、推送或部署。
 
 ## 目录与版本
 
@@ -14,6 +14,17 @@ Pages 工作流限定摄影仓库的 `main` 分支，采用手动触发。首发
 - 79 条结构化记录，包括 42 个术语、16 个相机知识维度、13 个资源、4 台相机、1 支镜头和 3 条样片范围记录。
 - 146 个静态 HTML 页面，英文默认，中文位于 `/zh-cn/`。16 个相机知识维度均有双语详情；三个工具分别解释等效焦距、曝光档位和画幅尺寸。
 - 六个双语练习任务依次覆盖光线、主体与背景、城市三张照片、筛选复盘、备份导出和轻量后期。目录建议基于当前浏览器的完成状态，读者可以直接进入任意任务。
+
+## D04 历史画幅第一组（2026-12-24，本地已验收）
+
+- 双语 `/cameras/format/#historical-film-formats` 分开解释胶片包装、标称画框名称与设备实际曝光窗口，说明 135／120／220 编号不是曝光宽度，120 可对应多种画框，220 的片长与背纸差异不等于更大画框，张数也须以具体机身、后背、片夹及设置为准。
+- 四个同比例实例为 645 的 56 × 41.5 mm、6×6 的 56 × 56 mm、6×7 的 55 × 69 mm、6×9 的 56 × 82.6 mm；正文另列 Mamiya 7 II 的 56 × 69.5 mm，避免把同一标称名称当成统一精确尺寸。画幅比较工具新增 645、6×7、6×9 三个预设，现共十种，默认对照和半格专用页保持不变。
+- 三组原生 `<details>` 自测共六个独立反馈，无 JavaScript 也可阅读。新指南与画幅教程、胶片工艺、系统历史、画幅比较工具形成双语往返；锚点直接落在可聚焦标题上。
+- RICOH 645NII、FUJIFILM GX680III 官方规格，Mamiya 7 II 与 Fujifilm GW690III 原版说明书的第三方存档，以及 The Darkroom 的 220 指南均于 2026-12-24 实际核查。GW690III 的实际文本为 56 × 82.6 mm，未采用候选记录中的 56 × 84 mm；存档说明书未冒充厂商当前网站。Pentax 17 既有官方来源及原核查日保持不变。
+- 在 Node.js 24.22.1 和 pnpm 10.34.9 下，`format:check`、101 项单测、根路径和 `/photography-field-guide` 的 146 页构建、`test:smoke` 与 `test:build` 均通过。类型检查为 0 errors、0 warnings、5 个既有 ScrewFast hints；最终 `dist` 已恢复根路径配置。
+- 分类专项与完整 Chrome 回归均无页面异常，覆盖四种画框的浏览器实测比例、双语六项反馈、四类学习往返、锚点焦点与可见位置、100 组画幅组合、真实 Pagefind 搜索、深层语言切换、无 JavaScript、320／390／683 px 布局及 390 × 844 中文深色触控。验收中修正了相对链接的测试匹配和 Pagefind 异步占位等待；未改动 D14／D15 内容或放宽其目标断言。
+- 人工查看了 `film-formats-zh-1366x768.png`、`film-formats-zh-dark-390x844.png` 与 `film-format-check-zh-dark-390x844.png`：画框共同比例、中文长文、展开反馈与手机布局清晰，无横向溢出。截图目录为 `/Users/ruoyu/Documents/kimi/tasks/2026-10-28/13-30-24-c1663a01/audit-evidence/2026-12-24-d04-film-formats/full-browser`。
+- 本批未做真实读者试用或全面 WCAG 审核，自动测试和人工截图检查不代表读者验证。改动尚未提交、推送或部署，公网仍为此前已发布版本；下一项按用户确认进入代表设备档案，其余历史画幅继续保留在覆盖计划中。
 
 ## 中文排版与 D11（2026-11-30，已发布）
 
