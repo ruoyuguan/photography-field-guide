@@ -1,6 +1,6 @@
 # 当前项目状态
 
-更新于 2026-12-24（Asia/Shanghai）。早期阶段的验收记录按当时的版本和范围保留。中文排版与 D11 批次先在隔离副本 `audit-current` 中施工和验收，随后同步到正式开发目录，以 `8052887` 提交并推送至 `origin/main`，由 [GitHub Pages 工作流 #6](https://github.com/ruoyuguan/photography-field-guide/actions/runs/46409616186) 发布。D13 已以 `cf6aaf7` 随 [GitHub Pages 工作流 #7](https://github.com/ruoyuguan/photography-field-guide/actions/runs/46413809421) 发布，中英文用途页均已公网复核。D14 与 D15 直接在正式目录实现，已提交、同步至 `origin/main` 并纳入当前 Pages 发布。D16 已以 `0d25c0f` 提交并同步至 `origin/main`，由 [GitHub Pages 工作流 #9](https://github.com/ruoyuguan/photography-field-guide/actions/runs/46791490719) 发布，中英文专题页均已公网复核。D04 历史画幅第一组已于 2026-12-24 保存为本地检查点 `67b74fe`，尚未推送或部署。随后完成基础学习闭环审查及“分辨率与真实画质”双语专题，源码已通过完整验收，相关改动尚未提交、推送或部署；公网仍为此前已发布版本。
+更新于 2026-12-24（Asia/Shanghai）。早期阶段的验收记录按当时的版本和范围保留。中文排版与 D11 批次先在隔离副本 `audit-current` 中施工和验收，随后同步到正式开发目录，以 `8052887` 提交并推送至 `origin/main`，由 [GitHub Pages 工作流 #6](https://github.com/ruoyuguan/photography-field-guide/actions/runs/46409616186) 发布。D13 已以 `cf6aaf7` 随 [GitHub Pages 工作流 #7](https://github.com/ruoyuguan/photography-field-guide/actions/runs/46413809421) 发布，中英文用途页均已公网复核。D14 与 D15 直接在正式目录实现，已提交、同步至 `origin/main` 并纳入当前 Pages 发布。D16 已以 `0d25c0f` 提交并同步至 `origin/main`，由 [GitHub Pages 工作流 #9](https://github.com/ruoyuguan/photography-field-guide/actions/runs/46791490719) 发布，中英文专题页均已公网复核。D04 历史画幅第一组已保存为本地检查点 `67b74fe`；基础学习闭环审查及“分辨率与真实画质”双语专题已保存为本地检查点 `84a75d8`。两者均尚未推送或部署。当前“动态范围与直方图”双语专题已完成本地验收，改动尚未提交、推送或部署；公网仍为此前已发布版本。
 
 ## 目录与版本
 
@@ -10,9 +10,9 @@ Pages 工作流限定摄影仓库的 `main` 分支，采用手动触发。首发
 
 ## 当前本地实现
 
-- 50 份中英 Learn 文档，包含 24 组主题教程和一组导览。
+- 52 份中英 Learn 文档，包含 25 组主题教程和一组导览。
 - 79 条结构化记录，包括 42 个术语、16 个相机知识维度、13 个资源、4 台相机、1 支镜头和 3 条样片范围记录。
-- 148 个静态 HTML 页面，英文默认，中文位于 `/zh-cn/`。16 个相机知识维度均有双语详情；三个工具分别解释等效焦距、曝光档位和画幅尺寸。
+- 150 个静态 HTML 页面，英文默认，中文位于 `/zh-cn/`。16 个相机知识维度均有双语详情；三个工具分别解释等效焦距、曝光档位和画幅尺寸。
 - 六个双语练习任务依次覆盖光线、主体与背景、城市三张照片、筛选复盘、备份导出和轻量后期。目录建议基于当前浏览器的完成状态，读者可以直接进入任意任务。
 
 ## D04 历史画幅第一组（2026-12-24，本地检查点）
@@ -35,7 +35,19 @@ Pages 工作流限定摄影仓库的 `main` 分支，采用手动触发。首发
 - 在 Node.js 24.22.1 和 pnpm 10.34.9 下，`format:check`、101 项单测、根路径和 `/photography-field-guide` 的 148 页构建、`test:smoke` 与 `test:build` 均通过。类型检查为 0 errors、0 warnings、5 个既有 hints；最终 `dist` 已恢复根路径配置。
 - 完整 Chrome 回归无页面异常，覆盖中英内容、五阶段链路、1366 × 768 首屏简答、键盘展开、双向深层语言切换、真实 Pagefind 搜索 `resolution`／`真实画质`、专题与 C4 及复盘教程往返、无 JavaScript、320／390／683 px 布局，以及 390 × 844 中文深色可信触控。
 - 人工查看了 `resolution-chain-en-1366x768.png`、`resolution-chain-zh-dark-390x844.png` 与 `resolution-check-zh-dark-390x844.png`：英文无硬断词，中文链路、展开答案和手机布局清晰，无横向溢出。证据目录为 `/Users/ruoyu/Documents/kimi/tasks/2026-10-28/13-30-24-c1663a01/audit-evidence/2026-12-24-resolution-image-quality`。
-- 本批未做真实读者试用或全面 WCAG 审核。专题与文档改动尚未提交、推送或部署，公网仍为此前已发布版本。代表设备档案暂缓；后续依据闭环审查、问题库和已有内容完整度选择缺口，不以页面数量作为完成度。
+- 本批未做真实读者试用或全面 WCAG 审核。专题与文档已保存为本地提交 `84a75d8`，尚未推送或部署，公网仍为此前已发布版本。代表设备档案暂缓；后续依据闭环审查、问题库和已有内容完整度选择缺口，不以页面数量作为完成度。
+
+## 动态范围与直方图专题（2026-12-24，本地已验收）
+
+- 双语 `/learn/exposure/dynamic-range-histograms/` 区分场景、相机捕获、已呈现文件和显示／打印四种动态范围语境，解释比值、档位与测量条件；直方图只表示影调值上的像素分布，不提供空间位置或普遍正确的山形。
+- 三张原创静态图分别展示暗部为主、分布较宽和亮部为主，柱高独立归一化，明确不是照片、测量结果或裁切诊断。正文覆盖偏左／偏右误区、高光与阴影裁切、RGB 单通道、重要细节优先级、向右曝光条件，以及呈现预览与 RAW 数据的区别。
+- X-T5 实例只按官方英文说明书记录直方图显示、RGB 与过曝闪烁、DYNAMIC RANGE 和 D RANGE PRIORITY 的选项及 ISO 条件。中文菜单名称为功能释义并保留英文，未声称核验中文固件原文。
+- `−1 EV／0 EV／+1 EV` 控制变量实验要求记录真实光圈、快门和 ISO，再进入 C4 复盘。两项原生 `<details>` 自测无 JavaScript 也可阅读；专题接入 Learn、曝光补偿、ISO、分辨率、文件格式、照片复盘与轻量后期，没有新增任务、上传或进度存储。
+- Cambridge in Colour 四篇教程与 FUJIFILM X-T5 两个说明书页面均于 2026-12-24 实际打开阅读；具体支持范围已写入 [重要网址汇总](REFERENCE_LINKS.md)，没有转载或热链第三方照片、图表、测试图卡或 EXIF。
+- 在 Node.js 24.22.1 和 pnpm 10.34.9 下，`format:check`、101 项单测、根路径和 `/photography-field-guide` 的 150 页构建、`test:smoke` 与 `test:build` 均通过。类型检查为 0 errors、0 warnings、5 个既有 hints；最终 `dist` 已恢复根路径配置。
+- 专项及完整 Chrome 回归无页面异常，覆盖中英内容、三个图示、1366 × 768 首屏简答、原生键盘展开、双向深层语言切换、真实 Pagefind 搜索 `histogram`／`直方图`、双语“专题 → C4 → 复盘教程 → 专题”往返、无 JavaScript、320／390／683 px 布局，以及 390 × 844 中文深色可信触控。
+- 人工查看了 `histogram-examples-en-1366x768.png`、`histogram-examples-zh-dark-390x844.png` 与 `histogram-check-zh-dark-390x844.png`，并浏览完整回归的 71 张截图索引：图示、中文长文、展开答案与手机布局清晰，未发现新增横向裁切、重叠或不可读结果。证据目录为 `/Users/ruoyu/Documents/kimi/tasks/2026-10-28/13-30-24-c1663a01/audit-evidence/2026-12-24-dynamic-range-histograms`。
+- 验收中修正了新专题五组相对链接及对应断言，没有放宽既有目标。本批未做真实读者试用或全面 WCAG 审核；改动尚未提交、推送或部署，公网仍为此前已发布版本。后续继续依据闭环审查和问题库选择已有体系中的缺口。
 
 ## 中文排版与 D11（2026-11-30，已发布）
 

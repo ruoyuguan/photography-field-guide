@@ -17,6 +17,7 @@ import { checkPracticeIntegration } from './browser-practice-integration.mjs';
 import { checkEditingGeometry } from './browser-editing-geometry.mjs';
 import { checkLearningPaths } from './browser-learning-path-checks.mjs';
 import { checkImageQuality } from './browser-image-quality-checks.mjs';
+import { checkDynamicRange } from './browser-dynamic-range-checks.mjs';
 
 /**
  * Optional real-browser checks using an installed Chrome and Node's WebSocket.
@@ -507,6 +508,19 @@ try {
     });
     assert.deepEqual(errors, [], `Browser exceptions: ${errors.join('\n')}`);
     console.log('OK focused image-quality checks without page exceptions.');
+  } else if (process.env.PFG_BROWSER_SCOPE === 'dynamic-range') {
+    await checkDynamicRange({
+      call,
+      click,
+      evaluate,
+      navigate,
+      noOverflow,
+      search,
+      until,
+      viewport,
+    });
+    assert.deepEqual(errors, [], `Browser exceptions: ${errors.join('\n')}`);
+    console.log('OK focused dynamic-range checks without page exceptions.');
   } else {
     await viewport(1440, 900);
     await navigate('/');
@@ -730,6 +744,16 @@ try {
       viewport,
     });
     await checkImageQuality({
+      call,
+      click,
+      evaluate,
+      navigate,
+      noOverflow,
+      search,
+      until,
+      viewport,
+    });
+    await checkDynamicRange({
       call,
       click,
       evaluate,

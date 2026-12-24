@@ -1,0 +1,176 @@
+---
+import { histogramExamplesCopy } from '@copy/histogram-examples';
+import type { MarketingLocale } from '@utils/locale';
+
+interface Props {
+  locale: MarketingLocale;
+}
+
+const { locale } = Astro.props;
+const copy = histogramExamplesCopy[locale];
+const captionId = `histogram-examples-${locale}`;
+---
+
+<figure
+  class="histogram-examples not-content"
+  data-histogram-examples
+  aria-labelledby={captionId}
+>
+  <figcaption id={captionId}>
+    <strong>{copy.caption}</strong>
+    <span>{copy.description}</span>
+  </figcaption>
+  <div class="histogram-grid">
+    {copy.examples.map(example => (
+      <section data-histogram-example={example.id}>
+        <h3>{example.title}</h3>
+        <div class="plot">
+          <span class="vertical-label">{copy.verticalAxis}</span>
+          <svg
+            viewBox="0 0 280 150"
+            role="img"
+            aria-label={`${example.title}: ${copy.shadows} → ${copy.highlights}`}
+          >
+            <line x1="18" y1="122" x2="270" y2="122" class="axis" />
+            <line x1="18" y1="12" x2="18" y2="122" class="axis" />
+            {example.bars.map((height, index) => (
+              <rect
+                x={27 + index * 34}
+                y={120 - height}
+                width="23"
+                height={height}
+                rx="2"
+                class="bar"
+              />
+            ))}
+            <text x="18" y="143" text-anchor="middle">
+              {copy.shadows}
+            </text>
+            <text x="144" y="143" text-anchor="middle">
+              {copy.midtones}
+            </text>
+            <text x="270" y="143" text-anchor="end">
+              {copy.highlights}
+            </text>
+          </svg>
+        </div>
+        <p>{example.description}</p>
+      </section>
+    ))}
+  </div>
+  <p class="note">{copy.note}</p>
+</figure>
+
+<style>
+  .histogram-examples {
+    --histogram-text: var(--sl-color-text, #262626);
+    --histogram-muted: var(--sl-color-gray-2, #525252);
+    --histogram-surface: var(--sl-color-gray-7, #fafafa);
+    --histogram-border: var(--sl-color-gray-5, #d4d4d4);
+    --histogram-bar: var(--sl-color-text-accent, #92400e);
+    min-width: 0;
+    margin-block: 1.5rem;
+    color: var(--histogram-text);
+  }
+
+  :global(html.dark) .histogram-examples,
+  :global(html[data-theme='dark']) .histogram-examples {
+    --histogram-text: var(--sl-color-text, #f5f5f5);
+    --histogram-muted: var(--sl-color-gray-2, #d4d4d4);
+    --histogram-surface: var(--sl-color-gray-6, #171717);
+    --histogram-border: var(--sl-color-gray-5, #525252);
+    --histogram-bar: var(--sl-color-text-accent, #fcd34d);
+  }
+
+  figcaption strong,
+  figcaption span {
+    display: block;
+  }
+
+  figcaption strong {
+    font-size: 1.125rem;
+    line-height: 1.45;
+  }
+
+  figcaption span,
+  .note {
+    margin-top: 0.5rem;
+    color: var(--histogram-muted);
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+
+  .histogram-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin-top: 1.25rem;
+  }
+
+  .histogram-grid section {
+    min-width: 0;
+    padding: 1rem;
+    border: 1px solid var(--histogram-border);
+    border-radius: 0.75rem;
+    background: var(--histogram-surface);
+  }
+
+  h3 {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.45;
+  }
+
+  .plot {
+    display: grid;
+    grid-template-columns: 1.25rem minmax(0, 1fr);
+    align-items: center;
+    margin-top: 0.75rem;
+  }
+
+  .vertical-label {
+    color: var(--histogram-muted);
+    font-size: 0.75rem;
+    line-height: 1.35;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+  }
+
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  .axis {
+    stroke: var(--histogram-muted);
+    stroke-width: 1;
+  }
+
+  .bar {
+    fill: var(--histogram-bar);
+  }
+
+  svg text {
+    fill: var(--histogram-muted);
+    font-size: 12px;
+  }
+
+  .histogram-grid section > p {
+    margin: 0.75rem 0 0;
+    color: var(--histogram-muted);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+  }
+
+  @media (min-width: 64rem) {
+    .histogram-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .histogram-grid section {
+      padding: 0.75rem;
+    }
+  }
+</style>

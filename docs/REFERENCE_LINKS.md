@@ -146,3 +146,18 @@ Photography Life 的 **How to Choose Between Similar Versions of a Photo** 在�
 | [Adobe Lightroom：Sharpen your photos](https://helpx.adobe.com/ph_fil/lightroom-cc/how-to/sharpen-photos.html)                                                              | 锐化增加边缘反差而非恢复丢失细节，并可能强化噪声；本次通过该入口读取英文正文，保留实际访问的区域段 URL                     |
 
 本批只使用文本链接。学习链路、排查表、控制变量实验和自测为原创，没有复制、下载或热链第三方照片、测试图卡或许可不明素材。
+
+## 动态范围与直方图专题核查（2026-12-24）
+
+本轮实际打开并阅读以下来源，供双语 `dynamic-range-histograms` 文章按限定范围引用。文章核查日期不改写既有 Resources 集合的 `lastVerified`，也不把文本资料引用扩大为照片或图表转载许可。
+
+| 来源                                                                                                                                     | 本轮支持的具体主张                                                                                                   |
+| ---------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| [Cambridge in Colour：Understanding Camera Histograms—Tones and Contrast](https://www.cambridgeincolour.com/tutorials/histograms1.htm)   | 直方图按影调值统计像素；主体、照明与表达意图影响分布，没有适合所有照片的理想山形                                     |
+| [Cambridge in Colour：Camera Histograms—Luminosity and Color](https://www.cambridgeincolour.com/tutorials/histograms2.htm)               | 明亮度式汇总与 RGB 通道回答不同问题；单个颜色通道可在区域未呈纯白时发生裁切                                          |
+| [Cambridge in Colour：Understanding Dynamic Range in Digital Photography](https://www.cambridgeincolour.com/tutorials/dynamic-range.htm) | 场景、捕获设备与输出的动态范围语境不同；饱和、噪声阈值和测量条件不可省略，位深本身不等于动态范围                     |
+| [Cambridge in Colour：Digital Exposure Techniques](https://www.cambridgeincolour.com/tutorials/digital-exposure-techniques.htm)          | 曝光选择需要权衡捕获的光、噪声与高光裁切；向右曝光是有条件、有风险的策略，不是普遍规则                               |
+| [FUJIFILM X-T5 Owner’s Manual：Camera Displays](https://fujifilm-dsc.com/en/manual/x-t5/about_this_camera/display/)                      | 说明书中的直方图坐标轴、显示自定义、独立 RGB 直方图与过曝区域闪烁显示；只作为该机型实例                              |
+| [FUJIFILM X-T5 Owner’s Manual：Image Quality Setting](https://fujifilm-dsc.com/en/manual/x-t5/menu_shooting/image_quality_setting/)      | DYNAMIC RANGE 的选项和 ISO 可用条件，以及 D RANGE PRIORITY 与 Tone Curve／Dynamic Range 的联动；不解释为通用新增档数 |
+
+本批只使用文本链接。三张直方图、排查表、控制变量实验和自测为原创概念内容，没有复制、下载或热链第三方照片、图表、测试图卡或 EXIF。中文菜单名称为功能释义，保留已核查的英文菜单名；未声称另行核验中文固件原文。
