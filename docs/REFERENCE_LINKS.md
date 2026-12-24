@@ -132,3 +132,17 @@ Photography Life 的 **How to Choose Between Similar Versions of a Photo** 在�
 ## MVP Pages 发布依据（2026-10-30）
 
 直接核对 GitHub 官方的 [账号站与项目站地址规则](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages)、[配置发布来源](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)、[自定义发布工作流](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages) 和 [deploy-pages v4 权限说明](https://github.com/actions/deploy-pages/tree/v4)。支持 MVP 项目子路径、手动 Actions 发布及必要权限，不证明本站已上线。当前域名未发生自定义域名跳转；将来改域名需重新核对继承规则。
+
+## 分辨率与真实画质专题核查（2026-12-24）
+
+本轮实际打开并阅读以下来源，供双语 `resolution-and-image-quality` 文章按限定范围引用。文章核查日期不改写既有 Resources 集合的 `lastVerified`，也不把链接身份扩大为照片转载许可。
+
+| 来源                                                                                                                                                                        | 本轮支持的具体主张                                                                                                         |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| [FUJIFILM X-T5 官方规格](https://fujifilm-x.com/global/products/cameras/x-t5/specifications/)                                                                               | 23.5 × 15.7 mm 传感器、40.2 million effective pixels，以及 3:2 L 尺寸的 7728 × 5152 记录像素；不据此保证每张照片的可见细节 |
+| [Cambridge in Colour：Camera Lens Quality—MTF, Resolution & Contrast](https://www.cambridgeincolour.com/tutorials/lens-quality-mtf-resolution.htm)                          | 分辨能力与反差的区别、MTF 的比较条件及图表限制，以及镜头、传感器、对焦、运动和处理的共同影响                               |
+| [Cambridge in Colour：Lens Diffraction & Photography](https://www.cambridgeincolour.com/tutorials/diffraction-photography.htm)                                              | 衍射的渐进影响及其与采样、观看条件的关系；实际光圈选择还需权衡景深、运动、曝光与镜头表现                                   |
+| [Edmund Optics：The Modulation Transfer Function](https://www.edmundoptics.com/knowledge-center/application-notes/imaging/modulation-transfer-function-mtf-and-mtf-curves/) | MTF 表达反差随空间频率变化；工作距离、F 数、传感器范围和波段等测试条件不可省略                                             |
+| [Adobe Lightroom：Sharpen your photos](https://helpx.adobe.com/ph_fil/lightroom-cc/how-to/sharpen-photos.html)                                                              | 锐化增加边缘反差而非恢复丢失细节，并可能强化噪声；本次通过该入口读取英文正文，保留实际访问的区域段 URL                     |
+
+本批只使用文本链接。学习链路、排查表、控制变量实验和自测为原创，没有复制、下载或热链第三方照片、测试图卡或许可不明素材。

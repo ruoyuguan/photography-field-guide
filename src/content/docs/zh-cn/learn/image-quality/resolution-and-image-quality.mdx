@@ -1,0 +1,169 @@
+---
+title: 分辨率与真实画质
+description: 理解为什么高像素不保证可见细节，并排查镜头、对焦、运动、处理和输出条件怎样影响最终画面。
+translationKey: resolution-and-image-quality
+category: image-quality
+difficulty: beginner
+reviewStatus: published
+draft: false
+prerequisites: [digital-camera-works, aperture, shutter-speed]
+relatedConcepts: [sensor, aperture, shutter-speed, autofocus, image-noise, raw]
+relatedTools: []
+lastReviewed: '2026-12-24'
+sources:
+  - url: 'https://fujifilm-x.com/global/products/cameras/x-t5/specifications/'
+    title: 'FUJIFILM X-T5 官方规格'
+    locator: '图像传感器；有效像素数；记录像素数'
+    accessedOn: '2026-12-24'
+    supports: 'X-T5 官方规格列出 23.5 × 15.7 mm 传感器、4020 万有效像素，以及 3:2 比例 L 尺寸的 7728 × 5152 记录像素。'
+  - url: 'https://www.cambridgeincolour.com/tutorials/lens-quality-mtf-resolution.htm'
+    title: '镜头质量：MTF、分辨率与反差——Cambridge in Colour'
+    locator: '分辨率与反差；MTF；不同相机与品牌的比较；MTF 图的局限'
+    accessedOn: '2026-12-24'
+    supports: '分辨能力与反差不同；镜头、传感器、对焦、相机运动和处理共同影响结果，MTF 比较需要一致的方法与条件。'
+  - url: 'https://www.cambridgeincolour.com/tutorials/diffraction-photography.htm'
+    title: '镜头衍射与摄影——Cambridge in Colour'
+    locator: '背景；衍射限制的计算；实拍使用说明'
+    accessedOn: '2026-12-24'
+    supports: '衍射影响是渐进的，并与采样和观看条件相互作用；景深、运动、曝光和镜头表现可以支持不同的光圈选择。'
+  - url: 'https://www.edmundoptics.com/knowledge-center/application-notes/imaging/modulation-transfer-function-mtf-and-mtf-curves/'
+    title: '调制传递函数（MTF）——Edmund Optics'
+    locator: '第 2.5 节：调制传递函数（MTF）'
+    accessedOn: '2026-12-24'
+    supports: 'MTF 表达反差随空间频率的变化，并与工作距离、F 数、传感器范围和波段等条件相关。'
+  - url: 'https://helpx.adobe.com/ph_fil/lightroom-cc/how-to/sharpen-photos.html'
+    title: '为照片锐化——Adobe Lightroom'
+    locator: '锐化控件；更多锐化控件'
+    accessedOn: '2026-12-24'
+    supports: 'Lightroom 的锐化增加边缘反差，不能恢复已丢失的细节，设置也可能强化噪声。'
+sidebar:
+  order: 3
+head:
+  - tag: meta
+    attrs:
+      data-pagefind-meta: search_aliases[content]
+      content: 分辨率 真实画质 高像素 像素数量 像素间距 解析力 解像力 锐度 清晰度 衍射 MTF 画质
+---
+
+import ImageQualityChain from '@components/learn/ImageQualityChain.astro';
+
+相机有上千万像素，远处招牌却依然读不清，人物的睫毛也像被抹开了。是镜头“不够锐”，还是应该换一台像素更高的相机？
+
+<strong>简短回答：</strong>
+像素数量描述的是采样网格，不是可见细节的保证。场景、镜头、光圈、对焦、运动、传感器、处理和最终输出都会影响结果。先找到限制所需细节的环节，再改变相应条件，不要自动诉诸更高像素、更小光圈或更强锐化。
+
+<ImageQualityChain locale="zh-cn" />
+
+## 像素、采样与细节不是一回事
+
+<strong>图像尺寸</strong>计算存储了多少像素，例如 6000 × 4000。
+<strong>传感器采样</strong>关心传感器怎样记录投射来的图像。
+<strong>分辨细节</strong>
+则指主体的细微特征在实际观看的图像里，仍能以有用的反差区分开来。三者有关，但不能互相替代。
+
+例如，X-T5 官方规格列出<strong>4020 万有效像素</strong>，以及 3:2 比例下 L 尺寸的<strong>7728 × 5152</strong>记录像素。这些是真实产品规格，并不保证每张照片都含有相当于 4020 万像素、彼此独立且可见的主体细节。这个数字本身也不能说明你想拍的眼睛、纹理或招牌是否记录清楚。
+
+如果投射图像有足够细密、反差足够的细节，而对焦、运动、处理和输出也保留了它，更多采样可能有所帮助。如果模糊已经在采样前把两个特征合并，更密的网格只会更密地记录模糊，不会重新分开它们。
+
+<details>
+<summary>深入阅读：为什么像素间距不是画质分数</summary>
+
+像素间距是一种距离，常用微米（µm）表示，不是最终分辨率的直接测量。要作出有意义的比较，需要结合传感器尺寸、有效记录范围、采样设计、镜头、光圈、对焦和输出条件。较小间距能进行更密的采样，却不能改善已经因模糊而损失的细节。除非有效尺寸与像素网格有明确定义，不要根据取整的传感器尺寸推导貌似精确的像素间距。
+
+</details>
+
+## 镜头贡献了什么
+
+镜头不会毫无变化地传递每个微小特征。<strong>像差</strong>可能让点扩散或改变形状，其表现受光圈、焦距、对焦距离和画面位置等条件影响。中心与角落的表现可能不同。对焦误差和景深又是另外的问题：能力再强的镜头，也不能让处在错误距离的主体变成正确对焦。
+
+<strong>MTF（调制传递函数）</strong>
+描述在明确条件下，反差怎样随空间频率变化，也就是重复细节排列得有多密。图表可能使用每毫米线对（
+<strong>lp/mm</strong>
+），并区分画面位置、纹理方向、光圈或焦距。标称设计图与实际机身—镜头组合的测量结果，不自动属于同一种证据。
+
+不要把 MTF 当成一个通用镜头总分。要检查它测量或计算了什么、采用哪些设置与单位，以及方法能否比较。MTF 也不能概括照片的每个方面，例如颜色、畸变、眩光、时机或构图。
+
+## 光圈是取舍，不是“锐度按钮”
+
+收小光圈可以减少某些像差，并扩大看起来足够清晰的范围。随着开口变小，<strong>衍射</strong>会更明显地把理想点的图像散开，可能降低细微尺度的反差。它的可见影响逐渐增大，不是越过某个 F 数就突然“不可用”的悬崖。
+
+如果近到远的细节、较长曝光时间或其他创作需求比焦平面的极致细节更重要，小光圈仍可能是正确选择。大光圈则可能用像差或对焦容错的变化，换取你需要的较短曝光时间。应结合最终用途判断整个画面，而不是相信通用的“最佳光圈数值”。
+
+复习[光圈与 F 值](../../exposure/aperture/)理解曝光与可接受清晰范围，再读[景深与背景虚化](../../sensor-lens/depth-of-field/)了解“足够清晰”所依赖的观看条件。
+
+## 先诊断，再修正
+
+把观察到的模式当成线索，而不是自动确诊。多个原因可以同时存在。
+
+| 在可比较的观看尺寸下观察到       | 需要检查的条件                         | 有用的下一次比较                       |
+| -------------------------------- | -------------------------------------- | -------------------------------------- |
+| 运动主体有拖影，静止边缘仍清楚   | 主体速度、方向、取景与快门时间         | 缩短曝光时间，保持预期取景             |
+| 画面大部分出现相似方向的拖影     | 支撑、防抖、持机方法与快门时间         | 稳定相机或缩短时间，保持对焦方式不变   |
+| 另一距离比目标主体更清楚         | 对焦点、对焦模式、主体距离与景深       | 先验证对焦，再考虑换镜头或锐化         |
+| 近到远的内容偏软，但某一平面清楚 | 对焦位置、距离与景深                   | 测试光圈，同时观察焦平面及周围         |
+| 控制好的静止场景中，细微反差仍低 | 光圈与衍射、镜头像差、对焦、降噪与压缩 | 每次只改变一项拍摄或处理条件           |
+| 细微纹理颗粒明显或被涂抹         | 捕获的光、ISO 相关处理、噪声与降噪     | 比较相同输出尺寸，并保留已知的呈现基线 |
+
+[快门速度](../../exposure/shutter-speed/)区分主体运动与相机抖动。[自动对焦、对焦模式与对焦区域](../autofocus/)解释为什么合焦确认不保证整张照片都清晰。
+
+## 锐化不是恢复细节
+
+<strong>锐化增加局部边缘反差。</strong>
+它能让已经记录的边缘更显眼，却不能重建拍摄时没有分开的细节。过度锐化可能产生光晕或强化噪声；降噪能抑制噪声，也可能抹掉真实纹理。既要检查目标主体，也要检查不想要的伪影。
+
+分清以下操作：
+
+- <strong>向上放大采样</strong>
+  通过插值产生更多输出像素，不会重新创造缺失的场景细节。
+- <strong>向下缩小采样</strong>
+  可能让某些缺陷在较小输出中不明显，同时也会丢弃细微采样信息。
+- <strong>压缩与平台缩放</strong>
+  可能在原始拍摄之后，另行改变细微反差、噪声和边缘。
+- <strong>100% 查看</strong>
+  有助于检查处理，但实际物理尺寸取决于显示器和查看器。它不是判断照片是否适合用途的唯一标准。
+
+公平比较应使用相同输出尺寸与观看距离。画质还包括<strong>影调、颜色、动态范围、噪声、伪影，以及重要内容是否保留</strong>。分辨率只是判断的一部分。阅读[RAW、JPEG、HEIF 与 EXIF](../raw-jpeg-exif/)，分清捕获数据、已呈现文件与元数据。
+
+## 动手试：一个静止场景，每次改一项
+
+用自己的相机或手机，选择真正有细微纹理的静止物体，例如印刷文字或织物。这是一个建议实验；本站没有提供实拍样片或 EXIF。
+
+1. <strong>建立可重复的基线。</strong>
+   保持场景、光线、机位、焦距、构图、对焦、图像风格与输出尺寸一致。有条件时使用支撑，并验证焦点落在目标纹理上。保留原始文件。
+2. <strong>只改变一个条件。</strong>如果相机能控制光圈，可比较实际提供的 F4、F8
+   和 F16
+   示例设置。在静止场景中用快门时间维持近似的曝光亮度；记录这些变化，不要假装景深保持不变。如果不能控制这些设置，改为只比较副本的输出尺寸或锐化。
+3. <strong>按目标输出比较。</strong>
+   分别检查焦平面、近到远的内容、中心与边缘。需要诊断处理时可以放大，随后回到相同的最终尺寸。记录哪些细节更清楚、更模糊，或只是边缘反差更强。
+
+单组对照不能证明通用的镜头最佳光圈。如果运动、曝光、自动处理或对焦意外改变，就重复观察。在所需输出下看不见的提升，可能不值得购置新器材；可见的景深收益也可能比焦平面的轻微损失更重要。
+
+<details data-resolution-check="pixel-count">
+<summary>自测：像素翻倍一定能让模糊的招牌变得可读吗？</summary>
+
+不一定。像素翻倍描述的是不同的采样能力，不是可见细节翻倍。如果对焦、运动、衍射、镜头表现或输出已经抹去了区别，增加采样无法恢复它。应在取景和观看条件匹配时，测试真正起限制作用的条件。
+
+</details>
+
+<details data-resolution-check="small-aperture">
+<summary>自测：因为有衍射，就应该永远避免小光圈吗？</summary>
+
+不应该。衍射是渐进的，需要与景深、曝光时间、主体运动和目标输出一起权衡。比较实际照片，不把某个 F 数当作普遍禁用或普遍最锐利的设置。
+
+</details>
+
+## 继续学习闭环
+
+把这次实验的一小组照片带到[照片筛选与复盘](../../field-practice/photo-review/)，再打开<strong>[筛选、复盘、再拍](../../../practice/photo-review/)</strong>。比较表达贡献与技术可用性，并为下一次尝试选择一个条件。任务无需读取你的照片，也不会给审美评分。
+
+在删除或分享之前，通过[安全备份与导出](../../workflow/backup-and-export/)保护完整拍摄集。如果编辑副本，[轻量后期](../../workflow/lightweight-editing/)让明暗、白平衡和裁切分别比较；这些操作都不能代替对细节损失的诊断。
+
+## 资料来源
+
+- [富士 X-T5：官方规格（英文）](https://fujifilm-x.com/global/products/cameras/x-t5/specifications/)，图像传感器、有效像素数与记录像素数。访问日期：2026-12-24。
+- [Cambridge in Colour：镜头质量——MTF、分辨率与反差（英文）](https://www.cambridgeincolour.com/tutorials/lens-quality-mtf-resolution.htm)，包括比较条件与 MTF 局限。访问日期：2026-12-24。
+- [Cambridge in Colour：镜头衍射与摄影（英文）](https://www.cambridgeincolour.com/tutorials/diffraction-photography.htm)，重点是渐进影响与实拍取舍。访问日期：2026-12-24。
+- [Edmund Optics：调制传递函数（英文）](https://www.edmundoptics.com/knowledge-center/application-notes/imaging/modulation-transfer-function-mtf-and-mtf-curves/)，第 2.5 节。访问日期：2026-12-24。
+- [Adobe Lightroom：为照片锐化](https://helpx.adobe.com/ph_fil/lightroom-cc/how-to/sharpen-photos.html)，重点是边缘反差、丢失细节与噪声。本次读取的是该入口提供的英文正文，保留实际访问的 URL 区域段。访问日期：2026-12-24。
+
+这些资料支持科学区别与处理限制。学习链路、排查表、实验与自测为本站原创，没有转载或热链第三方照片、测试图卡或 EXIF。

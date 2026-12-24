@@ -24,6 +24,7 @@ const LOCALIZED_ROUTES = [
   '/learn/exposure/exposure-compensation/',
   '/learn/exposure/exposure-triangle/',
   '/learn/image-quality/raw-jpeg-exif/',
+  '/learn/image-quality/resolution-and-image-quality/',
   '/learn/image-quality/autofocus/',
   '/learn/image-quality/white-balance/',
   '/learn/image-quality/film-simulations/',

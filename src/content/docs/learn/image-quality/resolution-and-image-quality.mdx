@@ -1,0 +1,153 @@
+---
+title: Resolution and Real Image Quality
+description: Understand why megapixels alone do not guarantee visible detail, and diagnose the lens, focus, motion, processing, and output conditions that shape it.
+translationKey: resolution-and-image-quality
+category: image-quality
+difficulty: beginner
+reviewStatus: published
+draft: false
+prerequisites: [digital-camera-works, aperture, shutter-speed]
+relatedConcepts: [sensor, aperture, shutter-speed, autofocus, image-noise, raw]
+relatedTools: []
+lastReviewed: '2026-12-24'
+sources:
+  - url: 'https://fujifilm-x.com/global/products/cameras/x-t5/specifications/'
+    title: 'FUJIFILM X-T5 Specifications'
+    locator: 'Image Sensor; Number Of Effective Pixels; Number Of Recorded Pixels'
+    accessedOn: '2026-12-24'
+    supports: 'The X-T5 specifications list a 23.5 × 15.7 mm sensor, 40.2 million effective pixels, and a 7728 × 5152 L-size 3:2 recording option.'
+  - url: 'https://www.cambridgeincolour.com/tutorials/lens-quality-mtf-resolution.htm'
+    title: 'Camera Lens Quality: MTF, Resolution & Contrast — Cambridge in Colour'
+    locator: 'Resolution & Contrast; MTF: Modulation Transfer Function; Comparing Different Cameras & Lens Brands; MTF Chart Limitations'
+    accessedOn: '2026-12-24'
+    supports: 'Resolution and contrast differ; lens, sensor, focus, camera motion and processing contribute to results, and MTF comparisons require compatible methods and conditions.'
+  - url: 'https://www.cambridgeincolour.com/tutorials/diffraction-photography.htm'
+    title: 'Lens Diffraction & Photography — Cambridge in Colour'
+    locator: 'Background; Calculating the Diffraction Limit; Notes on Real-World Use in Photography'
+    accessedOn: '2026-12-24'
+    supports: 'Diffraction changes gradually and interacts with sampling and viewing conditions; depth of field, motion, exposure and lens performance can justify different aperture choices.'
+  - url: 'https://www.edmundoptics.com/knowledge-center/application-notes/imaging/modulation-transfer-function-mtf-and-mtf-curves/'
+    title: 'The Modulation Transfer Function (MTF) — Edmund Optics'
+    locator: 'Section 2.5: Modulation Transfer Function (MTF)'
+    accessedOn: '2026-12-24'
+    supports: 'MTF expresses contrast as a function of spatial frequency under specified working distance, f-number, sensor-size and wavelength conditions.'
+  - url: 'https://helpx.adobe.com/ph_fil/lightroom-cc/how-to/sharpen-photos.html'
+    title: 'Sharpen your photos — Adobe Lightroom'
+    locator: 'What you learned: How to use the sharpening controls; Additional sharpening controls'
+    accessedOn: '2026-12-24'
+    supports: 'Lightroom sharpening adds edge contrast rather than restoring lost detail, and its settings can also emphasize noise.'
+sidebar:
+  order: 3
+head:
+  - tag: meta
+    attrs:
+      data-pagefind-meta: search_aliases[content]
+      content: megapixels resolution resolving power sharpness diffraction MTF pixel pitch image quality
+---
+
+import ImageQualityChain from '@components/learn/ImageQualityChain.astro';
+
+Your camera has millions of pixels, yet a distant sign is still unreadable or a person's eyelashes look smeared. Is the lens “not sharp enough,” or should you buy a camera with more megapixels?
+
+**Short answer:** pixel count describes a sampling grid, not a promise of visible detail. The scene, lens, aperture, focus, motion, sensor, processing, and final output all matter. First identify which part of the chain limits the detail you need; then change the relevant condition rather than reaching automatically for more pixels, a smaller aperture, or more sharpening.
+
+<ImageQualityChain locale="en" />
+
+## Pixels, sampling, and detail are different
+
+**Image dimensions** count stored pixels, such as 6000 × 4000. **Sensor sampling** concerns how the sensor records the projected image. **Resolving detail** means that fine subject features remain distinguishable with useful contrast in the image you actually view. These are related, but not interchangeable.
+
+For example, the X-T5's official specifications list **40.2 million effective pixels** and a **7728 × 5152** L-size recording at a 3:2 aspect ratio. Those are real product specifications, not a guarantee that every photograph will contain 40.2 million pixels' worth of independent, visible subject detail. The number also says nothing by itself about whether the intended eye, texture, or sign was recorded clearly.
+
+More sampling can help when the projected image contains sufficiently fine, high-contrast detail and focus, motion, processing, and output preserve it. If blur has already merged two features before sampling, a denser grid records that blur more densely; it does not separate the features again.
+
+<details>
+<summary>Deeper reading: why pixel pitch is not a quality score</summary>
+
+Pixel pitch is a spacing, often expressed in micrometres (µm), not a direct measurement of final resolution. Comparing it meaningfully requires the sensor dimensions, active recording area, sampling design, lens, aperture, focus, and output conditions. A smaller pitch can sample more densely, but cannot improve detail already lost to blur. Avoid deriving a precise pitch from rounded sensor dimensions unless the active dimensions and pixel grid are explicitly defined.
+
+</details>
+
+## What the lens contributes
+
+A lens does not simply pass every fine feature unchanged. **Aberrations** can spread or reshape a point, especially under particular apertures, focal lengths, focus distances, and image positions. Center and corner performance can differ. Focus errors and depth of field are separate again: even a very capable lens cannot make a subject at the wrong distance look correctly focused.
+
+**MTF (modulation transfer function)** describes how contrast changes with spatial frequency—how closely repeated details are packed—under stated conditions. A chart may use line pairs per millimetre (**lp/mm**) and distinguish image position, pattern direction, aperture, or focal length. A nominal design chart and a measured camera–lens result are not automatically the same kind of evidence.
+
+Do not turn MTF into one universal lens score. Check what was measured or calculated, at which settings, with which units, and whether the method is comparable. MTF also does not summarize every aspect of a photograph, such as color, distortion, flare, timing, or composition.
+
+## Aperture is a compromise, not a “sharpness button”
+
+Stopping down can reduce some aberrations and increase the range that looks acceptably sharp. As the opening becomes smaller, **diffraction** spreads the image of an ideal point more strongly and can reduce fine-scale contrast. Its visible effect grows gradually; it is not a cliff where one f-number suddenly becomes “unusable.”
+
+A narrow aperture may still be the right choice when near-to-far detail, a longer exposure, or another creative need matters more than the finest detail at the focus plane. A wider aperture may trade lens aberrations or missed-focus tolerance for the shorter exposure time you need. Judge the whole picture at its intended output, not a supposed universal “best f-number.”
+
+Review [Aperture and F-Numbers](../../exposure/aperture/) for exposure and acceptable focus, and [Depth of Field and Background Blur](../../sensor-lens/depth-of-field/) for the viewing assumptions behind acceptable sharpness.
+
+## Diagnose before fixing
+
+Use the observed pattern as a clue, not an automatic diagnosis. Several causes can coexist.
+
+| Observation at a comparable viewing size                         | Conditions to inspect                                                              | Useful next comparison                                             |
+| ---------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| A moving subject trails while stationary edges remain clear      | Subject speed, direction, framing and shutter time                                 | Shorter exposure time; keep the intended framing                   |
+| Much of the frame has a similar directional smear                | Camera support, stabilization, technique and shutter time                          | Stabilize the camera or shorten time; keep focus fixed             |
+| Another distance is clearer than the intended subject            | Focus point, focus mode, subject distance and depth of field                       | Verify focus before changing lens or sharpening                    |
+| Near-to-far content is soft, but one plane is clear              | Focus placement, distances and depth of field                                      | Test aperture while watching both the focus plane and surroundings |
+| Fine contrast is low across an otherwise controlled static scene | Aperture and diffraction, lens aberrations, focus, noise reduction and compression | Change one capture or processing condition at a time               |
+| Fine texture is gritty or smeared                                | Captured light, ISO-related processing, noise and noise reduction                  | Compare equal output sizes and a known rendering baseline          |
+
+[Shutter Speed](../../exposure/shutter-speed/) distinguishes subject motion and camera shake. [Autofocus, Focus Modes, and Focus Areas](../autofocus/) explains why focus confirmation does not guarantee the whole picture is sharp.
+
+## Sharpening is not recovered detail
+
+**Sharpening increases local edge contrast.** It can make recorded edges more apparent, but cannot reconstruct detail that the capture never separated. Excess sharpening can create halos or emphasize noise; noise reduction can suppress noise but also smear real texture. Inspect both the intended subject and unwanted artifacts.
+
+Keep these operations distinct:
+
+- **Upscaling** creates more output pixels through interpolation; it does not recreate missing scene detail.
+- **Downsampling** can make some defects less visible at a smaller output, while discarding fine sampling information.
+- **Compression and platform resizing** can change fine contrast, noise and edges independently of the original capture.
+- **Viewing at 100%** can help inspect processing, but its physical size depends on the display and viewer. It is not the only standard for whether a photograph serves its purpose.
+
+For a fair comparison, use the same output dimensions and viewing distance. Image quality also includes **tones, color, dynamic range, noise, artifacts, and whether important content survived**. Resolution is only one part of that judgement. See [RAW, JPEG, HEIF, and EXIF](../raw-jpeg-exif/) for the difference between capture data, rendered files and metadata.
+
+## Try it: one static scene, controlled changes
+
+Use your own camera or phone and a stationary object with genuine fine detail, such as printed text or fabric. This is a proposed experiment; no sample photograph or EXIF is supplied here.
+
+1. **Establish a repeatable baseline.** Keep the scene, lighting, camera position, focal length, framing, focus, picture style and output dimensions consistent. Use support if available and verify focus on the intended texture. Keep your original files.
+2. **Change one condition.** With a camera that offers aperture control, compare available example settings such as F4, F8, and F16. Maintain similar exposure brightness using shutter time on the stationary scene; record the changes rather than pretending depth of field stayed fixed. If you cannot control these settings, compare only output size or sharpening on a copy instead.
+3. **Compare at the intended output.** Inspect the focus plane, near-to-far content, center and edges separately. Use higher magnification to diagnose processing when needed, then return to the same final size. Record which details became clearer, softer, or merely higher in edge contrast.
+
+No single pair proves a universal lens optimum. Repeat the observation if motion, exposure, automatic processing, or focus changed unexpectedly. A result you cannot see at the required output may not justify new equipment; a visible depth-of-field benefit may matter more than a small loss at the focus plane.
+
+<details data-resolution-check="pixel-count">
+<summary>Self-check: will twice the megapixels necessarily make a blurred sign readable?</summary>
+
+No. Twice the pixels describes a different sampling capacity, not twice the visible detail. If focus, motion, diffraction, lens performance or output has already removed the distinction, adding samples cannot recover it. Test the limiting condition under matched framing and viewing conditions.
+
+</details>
+
+<details data-resolution-check="small-aperture">
+<summary>Self-check: should you always avoid a narrow aperture because of diffraction?</summary>
+
+No. Diffraction is gradual and must be weighed against depth of field, exposure time, subject motion and the intended output. Compare the actual photograph rather than treating one f-number as universally forbidden or universally sharpest.
+
+</details>
+
+## Continue the learning loop
+
+Take a small set from your experiment to [Select Photos and Review a Shoot](../../field-practice/photo-review/), then open **[Select, review, reshoot](../../../practice/photo-review/)**. Compare expression and technical usability, and choose one condition for the next attempt. The mission does not need access to your photographs and does not assign an aesthetic score.
+
+Preserve the complete capture set with [Backup and Export](../../workflow/backup-and-export/) before deleting or sharing. If you edit a copy, [Lightweight Editing](../../workflow/lightweight-editing/) keeps brightness, white balance and crop comparisons separate; none of them is a substitute for diagnosing lost detail.
+
+## Sources
+
+- [FUJIFILM: X-T5 Specifications](https://fujifilm-x.com/global/products/cameras/x-t5/specifications/), Image Sensor, Number Of Effective Pixels, and Number Of Recorded Pixels. Accessed 2026-12-24.
+- [Cambridge in Colour: Camera Lens Quality—MTF, Resolution & Contrast](https://www.cambridgeincolour.com/tutorials/lens-quality-mtf-resolution.htm), including comparison conditions and MTF limitations. Accessed 2026-12-24.
+- [Cambridge in Colour: Lens Diffraction & Photography](https://www.cambridgeincolour.com/tutorials/diffraction-photography.htm), especially the gradual effect and real-world trade-offs. Accessed 2026-12-24.
+- [Edmund Optics: The Modulation Transfer Function](https://www.edmundoptics.com/knowledge-center/application-notes/imaging/modulation-transfer-function-mtf-and-mtf-curves/), Section 2.5. Accessed 2026-12-24.
+- [Adobe Lightroom: Sharpen your photos](https://helpx.adobe.com/ph_fil/lightroom-cc/how-to/sharpen-photos.html), especially edge contrast, lost detail, and noise. The page was read in English through its available content; the URL's locale segment is retained as accessed. Accessed 2026-12-24.
+
+These sources support the scientific distinctions and processing limits. The learning chain, diagnostic table, experiment and self-checks are original. No third-party photographs, test charts, or EXIF are reproduced or hotlinked.

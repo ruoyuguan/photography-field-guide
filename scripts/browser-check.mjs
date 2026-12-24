@@ -16,6 +16,7 @@ import { checkBackup } from './browser-backup-checks.mjs';
 import { checkPracticeIntegration } from './browser-practice-integration.mjs';
 import { checkEditingGeometry } from './browser-editing-geometry.mjs';
 import { checkLearningPaths } from './browser-learning-path-checks.mjs';
+import { checkImageQuality } from './browser-image-quality-checks.mjs';
 
 /**
  * Optional real-browser checks using an installed Chrome and Node's WebSocket.
@@ -493,6 +494,19 @@ try {
     });
     assert.deepEqual(errors, [], `Browser exceptions: ${errors.join('\n')}`);
     console.log('OK focused learning-path checks without page exceptions.');
+  } else if (process.env.PFG_BROWSER_SCOPE === 'image-quality') {
+    await checkImageQuality({
+      call,
+      click,
+      evaluate,
+      navigate,
+      noOverflow,
+      search,
+      until,
+      viewport,
+    });
+    assert.deepEqual(errors, [], `Browser exceptions: ${errors.join('\n')}`);
+    console.log('OK focused image-quality checks without page exceptions.');
   } else {
     await viewport(1440, 900);
     await navigate('/');
@@ -712,6 +726,16 @@ try {
       evaluate,
       navigate,
       noOverflow,
+      until,
+      viewport,
+    });
+    await checkImageQuality({
+      call,
+      click,
+      evaluate,
+      navigate,
+      noOverflow,
+      search,
       until,
       viewport,
     });

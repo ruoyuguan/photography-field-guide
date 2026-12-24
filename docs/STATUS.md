@@ -1,6 +1,6 @@
 # 当前项目状态
 
-更新于 2026-12-24（Asia/Shanghai）。早期阶段的验收记录按当时的版本和范围保留。中文排版与 D11 批次先在隔离副本 `audit-current` 中施工和验收，随后同步到正式开发目录，以 `8052887` 提交并推送至 `origin/main`，由 [GitHub Pages 工作流 #6](https://github.com/ruoyuguan/photography-field-guide/actions/runs/46409616186) 发布。D13 已以 `cf6aaf7` 随 [GitHub Pages 工作流 #7](https://github.com/ruoyuguan/photography-field-guide/actions/runs/46413809421) 发布，中英文用途页均已公网复核。D14 与 D15 直接在正式目录实现，已提交、同步至 `origin/main` 并纳入当前 Pages 发布。D16 已以 `0d25c0f` 提交并同步至 `origin/main`，由 [GitHub Pages 工作流 #9](https://github.com/ruoyuguan/photography-field-guide/actions/runs/46791490719) 发布，中英文专题页均已公网复核。D04 历史画幅第一组已于 2026-12-24 在本地实现并完成验收，尚未提交、推送或部署。
+更新于 2026-12-24（Asia/Shanghai）。早期阶段的验收记录按当时的版本和范围保留。中文排版与 D11 批次先在隔离副本 `audit-current` 中施工和验收，随后同步到正式开发目录，以 `8052887` 提交并推送至 `origin/main`，由 [GitHub Pages 工作流 #6](https://github.com/ruoyuguan/photography-field-guide/actions/runs/46409616186) 发布。D13 已以 `cf6aaf7` 随 [GitHub Pages 工作流 #7](https://github.com/ruoyuguan/photography-field-guide/actions/runs/46413809421) 发布，中英文用途页均已公网复核。D14 与 D15 直接在正式目录实现，已提交、同步至 `origin/main` 并纳入当前 Pages 发布。D16 已以 `0d25c0f` 提交并同步至 `origin/main`，由 [GitHub Pages 工作流 #9](https://github.com/ruoyuguan/photography-field-guide/actions/runs/46791490719) 发布，中英文专题页均已公网复核。D04 历史画幅第一组已于 2026-12-24 保存为本地检查点 `67b74fe`，尚未推送或部署。随后完成基础学习闭环审查及“分辨率与真实画质”双语专题，源码已通过完整验收，相关改动尚未提交、推送或部署；公网仍为此前已发布版本。
 
 ## 目录与版本
 
@@ -10,12 +10,12 @@ Pages 工作流限定摄影仓库的 `main` 分支，采用手动触发。首发
 
 ## 当前本地实现
 
-- 48 份中英 Learn 文档，包含 23 组主题教程和一组导览。
+- 50 份中英 Learn 文档，包含 24 组主题教程和一组导览。
 - 79 条结构化记录，包括 42 个术语、16 个相机知识维度、13 个资源、4 台相机、1 支镜头和 3 条样片范围记录。
-- 146 个静态 HTML 页面，英文默认，中文位于 `/zh-cn/`。16 个相机知识维度均有双语详情；三个工具分别解释等效焦距、曝光档位和画幅尺寸。
+- 148 个静态 HTML 页面，英文默认，中文位于 `/zh-cn/`。16 个相机知识维度均有双语详情；三个工具分别解释等效焦距、曝光档位和画幅尺寸。
 - 六个双语练习任务依次覆盖光线、主体与背景、城市三张照片、筛选复盘、备份导出和轻量后期。目录建议基于当前浏览器的完成状态，读者可以直接进入任意任务。
 
-## D04 历史画幅第一组（2026-12-24，本地已验收）
+## D04 历史画幅第一组（2026-12-24，本地检查点）
 
 - 双语 `/cameras/format/#historical-film-formats` 分开解释胶片包装、标称画框名称与设备实际曝光窗口，说明 135／120／220 编号不是曝光宽度，120 可对应多种画框，220 的片长与背纸差异不等于更大画框，张数也须以具体机身、后背、片夹及设置为准。
 - 四个同比例实例为 645 的 56 × 41.5 mm、6×6 的 56 × 56 mm、6×7 的 55 × 69 mm、6×9 的 56 × 82.6 mm；正文另列 Mamiya 7 II 的 56 × 69.5 mm，避免把同一标称名称当成统一精确尺寸。画幅比较工具新增 645、6×7、6×9 三个预设，现共十种，默认对照和半格专用页保持不变。
@@ -24,7 +24,18 @@ Pages 工作流限定摄影仓库的 `main` 分支，采用手动触发。首发
 - 在 Node.js 24.22.1 和 pnpm 10.34.9 下，`format:check`、101 项单测、根路径和 `/photography-field-guide` 的 146 页构建、`test:smoke` 与 `test:build` 均通过。类型检查为 0 errors、0 warnings、5 个既有 ScrewFast hints；最终 `dist` 已恢复根路径配置。
 - 分类专项与完整 Chrome 回归均无页面异常，覆盖四种画框的浏览器实测比例、双语六项反馈、四类学习往返、锚点焦点与可见位置、100 组画幅组合、真实 Pagefind 搜索、深层语言切换、无 JavaScript、320／390／683 px 布局及 390 × 844 中文深色触控。验收中修正了相对链接的测试匹配和 Pagefind 异步占位等待；未改动 D14／D15 内容或放宽其目标断言。
 - 人工查看了 `film-formats-zh-1366x768.png`、`film-formats-zh-dark-390x844.png` 与 `film-format-check-zh-dark-390x844.png`：画框共同比例、中文长文、展开反馈与手机布局清晰，无横向溢出。截图目录为 `/Users/ruoyu/Documents/kimi/tasks/2026-10-28/13-30-24-c1663a01/audit-evidence/2026-12-24-d04-film-formats/full-browser`。
-- 本批未做真实读者试用或全面 WCAG 审核，自动测试和人工截图检查不代表读者验证。改动尚未提交、推送或部署，公网仍为此前已发布版本；下一项按用户确认进入代表设备档案，其余历史画幅继续保留在覆盖计划中。
+- 本批未做真实读者试用或全面 WCAG 审核，自动测试和人工截图检查不代表读者验证。D04 已保存为本地提交 `67b74fe`，尚未推送或部署，公网仍为此前已发布版本；其余历史画幅继续保留在覆盖计划中。
+
+## 基础学习闭环审查与分辨率专题（2026-12-24，本地已验收）
+
+- 依据 [基础学习闭环审查](LEARNING_LOOP_REVIEW.md) 盘点既有学习路径，确认 C1–C6 已形成观察、拍摄、筛选、备份和轻量后期的闭环。本批优先补齐“高像素不等于真实细节”的排查链，不重做练习系统或增加第三套进度存储。
+- 双语 `/learn/image-quality/resolution-and-image-quality/` 区分像素数量、采样与可辨细节，串联场景、镜头、传感器、处理和输出；解释像差、MTF 条件、衍射、对焦、运动、降噪、锐化、插值、压缩及观看条件。原创静态链路图不是测量结果或实拍样片。
+- 两项原生 `<details>` 自测无 JavaScript 也可阅读。专题已接入 Learn 导览，以及画幅、光圈、快门、自动对焦、文件格式、照片复盘六组教程；与 C4 形成双语往返，原片和导出继续由 C5、C6 解释。
+- FUJIFILM X-T5 官方规格、Cambridge in Colour 两篇教程、Edmund Optics MTF 资料和 Adobe Lightroom 锐化说明均于 2026-12-24 实际打开阅读；具体支持范围已写入 [重要网址汇总](REFERENCE_LINKS.md)。
+- 在 Node.js 24.22.1 和 pnpm 10.34.9 下，`format:check`、101 项单测、根路径和 `/photography-field-guide` 的 148 页构建、`test:smoke` 与 `test:build` 均通过。类型检查为 0 errors、0 warnings、5 个既有 hints；最终 `dist` 已恢复根路径配置。
+- 完整 Chrome 回归无页面异常，覆盖中英内容、五阶段链路、1366 × 768 首屏简答、键盘展开、双向深层语言切换、真实 Pagefind 搜索 `resolution`／`真实画质`、专题与 C4 及复盘教程往返、无 JavaScript、320／390／683 px 布局，以及 390 × 844 中文深色可信触控。
+- 人工查看了 `resolution-chain-en-1366x768.png`、`resolution-chain-zh-dark-390x844.png` 与 `resolution-check-zh-dark-390x844.png`：英文无硬断词，中文链路、展开答案和手机布局清晰，无横向溢出。证据目录为 `/Users/ruoyu/Documents/kimi/tasks/2026-10-28/13-30-24-c1663a01/audit-evidence/2026-12-24-resolution-image-quality`。
+- 本批未做真实读者试用或全面 WCAG 审核。专题与文档改动尚未提交、推送或部署，公网仍为此前已发布版本。代表设备档案暂缓；后续依据闭环审查、问题库和已有内容完整度选择缺口，不以页面数量作为完成度。
 
 ## 中文排版与 D11（2026-11-30，已发布）
 

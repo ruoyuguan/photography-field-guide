@@ -1,0 +1,155 @@
+---
+import { imageQualityChainCopy } from '@copy/image-quality-chain';
+import type { MarketingLocale } from '@utils/locale';
+
+interface Props {
+  locale: MarketingLocale;
+}
+
+const { locale } = Astro.props;
+const copy = imageQualityChainCopy[locale];
+const captionId = `image-quality-chain-${locale}`;
+---
+
+<figure
+  class="image-quality-chain not-content"
+  data-image-quality-chain
+  aria-labelledby={captionId}
+>
+  <figcaption id={captionId}>
+    <strong>{copy.caption}</strong>
+    <span>{copy.description}</span>
+  </figcaption>
+  <ol>
+    {copy.stages.map(stage => (
+      <li data-image-quality-stage={stage.id}>
+        <strong>{stage.title}</strong>
+        <span>{stage.description}</span>
+      </li>
+    ))}
+  </ol>
+  <p>{copy.note}</p>
+</figure>
+
+<style>
+  .image-quality-chain {
+    --chain-text: var(--sl-color-text, #262626);
+    --chain-muted: var(--sl-color-gray-2, #525252);
+    --chain-surface: var(--sl-color-gray-7, #fafafa);
+    --chain-border: var(--sl-color-gray-5, #d4d4d4);
+    --chain-accent: var(--sl-color-text-accent, #92400e);
+    margin-block: 1.5rem;
+    color: var(--chain-text);
+    min-width: 0;
+  }
+
+  :global(html.dark) .image-quality-chain,
+  :global(html[data-theme='dark']) .image-quality-chain {
+    --chain-text: var(--sl-color-text, #f5f5f5);
+    --chain-muted: var(--sl-color-gray-2, #d4d4d4);
+    --chain-surface: var(--sl-color-gray-6, #171717);
+    --chain-border: var(--sl-color-gray-5, #525252);
+    --chain-accent: var(--sl-color-text-accent, #fcd34d);
+  }
+
+  .image-quality-chain figcaption strong,
+  .image-quality-chain figcaption span {
+    display: block;
+  }
+
+  .image-quality-chain figcaption strong {
+    font-size: 1.125rem;
+    line-height: 1.45;
+  }
+
+  .image-quality-chain figcaption span,
+  .image-quality-chain > p {
+    margin-top: 0.5rem;
+    color: var(--chain-muted);
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+
+  .image-quality-chain ol {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin: 1.25rem 0 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: image-quality-stage;
+  }
+
+  .image-quality-chain li {
+    position: relative;
+    min-width: 0;
+    padding: 0.75rem;
+    border: 1px solid var(--chain-border);
+    border-radius: 0.75rem;
+    background: var(--chain-surface);
+    overflow-wrap: break-word;
+    counter-increment: image-quality-stage;
+  }
+
+  .image-quality-chain li::before {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--chain-accent);
+    content: counter(image-quality-stage);
+    font-size: 0.875rem;
+    font-weight: 700;
+  }
+
+  .image-quality-chain li:not(:last-child)::after {
+    position: absolute;
+    top: 2.75rem;
+    right: -1.1rem;
+    width: 0.9rem;
+    color: var(--chain-accent);
+    content: '→';
+    text-align: center;
+  }
+
+  .image-quality-chain li strong,
+  .image-quality-chain li span {
+    display: block;
+  }
+
+  .image-quality-chain li strong {
+    font-size: 0.9375rem;
+    line-height: 1.45;
+  }
+
+  .image-quality-chain li span {
+    margin-top: 0.5rem;
+    color: var(--chain-muted);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 70rem) {
+    .image-quality-chain ol {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    .image-quality-chain li {
+      padding: 1rem 1rem 1rem 3rem;
+    }
+
+    .image-quality-chain li::before {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      margin: 0;
+    }
+
+    .image-quality-chain li:not(:last-child)::after {
+      top: auto;
+      right: auto;
+      bottom: -1.35rem;
+      left: 1.25rem;
+      content: '↓';
+    }
+  }
+</style>
