@@ -16,7 +16,7 @@ const cases = [
     lang: 'en',
     title: 'Lightweight Editing Practice: Three Comparisons',
     markers: [
-      'Practice C6',
+      'Guided editing practice',
       'Predict before you adjust',
       'A protected original shows a dark face',
       'Compare three variables, one at a time',
@@ -33,7 +33,7 @@ const cases = [
     lang: 'zh-CN',
     title: '轻量后期练习：一张照片，三组对照',
     markers: [
-      '练习 C6',
+      '轻量后期引导练习',
       '调整之前先预测',
       '受保护的原片中，人脸偏暗',
       '三个变量，每次只比较一个',
