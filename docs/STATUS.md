@@ -1,6 +1,6 @@
 # 当前项目状态
 
-更新于 2026-12-24（Asia/Shanghai）。早期阶段的验收记录按当时的版本和范围保留。中文排版与 D11 批次先在隔离副本 `audit-current` 中施工和验收，随后同步到正式开发目录，以 `8052887` 提交并推送至 `origin/main`，由 [GitHub Pages 工作流 #6](https://github.com/ruoyuguan/photography-field-guide/actions/runs/46409616186) 发布。D13 已以 `cf6aaf7` 随 [GitHub Pages 工作流 #7](https://github.com/ruoyuguan/photography-field-guide/actions/runs/46413809421) 发布，中英文用途页均已公网复核。D14 与 D15 直接在正式目录实现，已提交、同步至 `origin/main` 并纳入当前 Pages 发布。D16 已以 `0d25c0f` 提交并同步至 `origin/main`，由 [GitHub Pages 工作流 #9](https://github.com/ruoyuguan/photography-field-guide/actions/runs/46791490719) 发布，中英文专题页均已公网复核。D04 历史画幅第一组、基础学习闭环审查及“分辨率与真实画质”专题、“动态范围与直方图”专题分别保存为 `67b74fe`、`84a75d8` 和 `c3352e0`，三批已一并推送至 `origin/main`，由 [Pages 运行 51609662555](https://github.com/ruoyuguan/photography-field-guide/actions/runs/51609662555) 完成 build 与 deploy。公开中英文动态范围专题及真实画质、D04 页面均已实际读取复核；公开内容版本仍为 `c3352e012a3e986e0c15b61427fb1ee4c8ee18c8`。随后的发布记录补记已保存为本地提交 `4598870`，尚未推送；“测光模式与自动 ISO”专题是其后的未提交本地改动。
+更新于 2026-12-25（Asia/Shanghai）。早期阶段的验收记录按当时的版本和范围保留。中文排版与 D11 批次先在隔离副本 `audit-current` 中施工和验收，随后同步到正式开发目录，以 `8052887` 提交并推送至 `origin/main`，由 [GitHub Pages 工作流 #6](https://github.com/ruoyuguan/photography-field-guide/actions/runs/46409616186) 发布。D13 已以 `cf6aaf7` 随 [GitHub Pages 工作流 #7](https://github.com/ruoyuguan/photography-field-guide/actions/runs/46413809421) 发布，中英文用途页均已公网复核。D14 与 D15 直接在正式目录实现，已提交、同步至 `origin/main` 并纳入当前 Pages 发布。D16 已以 `0d25c0f` 提交并同步至 `origin/main`，由 [GitHub Pages 工作流 #9](https://github.com/ruoyuguan/photography-field-guide/actions/runs/46791490719) 发布，中英文专题页均已公网复核。D04 历史画幅第一组、基础学习闭环审查及“分辨率与真实画质”专题、“动态范围与直方图”专题分别保存为 `67b74fe`、`84a75d8` 和 `c3352e0`，三批已一并推送至 `origin/main`，由 [Pages 运行 51609662555](https://github.com/ruoyuguan/photography-field-guide/actions/runs/51609662555) 完成 build 与 deploy。公开中英文动态范围专题及真实画质、D04 页面均已实际读取复核。发布记录补记 `4598870`、测光专题 `78ef774`、既有内容完整度改造 `57ed32a`、发布检查修正 `fcdd35f` 和直方图术语修正 `7b2b6d7` 均已推送至 `origin/main`；最终 [Pages 运行 51730793744](https://github.com/ruoyuguan/photography-field-guide/actions/runs/51730793744) 的 build 与 deploy 均成功。公开首页及本次抽查的中英文内容已复核，公开代码版本为 `7b2b6d735396d4b16ecc9ad635bebbb93e97d26b`；记录时原仓库 `main` 与 `origin/main` 一致。
 
 ## 目录与版本
 
@@ -40,7 +40,7 @@ Pages 工作流限定摄影仓库的 `main` 分支，采用手动触发。首发
 ## 动态范围与直方图专题（2026-12-24，本地已验收）
 
 - 双语 `/learn/exposure/dynamic-range-histograms/` 区分场景、相机捕获、已呈现文件和显示／打印四种动态范围语境，解释比值、档位与测量条件；直方图只表示影调值上的像素分布，不提供空间位置或普遍正确的山形。
-- 三张原创静态图分别展示暗部为主、分布较宽和亮部为主，柱高独立归一化，明确不是照片、测量结果或裁切诊断。正文覆盖偏左／偏右误区、高光与阴影裁切、RGB 单通道、重要细节优先级、向右曝光条件，以及呈现预览与 RAW 数据的区别。
+- 三张原创静态图分别展示暗部为主、分布较宽和亮部为主，柱高独立归一化，明确不是照片、测量结果或截断诊断。正文覆盖偏左／偏右误区、高光与阴影截断、RGB 单通道、重要细节优先级、向右曝光条件，以及呈现预览与 RAW 数据的区别。
 - X-T5 实例只按官方英文说明书记录直方图显示、RGB 与过曝闪烁、DYNAMIC RANGE 和 D RANGE PRIORITY 的选项及 ISO 条件。中文菜单名称为功能释义并保留英文，未声称核验中文固件原文。
 - `−1 EV／0 EV／+1 EV` 控制变量实验要求记录真实光圈、快门和 ISO，再进入 C4 复盘。两项原生 `<details>` 自测无 JavaScript 也可阅读；专题接入 Learn、曝光补偿、ISO、分辨率、文件格式、照片复盘与轻量后期，没有新增任务、上传或进度存储。
 - Cambridge in Colour 四篇教程与 FUJIFILM X-T5 两个说明书页面均于 2026-12-24 实际打开阅读；具体支持范围已写入 [重要网址汇总](REFERENCE_LINKS.md)，没有转载或热链第三方照片、图表、测试图卡或 EXIF。
@@ -59,7 +59,15 @@ Pages 工作流限定摄影仓库的 `main` 分支，采用手动触发。首发
 - 在 Node.js 24.22.1 和 pnpm 10.34.9 下，`format:check`、101 项单测、根路径和 `/photography-field-guide` 的 152 页构建、`test:smoke` 与 `test:build` 均通过。类型检查为 0 errors、0 warnings、5 个既有 hints；最终 `dist` 已恢复根路径并再次通过构建、smoke 和产物检查。
 - 专项及完整 Chrome 回归无页面异常，覆盖中英内容、四个图示、1366 × 768 首屏简答、键盘展开、双向深层语言切换、真实 Pagefind 搜索 `metering modes`／`测光模式`、双语 D11 及“专题 → C4 → 复盘教程 → 专题”往返、无 JavaScript、320／390／683 px 布局，以及 390 × 844 中文深色可信触控。
 - 人工查看了 `metering-modes-en-1366x768.png`、`metering-modes-zh-dark-390x844.png` 与 `metering-check-zh-dark-390x844.png`：图示、中文长文、展开答案与深色手机布局清晰，无横向裁切。验收实际修复了复盘教程返回入口和 13 处中文列表加粗标记，并新增原始 Markdown 防回归断言。证据目录为 `/Users/ruoyu/Documents/kimi/tasks/2026-10-28/13-30-24-c1663a01/audit-evidence/2026-12-24-metering-modes`。
-- 本批未做真实读者试用或全面 WCAG 审核。新专题及其文档尚未提交、推送或部署，公网未改变；此前发布记录补记已单独保存为本地提交 `4598870`，同样尚未推送。
+- 本批未做真实读者试用或全面 WCAG 审核。新专题已保存为 `78ef774`，与此前发布记录补记 `4598870` 及后续内容完整度改造一并推送；最终由 Pages 运行 `51730793744` 发布。
+
+## 既有内容完整度改造与最终发布（2026-12-25，已发布）
+
+- 本轮以既有内容的术语、科学表述、自然表达和学习衔接为主，不新增页面或路由。主体改动覆盖 33 个文件：ISO 改以信号与画面亮度组织，曝光三角补全比较条件，RAW／EXIF／TIFF 与轻量后期分清处理边界，导览顺序和练习衔接得到调整；读者界面的 C1–C6 阶段编号及生硬措辞被移除或改写。
+- crop factor 的中文正文统一为“画幅系数”，“裁切系数”保留为检索别名；直方图 clipping 统一为“截断”，并说明它不是画面裁切。Adobe、Cambridge in Colour 和 FUJIFILM X-T5 官方规格等相关来源按实际核查范围使用，未机械刷新未重新阅读来源的审核日期。
+- `format:check`、101 项单测、根路径与 `/photography-field-guide` 的 152 页构建、`test:smoke`、`test:build` 和完整 Chrome 回归均通过；类型检查为 0 errors、0 warnings、5 个既有 hints。人工抽看中英桌面、中文深色移动端、学习入口、练习目录和教程截图，未做真实读者试用或全面 WCAG 审核。验收证据位于 `/Users/ruoyu/Documents/kimi/tasks/2026-10-28/13-30-24-c1663a01/audit-evidence/2026-12-24-content-quality`。
+- 主体改造以 `57ed32a` 提交，并与 `4598870`、`78ef774` 一并推送。首次 Pages 运行 `51729876015` 在发布专用轻量后期检查中失败，原因是旧断言仍要求读者可见的 `Practice C6`／`练习 C6`；部署未执行。`fcdd35f` 只更新两条可见文案断言，保留内部 C6 存储键和进度逻辑，随后 Pages 运行 `51730282120` 成功。
+- 公网复核时又发现直方图图注残留“诊断裁切”，以 `7b2b6d7` 修正为“诊断截断”。最终 [Pages 运行 51730793744](https://github.com/ruoyuguan/photography-field-guide/actions/runs/51730793744) 的 build 与 deploy 均成功，公开代码版本为 `7b2b6d735396d4b16ecc9ad635bebbb93e97d26b`。公开首页、ISO、中文词典、轻量后期及直方图页面均已实际读取；最终术语和本地／远端同步状态已复核。工作流仅有上游 Actions 的 Node.js 20 弃用提醒，未影响发布。
 
 ## 中文排版与 D11（2026-11-30，已发布）
 
