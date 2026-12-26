@@ -1,0 +1,142 @@
+---
+import { getCopy } from '@/copy';
+import { formatComparisonCopy } from '@copy/format-comparison';
+import type { MarketingLocale } from '@utils/locale';
+import {
+  compareFormats,
+  findFormat,
+} from '@utils/photography/format-comparison';
+
+interface Props {
+  locale: MarketingLocale;
+}
+
+const { locale } = Astro.props;
+const copy = formatComparisonCopy[locale];
+const labels = getCopy(locale).home.sensor;
+const fullFrame = findFormat('full-frame');
+const apsC = findFormat('aps-c');
+if (!fullFrame || !apsC) throw new Error('Missing sensor comparison presets.');
+const comparison = compareFormats(fullFrame, apsC);
+if (!comparison.ok) throw new Error('Invalid sensor comparison dimensions.');
+const { overlay } = comparison.value;
+---
+
+<figure class="sensor-area not-content" data-sensor-area-overlay>
+  <svg
+    viewBox={overlay.viewBox}
+    role="img"
+    aria-label={copy.diagramDescription}
+  >
+    <rect
+      data-sensor-area="full-frame"
+      {...overlay.a}
+      class="full-frame"
+      vector-effect="non-scaling-stroke"
+    />
+    <rect
+      data-sensor-area="aps-c"
+      {...overlay.b}
+      class="aps-c"
+      stroke-dasharray="9 5"
+      vector-effect="non-scaling-stroke"
+    />
+  </svg>
+  <figcaption>
+    <strong>{copy.diagram}</strong>
+    <dl>
+      <div>
+        <dt>
+          <span class="full-frame" aria-hidden="true"></span>
+          {labels.fullFrame}
+        </dt>
+        <dd>
+          {fullFrame.widthMm} × {fullFrame.heightMm} mm
+        </dd>
+      </div>
+      <div>
+        <dt>
+          <span class="aps-c" aria-hidden="true"></span>
+          {labels.apsc} · X-T5
+        </dt>
+        <dd>
+          {apsC.widthMm} × {apsC.heightMm} mm
+        </dd>
+      </div>
+    </dl>
+  </figcaption>
+</figure>
+
+<style>
+  .sensor-area {
+    --outer: #b45309;
+    --inner: #0369a1;
+    margin-block: 1.5rem;
+    padding: 1rem;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.75rem;
+    color: var(--sl-color-text);
+  }
+
+  :global(html.dark) .sensor-area,
+  :global(html[data-theme='dark']) .sensor-area {
+    --outer: #fcd34d;
+    --inner: #7dd3fc;
+  }
+
+  svg {
+    display: block;
+    width: 100%;
+    max-width: 26rem;
+    height: auto;
+    margin-inline: auto;
+  }
+
+  rect {
+    stroke: currentColor;
+    stroke-width: 3;
+    fill: currentColor;
+    fill-opacity: 0.08;
+  }
+
+  .full-frame {
+    color: var(--outer);
+  }
+
+  .aps-c {
+    color: var(--inner);
+  }
+
+  figcaption {
+    margin-top: 0.5rem;
+    text-align: center;
+  }
+
+  dl {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.75rem 2rem;
+    margin: 0.75rem 0 0;
+  }
+
+  dt {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  dt span {
+    width: 2rem;
+    border-top: 3px solid;
+  }
+
+  dt .aps-c {
+    border-top-style: dashed;
+  }
+
+  dd {
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+  }
+</style>

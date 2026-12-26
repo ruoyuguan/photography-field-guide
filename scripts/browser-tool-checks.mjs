@@ -97,6 +97,62 @@ export async function checkTools({
   await evaluate(`document.querySelector('[data-test-clone]').remove()`);
   console.log('OK crop calculator defaults and isolated multiple instances');
 
+  const fieldWidth = () =>
+    evaluate(
+      'document.querySelector(\'[data-result="field-width"]\').parentElement.innerText.trim()'
+    );
+  const openFieldWidth = () =>
+    evaluate(
+      'document.querySelector(\'[data-result="field-width"]\').closest("details").open = true'
+    );
+  await openFieldWidth();
+  assert.equal(await fieldWidth(), '2.94 m');
+  await setInput(evaluate, '[data-field="distance"]', '0.1');
+  await setInput(evaluate, '[data-field="focalLength"]', '500');
+  assert.match(await fieldWidth(), /Too close/);
+  assert.equal(
+    await evaluate(
+      'document.querySelector("[data-crop-tool] [data-results]").hidden'
+    ),
+    false
+  );
+  assert.ok(
+    (await resultNumber(evaluate, '[data-result="horizontal-angle"]')) > 0
+  );
+  assert.ok((await resultNumber(evaluate, '[data-result="equivalent"]')) > 750);
+  await setInput(evaluate, '[data-field="distance"]', '2');
+  await setInput(evaluate, '[data-field="focalLength"]', '50');
+  const selectTarget = async id =>
+    evaluate(`(() => {
+    const select = document.querySelector('[data-preset-for="target"]');
+    select.value = ${JSON.stringify(id)};
+    select.dispatchEvent(new Event('change',{bubbles:true}));
+    return ['targetWidth','targetHeight'].map(name=>document.querySelector('[data-field="'+name+'"]').value);
+  })()`);
+  assert.deepEqual(await selectTarget('xT5'), ['23.5', '15.7']);
+  assert.equal(
+    await resultNumber(evaluate, '[data-result="equivalent"]'),
+    76.55
+  );
+  assert.equal(
+    await resultNumber(evaluate, '[data-result="nominal-equivalent"]'),
+    75
+  );
+  assert.deepEqual(await selectTarget('custom'), ['23.5', '15.7']);
+  assert.equal(
+    await evaluate(
+      `document.querySelector('[data-field="targetWidth"]').closest('details').open`
+    ),
+    true
+  );
+  await setInput(evaluate, '[data-field="targetWidth"]', '1');
+  assert.equal(await fieldWidth(), '40 mm');
+  await click('[data-crop-tool] [data-reset]');
+  assert.equal(await fieldWidth(), '2.94 m');
+  console.log(
+    'OK distant width units, close-focus limit, X-T5 geometry and separate shortcut'
+  );
+
   await arrowRight(call, evaluate, '[data-range-for="focalLength"]');
   await until(
     `document.querySelector('[data-field="focalLength"]').value === '16.1'`
@@ -135,7 +191,17 @@ export async function checkTools({
   );
   await click('a[href="/zh-cn/tools/crop-factor/"]');
   await until(
-    `location.pathname === '/zh-cn/tools/crop-factor/' && document.documentElement.lang === 'zh-CN'`
+    `location.pathname === '/zh-cn/tools/crop-factor/' && document.documentElement.lang === 'zh-CN' && document.querySelector('[data-crop-tool] [data-interactive]')?.hidden === false`
+  );
+  await openFieldWidth();
+  assert.equal(await fieldWidth(), '2.94 m');
+  await setInput(evaluate, '[data-field="focalLength"]', '500');
+  assert.match(await fieldWidth(), /距离太近/);
+  assert.deepEqual(await selectTarget('xT5'), ['23.5', '15.7']);
+  await setInput(evaluate, '[data-field="focalLength"]', '16');
+  assert.equal(
+    await resultNumber(evaluate, '[data-result="equivalent"]'),
+    24.49
   );
   await setInput(evaluate, '[data-field="focalLength"]', '');
   await until(
@@ -212,34 +278,62 @@ export async function checkTools({
 
   await call('Emulation.setScriptExecutionDisabled', { value: true });
   try {
-    await navigate('/tools/crop-factor/');
-    assert.equal(
-      await evaluate(
-        `document.querySelector('[data-crop-tool] [data-interactive]').hidden`
-      ),
-      true
-    );
-    assert.ok(
-      await evaluate(
-        `document.body.textContent.includes('JavaScript is unavailable')`
-      )
-    );
-    await navigate('/tools/exposure-stops/');
-    assert.equal(
-      await evaluate(
-        `document.querySelector('[data-exposure-tool] [data-interactive]').hidden`
-      ),
-      true
-    );
-    assert.ok(
-      await evaluate(
-        `document.body.textContent.includes('doubling only ISO leaves light exposure unchanged')`
-      )
-    );
+    const tools = [
+      {
+        slug: 'crop-factor',
+        root: '[data-crop-tool]',
+        examples: ['JavaScript is unavailable', '16 mm 镜头用于 1.5× APS-C'],
+        lessons: [
+          'sensor-lens/sensor-formats',
+          'sensor-lens/equivalent-focal-length',
+        ],
+      },
+      {
+        slug: 'exposure-stops',
+        root: '[data-exposure-tool]',
+        examples: [
+          'doubling only ISO leaves light exposure unchanged',
+          '只将 ISO 加倍时，光曝光保持不变',
+        ],
+        lessons: [
+          'exposure/exposure-stops',
+          'exposure/metering-modes',
+          'exposure/dynamic-range-histograms',
+        ],
+      },
+    ];
+    for (const [i, prefix] of ['', '/zh-cn'].entries()) {
+      for (const tool of tools) {
+        const path = `${prefix}/tools/${tool.slug}/`;
+        await navigate(path);
+        assert.equal(
+          await evaluate(
+            `document.querySelector('${tool.root} [data-interactive]').hidden`
+          ),
+          true,
+          path
+        );
+        assert.ok(
+          await evaluate(
+            `document.body.innerText.includes(${JSON.stringify(tool.examples[i])})`
+          ),
+          path
+        );
+        assert.deepEqual(
+          await evaluate(`[...document.querySelectorAll('[data-tool-lesson]')]
+            .filter(a => a.textContent.trim() && a.getBoundingClientRect().height > 0)
+            .map(a => a.getAttribute('href'))`),
+          tool.lessons.map(lesson => `${prefix}/learn/${lesson}/`),
+          `${path}: related lessons stay visible and localized without JavaScript`
+        );
+      }
+    }
   } finally {
     await call('Emulation.setScriptExecutionDisabled', { value: false });
   }
-  console.log('OK no-JavaScript explanations and hidden inactive controls');
+  console.log(
+    'OK bilingual no-JavaScript examples, hidden inactive controls and lesson links'
+  );
 
   await viewport(390, 844);
   await call('Emulation.setTouchEmulationEnabled', {

@@ -16,18 +16,18 @@
     "zh-cn": ["两个相同的景深计算结果不保证背景虚化相同。"]
   },
   "example": {
-    "en": "Moving the background farther away can change blur even when the subject focus range is similar.",
-    "zh-cn": "即使主体清晰范围相近，让背景更远也能改变虚化。"
+    "en": "Keep the camera, focus, zoom and aperture fixed. Moving a card farther behind a cup increases its blur while depth of field stays the same at the same viewing size and distance.",
+    "zh-cn": "固定相机、焦点、焦距和光圈，只把杯子后面的卡片移远。观看尺寸和距离相同时，卡片更模糊，景深不变。"
   },
   "articleKey": "depth-of-field",
   "relatedTerms": ["depth-of-field", "aperture", "focal-length"],
   "sources": [
     {
-      "url": "https://www.cambridgeincolour.com/tutorials/depth-of-field.htm",
-      "title": "Depth of Field — Cambridge in Colour",
-      "locator": "Background distance and depth of field",
-      "accessedOn": "2026-10-28",
-      "supports": "Background distance and acceptable-focus range are distinct parts of image appearance."
+      "url": "https://lenspire.zeiss.com/photo/app/uploads/2018/02/cln35_en_web_special_bokeh.pdf#page=26",
+      "title": "Depth of Field and Bokeh — Carl Zeiss",
+      "locator": "Page 26, The quantity of blurriness",
+      "accessedOn": "2026-12-26",
+      "supports": "At fixed focus, focal length and aperture, a background point forms a larger blur disc as it moves farther away."
     }
   ],
   "reviewStatus": "published"

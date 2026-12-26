@@ -20,6 +20,7 @@ const en = {
   },
   common: {
     back: 'Back to tools',
+    learn: 'Try it with your camera',
     reset: 'Reset example',
     millimeters: 'mm',
     meters: 'm',
@@ -44,7 +45,11 @@ const en = {
       'Calculate crop factor from real sensor dimensions, equivalent focal length, three axes of angle of view, and an approximate distant field width.',
     title: 'Crop factor & equivalent focal length',
     intro:
-      'Compare a lens on two sensor sizes. The lens keeps its physical focal length; “equivalent” describes the field of view on your chosen reference format.',
+      'Use the crop factor calculator to find which focal length on the reference format matches the diagonal view of your lens on the target sensor. The lens itself keeps its focal length.',
+    searchAliases:
+      'crop factor calculator equivalent focal length calculator angle of view',
+    experiment:
+      'Keep the camera in one place. Compare a 16 mm shot cropped to the central two-thirds of its width and height with an uncropped 24 mm shot on the same camera. Look for similar framing and the same near–far alignment.',
     interactiveTitle: 'Build your comparison',
     referenceHeading: 'Reference sensor',
     targetHeading: 'Target sensor',
@@ -52,7 +57,7 @@ const en = {
     presets: {
       fullFrame: 'Full frame — 36 × 24 mm',
       fujifilmApsC: 'APS-C example — 23.5 × 15.6 mm',
-      nikonDx: 'Nikon DX example — 23.5 × 15.7 mm',
+      xT5: 'X-T5 — 23.5 × 15.7 mm',
       canonApsC: 'Canon APS-C example — 22.3 × 14.9 mm',
       microFourThirds: 'Micro Four Thirds — 17.3 × 13 mm',
       custom: 'Custom dimensions',
@@ -74,9 +79,11 @@ const en = {
     angleVertical: 'Target vertical angle of view',
     angleDiagonal: 'Target diagonal angle of view',
     fieldWidth: 'Approximate horizontal field width at the subject',
+    fieldTooClose:
+      'Too close for this estimate. Use a distance of at least 10 times the focal length.',
     nominal: 'Separate nominal APS-C shortcut',
     nominalNote:
-      'This extra line always uses exactly 1.5× for comparison. It is not substituted for the dimension-based result above.',
+      'This line estimates a full-frame equivalent for 1.5× APS-C. Only the result above uses your selected sensor dimensions.',
     physical:
       'The actual focal length does not change. Keep the camera in the same position when comparing perspective; cropping is not optical magnification.',
     aspect:
@@ -103,7 +110,7 @@ const en = {
     assumptions: [
       'Ideal rectilinear projection and distant-focus geometry; fisheye lenses, focus breathing, close-focus behavior, and distortion correction are not simulated.',
       'Sensor dimensions are in millimetres. The tool accepts 1–200 mm dimensions and 1–2000 mm focal lengths; these are calculator limits, not claims about what equipment exists.',
-      'The field-width estimate uses the horizontal sensor dimension and becomes less suitable for close-up photography.',
+      'The horizontal width estimate assumes a distant subject. This tool hides it for distances under ten focal lengths. This cutoff is a precaution for the approximation. Actual close-focus limits depend on the lens.',
     ],
   },
   exposure: {
@@ -112,7 +119,10 @@ const en = {
       'Compare two aperture, shutter-speed, and ISO settings. Separate sensor light exposure from simplified nominal ISO output mapping.',
     title: 'Exposure stops comparison',
     intro:
-      'Compare before and after settings in stops. Aperture and shutter determine the light-exposure model; ISO is shown separately as a nominal output-mapping change.',
+      'Enter two sets of camera settings in the exposure stops calculator. Compare how aperture and shutter time change the light captured per unit area, then check the separate effect of ISO on nominal output.',
+    searchAliases: 'exposure stops calculator stop comparison',
+    experiment:
+      'Keep the light and aperture steady. Try 1/125 s at ISO 400, then 1/250 s at ISO 800. The sensor receives half as much light per unit area, yet the model gives the same nominal output. Compare motion blur and highlight detail in the photos.',
     interactiveTitle: 'Compare two settings',
     before: 'Before',
     after: 'After',
@@ -175,12 +185,13 @@ const zhCN: ToolsCopy = {
       '比较真实传感器尺寸，计算等效焦距，并观察水平、垂直与对角线视角。',
     exposureTitle: '曝光档位比较',
     exposureDescription:
-      '比较前后两组光圈、快门与 ISO，同时分清光曝光和 ISO 名义输出映射。',
+      '比较前后两组光圈、快门与 ISO，同时分清光曝光和 ISO 标称输出映射。',
     open: '打开工具',
     formula: '模型',
   },
   common: {
     back: '返回工具目录',
+    learn: '把结果用到实拍中',
     reset: '重置示例',
     millimeters: 'mm',
     meters: 'm',
@@ -204,7 +215,10 @@ const zhCN: ToolsCopy = {
       '根据真实传感器尺寸计算画幅系数、等效焦距、三个方向的视角，以及远距离取景宽度近似值。',
     title: '画幅系数与等效焦距',
     intro:
-      '比较同一支镜头在两种传感器尺寸上的取景范围。镜头的物理焦距不会改变，“等效”描述的是相对于所选参考画幅的视角。',
+      '镜头的实际焦距不变。用画幅系数计算器看看，在参考画幅上需要多长的焦距，才能匹配这支镜头在目标画幅上的对角线视角。',
+    searchAliases: '画幅 系数 裁切 系数 等效 焦距 计算器 计算 器 视角',
+    experiment:
+      '固定机位，用同一台相机分别在 16 mm 和 24 mm 拍一张照片。把 16 mm 照片居中裁到原宽、原高的三分之二，与完整的 24 mm 照片比较。取景范围是否接近？远近物体的相对位置是否一致？',
     interactiveTitle: '设置比较条件',
     referenceHeading: '参考传感器',
     targetHeading: '目标传感器',
@@ -212,7 +226,7 @@ const zhCN: ToolsCopy = {
     presets: {
       fullFrame: '全画幅——36 × 24 mm',
       fujifilmApsC: 'APS-C 示例——23.5 × 15.6 mm',
-      nikonDx: '尼康 DX 示例——23.5 × 15.7 mm',
+      xT5: 'X-T5——23.5 × 15.7 mm',
       canonApsC: '佳能 APS-C 示例——22.3 × 14.9 mm',
       microFourThirds: 'M4/3——17.3 × 13 mm',
       custom: '自定义尺寸',
@@ -230,9 +244,11 @@ const zhCN: ToolsCopy = {
     angleVertical: '目标画幅垂直视角',
     angleDiagonal: '目标画幅对角线视角',
     fieldWidth: '主体距离处的近似水平取景宽度',
+    fieldTooClose:
+      '距离太近，无法估算远景宽度。请把拍摄距离增至焦距的 10 倍或以上。',
     nominal: '单独列出的 APS-C 常用近似',
     nominalNote:
-      '这一行始终固定使用 1.5× 作近似对照，不会用它替代上方按真实尺寸计算的结果。',
+      '这一行固定按 1.5× APS-C 估算全画幅等效焦距。想比较所选的两个画幅，请看上方按尺寸计算的结果。',
     physical:
       '镜头实际焦距不会改变。比较透视关系时应保持相机位置不变；裁切不是镜头的光学放大。',
     aspect:
@@ -259,16 +275,19 @@ const zhCN: ToolsCopy = {
     assumptions: [
       '采用理想直线投影和远距离对焦几何，不模拟鱼眼、呼吸效应、近摄行为或畸变校正。',
       '传感器尺寸单位为毫米。本工具接受 1–200 mm 尺寸和 1–2000 mm 焦距，这是计算器范围，不表示超出范围的设备不存在。',
-      '取景宽度使用传感器水平尺寸作远距离近似，不适用于近摄精确计算。',
+      '水平取景宽度只适合估算远景。为避免近摄误读，本工具在拍摄距离小于焦距的 10 倍时不显示宽度。镜头的实际最近对焦距离请查规格表。',
     ],
   },
   exposure: {
     metaTitle: '曝光档位计算器',
     metaDescription:
-      '比较前后两组光圈、快门和 ISO 设置，分清传感器光曝光与简化的 ISO 名义输出映射。',
+      '比较前后两组光圈、快门和 ISO 设置，分清传感器光曝光与简化的 ISO 标称输出映射。',
     title: '曝光档位比较',
     intro:
-      '以档位比较调整前后的参数。光圈和快门决定光曝光模型，ISO 则单独作为名义输出映射变化显示。',
+      '把两组拍摄参数填入曝光档位计算器。先看光圈和快门让传感器单位面积收到的光量变了几档，再看 ISO 对标称输出的影响。',
+    searchAliases: '曝光 档位 档 位 比较 计算器 计算 器 光圈 快门 ISO',
+    experiment:
+      '保持场景亮度和光圈不变。先用 1/125 秒、ISO 400 拍一张，再用 1/250 秒、ISO 800 拍一张。传感器单位面积收到的光量减半，模型中的标称输出却相同。对照照片，看看运动模糊和高光细节有何变化。',
     interactiveTitle: '比较两组设置',
     before: '调整前',
     after: '调整后',
@@ -282,10 +301,10 @@ const zhCN: ToolsCopy = {
     sensorExposure: '单位传感器面积的光曝光',
     sensorExposureNote:
       '仅由光圈和快门计算。正档位表示光曝光增加，负档位表示减少。',
-    nominalOutput: '简化的名义输出映射',
+    nominalOutput: '简化的标称输出映射',
     nominalOutputNote:
       '光曝光档位加 ISO 映射档位，不用于预测真实 JPEG 像素亮度。',
-    isoMapping: 'ISO 名义映射变化',
+    isoMapping: 'ISO 标称映射变化',
     apertureChange: '光圈贡献',
     shutterChange: '快门贡献',
     ratio: '相对比例',
@@ -296,21 +315,21 @@ const zhCN: ToolsCopy = {
     scaleNote:
       '标记覆盖 −4 至 +4 档。标记位于边缘时表示结果达到或超出该端，请读取准确的文字结果。',
     sensorTrack: '光曝光',
-    outputTrack: '名义输出',
+    outputTrack: '标称输出',
     noScript:
       '当前无法使用 JavaScript，因此交互控件已隐藏。静态示例：只将 ISO 加倍时，光曝光保持不变（0 档），简化输出映射增加 +1 档。',
     formulaTitle: '把两项计算分开',
     formulas: [
       '光曝光比例 H₂/H₁＝(t₂/t₁) × (N₁/N₂)²',
       '光曝光档位＝log₂(H₂/H₁)',
-      'ISO 名义映射档位＝log₂(ISO₂/ISO₁)',
-      '名义输出档位＝光曝光档位＋ISO 映射档位',
+      'ISO 标称映射档位＝log₂(ISO₂/ISO₁)',
+      '标称输出档位＝光曝光档位＋ISO 映射档位',
     ],
     assumptionsTitle: '模型条件与限制',
     assumptions: [
       '场景亮度、镜头透光率和其他光学条件保持不变。光曝光结果按单位传感器面积计算，不是不同尺寸传感器的总进光量。',
       '常见光圈数值经过取整：f/2.8 到 f/4 约减少一档光曝光，并非严格等于一档。',
-      'ISO 项只描述简化的线性名义输出映射，不估算光子、噪声、剪切或真实 JPEG 亮度。',
+      'ISO 项只描述简化的线性标称输出映射，不估算光子、噪声、截断或真实 JPEG 亮度。',
     ],
   },
 };

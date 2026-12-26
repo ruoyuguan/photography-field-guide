@@ -48,6 +48,7 @@ Use the aliases defined in `tsconfig.json`:
 - `src/data_files/constants.ts` and `astro.config.mjs` contain public-site metadata. Keep their URLs aligned.
 - `src/data_files/practice-catalog.ts` supplies the C1–C6 navigation catalog. C1–C5 retain the shared mission store; C6 retains its dedicated content, controller, and version-1 storage key. Do not register C6 in the shared store or migrate its saved progress merely to expose it in navigation.
 - `src/utils/practice/index-progress.ts` reads both practice stores for catalog status and clears exactly their two progress keys. Preserve theme and unrelated browser data; individual task resets remain scoped to their task.
+- The Learn reading lists use relative `./` lesson links. Keep their order in both languages aligned with the Starlight sidebar in `astro.config.mjs`. Its explicit cross-topic groups determine the previous and next links. `pnpm test:build` checks the rendered links for every lesson and both locales.
 - `LearningStarts.astro` shares the three intent-based entry links across Home and Learn. Keep those labels and routes in `src/copy/learning-starts.ts`; all entries remain available without JavaScript.
 - `PracticeOverview.astro` provides the static mission map and browser-progress suggestion. `selectPracticeSuggestion()` uses curriculum order, not recent activity, and never writes progress. Keep both original stores authoritative.
 - `MissionNavigation.astro` gives each task a related lesson, contextual directory return and suggested continuation. Preserve `#mission-<id>` targets and keyboard focus clearance below the navbar.
@@ -70,6 +71,9 @@ Unused ScrewFast views, collections, copy modules, and optional components may r
 
 - `pnpm dev` — start the development server; CLI host/port arguments pass through to Astro.
 - `pnpm build` — run `astro check`, build, and post-process HTML.
+- `pnpm test:unit` — check photography models and practice logic.
+- `pnpm test:build` — check the built site with the same `SITE_BASE` used for the build.
+- `pnpm test:browser` — run Chrome on a root build. Set `PFG_BROWSER_SCOPE=optics` for the calculators and optics path only. Set `PFG_SCREENSHOT_DIR` to keep screenshots.
 - `pnpm test:smoke` — serve `dist/` temporarily and check key bilingual routes.
 - `pnpm format:fix` — format project files with Prettier.
 - `python scripts/generate_brand_assets.py` — regenerate raster brand assets with Pillow.

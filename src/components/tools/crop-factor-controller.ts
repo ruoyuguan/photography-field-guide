@@ -131,10 +131,15 @@ function initialize(root: HTMLElement): void {
     setText(root, 'horizontal-angle', format.format(horizontal.value.degrees));
     setText(root, 'vertical-angle', format.format(vertical.value.degrees));
     setText(root, 'diagonal-angle', format.format(diagonal.value.degrees));
+    const { widthMm } = fieldWidth.value;
     setText(
       root,
       'field-width',
-      format.format(fieldWidth.value.widthMm / 1000)
+      widthMm === null
+        ? t.fieldTooClose
+        : widthMm < 100
+          ? format.format(widthMm) + ' ' + copy.common.millimeters
+          : format.format(widthMm / 1000) + ' ' + copy.common.meters
     );
 
     const scale = Math.min(

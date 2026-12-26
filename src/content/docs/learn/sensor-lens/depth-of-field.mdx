@@ -9,73 +9,83 @@ draft: false
 prerequisites: [aperture, equivalent-focal-length]
 relatedConcepts: [depth-of-field, aperture, focal-length, background-blur]
 relatedTools: [crop-factor]
-lastReviewed: '2026-12-24'
+lastReviewed: '2026-12-26'
 sources:
-  - url: 'https://www.cambridgeincolour.com/tutorials/depth-of-field.htm'
+  - url: 'https://cdn.cambridgeincolour.com/tutorials/depth-of-field.htm'
     title: 'Depth of Field — Cambridge in Colour'
     locator: 'Circle of confusion; viewing conditions; controlling depth of field'
-    accessedOn: '2026-12-24'
+    accessedOn: '2026-12-26'
     supports: 'Depth of field is an acceptable-focus range tied to viewing assumptions; aperture, focus distance, focal length, and format comparisons require controlled conditions.'
+  - url: 'https://lenspire.zeiss.com/photo/app/uploads/2018/02/cln35_en_web_special_bokeh.pdf#page=26'
+    title: 'Depth of Field and Bokeh — Carl Zeiss'
+    locator: 'Page 26, The quantity of blurriness, Field width 70 cm'
+    accessedOn: '2026-12-26'
+    supports: 'For a given focus setting, focal length and aperture, the blur disc of a background point grows toward a limit as the background recedes.'
+  - url: 'https://cdn.cambridgeincolour.com/tutorials/digital-camera-sensor-size.htm'
+    title: 'Digital Camera Sensor Sizes — Cambridge in Colour'
+    locator: 'Depth of Field Requirements, Depth of Field Equivalents'
+    accessedOn: '2026-12-26'
+    supports: 'At the same viewpoint with matched framing, approximate depth-of-field matching involves scaling both focal length and f-number.'
 sidebar:
   order: 3
 ---
 
-**Depth of field** is the range of subject distances considered acceptably sharp in a specified viewing condition. It is not a wall where everything suddenly becomes blurred.
+import DepthOfFieldComparison from '@components/learn/DepthOfFieldComparison.astro';
 
-**Short answer:** aperture matters, but focus distance, framing, focal length, sensor dimensions, and output viewing conditions also belong in the comparison. Background blur is a related appearance, not the same measurement.
+**The cup looks sharp. How can you soften the lettering behind it?** Leave the aperture alone for a moment. Keep the camera and cup still and move the printed card farther back. The lettering usually blurs more while the range of distances that looks sharp enough around the cup stays the same. That range is the **depth of field**.
 
-## Acceptably sharp—not perfectly sharp
+<DepthOfFieldComparison locale="en" />
 
-Only a focus plane is optically in focus under the simple model. Points in front of or behind it form blur discs. While those discs are small enough relative to the final display, we accept them as sharp. The **circle of confusion** describes this acceptable-blur criterion.
+<details data-optics-check="card">
+<summary>From A to B the card gets blurrier. Did the depth of field shrink?</summary>
 
-```text
-near acceptable limit ─── focus plane ─── far acceptable limit
-             ←          depth of field          →
-```
+**Depth of field stays the same.** The viewpoint, focal length, aperture, focus distance and viewing conditions are fixed. A point of light on the card forms a larger blur disc as the card moves farther behind the focus plane. The disc approaches a limiting size as the distance increases.
 
-A large print viewed closely can reveal blur that looked acceptable in a small phone image. Therefore a depth-of-field number without output assumptions is incomplete.
+</details>
 
-## What changes under matched conditions?
+## Try three frames
 
-| Change, with other relevant conditions held fixed                     | Typical result               |
-| --------------------------------------------------------------------- | ---------------------------- |
-| Wider aperture                                                        | Shallower depth of field     |
-| Closer focus distance                                                 | Shallower depth of field     |
-| Longer focal length with framing and viewpoint changes not controlled | Comparison becomes ambiguous |
-| Larger output or closer inspection                                    | Less blur appears acceptable |
+Place a lettered cup on a table. Lay a ruler diagonally beside it, running from near to far. Stand a printed card behind the cup, slightly to one side. Support the camera, keep the light and focal length fixed, disable simulated portrait blur and lock focus on one letter on the cup.
 
-Do not say “longer focal length always has less depth of field” without stating whether subject magnification, framing, and camera position were held constant.
+Use manual exposure with Auto ISO off. Pick two apertures two stops apart, such as F4 and F8 or F5.6 and F11. With a fixed aperture, lock exposure and try just A and B.
 
-## Depth of field is not background blur
+1. **Frame A.** Start at the wider opening (F4 in this example). Place the card where its letters just begin to soften. Note which ruler marks look sharp.
+2. **Frame B.** Keep the settings fixed and move only the card farther back. Compare the sharp ruler marks and the edges of the letters on the card. The letters also get smaller, so legibility alone can mislead you.
+3. **Frame C.** Leave the card in position B. Stop down to F8 and use four times the exposure time to compensate. More ruler marks should look sharp than in B.
 
-Two photographs can have the same calculated depth of field yet different background appearance because the background is at a different distance, has different detail, or is rendered by a different lens. A distant point of light may form a large blur disc while the acceptable-focus range remains narrow.
+Compare at the same display size and viewing distance. Which change affected the sharp range? The angled ruler helps you see a change. Its markings do not directly measure depth of field in centimeters.
 
-Focus accuracy is separate again: shallow depth of field makes missed focus easier to notice, but stopping down cannot reliably correct a subject that moved or a shutter speed that was too slow.
+## How sharp is sharp enough?
 
-## Worked example settings
+In a simple optical model, points in front of and behind the focus plane form blur discs on the sensor. Sharpness changes gradually. The **maximum acceptable circle of confusion** is the largest disc we accept as sharp for a given output size and viewing distance. A phone-sized image can hide softness that becomes obvious in a large print viewed closely.
 
-Consider **50 mm, F1.8, 1/250 s, ISO 400** for a close portrait. These example settings may give a narrow acceptable-focus range at close distance. Changing to **F4** increases depth of field under otherwise matched conditions, but reduces light per unit area by more than two stops on the nominal scale. Compensating with time could reintroduce subject motion blur; compensating with ISO changes the output chain.
+- **Open the aperture** at the same viewpoint, focal length and focus distance. Depth of field usually shrinks. In group portraits, check faces in both rows.
+- **Focus closer** at the same focal length and f-number. Depth of field usually shrinks.
+- **Zoom in** at the same position, format, f-number and focus distance. The subject grows in the frame and depth of field usually shrinks. If you also step back to match subject size, depth of field can be similar at typical portrait distances, but perspective and background appearance change.
 
-No exact depth in centimeters is claimed here because focus distance, sensor, and viewing criteria were not specified.
+If the subject itself looks soft, check [focus placement](../../image-quality/autofocus/) and [motion blur](../../exposure/shutter-speed/). Stopping down can extend the sharp range, but a longer shutter time may blur movement. Very small openings also soften detail through diffraction.
 
-## What does “equivalent blur” mean?
+## How can I compare depth of field across formats?
 
-If you match framing between full frame and APS-C, you must say whether you changed focal length, camera position, or both. Matching depth of field may involve a different f-number, but that does **not** redefine the f-number for ordinary exposure. Background blur, total light, and noise require additional assumptions; a single crop-factor multiplication is not a complete simulator.
+Keep the viewpoint, focused subject, aspect ratio, framing, output size, viewing distance and sharpness criterion the same. With a **1.5×** crop factor at ordinary distances, **32 mm at F4** on APS-C gives roughly the same framing and depth of field as **48 mm at about F6** on full frame.
 
-## Common misconceptions
+For framing, 32 × 1.5 = 48 mm. To approximate the same depth of field, 4 × 1.5 ≈ 6. Both entrance pupils are about 8 mm across. F6 is a comparison value that may fall between settings. Close focus, macro work and real lens designs can depart from this approximation. Similar depth of field also leaves room for differences in the shape and texture of out-of-focus highlights.
 
-- **A shallow depth of field is always desirable.** A group, product, or landscape may need more of the subject acceptably sharp.
-- **F8 guarantees a sharp landscape.** Focus placement, diffraction, motion, and lens performance still matter.
-- **The same f-number always gives the same background blur across formats.** Framing and distances must be controlled first.
+<details data-optics-check="match">
+<summary>Should you change F4 to F6 on the APS-C camera for normal exposure?</summary>
 
-## Practice: change aperture and distance separately
+No. F6 is the full-frame reference for comparing depth of field. The original camera still exposes at F4. If you actually stop down from F4 to F6 with the same scene, shutter time and transmission, light per unit area falls to about (4 ÷ 6)², or 44% of the original. Check brightness separately.
 
-Use a static, detailed subject and a background with small lights or edges. First keep the camera position, focal length, and framing consistent, then change only aperture. Next, restore the aperture and change the camera distance, recomposing deliberately. Compare at one fixed output size and note both the acceptable-focus range and the background appearance.
+</details>
 
-## Continue
+## Put the result to work
 
-Review [Aperture and F-Numbers](../../exposure/aperture/) and [Equivalent Focal Length](../equivalent-focal-length/). Use the [crop-factor tool](../../../tools/crop-factor/) only for its stated field-of-view calculation; it is not a full depth-of-field or background-blur simulator.
+To keep clues about the setting, try moving the background closer to your subject or stopping down the [aperture](../../exposure/aperture/). If a pole still overlaps the subject, try [Frame cleanup](../../../practice/subject-background/) and change the alignment by stepping sideways.
+
+Review [equivalent focal length](../equivalent-focal-length/) or use the [crop factor tool](../../../tools/crop-factor/) to check framing. The tool only models field of view and framing. For missing detail, continue to [Resolution and Real Image Quality](../../image-quality/resolution-and-image-quality/).
 
 ## Sources
 
-- [Cambridge in Colour: Depth of Field](https://www.cambridgeincolour.com/tutorials/depth-of-field.htm)
+- [Cambridge in Colour on depth of field, blur discs and focal length](https://cdn.cambridgeincolour.com/tutorials/depth-of-field.htm)
+- [ZEISS, Depth of Field and Bokeh, page 26 on background distance and blur](https://lenspire.zeiss.com/photo/app/uploads/2018/02/cln35_en_web_special_bokeh.pdf#page=26)
+- [Cambridge in Colour on depth of field across sensor formats](https://cdn.cambridgeincolour.com/tutorials/digital-camera-sensor-size.htm)

@@ -189,3 +189,15 @@ article.card {
     padding-inline: 1.5rem !important;
   }
 }
+
+.sl-markdown-content [data-optics-check] > summary {
+  min-height: 2.75rem;
+  padding-block: 0.625rem;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.sl-markdown-content [data-optics-check] > summary:focus-visible {
+  outline: 2px solid var(--sl-color-text-accent);
+  outline-offset: 3px;
+}

@@ -1,0 +1,177 @@
+---
+import { depthOfFieldCopy } from '@copy/depth-of-field';
+import type { MarketingLocale } from '@utils/locale';
+
+interface Props {
+  locale: MarketingLocale;
+}
+
+const { locale } = Astro.props;
+const copy = depthOfFieldCopy[locale];
+const cases = [
+  { id: 'near', letter: 'A', cardX: 248 },
+  { id: 'far', letter: 'B', cardX: 354 },
+] as const;
+---
+
+<figure class="depth-comparison not-content" data-depth-comparison>
+  <figcaption>
+    <strong>{copy.caption}</strong>
+    <span class="legend">{copy.band}</span>
+  </figcaption>
+  {cases.map(({ id, letter, cardX }) => (
+    <div class="scene">
+      <div class="label">
+        <strong>{letter}</strong>
+        {copy[id].label}
+      </div>
+      <svg
+        viewBox="0 0 400 64"
+        role="img"
+        aria-label={copy[id].alt}
+        data-depth-case={id}
+      >
+        <rect
+          data-depth-band
+          class="band"
+          x="132"
+          y="5"
+          width="100"
+          height="54"
+        />
+        <path class="limits" d="M132 5V59 M232 5V59" />
+        <path class="surface" d="M4 53H396" />
+        <g data-depth-camera>
+          <path
+            fill="currentColor"
+            d="M8 21Q8 18 11 18H15L18 13H30L33 18H36V53H11Q8 53 8 50Z M36 24H56L60 21H64V49H60L56 46H36Z"
+          />
+          <path class="cutout" d="M17 25V46 M43 29V41 M51 29V41" />
+        </g>
+        <g data-depth-subject>
+          <path
+            d="M197 26H201A9 9 0 0 1 201 44H194"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="4"
+          />
+          <path
+            d="M160 20H198L195 46Q194 53 187 53H171Q164 53 163 46Z"
+            fill="currentColor"
+          />
+          <path class="cutout" d="M165 25H193 M169 32L170 42" />
+        </g>
+        <g data-depth-background class="card">
+          <g transform={`translate(${cardX} 9)`}>
+            <rect width="34" height="44" rx="3" fill="currentColor" />
+            <circle cx="11" cy="12" r="5" class="sun" />
+            <path class="cutout" d="M5 33L13 24L18 29L25 19L29 24 M6 38H28" />
+          </g>
+        </g>
+      </svg>
+    </div>
+  ))}
+  <p>{copy.note}</p>
+</figure>
+
+<style>
+  .depth-comparison {
+    --band: #0369a1;
+    --tint: #e0f2fe;
+    --card: #b45309;
+    --ink: #292524;
+    --paper: #fff;
+    margin-block: 1.5rem;
+    padding: 0.875rem;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.75rem;
+    color: var(--sl-color-text);
+    line-height: 1.5;
+  }
+
+  :global(html.dark) .depth-comparison,
+  :global(html[data-theme='dark']) .depth-comparison {
+    --band: #7dd3fc;
+    --tint: #103248;
+    --card: #fcd34d;
+    --ink: #f5f5f4;
+    --paper: #171717;
+  }
+
+  figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 1.25rem;
+  }
+
+  .legend,
+  .label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9375rem;
+  }
+
+  .legend::before {
+    content: '';
+    width: 1.75rem;
+    height: 0.875rem;
+    flex-shrink: 0;
+    background-color: var(--tint);
+    border-inline: 2px solid var(--band);
+  }
+
+  .scene {
+    margin: 0.5rem auto 0;
+    max-width: 32rem;
+  }
+
+  .label strong {
+    color: var(--card);
+  }
+
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    color: var(--ink);
+  }
+
+  .band {
+    fill: var(--tint);
+  }
+
+  .limits {
+    stroke: var(--band);
+    stroke-width: 2;
+  }
+
+  .surface {
+    stroke: currentColor;
+    stroke-width: 1.5;
+    opacity: 0.55;
+  }
+
+  .card {
+    color: var(--card);
+  }
+
+  .sun {
+    fill: var(--paper);
+  }
+
+  .cutout {
+    stroke: var(--paper);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    fill: none;
+  }
+
+  p {
+    margin: 0.5rem 0 0;
+    color: var(--sl-color-gray-2);
+    font-size: 0.9375rem;
+  }
+</style>

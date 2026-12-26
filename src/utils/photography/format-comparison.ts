@@ -3,12 +3,13 @@ import {
   validatePositiveNumber,
   type CalculationResult,
 } from './validation.ts';
+import { X_T5_SENSOR } from './presets.ts';
 import type { SensorDimensions } from './crop-factor.ts';
 
 /** Physical image areas, not body, film-sheet or nominal-format dimensions. */
 export const FORMAT_PRESETS = [
   { id: 'micro-four-thirds', widthMm: 17.3, heightMm: 13 },
-  { id: 'aps-c', widthMm: 23.5, heightMm: 15.7 },
+  { id: 'aps-c', ...X_T5_SENSOR },
   { id: 'full-frame', widthMm: 36, heightMm: 24 },
   { id: 'digital-medium', widthMm: 43.8, heightMm: 32.9 },
   { id: 'film-645', widthMm: 56, heightMm: 41.5 },

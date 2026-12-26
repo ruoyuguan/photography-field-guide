@@ -9,33 +9,60 @@ draft: false
 prerequisites: [digital-camera-works]
 relatedConcepts: [aperture, f-number, depth-of-field, exposure]
 relatedTools: [exposure-stops]
-lastReviewed: '2026-10-28'
+lastReviewed: '2026-12-26'
 sources:
-  - url: 'https://www.cambridgeincolour.com/tutorials/camera-exposure.htm'
+  - url: 'https://cdn.cambridgeincolour.com/tutorials/camera-exposure.htm'
     title: 'Camera Exposure — Cambridge in Colour'
     locator: 'Aperture; f-stop'
-    accessedOn: '2026-10-28'
+    accessedOn: '2026-12-26'
     supports: 'Aperture controls the lens opening and contributes to exposure together with shutter speed.'
-  - url: 'https://www.cambridgeincolour.com/tutorials/depth-of-field.htm'
+  - url: 'https://cdn.cambridgeincolour.com/tutorials/depth-of-field.htm'
     title: 'Depth of Field — Cambridge in Colour'
     locator: 'Aperture and depth of field'
-    accessedOn: '2026-10-28'
+    accessedOn: '2026-12-26'
     supports: 'Aperture affects depth of field, but focus distance, viewing conditions, and other variables also matter.'
+  - url: 'https://www.edmundoptics.com/knowledge-center/application-notes/optics/geometrical-optics-101-paraxial-ray-tracing-calculations/'
+    title: 'Geometrical Optics 101 — Edmund Optics'
+    locator: 'Deciphering a Two-Lens Ray Tracing Sheet, Figure 8 and following paragraph'
+    accessedOn: '2026-12-26'
+    supports: 'The entrance pupil is the image of the aperture stop through the preceding elements into object space.'
+  - url: 'https://www.edmundoptics.com/knowledge-center/application-notes/imaging/lens-iris-aperture-setting/'
+    title: 'System Throughput, f/#, and Numerical Aperture — Edmund Optics'
+    locator: 'Equation 1, Table 1 and working f-number'
+    accessedOn: '2026-12-26'
+    supports: 'The f-number uses effective diameter. Halving diameter quarters area. High magnification requires further corrections.'
+  - url: 'https://www.fujifilm-x.com/global/products/lenses/xf16-50mmf28-48-r-lm-wr/specifications/'
+    title: 'XF16-50mmF2.8-4.8 R LM WR Specifications — FUJIFILM'
+    locator: 'Focal length, Max. aperture, Min. aperture'
+    accessedOn: '2026-12-26'
+    supports: '16–50 mm physical zoom range, maximum aperture F2.8 at wide and F4.8 at telephoto, minimum F22.'
 sidebar:
   order: 1
 ---
 
-光圈是镜头内的开孔。在通常的摄影模型中，F 值表示焦距除以入瞳直径。数字越小，相对开孔越大。
+**光圈控制通过镜头的光束有多宽。** 同一焦距下，F 值越小，开孔越大。
 
-<strong>简短回答：</strong>同一场景、同一快门时间下，F2 比 F4
-让单位传感器面积接收到更多光。它也会改变景深和镜头呈现。“全开”并不总是最好。
+**镜头写着 F2.8–4.8，为什么还能选 F8？** 以富士 XF16–50 为例，两个数字分别表示变焦两端能开到的最大光圈。调到 F8 就是把光圈收小。
 
-## 为什么数字看起来是反的？
+- **最大光圈**随焦距变化。16 mm 端可开到 F2.8，50 mm 端可开到 F4.8。中间焦段看相机显示。
+- **当前光圈**是这张照片实际使用的设置，例如 F8。
+- **最小光圈**是这支镜头能收至的最小开孔，标为 F22。
 
-在同一焦距下，F4 的入瞳直径是 F2 的一半。面积与直径平方相关，因此理想模型中的单位面积进光相差四倍，即**两档**。F2.8 等标称数值是便于使用的取整，不是精确物理常数。
+<details data-optics-check="zoom">
+<summary>试着判断，变焦到 50 mm 后，F4 和 F8 哪个能选？</summary>
+
+能选 **F8**。50 mm 端的最大光圈是 F4.8，F4 需要更大的开孔，已经超出这一端的能力。要实测，可以在光圈优先模式下从 F8 开始，逐步调小 F 值，看看在哪个数停下来。
+
+</details>
+
+## 为什么 F 值越小，开孔反而越大？
+
+从镜头正面透过镜片看，限制光束的孔径光阑所成的像叫**入瞳**。它的大小可能与叶片围成的实际孔径不同。
+
+普通远距离拍摄时，用 **N = f ÷ D** 表示 F 值。焦距 f 和入瞳直径 D 都用毫米，N 没有单位。一支能开到 F2 的 50 mm 镜头，在 F2 时入瞳直径为 25 mm，在 F4 时为 12.5 mm。直径减半，面积只剩四分之一。
 
 <svg
-  viewBox="0 0 640 180"
+  viewBox="0 0 640 195"
   role="img"
   aria-label="F2 的开孔面积大于 F4 的示意图"
   style="max-width:100%;height:auto;background:#171717;border-radius:16px"
@@ -44,15 +71,15 @@ sidebar:
   <circle cx="160" cy="90" r="48" fill="#fbbf24" />
   <circle cx="480" cy="90" r="65" fill="#404040" />
   <circle cx="480" cy="90" r="24" fill="#fbbf24" />
-  <text x="135" y="174" fill="white" font-size="18">
+  <text x="160" y="179" text-anchor="middle" fill="white" font-size="28">
     F2
   </text>
-  <text x="455" y="174" fill="white" font-size="18">
+  <text x="480" y="179" text-anchor="middle" fill="white" font-size="28">
     F4
   </text>
 </svg>
 
-圆形仅说明面积关系，不表示某支镜头的真实光圈叶片形状。
+圆形示意同一焦距下的入瞳面积。场景亮度、透光率和快门时间相同时，从 F2 收到 F4，理想模型下单位面积受光减少**两档**。F2.8 等标称数值经过取整，高倍率近摄还需考虑有效光圈。
 
 ## 光圈不只有一个效果
 
@@ -64,7 +91,7 @@ sidebar:
 
 ## 示例设置
 
-假设 **50 mm、F4、1/125 秒、ISO 400** 已得到理想呈现。保持时间与 ISO 不变，改成 **F2**，单位面积曝光约增加两档。若改成 **1/500 秒**维持相近亮度，运动呈现也会改变，因此不是毫无代价的提升。
+仍以能开到 F2 的 50 mm 镜头为例。假设 **50 mm、F4、1/125 秒、ISO 400** 已得到理想呈现。保持时间与 ISO 不变，改成 **F2**，单位面积曝光约增加两档。若改成 **1/500 秒**维持相近亮度，运动呈现也会改变，因此不是毫无代价的提升。
 
 拍多人合影时，大光圈可能让某个人落在可接受清晰范围之外。对焦距离和输出尺寸也会影响结果，不能只看 F 值预测人像效果。
 
@@ -74,21 +101,29 @@ sidebar:
 
 ## 常见误区
 
-- <strong>F2.8–F4.8 表示镜头只能使用这些光圈。</strong>
-  对于可变光圈变焦镜头，这是两端的最大光圈，仍可选择更小光圈。
 - <strong>最小光圈一定最清晰。</strong>更多景深不能抵消衍射或对焦偏差。
 - <strong>大光圈一定带来漂亮背景虚化。</strong>
   镜头设计、距离、背景结构与取景同样重要。
 
 ## 练习：保持取景不变
 
-固定机位拍静止场景，使用 F4 和 F8 示例设置。第一组保持快门时间和 ISO 不变，第二组用快门时间补偿亮度。比较亮度、前后可接受清晰范围和细节。使用相机实际提供的档位，不必强行凑理论数值。
+用稳定支撑拍一个静物，切换到 M 档并关闭自动 ISO。固定光线、机位、焦距、焦点和 ISO。选相差两档的光圈，例如 XF16–50 在 16 mm 端可用 F4 和 F8。
+
+1. 用 F4、1/500 秒拍一张。只改为 F8 再拍，预测画面会暗几档。
+2. 保持 F8，把快门时间延长到 1/125 秒。比较第一张与第三张的亮度和前后清晰范围。
+
+相同快门时间下，F8 的单位面积受光约为 F4 的四分之一。把曝光时间延长到四倍，正好补回这两档。光线不足时可一起调整两种快门时间，保持四倍关系。
 
 ## 继续学习
+
+下一篇[快门速度](../shutter-speed/)解释改变曝光时间会怎样影响运动中的主体。
 
 阅读[景深与背景虚化](../../sensor-lens/depth-of-field/)和[分辨率与真实画质](../../image-quality/resolution-and-image-quality/)，分清景深、衍射、对焦与输出细节，再用[曝光档位工具](../../../tools/exposure-stops/)比较取舍。[XF16–50 器材指南](../../../gear/fujifilm-xf16-50/)展示如何读懂真实镜头名称。
 
 ## 资料来源
 
-- [Cambridge in Colour：相机曝光（英文）](https://www.cambridgeincolour.com/tutorials/camera-exposure.htm)
-- [Cambridge in Colour：景深（英文）](https://www.cambridgeincolour.com/tutorials/depth-of-field.htm)
+- [Cambridge in Colour：相机曝光（英文）](https://cdn.cambridgeincolour.com/tutorials/camera-exposure.htm)
+- [Cambridge in Colour：景深（英文）](https://cdn.cambridgeincolour.com/tutorials/depth-of-field.htm)
+- [富士 XF16–50 镜头规格（英文）](https://www.fujifilm-x.com/global/products/lenses/xf16-50mmf28-48-r-lm-wr/specifications/)
+- [Edmund Optics 入瞳定义，图 8 下方（英文）](https://www.edmundoptics.com/knowledge-center/application-notes/optics/geometrical-optics-101-paraxial-ray-tracing-calculations/)
+- [Edmund Optics 光圈与通光量，公式 1、表 1（英文）](https://www.edmundoptics.com/knowledge-center/application-notes/imaging/lens-iris-aperture-setting/)

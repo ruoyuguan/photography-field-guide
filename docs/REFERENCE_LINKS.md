@@ -174,3 +174,13 @@ Photography Life 的 **How to Choose Between Similar Versions of a Photo** 在�
 | [FUJIFILM X-T5 Owner’s Manual：Sensitivity](https://fujifilm-dsc.com/en/manual/x-t5/taking_photo/iso/)              | AUTO1／2／3、默认与最高感光度、最低快门配置；达到最高 ISO 仍会欠曝时可能使用更慢快门，自动最低值不受防抖选项影响                        |
 
 本批只使用文本链接。四幅测光区域图、决策模型、控制变量实验和自测为原创概念内容，没有复制、下载或热链第三方照片、图示或 EXIF。中文菜单名称为功能释义并保留英文，未声称核验中文固件原文。
+
+## 画幅、等效焦距、光圈与景深核查（2026-12-26）
+
+以下十个链接按具体段落复核。两种语言共用证据。尺寸来自规格，估算及示意图由本站按公开条件计算或绘制，未复制第三方照片。资源目录中其他记录的核查日保持原样。
+
+- [富士 X-T5](https://www.fujifilm-x.com/global/products/cameras/x-t5/specifications/) 的 Image Sensor 列出 23.5 × 15.7 mm。[富士 XF16–50](https://www.fujifilm-x.com/global/products/lenses/xf16-50mmf28-48-r-lm-wr/specifications/) 的 Focal length、Max. aperture、Min. aperture 支持 16–50 mm、标注等效 24–76 mm、两端最大光圈 F2.8／F4.8 和最小光圈 F22。未推断厂商取整过程或中间焦段曲线。
+- [尼康 DX 和 FX](https://www.nikonusa.com/learn-and-explore/c/products-and-innovation/the-dx-and-fx-formats) 用约 24 × 16 mm 和 36 × 24 mm 解释 1.5 倍视角换算。此近似值不通用于所有 APS-C。
+- Cambridge in Colour 的[传感器](https://cdn.cambridgeincolour.com/tutorials/camera-sensors.htm)开头介绍感光单元，[画幅](https://cdn.cambridgeincolour.com/tutorials/digital-camera-sensor-size.htm)讨论视角与匹配景深，[曝光](https://cdn.cambridgeincolour.com/tutorials/camera-exposure.htm)说明光圈档位和光量，[景深](https://cdn.cambridgeincolour.com/tutorials/depth-of-field.htm)说明弥散圆、观看条件和焦距比较。此次实际读取并引用 CDN 版本。
+- Edmund Optics [几何光学图 8 下方](https://www.edmundoptics.com/knowledge-center/application-notes/optics/geometrical-optics-101-paraxial-ray-tracing-calculations/)说明入瞳，[光圈与通光量公式 1、表 1](https://www.edmundoptics.com/knowledge-center/application-notes/imaging/lens-iris-aperture-setting/)支持 F 值、孔径面积与高倍率修正。
+- [蔡司《Depth of Field and Bokeh》第 26 页](https://lenspire.zeiss.com/photo/app/uploads/2018/02/cln35_en_web_special_bokeh.pdf#page=26)中 The quantity of blurriness 说明在固定拍摄条件下，背景距离与模糊圆大小的关系。侧视图只标位置和清晰范围，没有模拟具体镜头的散景。

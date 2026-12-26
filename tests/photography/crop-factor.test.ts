@@ -6,6 +6,7 @@ import {
   calculateEquivalentFocalLength,
   estimateDistantFieldWidth,
 } from '../../src/utils/photography/crop-factor.ts';
+import { SENSOR_PRESETS } from '../../src/utils/photography/presets.ts';
 import { parsePositiveInput } from '../../src/utils/photography/validation.ts';
 
 const fullFrame = { widthMm: 36, heightMm: 24 };
@@ -78,8 +79,41 @@ test('diagonal equivalence does not guarantee both axes with different aspect ra
 
 test('distant field width keeps every length in the same unit', () => {
   const result = estimateDistantFieldWidth(2000, 23.5, 16);
-  assert.ok(result.ok);
+  assert.ok(result.ok && result.value.widthMm !== null);
   closeTo(result.value.widthMm / 1000, 2.9375);
+});
+
+test('the X-T5 lesson uses its own dimensions at both ends of the zoom', () => {
+  assert.deepEqual(SENSOR_PRESETS.xT5, { widthMm: 23.5, heightMm: 15.7 });
+  const crop = calculateCropFactor(fullFrame, SENSOR_PRESETS.xT5);
+  assert.ok(crop.ok);
+  for (const [focal, expected] of [
+    [16, 24.49],
+    [50, 76.55],
+  ]) {
+    const result = calculateEquivalentFocalLength(
+      focal,
+      crop.value.diagonalFactor
+    );
+    assert.ok(result.ok);
+    closeTo(result.value.equivalentMm, expected, 0.005);
+  }
+});
+
+test('the width guard keeps invalid input separate from close-focus limitations', () => {
+  for (const distance of [100, 500, 4999]) {
+    assert.deepEqual(estimateDistantFieldWidth(distance, 23.5, 500), {
+      ok: true,
+      value: { widthMm: null },
+    });
+  }
+  assert.deepEqual(estimateDistantFieldWidth(5000, 1, 500), {
+    ok: true,
+    value: { widthMm: 10 },
+  });
+  assert.equal(estimateDistantFieldWidth(99, 23.5, 500).ok, false);
+  assert.equal(estimateDistantFieldWidth(100, 0, 500).ok, false);
+  assert.equal(estimateDistantFieldWidth(100, 23.5, 2001).ok, false);
 });
 
 test('restricted fractions are parsed without evaluating expressions', () => {

@@ -1,6 +1,6 @@
 # 当前项目状态
 
-更新于 2026-12-25（Asia/Shanghai）。早期阶段的验收记录按当时的版本和范围保留。中文排版与 D11 批次先在隔离副本 `audit-current` 中施工和验收，随后同步到正式开发目录，以 `8052887` 提交并推送至 `origin/main`，由 [GitHub Pages 工作流 #6](https://github.com/ruoyuguan/photography-field-guide/actions/runs/46409616186) 发布。D13 已以 `cf6aaf7` 随 [GitHub Pages 工作流 #7](https://github.com/ruoyuguan/photography-field-guide/actions/runs/46413809421) 发布，中英文用途页均已公网复核。D14 与 D15 直接在正式目录实现，已提交、同步至 `origin/main` 并纳入当前 Pages 发布。D16 已以 `0d25c0f` 提交并同步至 `origin/main`，由 [GitHub Pages 工作流 #9](https://github.com/ruoyuguan/photography-field-guide/actions/runs/46791490719) 发布，中英文专题页均已公网复核。D04 历史画幅第一组、基础学习闭环审查及“分辨率与真实画质”专题、“动态范围与直方图”专题分别保存为 `67b74fe`、`84a75d8` 和 `c3352e0`，三批已一并推送至 `origin/main`，由 [Pages 运行 51609662555](https://github.com/ruoyuguan/photography-field-guide/actions/runs/51609662555) 完成 build 与 deploy。公开中英文动态范围专题及真实画质、D04 页面均已实际读取复核。发布记录补记 `4598870`、测光专题 `78ef774`、既有内容完整度改造 `57ed32a`、发布检查修正 `fcdd35f` 和直方图术语修正 `7b2b6d7` 均已推送至 `origin/main`；最终 [Pages 运行 51730793744](https://github.com/ruoyuguan/photography-field-guide/actions/runs/51730793744) 的 build 与 deploy 均成功。公开首页及本次抽查的中英文内容已复核，公开代码版本为 `7b2b6d735396d4b16ecc9ad635bebbb93e97d26b`；记录时原仓库 `main` 与 `origin/main` 一致。
+更新于 2026-12-26（Asia/Shanghai）。早期阶段的验收记录按当时的版本和范围保留。中文排版与 D11 批次先在隔离副本 `audit-current` 中施工和验收，随后同步到正式开发目录，以 `8052887` 提交并推送至 `origin/main`，由 [GitHub Pages 工作流 #6](https://github.com/ruoyuguan/photography-field-guide/actions/runs/46409616186) 发布。D13 已以 `cf6aaf7` 随 [GitHub Pages 工作流 #7](https://github.com/ruoyuguan/photography-field-guide/actions/runs/46413809421) 发布，中英文用途页均已公网复核。D14 与 D15 直接在正式目录实现，已提交、同步至 `origin/main` 并纳入当前 Pages 发布。D16 已以 `0d25c0f` 提交并同步至 `origin/main`，由 [GitHub Pages 工作流 #9](https://github.com/ruoyuguan/photography-field-guide/actions/runs/46791490719) 发布，中英文专题页均已公网复核。D04 历史画幅第一组、基础学习闭环审查及“分辨率与真实画质”专题、“动态范围与直方图”专题分别保存为 `67b74fe`、`84a75d8` 和 `c3352e0`，三批已一并推送至 `origin/main`，由 [Pages 运行 51609662555](https://github.com/ruoyuguan/photography-field-guide/actions/runs/51609662555) 完成 build 与 deploy。公开中英文动态范围专题及真实画质、D04 页面均已实际读取复核。发布记录补记 `4598870`、测光专题 `78ef774`、既有内容完整度改造 `57ed32a`、发布检查修正 `fcdd35f` 和直方图术语修正 `7b2b6d7` 均已推送至 `origin/main`；最终 [Pages 运行 51730793744](https://github.com/ruoyuguan/photography-field-guide/actions/runs/51730793744) 的 build 与 deploy 均成功。公开首页及本次抽查的中英文内容已复核，公开代码版本为 `7b2b6d735396d4b16ecc9ad635bebbb93e97d26b`；记录时原仓库 `main` 与 `origin/main` 一致。
 
 ## 目录与版本
 
@@ -14,6 +14,16 @@ Pages 工作流限定摄影仓库的 `main` 分支，采用手动触发。首发
 - 79 条结构化记录，包括 42 个术语、16 个相机知识维度、13 个资源、4 台相机、1 支镜头和 3 条样片范围记录。
 - 152 个静态 HTML 页面，英文默认，中文位于 `/zh-cn/`。16 个相机知识维度均有双语详情；三个工具分别解释等效焦距、曝光档位和画幅尺寸。
 - 六个双语练习任务依次覆盖光线、主体与背景、城市三张照片、筛选复盘、备份导出和轻量后期。目录建议基于当前浏览器的完成状态，读者可以直接进入任意任务。
+
+## 画幅、等效焦距、光圈与景深（2026-12-26，本地验收）
+
+起点为 `1ee61cd`。开工时 `main` 工作区干净，`origin/main` 与 HEAD 一致，另有一条旧 stash，未应用或改动。验收时 `git ls-remote origin refs/heads/main` 仍为同一提交。以下为未提交的本地修订，未推送或部署。上次公开版本见前文发布记录。
+
+- 修订四组双语教程、两组共享图示及三项原生自测。全画幅和 X-T5 在同一比例下居中叠放。光圈实验固定 ISO，明确使用手动曝光。景深实验先只移背景，再改变光圈并补偿快门时间。相关术语、镜头指南及教程链接同步更新。[十项来源及适用范围](REFERENCE_LINKS.md)和[学习路径复核](LEARNING_LOOP_REVIEW.md)另有记录。
+- 导览、侧栏和前后翻页统一。两种语言各 27 个 Learn 页面逐一比较，另核对各自的前置课均排在本课之前。两项基础计算器均可从搜索进入并能返回教程。画幅系数工具保留默认 APS-C 示例，增加 X-T5 预设，修正远景宽度零值和近摄限制。学习页与计算器共用 X-T5 尺寸。
+- Node.js 24.24.0、pnpm 10.34.9。运行 `pnpm test:unit` 共 103 项通过。先在 `SITE_BASE=/photography-field-guide` 再在 `SITE_BASE=/` 下执行 `pnpm build`、`pnpm test:smoke`、`pnpm test:build`、`node scripts/check-lightweight-editing-practice.mjs`，两次各 152 页、8 条缺失或退役路由均符合预期。类型检查 0 errors、0 warnings，5 个既有模板 hints。最终 `dist/` 为根路径版本。
+- 根路径产物上执行 `PFG_BROWSER_SCOPE=optics pnpm test:browser` 和全站 `pnpm test:browser`。首次专项检查暴露中文页加载时控件尚未就绪、结果详情折叠，以及翻页过渡时文档根节点尚未建立。调整等待条件并展开结果后复测通过。两次最终检查均无未捕获页面异常。覆盖中英文工具全名搜索与教程往返、预设与手动输入、参数重置、图示位置及比例、键盘、触控、深层切换、禁用脚本、320／390／683 px 布局。全站另含分类、练习进度及受限存储等既有回归。
+- 复核 `sensor-area`、`depth-comparison` 和 `depth-feedback` 各两张截图，分别为英文 1366 × 768 与中文深色 390 × 844。目标图示、图例和展开答案可读。截图可在上述浏览器命令中设置 `PFG_SCREENSHOT_DIR` 重新生成。本轮未做真实读者试用、真实相机实验或全面 WCAG 审核。
 
 ## D04 历史画幅第一组（2026-12-24，本地检查点）
 

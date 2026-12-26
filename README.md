@@ -19,7 +19,7 @@ AI assistants supported the development of this project. The project owner direc
 
 ## Current scope
 
-- English and Simplified Chinese learning paths with 23 subject tutorials and an orientation, maintained as 48 MDX documents in 24 bilingual pairs.
+- English and Simplified Chinese learning paths with 26 subject tutorials and an orientation, maintained as 54 MDX documents in 27 bilingual pairs.
 - Shared intent-based starting links, a compact six-task route map, browser-progress suggestions and contextual returns, with every mission freely available.
 - Six bilingual practice missions: light direction, subject–background framing, a three-photo neighborhood story, photo selection / review, safe backup / export, and lightweight editing. They include prediction, explanatory feedback, local observation or actions, self-review, and browser progress without accounts or aesthetic scores. C5 links to C6; the editing exercise compares brightness, white balance, and crop separately and permits an unchanged final version.
 - Three interactive tools explain crop factor and equivalent focal length, exposure stops, and physical format dimensions.
@@ -28,7 +28,7 @@ AI assistants supported the development of this project. The project owner direc
 - Camera and lens guides, three precisely scoped external gallery links, and 13 curated resources.
 - Localized navigation, language switching, documentation search, 404 pages, metadata, and root / subpath deployment checks.
 
-The current source includes 79 structured records and 146 HTML routes. The camera taxonomy and classification challenge are available on [GitHub Pages](https://ruoyuguan.github.io/photography-field-guide/cameras/). D13 was published in Pages run #7 at `cf6aaf7`; the current Pages release also includes the D14, D15, and D16 guides. D16 was published at `0d25c0f` in [Pages run #9](https://github.com/ruoyuguan/photography-field-guide/actions/runs/46791490719). See the [current project status](docs/STATUS.md), [taxonomy coverage plan](docs/CAMERA_TAXONOMY_PLAN.md), and [first-batch taxonomy review](docs/CAMERA_TAXONOMY_REVIEW.md). The [C6 integration review](docs/C6_INTEGRATION_REVIEW.md) records that earlier batch.
+The current source includes 79 structured records and 152 HTML routes. The camera taxonomy and classification challenge are available on [GitHub Pages](https://ruoyuguan.github.io/photography-field-guide/cameras/). D13 was published in Pages run #7 at `cf6aaf7`; the current Pages release also includes the D14, D15, and D16 guides. D16 was published at `0d25c0f` in [Pages run #9](https://github.com/ruoyuguan/photography-field-guide/actions/runs/46791490719). See the [current project status](docs/STATUS.md), [taxonomy coverage plan](docs/CAMERA_TAXONOMY_PLAN.md), and [first-batch taxonomy review](docs/CAMERA_TAXONOMY_REVIEW.md). The [C6 integration review](docs/C6_INTEGRATION_REVIEW.md) records that earlier batch.
 
 ### Routes
 

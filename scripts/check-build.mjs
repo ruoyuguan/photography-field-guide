@@ -151,6 +151,51 @@ for (const route of [
     fail(`Pre-release route was not retired: ${route}`);
 }
 
+// Compare the rendered reading list with the links a reader actually follows.
+// Count every Learn route once, including further reading. Ignore intent cards.
+let englishOrder;
+for (const prefix of ['', '/zh-cn']) {
+  const start = publicPath(`${prefix}/learn/`);
+  const guide = await readFile(localFileForUrl(start), 'utf8');
+  const order = [
+    start,
+    ...attributes(guide, 'href')
+      .filter(href => href.startsWith('./'))
+      .map(href => new URL(href, ORIGIN + start).pathname)
+      .filter(href => href.startsWith(start) && href !== start),
+  ];
+  const expected = PUBLIC_ROUTES.filter(route =>
+    route.startsWith(`${prefix}/learn/`)
+  ).map(publicPath);
+  if (
+    order.length !== expected.length ||
+    expected.some(route => !order.includes(route))
+  )
+    fail(`${start}: include every lesson once in the reading list.`);
+  const slugs = order.map(path => path.slice(start.length));
+  if (!prefix) englishOrder = slugs;
+  else if (slugs.join('|') !== englishOrder.join('|'))
+    fail('The English and Chinese reading lists disagree.');
+  for (const [i, path] of order.entries()) {
+    const file = localFileForUrl(path);
+    if (!file) continue;
+    const html = await readFile(file, 'utf8');
+    for (const [rel, target] of [
+      ['prev', order[i - 1]],
+      ['next', order[i + 1]],
+    ]) {
+      const links = [...html.matchAll(/<a\s[^>]*>/gi)]
+        .map(([tag]) => tag)
+        .filter(tag => attributes(tag, 'rel').includes(rel));
+      const href = attributes(links[0] ?? '', 'href')[0];
+      if (links.length !== Number(!!target) || href !== target)
+        fail(
+          `${path}: expected ${rel} link to ${target ?? 'be absent'}, found ${href}.`
+        );
+    }
+  }
+}
+
 const targetIds = new Map();
 async function idsIn(target) {
   if (!targetIds.has(target)) {

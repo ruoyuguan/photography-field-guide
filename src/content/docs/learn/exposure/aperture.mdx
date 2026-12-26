@@ -9,32 +9,60 @@ draft: false
 prerequisites: [digital-camera-works]
 relatedConcepts: [aperture, f-number, depth-of-field, exposure]
 relatedTools: [exposure-stops]
-lastReviewed: '2026-10-28'
+lastReviewed: '2026-12-26'
 sources:
-  - url: 'https://www.cambridgeincolour.com/tutorials/camera-exposure.htm'
+  - url: 'https://cdn.cambridgeincolour.com/tutorials/camera-exposure.htm'
     title: 'Camera Exposure — Cambridge in Colour'
     locator: 'Aperture; f-stop'
-    accessedOn: '2026-10-28'
+    accessedOn: '2026-12-26'
     supports: 'Aperture controls the lens opening and contributes to exposure together with shutter speed.'
-  - url: 'https://www.cambridgeincolour.com/tutorials/depth-of-field.htm'
+  - url: 'https://cdn.cambridgeincolour.com/tutorials/depth-of-field.htm'
     title: 'Depth of Field — Cambridge in Colour'
     locator: 'Aperture and depth of field'
-    accessedOn: '2026-10-28'
+    accessedOn: '2026-12-26'
     supports: 'Aperture affects depth of field, but focus distance, viewing conditions, and other variables also matter.'
+  - url: 'https://www.edmundoptics.com/knowledge-center/application-notes/optics/geometrical-optics-101-paraxial-ray-tracing-calculations/'
+    title: 'Geometrical Optics 101 — Edmund Optics'
+    locator: 'Deciphering a Two-Lens Ray Tracing Sheet, Figure 8 and following paragraph'
+    accessedOn: '2026-12-26'
+    supports: 'The entrance pupil is the image of the aperture stop through the preceding elements into object space.'
+  - url: 'https://www.edmundoptics.com/knowledge-center/application-notes/imaging/lens-iris-aperture-setting/'
+    title: 'System Throughput, f/#, and Numerical Aperture — Edmund Optics'
+    locator: 'Equation 1, Table 1 and working f-number'
+    accessedOn: '2026-12-26'
+    supports: 'The f-number uses effective diameter. Halving diameter quarters area. High magnification requires further corrections.'
+  - url: 'https://www.fujifilm-x.com/global/products/lenses/xf16-50mmf28-48-r-lm-wr/specifications/'
+    title: 'XF16-50mmF2.8-4.8 R LM WR Specifications — FUJIFILM'
+    locator: 'Focal length, Max. aperture, Min. aperture'
+    accessedOn: '2026-12-26'
+    supports: '16–50 mm physical zoom range, maximum aperture F2.8 at wide and F4.8 at telephoto, minimum F22.'
 sidebar:
   order: 1
 ---
 
-Aperture is an opening in the lens. The f-number describes focal length divided by entrance-pupil diameter under the usual photographic model. A smaller f-number means a wider relative opening.
+**Aperture controls how wide a beam of light passes through the lens.** At a fixed focal length, a lower f-number means a wider opening.
 
-**Short answer:** F2 admits more light per unit sensor area than F4 at the same shutter time and scene. It also changes depth of field and lens rendering. It is not a score where “wide open” always wins.
+**Why can I select F8 on a zoom marked F2.8–4.8?** On the Fujifilm XF16–50, those numbers tell you how wide the lens opens at each end of the zoom. Selecting F8 stops the lens down.
 
-## Why the numbers feel backwards
+- **Maximum aperture** changes with focal length. It is F2.8 at 16 mm and F4.8 at 50 mm. Check the display for intermediate positions.
+- **Current aperture** is the setting used for this frame, such as F8.
+- **Minimum aperture** is the smallest opening available on this lens, marked F22.
 
-At a given focal length, F4 has an entrance pupil half the diameter of F2. Area scales with diameter squared, so the idealized light per unit area changes by a factor of four: **two stops**. Nominal f-numbers such as F2.8 are rounded conveniences, not exact physical constants.
+<details data-optics-check="zoom">
+<summary>At 50 mm, which can you select on this zoom, F4 or F8?</summary>
+
+Choose **F8**. At 50 mm the lens opens to F4.8. F4 would require a wider opening than the lens can provide there. In aperture priority, start at F8 and turn toward lower numbers. Where does the display stop?
+
+</details>
+
+## Why does a smaller number mean a wider opening?
+
+Viewed through the front lens elements, the opening that limits the light beam forms an image called the **entrance pupil**. Its diameter can differ from the physical gap between the blades.
+
+For a distant subject the f-number is **N = f ÷ D**. Focal length f and entrance-pupil diameter D both use millimeters, so N has no units. Take a 50 mm lens that opens to F2. The pupil measures 25 mm at F2 and 12.5 mm at F4. Halving its diameter leaves a quarter of the area.
 
 <svg
-  viewBox="0 0 640 180"
+  viewBox="0 0 640 195"
   role="img"
   aria-label="A larger aperture opening at F2 compared with F4"
   style="max-width:100%;height:auto;background:#171717;border-radius:16px"
@@ -43,15 +71,15 @@ At a given focal length, F4 has an entrance pupil half the diameter of F2. Area 
   <circle cx="160" cy="90" r="48" fill="#fbbf24" />
   <circle cx="480" cy="90" r="65" fill="#404040" />
   <circle cx="480" cy="90" r="24" fill="#fbbf24" />
-  <text x="135" y="174" fill="white" font-size="18">
+  <text x="160" y="179" text-anchor="middle" fill="white" font-size="28">
     F2
   </text>
-  <text x="455" y="174" fill="white" font-size="18">
+  <text x="480" y="179" text-anchor="middle" fill="white" font-size="28">
     F4
   </text>
 </svg>
 
-The circles illustrate the area relationship, not the blade shape of a particular lens.
+The circles compare pupil areas at one focal length. With scene brightness, transmission and shutter time fixed, F4 gives **two stops** less light per unit area than F2 in this ideal model. Markings such as F2.8 are rounded. High-magnification work also calls for a working f-number correction.
 
 ## Aperture has more than one effect
 
@@ -63,7 +91,7 @@ The circles illustrate the area relationship, not the blade shape of a particula
 
 ## Worked example settings
 
-Suppose **50 mm, F4, 1/125 s, ISO 400** gives your desired rendering. Moving to **F2** while keeping time and ISO unchanged adds about two stops of exposure per unit area. To keep similar brightness, you might choose **1/500 s** instead. That changes motion rendering, so it is not a free improvement.
+Using the same 50 mm lens capable of F2, suppose **50 mm, F4, 1/125 s, ISO 400** gives your desired rendering. Moving to **F2** while keeping time and ISO unchanged adds about two stops of exposure per unit area. To keep similar brightness, you might choose **1/500 s** instead. That changes motion rendering, so it is not a free improvement.
 
 For a group portrait, a wider aperture might leave one person outside the acceptable-focus range. Focus distance and output size matter too. Do not predict a portrait from the f-number alone.
 
@@ -73,19 +101,28 @@ The f-number written on a lens does not change when mounted on another sensor. *
 
 ## Common misconceptions
 
-- **F2.8–F4.8 means the lens only offers those apertures.** On a variable-aperture zoom it names maximum values at the endpoints; narrower settings are available.
 - **The smallest aperture gives the sharpest image.** More depth of field does not cancel diffraction or missed focus.
 - **A wide aperture always gives beautiful background blur.** Lens design, distances, background structure, and framing also matter.
 
 ## Practice: hold the framing constant
 
-Photograph a static scene at a fixed position with example settings F4 and F8. Keep shutter time and ISO constant for the first pair, then compensate shutter time for a second pair. Compare brightness, the near-to-far acceptable-focus range, and detail. Use your camera's actual available settings rather than forcing exact theoretical numbers.
+Support the camera and photograph a still life. Switch to manual mode (M) and turn off Auto ISO. Fix the light, viewpoint, focal length, focus and ISO. Choose apertures two stops apart, such as F4 and F8 at the 16 mm end of the XF16–50.
+
+1. Make a frame at F4 and 1/500 s. Change only to F8. Predict the drop in brightness before you shoot again.
+2. Keep F8 and lengthen the exposure to 1/125 s. Compare brightness and the range of sharp detail in the first and third frames.
+
+At F8 the sensor receives about a quarter as much light per unit area as at F4 for the same shutter time. Four times the exposure time compensates for those two stops. Adapt both shutter times to your light while keeping that ratio.
 
 ## Continue
+
+Next, see how [shutter speed](../shutter-speed/) changes the way motion looks.
 
 Read [Depth of Field and Background Blur](../../sensor-lens/depth-of-field/) and [Resolution and Real Image Quality](../../image-quality/resolution-and-image-quality/) to separate depth of field, diffraction, focus, and output detail. Then compare trade-offs in the [exposure-stops tool](../../../tools/exposure-stops/). The [XF16–50 equipment guide](../../../gear/fujifilm-xf16-50/) shows how to read a real lens name.
 
 ## Sources
 
-- [Cambridge in Colour: Camera Exposure](https://www.cambridgeincolour.com/tutorials/camera-exposure.htm)
-- [Cambridge in Colour: Depth of Field](https://www.cambridgeincolour.com/tutorials/depth-of-field.htm)
+- [Cambridge in Colour: Camera Exposure](https://cdn.cambridgeincolour.com/tutorials/camera-exposure.htm)
+- [Cambridge in Colour: Depth of Field](https://cdn.cambridgeincolour.com/tutorials/depth-of-field.htm)
+- [Fujifilm XF16–50 specifications](https://www.fujifilm-x.com/global/products/lenses/xf16-50mmf28-48-r-lm-wr/specifications/)
+- [Edmund Optics on the entrance pupil, below Figure 8](https://www.edmundoptics.com/knowledge-center/application-notes/optics/geometrical-optics-101-paraxial-ray-tracing-calculations/)
+- [Edmund Optics on f-number and throughput, Equation 1 and Table 1](https://www.edmundoptics.com/knowledge-center/application-notes/imaging/lens-iris-aperture-setting/)

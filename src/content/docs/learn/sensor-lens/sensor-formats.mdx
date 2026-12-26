@@ -8,27 +8,29 @@ reviewStatus: published
 draft: false
 prerequisites: [digital-camera-works]
 relatedConcepts: [sensor, full-frame, aps-c, crop-factor, field-of-view]
-relatedTools: [crop-factor]
-lastReviewed: '2026-10-28'
+relatedTools: [crop-factor, format-comparison]
+lastReviewed: '2026-12-26'
 sources:
   - url: 'https://www.nikonusa.com/learn-and-explore/c/products-and-innovation/the-dx-and-fx-formats'
     title: 'The DX and FX Formats — Nikon'
     locator: 'What is camera format?'
-    accessedOn: '2026-10-28'
+    accessedOn: '2026-12-26'
     supports: 'The 36 × 24 mm FX format, approximately 24 × 16 mm DX format, and the comparison of field of view.'
-  - url: 'https://fujifilm-x.com/global/products/cameras/x-t5/specifications/'
+  - url: 'https://www.fujifilm-x.com/global/products/cameras/x-t5/specifications/'
     title: 'FUJIFILM X-T5 Specifications'
     locator: 'Image Sensor'
-    accessedOn: '2026-10-28'
+    accessedOn: '2026-12-26'
     supports: 'The 23.5 × 15.7 mm sensor dimensions of this specific APS-C camera.'
-  - url: 'https://www.cambridgeincolour.com/tutorials/camera-sensors.htm'
+  - url: 'https://cdn.cambridgeincolour.com/tutorials/camera-sensors.htm'
     title: 'Digital Camera Sensors — Cambridge in Colour'
-    locator: 'Photosites and photon collection'
-    accessedOn: '2026-10-28'
+    locator: 'Digital Camera Sensors, opening paragraphs on photosites and photon collection'
+    accessedOn: '2026-12-26'
     supports: 'Sensors collect photons at photosites; their physical design affects capture.'
 sidebar:
   order: 1
 ---
+
+import SensorAreaOverlay from '@components/learn/SensorAreaOverlay.astro';
 
 “Full frame” and “APS-C” describe physical recording formats. They are not letter grades, and APS-C is not one universal sensor dimension.
 
@@ -42,55 +44,22 @@ sidebar:
 | Nikon DX example      | About 24 × 16 mm | About 1.5×                                  |
 | Fujifilm X-T5 example | 23.5 × 15.7 mm   | About 1.53×                                 |
 
-Crop factor here compares diagonals for formats with matching aspect ratios. The X-T5 area is about 43% of the full-frame reference—not exactly half. “APS-C” alone is not enough for an exact calculation.
+Line up the centers. The X-T5 records about **65%** of the reference width and **65%** of its height. Multiply the two fractions to get about **43%** of the area. The term [half-frame film](../../../tools/format-comparison/half-frame-vs-aps-c/) describes a different format.
 
-<svg
-  viewBox="0 0 660 400"
-  role="img"
-  aria-label="Dimensionally proportional 36 by 24 and 23.5 by 15.7 millimeter sensor rectangles"
-  style="max-width:100%;height:auto;background:#171717;border-radius:16px"
->
-  <rect
-    x="90"
-    y="45"
-    width="432"
-    height="288"
-    fill="#fbbf24"
-    fill-opacity=".15"
-    stroke="#fbbf24"
-    stroke-width="3"
-  />
-  <rect
-    x="185.4"
-    y="105.6"
-    width="282"
-    height="188.4"
-    fill="#38bdf8"
-    fill-opacity=".15"
-    stroke="#38bdf8"
-    stroke-width="3"
-  />
-  <text x="102" y="75" fill="#fbbf24" font-size="21">
-    36 × 24 mm
-  </text>
-  <text x="199" y="139" fill="#38bdf8" font-size="20">
-    23.5 × 15.7 mm
-  </text>
-  <text x="164" y="375" fill="white" font-size="17">
-    Same lens + same camera position → smaller recorded area
-  </text>
-</svg>
+<SensorAreaOverlay locale="en" />
+
+Divide the reference diagonal by the target diagonal to find the crop factor. Compare the shapes of a 4:3 frame and a 3:2 frame in the [format comparison tool](../../../tools/format-comparison/). The tool shows physical sizes at a common scale. Now imagine matching the diagonal angle of view with rectilinear lenses from the same spot. In landscape orientation the 4:3 frame shows less at the sides and more at the top and bottom.
 
 ## Four comparisons to keep separate
 
 1. **Field of view:** a smaller recording area crops the view when position and lens stay fixed.
-2. **Total light:** at the same f-number and exposure time, the smaller area collects less total light in the simplified same-scene comparison. That is different from light per unit area.
+2. **Total light:** with equal average irradiance at the sensor and equal exposure time, the light energy per square millimeter is the same on average. The X-T5 sensor then receives about 43% as much in total. Cropping out a bright sky, for example, can change that average.
 3. **Perspective:** it depends on camera position. Moving back to restore framing changes perspective because you moved.
 4. **Sensor performance:** pixel design, readout, processing, generation, and output conditions matter. Format alone does not rank every camera's noise or image quality.
 
 ## Worked example settings
 
-Use **50 mm, F4, 1/125 s, ISO 400** on both formats without moving. The APS-C frame has a tighter view. Its actual lens remains 50 mm and its aperture remains F4. **Do not multiply ordinary exposure settings by crop factor.** Metering implementations can vary, but there is no universal exposure-format conversion.
+Use a lens that covers full frame. Set **50 mm, F4, 1/125 s, ISO 400** on both formats without moving. The APS-C frame has a tighter view. Its actual lens remains 50 mm and its aperture remains F4. **Do not multiply ordinary exposure settings by crop factor.** Metering implementations can vary, but there is no universal exposure-format conversion.
 
 If you instead choose a wider lens or move back to match framing, the comparison changes. Depth of field and total-light discussions now require those conditions to be explicit.
 
@@ -102,7 +71,7 @@ If you instead choose a wider lens or move back to match framing, the comparison
 
 ## Practice: crop without moving
 
-Photograph a static scene using one lens, fixed example settings, and a locked camera position. Crop a copy in software to the X-T5-to-full-frame linear proportion, or compare two cameras if available. Keep output display size consistent and note what changes in framing. Do not move closer for the first comparison.
+Treat a 3:2 landscape photo as the full-frame reference. On a copy, keep the central 23.5 ÷ 36 of its width and 15.7 ÷ 24 of its height. A 6000 × 4000 pixel photo becomes about **3917 × 2617** pixels. Display both at the same width. Which edges disappeared? Did the overlap between near and far objects change? This exercise models framing only.
 
 ## Continue
 
@@ -111,5 +80,5 @@ Next, learn [equivalent focal length](../equivalent-focal-length/) and try the [
 ## Sources
 
 - [Nikon: The DX and FX Formats](https://www.nikonusa.com/learn-and-explore/c/products-and-innovation/the-dx-and-fx-formats)
-- [FUJIFILM X-T5: Specifications](https://fujifilm-x.com/global/products/cameras/x-t5/specifications/)
-- [Cambridge in Colour: Digital Camera Sensors](https://www.cambridgeincolour.com/tutorials/camera-sensors.htm)
+- [FUJIFILM X-T5: Specifications](https://www.fujifilm-x.com/global/products/cameras/x-t5/specifications/)
+- [Cambridge in Colour: Digital Camera Sensors](https://cdn.cambridgeincolour.com/tutorials/camera-sensors.htm)

@@ -9,18 +9,28 @@ draft: false
 prerequisites: [sensor-formats]
 relatedConcepts: [crop-factor, focal-length, field-of-view, perspective]
 relatedTools: [crop-factor]
-lastReviewed: '2026-10-28'
+lastReviewed: '2026-12-26'
 sources:
   - url: 'https://www.nikonusa.com/learn-and-explore/c/products-and-innovation/the-dx-and-fx-formats'
     title: 'The DX and FX Formats — Nikon'
     locator: 'Can you use an FX lens on a DX camera body?'
-    accessedOn: '2026-10-28'
+    accessedOn: '2026-12-26'
     supports: 'A 24 mm lens on a 1.5× DX camera gives an approximately 36 mm full-frame field of view.'
   - url: 'https://www.fujifilm-x.com/global/products/lenses/xf16-50mmf28-48-r-lm-wr/specifications/'
     title: 'XF16-50mmF2.8-4.8 R LM WR Specifications'
-    locator: 'Focal length (35mm format equivalent)'
-    accessedOn: '2026-10-28'
-    supports: 'The physical 16–50 mm range and manufacturer-stated 24–76 mm full-frame equivalent.'
+    locator: 'Focal length (35mm format equivalent), Max. aperture, Min. aperture'
+    accessedOn: '2026-12-26'
+    supports: 'The physical 16–50 mm range and manufacturer-stated 24–76 mm full-frame equivalent, maximum apertures F2.8 and F4.8, and minimum aperture F22.'
+  - url: 'https://cdn.cambridgeincolour.com/tutorials/digital-camera-sensor-size.htm'
+    title: 'Digital Camera Sensor Sizes — Cambridge in Colour'
+    locator: 'Crop factor and focal length multiplier, Depth of Field Requirements'
+    accessedOn: '2026-12-26'
+    supports: 'Crop factor relates focal lengths for matching angles of view. A depth-of-field comparison adds further assumptions.'
+  - url: 'https://www.fujifilm-x.com/global/products/cameras/x-t5/specifications/'
+    title: 'FUJIFILM X-T5 Specifications'
+    locator: 'Image Sensor'
+    accessedOn: '2026-12-26'
+    supports: 'The X-T5 sensor measures 23.5 × 15.7 mm. The diagonal calculations are worked examples.'
 sidebar:
   order: 2
 ---
@@ -45,11 +55,17 @@ The lens remains a 50 mm design. “75 mm equivalent” is about framing, not an
 | Smaller sensor with wider lens, same position | Camera position      | Similar framing with different actual lenses |
 | Same lens, photographer moves back            | Lens                 | Framing **and changed perspective**          |
 
-## Worked example settings
+## Why do 75, 76 and 76.55 mm all show up?
 
-At **16 mm**, the XF16–50 has a manufacturer-stated full-frame equivalent view of about **24 mm**. At **50 mm**, the stated equivalent is about **76 mm**. These endpoint values come from Fujifilm; do not infer every intermediate equivalent from rounded marketing numbers when precision matters.
+Take the Fujifilm XF16–50 at **50 mm**. Each figure answers a slightly different question.
 
-The same example lens at **F4, 1/125 s, ISO 400** does not become “F6 equivalent” for ordinary exposure when used on APS-C. Its physical f-number is unchanged. ISO and shutter time also stay as set.
+- **75 mm** uses the familiar 1.5× shortcut for a quick framing estimate.
+- **76 mm** comes from Fujifilm’s specification. The manufacturer lists 24–76 mm equivalent for the 16–50 mm zoom.
+- **About 76.55 mm** comes from the [crop factor calculator](../../../tools/crop-factor/). Keep the 36 × 24 mm reference. Choose X-T5 (23.5 × 15.7 mm) as the target sensor and set the actual focal length to 50 mm. Switch back to the generic APS-C example (15.6 mm high). How much does the estimate change?
+
+The calculator uses the unrounded diagonal ratio and assumes a rectilinear lens focused far away. This estimate tells us little about how a manufacturer rounded its figures. If the aspect ratios differ, matching the diagonal view still leaves some edges unmatched.
+
+Zoom back to **16 mm** and set **F4, 1/125 s, ISO 400**. The 1.5× shortcut gives a view similar to 24 mm on full frame. Exposure still uses F4. At 50 mm this lens opens only to F4.8. [Aperture and F-Numbers](../../exposure/aperture/) explains why.
 
 ## Equivalence is not one single calculation
 
@@ -70,15 +86,19 @@ Focal length is a lens property; field of view describes what the camera records
 - **Equivalent focal length tells you background blur.** That requires distances, aperture, framing, and output assumptions.
 - **Every APS-C camera uses exactly 1.5×.** Approximate labels differ; use sensor dimensions for precision.
 
-## Practice: compare without moving
+## Practice with one camera and two views
 
-Choose a static scene and example focal length. Take a full-frame reference or a wide uncropped frame, then simulate the smaller sensor by cropping without changing position. Compare with a frame made using the calculated longer focal length from the same position. The framing should be similar; perspective remains tied to the position.
+1. Pick a stationary, distant scene with a branch overlapping a building. Photograph it at 16 mm and 24 mm on one camera. Keep the camera position, direction and aspect ratio fixed.
+2. Center-crop a copy of the 16 mm frame to two-thirds of its width and height. Compare it with the entire 24 mm frame at equal display widths. Framing and the point where the branch crosses the building should be similar.
+3. With a single focal length you can still check the alignment before and after cropping. Then try [moving sideways](../../composition/subject-and-background/) and see what changes.
 
-## Try the interactive comparison
+## Continue
 
-Use the [crop-factor and equivalent-focal-length tool](../../../tools/crop-factor/) to compare nominal 1.5× and a real sensor diagonal. JavaScript enables the sliders and calculation; formulas and examples remain readable without it. Then explore [depth of field](../depth-of-field/) as a separate comparison.
+In the [crop factor tool](../../../tools/crop-factor/), compare a 24 × 16 mm target with 23.5 × 15.7 mm. At 16 mm the estimates are 24 mm and about 24.49 mm. Next read [Aperture and F-Numbers](../../exposure/aperture/), then try the fixed-camera experiment in [Depth of Field and Background Blur](../depth-of-field/).
 
 ## Sources
 
 - [Nikon: The DX and FX Formats](https://www.nikonusa.com/learn-and-explore/c/products-and-innovation/the-dx-and-fx-formats)
 - [FUJIFILM XF16–50mmF2.8–4.8: Specifications](https://www.fujifilm-x.com/global/products/lenses/xf16-50mmf28-48-r-lm-wr/specifications/)
+- [FUJIFILM X-T5 sensor specifications](https://www.fujifilm-x.com/global/products/cameras/x-t5/specifications/)
+- [Cambridge in Colour on sensor size and focal length](https://cdn.cambridgeincolour.com/tutorials/digital-camera-sensor-size.htm)

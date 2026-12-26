@@ -9,75 +9,83 @@ draft: false
 prerequisites: [aperture, equivalent-focal-length]
 relatedConcepts: [depth-of-field, aperture, focal-length, background-blur]
 relatedTools: [crop-factor]
-lastReviewed: '2026-12-24'
+lastReviewed: '2026-12-26'
 sources:
-  - url: 'https://www.cambridgeincolour.com/tutorials/depth-of-field.htm'
+  - url: 'https://cdn.cambridgeincolour.com/tutorials/depth-of-field.htm'
     title: 'Depth of Field — Cambridge in Colour'
     locator: 'Circle of confusion; viewing conditions; controlling depth of field'
-    accessedOn: '2026-12-24'
+    accessedOn: '2026-12-26'
     supports: 'Depth of field is an acceptable-focus range tied to viewing assumptions; aperture, focus distance, focal length, and format comparisons require controlled conditions.'
+  - url: 'https://lenspire.zeiss.com/photo/app/uploads/2018/02/cln35_en_web_special_bokeh.pdf#page=26'
+    title: 'Depth of Field and Bokeh — Carl Zeiss'
+    locator: 'Page 26, The quantity of blurriness, Field width 70 cm'
+    accessedOn: '2026-12-26'
+    supports: 'For a given focus setting, focal length and aperture, the blur disc of a background point grows toward a limit as the background recedes.'
+  - url: 'https://cdn.cambridgeincolour.com/tutorials/digital-camera-sensor-size.htm'
+    title: 'Digital Camera Sensor Sizes — Cambridge in Colour'
+    locator: 'Depth of Field Requirements, Depth of Field Equivalents'
+    accessedOn: '2026-12-26'
+    supports: 'At the same viewpoint with matched framing, approximate depth-of-field matching involves scaling both focal length and f-number.'
 sidebar:
   order: 3
 ---
 
-**景深**是在指定观看条件下，被认为足够清晰的主体距离范围。它不是一道墙，墙内全清晰、墙外突然模糊。
+import DepthOfFieldComparison from '@components/learn/DepthOfFieldComparison.astro';
 
-<strong>简短回答：</strong>
-光圈很重要，但对焦距离、取景、焦距、传感器尺寸和输出观看条件也必须纳入比较。背景虚化是相关的视觉表现，不是同一个测量值。
+**杯子已经拍清楚了，怎样让后面的字更模糊？** 先别转光圈环。固定相机和杯子，把印有字的卡片往后移。背景上的字通常会更模糊，杯子周围看起来足够清晰的距离范围却可以保持不变。这个范围叫**景深**。
 
-## 可接受清晰，不是绝对清晰
+<DepthOfFieldComparison locale="zh-cn" />
 
-在简化模型中，只有对焦平面严格合焦。平面前后的点形成模糊圆。当这些圆相对最终显示足够小时，我们会接受为清晰。**容许弥散圆**描述这种可接受模糊标准。
+<details data-optics-check="card">
+<summary>从 A 到 B，背景更模糊了，景深也变浅了吗？</summary>
 
-```text
-近端可接受界限 ─── 对焦平面 ─── 远端可接受界限
-             ←        景深        →
-```
+**景深不变。** 相机、焦距、光圈、对焦距离和观看条件都没变。卡片离焦平面更远，卡片上一个小亮点成的模糊圆会变大。继续移远，圆的大小逐渐接近上限。
 
-近距离观看大照片，可能看出手机小图上不明显的模糊。因此没有输出条件的景深数值并不完整。
+</details>
 
-## 在相同条件下，什么会改变？
+## 用三张照片分开验证
 
-| 只改变这一项，其他相关条件保持一致 | 通常结果         |
-| ---------------------------------- | ---------------- |
-| 更大光圈                           | 景深更浅         |
-| 更近对焦距离                       | 景深更浅         |
-| 更长焦距，但不控制取景与视点       | 比较变得不明确   |
-| 更大输出或更近观看                 | 可接受的模糊减少 |
+把有字的杯子放在桌上，旁边由近到远斜放一把尺。把一张印有大字的卡片立在杯子后方，稍微错开。支稳相机，保持光线和焦距不变，关掉人像模拟虚化，把焦点锁在杯子上的一个字上。
 
-不要脱离主体放大率、取景和机位是否固定，就说“焦距越长景深越浅”。
+使用 M 档并关闭自动 ISO。选相差两档的光圈，例如 F4 和 F8，或 F5.6 和 F11。固定光圈设备只需锁定曝光，做 A、B 两步。
 
-## 景深不是背景虚化
+1. **拍 A。** 先用较大光圈（这里用 F4）。把卡片放到字迹刚开始模糊的位置，记下杯子旁哪些刻度还看得清。
+2. **拍 B。** 不改任何设置，只把卡片往后移。比较刻度范围和卡片上字的边缘。卡片也会变小，别只凭能否读出字来判断虚化。
+3. **拍 C。** 卡片留在 B 的位置，光圈收到 F8，把曝光时间延长到原来的四倍。对比 B 和 C，通常能看清更多刻度。
 
-即使两张照片计算景深相同，背景距离、细节或镜头不同，也会呈现不同背景。远处光点可能形成很大的虚化圆，而可接受清晰范围仍然很窄。
+用相同显示尺寸和观看距离比较，记录哪一次改变了清晰范围。尺子只帮助观察变化，斜放的刻度差不能直接当成景深的厘米数。
 
-对焦准确性又是另一件事：浅景深让对焦偏差更显眼，但收小光圈不能可靠纠正主体移动或快门过慢。
+## 清晰到什么程度才够？
 
-## 示例设置
+简化模型中，焦平面前后的点在传感器上形成大小不同的模糊圆，清晰度逐渐变化。我们把在指定输出尺寸和观看距离下仍可接受的最大模糊圆称为**容许弥散圆**。手机小图看着清晰的细节，放大打印再凑近看，可能已经模糊了。
 
-近距离人像使用 **50 mm、F1.8、1/250 秒、ISO 400**，示例条件下可接受清晰范围可能很窄。其他条件不变时改为 **F4**，景深增大，但单位面积进光按标称档位减少超过两档。用时间补偿可能重新引入主体运动模糊，用 ISO 补偿则改变输出链路。
+- **光圈开大**，同一机位、焦距和对焦距离下，景深通常变浅。合影时要检查前后排的脸。
+- **对焦更近**，同一焦距和 F 值下，景深通常变浅。
+- **焦距变长**，固定机位、画幅、F 值和对焦距离时，主体变大，景深通常变浅。如果你同时后退，让主体在画面中一样大，常见人像距离下景深可能相近，但透视和背景呈现已改变。
 
-这里没有声称精确到厘米的景深，因为没有指定对焦距离、传感器和观看标准。
+若主体本身被拍糊，先检查[对焦位置](../../image-quality/autofocus/)和[运动模糊](../../exposure/shutter-speed/)。收小光圈能扩大景深，也可能让曝光时间变长。收得过小还会因衍射损失细节。
 
-## “等效虚化”是什么意思？
+## 跨画幅怎样比较景深？
 
-全画幅与 APS-C 匹配取景时，必须说明改变了焦距、机位还是两者。匹配景深可能涉及不同 F 值，但这**不会**改变 F 值在普通曝光中的定义。背景虚化、总进光和噪点还需要其他假设；一次画幅系数乘法不是完整模拟器。
+先固定机位和对焦主体，保持相同的画面比例、取景、输出尺寸、观看距离和清晰标准。以 **1.5×** 为例，在普通拍摄距离下，用 APS-C 的 **32 mm、F4** 和全画幅的 **48 mm、约 F6**，能得到相近的视角和景深。
 
-## 常见误区
+先算取景，32 × 1.5 = 48 mm。再估算匹配景深的 F 值，4 × 1.5 ≈ 6。两组的入瞳直径都约为 8 mm。F6 是比较用的近似数值，相机未必正好有这一档。微距、近距离对焦和实际镜头设计都可能使估算偏离。景深相近也不保证焦外光斑的形状和质感一致。
 
-- <strong>浅景深永远更好。</strong>
-  合影、产品或风景可能需要更多主体范围足够清晰。
-- <strong>F8 保证风景清晰。</strong>对焦位置、衍射、运动和镜头表现仍有影响。
-- <strong>相同 F 值在不同画幅上总有相同背景虚化。</strong>必须先控制取景和距离。
+<details data-optics-check="match">
+<summary>为了正常曝光，要把 APS-C 上的 F4 改成 F6 吗？</summary>
 
-## 练习：分别改变光圈和距离
+不用。F6 是另一台全画幅相机上用来比较景深的参考值。原机仍按 F4 曝光。若真把 F4 收到 F6，场景、快门时间与透光率相同时，单位面积受光约为原来的 (4 ÷ 6)²，即 44%。两组的亮度要另行检查。
 
-拍摄有细节的静止主体，背景包含小光点或边缘。先保持机位、焦距和取景一致，只改变光圈。接着恢复光圈，改变拍摄距离，并有意识地重新构图。在固定输出尺寸下比较可接受清晰范围与背景表现。
+</details>
 
-## 继续学习
+## 把结果用到下一张照片
 
-复习[光圈与 F 值](../../exposure/aperture/)及[等效焦距](../equivalent-focal-length/)。[画幅系数工具](../../../tools/crop-factor/)只用于其声明的视角计算，不是完整景深或背景虚化模拟器。
+想留下环境线索，可以让背景靠近主体，或试着收小[光圈](../../exposure/aperture/)。如果一根竖杆仍和主体重叠，试试[整理画面](../../../practice/subject-background/)，用侧移改变两者的位置关系。
+
+复习[等效焦距](../equivalent-focal-length/)或用[画幅系数工具](../../../tools/crop-factor/)核对视角。工具只计算取景关系。要排查细节损失，继续读[分辨率与真实画质](../../image-quality/resolution-and-image-quality/)。
 
 ## 资料来源
 
-- [Cambridge in Colour：景深（英文）](https://www.cambridgeincolour.com/tutorials/depth-of-field.htm)
+- [Cambridge in Colour 景深、弥散圆与焦距（英文）](https://cdn.cambridgeincolour.com/tutorials/depth-of-field.htm)
+- [蔡司《景深与焦外成像》第 26 页，背景距离与模糊圆（英文）](https://lenspire.zeiss.com/photo/app/uploads/2018/02/cln35_en_web_special_bokeh.pdf#page=26)
+- [Cambridge in Colour 跨画幅景深比较（英文）](https://cdn.cambridgeincolour.com/tutorials/digital-camera-sensor-size.htm)

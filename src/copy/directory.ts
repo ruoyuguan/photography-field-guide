@@ -73,7 +73,7 @@ const en = {
     cameraLessonTitle: 'What this camera helps you learn',
     lensLessonTitle: 'Read the name without guessing',
     lensLessonOne:
-      '16–50 mm is the physical zoom range. F2.8–4.8 gives only the maximum aperture at the wide and telephoto ends; intermediate values must not be invented by interpolation. F22 is the minimum aperture, so the lens is not limited to F2.8–4.8.',
+      'At 16 mm the lens opens to F2.8. At 50 mm it opens to F4.8, so F4 is unavailable there. You can select F8 at either end and stop down to F22. Check the camera display for the widest setting between the endpoints.',
     nameR: 'R: a dedicated aperture ring.',
     nameLM: 'LM: a linear motor for autofocus.',
     nameWR:
@@ -250,7 +250,7 @@ const zhCN: DirectoryCopy = {
     cameraLessonTitle: '可以用它理解哪些概念',
     lensLessonTitle: '读懂名称，不靠猜测',
     lensLessonOne:
-      '16–50 mm 是实际变焦范围。F2.8–4.8 只表示广角端与长焦端的最大光圈，不能插值编造中间焦距的数值。最小光圈为 F22，因此镜头并不是只能在 F2.8–4.8 之间使用。',
+      '16 mm 端最大光圈为 F2.8。变焦到 50 mm 时，最大只能开到 F4.8，所以选不到 F4。两端都可以选 F8，也都能收至 F22。要知道中间焦段能开多大，看相机显示的数值。',
     nameR: 'R：带有独立光圈环。',
     nameLM: 'LM：使用线性马达驱动自动对焦。',
     nameWR: 'WR：具备耐候防护，不等于保证完全防水，也不意味着可以忽视说明书。',

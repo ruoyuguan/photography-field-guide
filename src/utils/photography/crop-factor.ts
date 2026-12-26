@@ -103,7 +103,7 @@ export function estimateDistantFieldWidth(
   distanceMm: number,
   sensorWidthMm: number,
   focalLengthMm: number
-): CalculationResult<{ widthMm: number }> {
+): CalculationResult<{ widthMm: number | null }> {
   const distance = validatePositiveNumber(distanceMm, 'distance', {
     min: PHOTOGRAPHY_LIMITS.distanceM.min * 1000,
     max: PHOTOGRAPHY_LIMITS.distanceM.max * 1000,
@@ -117,6 +117,10 @@ export function estimateDistantFieldWidth(
     PHOTOGRAPHY_LIMITS.focalLengthMm
   );
   if (!focal.ok) return focal;
+  // Suppress only this distant-focus approximation for close subjects.
+  // 10× is a display guardrail, not a lens's minimum focusing distance.
+  if (distanceMm < 10 * focalLengthMm)
+    return { ok: true, value: { widthMm: null } };
   const width = finiteResult(
     (distanceMm * sensorWidthMm) / focalLengthMm,
     'distance'

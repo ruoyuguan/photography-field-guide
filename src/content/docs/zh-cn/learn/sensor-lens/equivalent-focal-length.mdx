@@ -9,18 +9,28 @@ draft: false
 prerequisites: [sensor-formats]
 relatedConcepts: [crop-factor, focal-length, field-of-view, perspective]
 relatedTools: [crop-factor]
-lastReviewed: '2026-10-28'
+lastReviewed: '2026-12-26'
 sources:
   - url: 'https://www.nikonusa.com/learn-and-explore/c/products-and-innovation/the-dx-and-fx-formats'
     title: 'The DX and FX Formats — Nikon'
     locator: 'Can you use an FX lens on a DX camera body?'
-    accessedOn: '2026-10-28'
+    accessedOn: '2026-12-26'
     supports: 'A 24 mm lens on a 1.5× DX camera gives an approximately 36 mm full-frame field of view.'
   - url: 'https://www.fujifilm-x.com/global/products/lenses/xf16-50mmf28-48-r-lm-wr/specifications/'
     title: 'XF16-50mmF2.8-4.8 R LM WR Specifications'
-    locator: 'Focal length (35mm format equivalent)'
-    accessedOn: '2026-10-28'
-    supports: 'The physical 16–50 mm range and manufacturer-stated 24–76 mm full-frame equivalent.'
+    locator: 'Focal length (35mm format equivalent), Max. aperture, Min. aperture'
+    accessedOn: '2026-12-26'
+    supports: 'The physical 16–50 mm range and manufacturer-stated 24–76 mm full-frame equivalent, maximum apertures F2.8 and F4.8, and minimum aperture F22.'
+  - url: 'https://cdn.cambridgeincolour.com/tutorials/digital-camera-sensor-size.htm'
+    title: 'Digital Camera Sensor Sizes — Cambridge in Colour'
+    locator: 'Crop factor and focal length multiplier, Depth of Field Requirements'
+    accessedOn: '2026-12-26'
+    supports: 'Crop factor relates focal lengths for matching angles of view. A depth-of-field comparison adds further assumptions.'
+  - url: 'https://www.fujifilm-x.com/global/products/cameras/x-t5/specifications/'
+    title: 'FUJIFILM X-T5 Specifications'
+    locator: 'Image Sensor'
+    accessedOn: '2026-12-26'
+    supports: 'The X-T5 sensor measures 23.5 × 15.7 mm. The diagonal calculations are worked examples.'
 sidebar:
   order: 2
 ---
@@ -46,11 +56,17 @@ sidebar:
 | 小传感器配更广镜头、同一机位 | 机位           | 不同实际焦距产生相近取景 |
 | 同一镜头，拍摄者后退         | 镜头           | 取景与**已改变的透视**   |
 
-## 示例设置
+## 同一支镜头，为什么会看到 75、76 和 76.55 mm？
 
-XF16–50 在 **16 mm** 端，厂商标注全画幅等效视角约 **24 mm**；在 **50 mm** 端约 **76 mm**。这些端点数值来自富士；需要精确比较时，不要根据取整宣传数字推断所有中间焦距。
+以富士 XF16–50 在 **50 mm** 端为例，三种数字各有用途。
 
-同一支镜头在 APS-C 上使用 **F4、1/125 秒、ISO 400**，普通曝光并不会变成“F6 等效”。实际 F 值不变，ISO 与快门时间也保持设定值。
+- **75 mm** 来自常用的 1.5× 估算，适合快速选焦段。
+- **76 mm** 来自富士的规格表。厂商把整段 16–50 mm 标为等效 24–76 mm。
+- **约 76.55 mm** 来自[画幅系数计算器](../../../tools/crop-factor/)。参考画幅用 36 × 24 mm，目标传感器选 X-T5（23.5 × 15.7 mm），实际焦距填 50 mm。再切回默认的 APS-C 示例（高 15.6 mm），看看估算值差多少。
+
+计算器用未取整的对角线比值，假设直线投影、远距离对焦。结果是几何估算，不能据此推断厂商采用了哪一种取整方式。若两种画幅的宽高比不同，对角视角相同也无法同时对齐四条边。
+
+把这支镜头转回 **16 mm**，设为 **F4、1/125 秒、ISO 400**。按 1.5× 估算，视角约相当于全画幅 24 mm。曝光仍按 F4 计算。转到 50 mm 时这支镜头最大只能开到 F4.8，原因见[光圈与 F 值](../../exposure/aperture/)。
 
 ## “等效”不是一个万能计算
 
@@ -73,15 +89,19 @@ XF16–50 在 **16 mm** 端，厂商标注全画幅等效视角约 **24 mm**；�
 - <strong>所有 APS-C 都恰好是 1.5×。</strong>
   近似标称有差别，精确比较应使用传感器尺寸。
 
-## 练习：不移动的比较
+## 练习：一台相机，两种取景
 
-选择静止场景和示例焦距。拍一张全画幅参考或不裁切宽画面，再在不改变机位的情况下裁切模拟小传感器。与同一位置使用计算所得更长焦距拍摄的画面比较：取景应相近，透视仍由机位决定。
+1. 固定机位，选一个静止的远景，画面中留一条与远处建筑重叠的树枝。用同一台相机分别在 16 mm 和 24 mm 拍摄，保持画幅比例和朝向不变。
+2. 把 16 mm 照片的副本居中裁到原宽和原高的三分之二，再与完整的 24 mm 照片等宽显示。两张图取景应相近，树枝和建筑的重叠位置也应接近。
+3. 没有这两个焦段时，只裁切一张照片也能观察重叠关系。再试着[侧移机位](../../composition/subject-and-background/)，看看这次有什么变化。
 
-## 使用互动比较
+## 继续学习
 
-打开[画幅系数与等效焦距工具](../../../tools/crop-factor/)，比较标称 1.5× 与真实传感器对角线计算。JavaScript 启用滑块与计算；没有脚本时仍可阅读公式与示例。再把[景深](../depth-of-field/)作为另一个独立比较来学习。
+打开[画幅系数工具](../../../tools/crop-factor/)，把目标尺寸设为 24 × 16 mm，再改为 23.5 × 15.7 mm。比较 16 mm 对应的 24 mm 和约 24.49 mm。接着读[光圈与 F 值](../../exposure/aperture/)，再尝试[景深与背景虚化](../depth-of-field/)的固定机位练习。
 
 ## 资料来源
 
 - [Nikon：DX 与 FX 画幅（英文）](https://www.nikonusa.com/learn-and-explore/c/products-and-innovation/the-dx-and-fx-formats)
 - [富士 XF16–50mmF2.8–4.8：官方规格](https://www.fujifilm-x.com/global/products/lenses/xf16-50mmf28-48-r-lm-wr/specifications/)
+- [富士 X-T5 传感器规格（英文）](https://www.fujifilm-x.com/global/products/cameras/x-t5/specifications/)
+- [Cambridge in Colour 画幅与等效焦距（英文）](https://cdn.cambridgeincolour.com/tutorials/digital-camera-sensor-size.htm)

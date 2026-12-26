@@ -46,6 +46,7 @@ const dimension = limits.sensorDimensionMm;
             >
               <option value="fullFrame">{t.presets.fullFrame}</option>
               <option value="fujifilmApsC">{t.presets.fujifilmApsC}</option>
+              <option value="xT5">{t.presets.xT5}</option>
               <option value="custom">{t.presets.custom}</option>
             </select>
             <details class="mt-3" data-dimension-settings>
@@ -101,6 +102,7 @@ const dimension = limits.sensorDimensionMm;
               <option value="fujifilmApsC" selected>
                 {t.presets.fujifilmApsC}
               </option>
+              <option value="xT5">{t.presets.xT5}</option>
               <option value="custom">{t.presets.custom}</option>
             </select>
             <details class="mt-3" data-dimension-settings>
@@ -340,7 +342,7 @@ const dimension = limits.sensorDimensionMm;
                 {t.fieldWidth}
               </dt>
               <dd class="font-semibold text-neutral-900 dark:text-neutral-100">
-                <span data-result="field-width"></span> {common.meters}
+                <span data-result="field-width"></span>
               </dd>
             </div>
           </dl>

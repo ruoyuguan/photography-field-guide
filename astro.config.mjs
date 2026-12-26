@@ -55,17 +55,51 @@ export default defineConfig({
         {
           label: 'Sensor & Lens',
           translations: { 'zh-CN': '传感器与镜头' },
-          items: [{ autogenerate: { directory: 'learn/sensor-lens' } }],
+          // Starlight also uses this order for the previous/next lesson links.
+          // Keep cross-topic prerequisites ahead of the lessons that use them.
+          items: [
+            'learn/sensor-lens/sensor-formats',
+            'learn/sensor-lens/equivalent-focal-length',
+          ],
         },
         {
-          label: 'Exposure',
+          label: 'Exposure basics',
           translations: { 'zh-CN': '曝光基础' },
-          items: [{ autogenerate: { directory: 'learn/exposure' } }],
+          items: [
+            'learn/exposure/aperture',
+            'learn/exposure/shutter-speed',
+            'learn/exposure/iso',
+            'learn/exposure/exposure-triangle',
+            'learn/exposure/exposure-stops',
+          ],
         },
         {
-          label: 'Image Quality & Color',
-          translations: { 'zh-CN': '图像质量与色彩' },
-          items: [{ autogenerate: { directory: 'learn/image-quality' } }],
+          label: 'Files & image quality',
+          translations: { 'zh-CN': '文件与画质' },
+          items: [
+            'learn/image-quality/raw-jpeg-exif',
+            'learn/sensor-lens/depth-of-field',
+            'learn/image-quality/resolution-and-image-quality',
+          ],
+        },
+        {
+          label: 'Exposure & focus controls',
+          translations: { 'zh-CN': '曝光与对焦控制' },
+          items: [
+            'learn/exposure/pasm-modes',
+            'learn/exposure/exposure-compensation',
+            'learn/exposure/metering-modes',
+            'learn/exposure/dynamic-range-histograms',
+            'learn/image-quality/autofocus',
+          ],
+        },
+        {
+          label: 'Color',
+          translations: { 'zh-CN': '色彩' },
+          items: [
+            'learn/image-quality/white-balance',
+            'learn/image-quality/film-simulations',
+          ],
         },
         {
           label: 'Light & Composition',
@@ -81,6 +115,11 @@ export default defineConfig({
           label: 'Workflow',
           translations: { 'zh-CN': '照片工作流' },
           items: [{ autogenerate: { directory: 'learn/workflow' } }],
+        },
+        {
+          label: 'Further reading',
+          translations: { 'zh-CN': '延伸阅读' },
+          items: ['learn/sensor-lens/camera-viewfinding'],
         },
       ],
       social: [

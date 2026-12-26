@@ -19,6 +19,7 @@ import { checkLearningPaths } from './browser-learning-path-checks.mjs';
 import { checkImageQuality } from './browser-image-quality-checks.mjs';
 import { checkDynamicRange } from './browser-dynamic-range-checks.mjs';
 import { checkMeteringModes } from './browser-metering-checks.mjs';
+import { checkOptics } from './browser-optics-checks.mjs';
 
 /**
  * Optional real-browser checks using an installed Chrome and Node's WebSocket.
@@ -471,7 +472,31 @@ try {
     console.log(`OK search ${JSON.stringify(query)} → ${expectedPath}`);
   }
 
-  if (process.env.PFG_BROWSER_SCOPE === 'taxonomy') {
+  const opticsChecks = () =>
+    checkOptics({
+      call,
+      click,
+      evaluate,
+      navigate,
+      noOverflow,
+      search,
+      until,
+      viewport,
+    });
+  if (process.env.PFG_BROWSER_SCOPE === 'optics') {
+    await checkTools({
+      call,
+      click,
+      evaluate,
+      navigate,
+      noOverflow,
+      until,
+      viewport,
+    });
+    await opticsChecks();
+    assert.deepEqual(errors, [], 'Browser exceptions: ' + errors.join('\n'));
+    console.log('OK focused optics checks without page exceptions.');
+  } else if (process.env.PFG_BROWSER_SCOPE === 'taxonomy') {
     await checkTaxonomy({
       call,
       click,
@@ -788,6 +813,7 @@ try {
       viewport,
     });
 
+    await opticsChecks();
     await viewport(390, 844);
     for (const path of [
       '/',
