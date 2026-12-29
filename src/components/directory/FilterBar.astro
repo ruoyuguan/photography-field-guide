@@ -77,11 +77,13 @@ const {
       ></p>
     </div>
   </form>
-  <noscript>
-    <p class="rounded-xl border border-neutral-300 bg-neutral-50 p-4 text-sm text-neutral-700 dark:border-neutral-700 dark:bg-neutral-900/60 dark:text-neutral-300">
-      {noScriptMessage}
-    </p>
-  </noscript>
+  <p
+    data-static-help
+    data-pagefind-ignore
+    class="rounded-xl border border-neutral-300 bg-neutral-50 p-4 text-sm text-neutral-700 dark:border-neutral-700 dark:bg-neutral-900/60 dark:text-neutral-300"
+  >
+    {noScriptMessage}
+  </p>
   <div class="mt-8">
     <slot />
   </div>

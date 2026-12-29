@@ -1,68 +1,65 @@
 ---
 import MainLayout from '@/layouts/MainLayout.astro';
-import PrimaryCTA from '@components/ui/buttons/PrimaryCTA.astro';
+import Navbar from '@components/sections/navbar&footer/Navbar.astro';
+import NotFoundMessage from '@components/ui/NotFoundMessage.astro';
 import { getCopy } from '@/copy';
-import { localePath, type MarketingLocale } from '@utils/locale';
+import { SITE } from '@data/constants';
+import { LOCALE_INFO, localePath, type MarketingLocale } from '@utils/locale';
 
-/**
- * The root static host serves the English 404 for missing paths. The Chinese
- * page is also built at /zh-cn/404/ so hosts with locale routing can use it.
- */
 interface Props {
   locale: MarketingLocale;
 }
 
 const { locale } = Astro.props;
-const copy = getCopy(locale).notFound;
+const zh = getCopy('zh-cn');
 ---
 
-<MainLayout title={copy.title} hideFooter noIndex>
-  <section
-    class="grid min-h-[calc(100svh-5.5rem)] place-items-center py-8"
-    aria-labelledby="subtitle"
-  >
-    <div class="mx-auto max-w-(--breakpoint-sm) text-center">
-      <h1 class="mb-4 text-7xl font-extrabold text-amber-700 lg:text-9xl dark:text-yellow-400">
-        404
-      </h1>
-      <p
-        id="subtitle"
-        class="mb-4 text-3xl font-bold tracking-tight text-balance text-neutral-700 md:text-4xl dark:text-neutral-300"
-      >
-        {copy.subTitle}
-      </p>
-      <p
-        id="content"
-        class="mb-4 text-lg text-pretty text-neutral-600 dark:text-neutral-400"
-      >
-        {copy.content}
-      </p>
-      <div class="flex flex-wrap items-center justify-center gap-3">
-        <PrimaryCTA
-          title={copy.goHome}
-          url={localePath(locale)}
-          variant="yellow"
-          noArrow
-        />
-        <PrimaryCTA
-          title={copy.goBack}
-          id="go-back"
-          hidden
-          data-home={localePath(locale)}
-        />
-      </div>
-    </div>
-  </section>
+<MainLayout title={getCopy(locale).notFound.title} hideFooter noIndex>
+  <NotFoundMessage locale={locale} />
+  {locale === 'en' && (
+    <template
+      data-recovery-prefix={localePath('zh-cn')}
+      data-title={`${zh.notFound.title} | ${SITE.title}`}
+      data-skip={zh.layout.skipToContent}
+      lang={LOCALE_INFO['zh-cn'].lang}
+    >
+      <Navbar locale="zh-cn" />
+      <NotFoundMessage locale="zh-cn" />
+    </template>
+  )}
+  {/* Pages returns /404.html at the requested URL in both languages. Select
+      the static translation before the menu binds, without a redirect. */}
+  <script is:inline>
+    (() => {
+      const alternate = document.querySelector(
+        'template[data-recovery-prefix]'
+      );
+      if (
+        !alternate ||
+        !location.pathname.startsWith(alternate.dataset.recoveryPrefix)
+      )
+        return;
+      document.documentElement.lang = alternate.lang;
+      document.title = alternate.dataset.title;
+      document.querySelector('a[href="#main-content"]').textContent =
+        alternate.dataset.skip;
+      document
+        .querySelector('body header')
+        .replaceWith(alternate.content.querySelector('header'));
+      document
+        .querySelector('main section')
+        .replaceWith(alternate.content.querySelector('section'));
+    })();
+  </script>
 </MainLayout>
 
 <script>
-  const goBackButton = document.getElementById('go-back');
-  if (goBackButton) goBackButton.hidden = false;
-  goBackButton?.addEventListener('click', () => {
-    if (window.history.length > 1) {
-      history.back();
-    } else {
-      window.location.href = goBackButton.dataset.home ?? '/';
-    }
-  });
+  // Keep the Chinese route in plain HTML when even the fallback script cannot run.
+  const help = document.querySelector<HTMLElement>('main [data-static-help]');
+  if (help) help.hidden = true;
+  const back = document.querySelector<HTMLButtonElement>('[data-go-back]');
+  if (back && history.length > 1) {
+    back.hidden = false;
+    back.addEventListener('click', () => history.back());
+  }
 </script>

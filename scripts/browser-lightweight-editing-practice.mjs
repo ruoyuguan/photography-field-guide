@@ -773,7 +773,8 @@ try {
     3
   );
   assert.ok(
-    await evaluate(`document.body.innerText.includes('JavaScript is off')`)
+    await evaluate(`document.querySelector('[data-static-help]')?.checkVisibility() &&
+      document.body.innerText.includes('Without JavaScript') && document.body.innerText.includes('cannot save or reset progress')`)
   );
   await evaluate(
     `document.querySelector('[data-lightweight-editing-model]').closest('details').querySelector('summary').click()`

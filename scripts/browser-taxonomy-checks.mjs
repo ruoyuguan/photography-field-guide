@@ -2246,7 +2246,7 @@ export async function checkTaxonomy({
       );
       assert.ok(
         await evaluate(
-          `document.querySelector('noscript').textContent.includes('JavaScript')`
+          `document.querySelector('[data-format-tool] [data-static-help]').checkVisibility() && document.querySelector('[data-format-tool] [data-static-help]').innerText.includes('JavaScript')`
         )
       );
       assert.ok(

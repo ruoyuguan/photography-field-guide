@@ -80,7 +80,7 @@ export const practiceCopy = {
     clearedMemory:
       'Progress is cleared on this page. Some saved progress could not be removed and may return after a reload.',
     noScript:
-      'JavaScript is unavailable. Every mission remains readable, including the answer explanation. Progress controls are hidden.',
+      'Without JavaScript you can still read each task and open the answer. Keep track of your progress yourself.',
   },
   'zh-cn': {
     metaTitle: '摄影练习任务',
@@ -102,7 +102,7 @@ export const practiceCopy = {
     clearedMemory:
       '本页进度已清除。部分已保存的进度未能移除，刷新后可能再次出现。',
     noScript:
-      '当前无法使用 JavaScript。任务目标、步骤和答案解释仍可完整阅读，进度控件已隐藏。',
+      '无法使用 JavaScript 时，你仍可查看任务目标、步骤和答案。请自行记录进度。',
   },
 } as const;
 
@@ -164,7 +164,7 @@ export const practiceUiCopy = {
     storageRecovered:
       'Invalid or older saved progress was reset safely. New progress can be saved.',
     noScript:
-      'JavaScript is unavailable. Read the task and answer below, or print this page for your shoot. Interactive controls and saving are hidden.',
+      'Without JavaScript you can still predict the result, open the answer and follow the steps. Print the page or keep your own checklist. Progress will not be saved.',
     returnToLesson: 'Return to the lesson for the full explanation',
     privacy:
       'No photos, EXIF, location, or free-text reflections are collected or saved.',
@@ -222,7 +222,7 @@ export const practiceUiCopy = {
     storageMemory: '浏览器存储不可用。进度仅在本次页面访问期间保留。',
     storageRecovered: '损坏或旧版进度已安全重置，可以保存新的进度。',
     noScript:
-      '当前无法使用 JavaScript。仍可阅读任务与答案，或打印本页带去拍摄；互动控件与保存功能已隐藏。',
+      '无法使用 JavaScript 时，你仍可先预测结果，再展开答案，照着步骤练习。可以打印本页或自行记录，本页不会保存进度。',
     returnToLesson: '返回教程，阅读完整解释',
     privacy: '不收集或保存照片、EXIF、位置或自由文本反思。',
   },

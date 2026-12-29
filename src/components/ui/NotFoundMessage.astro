@@ -1,0 +1,54 @@
+---
+import PrimaryCTA from '@components/ui/buttons/PrimaryCTA.astro';
+import { getCopy } from '@/copy';
+import { localePath, type MarketingLocale } from '@utils/locale';
+
+interface Props {
+  locale: MarketingLocale;
+}
+const { locale } = Astro.props;
+const copy = getCopy(locale).notFound;
+---
+
+<section class="grid min-h-[calc(100svh-5.5rem)] place-items-center py-8">
+  <div class="mx-auto max-w-(--breakpoint-sm) text-center">
+    <h1 class="mb-4 text-3xl font-bold tracking-tight text-balance text-neutral-700 md:text-4xl dark:text-neutral-300">
+      <span class="mb-4 block text-7xl font-extrabold text-amber-700 lg:text-9xl dark:text-yellow-400">
+        404
+      </span>
+      {copy.title}
+    </h1>
+    <p class="mb-4 text-lg text-pretty text-neutral-600 dark:text-neutral-400">
+      {copy.content}
+    </p>
+    <div class="flex flex-wrap items-center justify-center gap-3">
+      <PrimaryCTA
+        title={copy.browse}
+        url={localePath(locale, '/learn/')}
+        variant="yellow"
+        noArrow
+      />
+      <PrimaryCTA title={copy.goHome} url={localePath(locale)} noArrow />
+    </div>
+    <button
+      type="button"
+      hidden
+      data-go-back
+      class="mt-3 min-h-11 px-3 text-sm font-semibold underline underline-offset-4"
+    >
+      {copy.goBack}
+    </button>
+    {locale === 'en' && (
+      <p data-static-help>
+        <a
+          href={localePath('zh-cn')}
+          lang="zh-CN"
+          hreflang="zh-CN"
+          class="mt-3 inline-block py-3 underline underline-offset-4"
+        >
+          页面未找到，返回中文首页
+        </a>
+      </p>
+    )}
+  </div>
+</section>

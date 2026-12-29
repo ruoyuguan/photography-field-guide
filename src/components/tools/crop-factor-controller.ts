@@ -243,6 +243,8 @@ function initialize(root: HTMLElement): void {
   });
   render();
   interactive.hidden = false;
+  const help = root.querySelector<HTMLElement>('[data-static-help]');
+  if (help) help.hidden = true;
 }
 
 export function initializeCropFactorTools(): void {

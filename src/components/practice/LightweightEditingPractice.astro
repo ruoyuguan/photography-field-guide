@@ -35,7 +35,7 @@ const copy = {
     noScore:
       'This checklist records your progress. It never scores your photo or verifies whether detail was recovered.',
     noScript:
-      'JavaScript is off. Pick an answer, unfold the explanation and follow the steps. Keep your own checklist. Progress cannot be saved or reset here.',
+      'Without JavaScript, choose an answer in your head, open the explanation and follow the steps. Keep your own checklist. This page cannot save or reset progress.',
     size: 'How many pixels does the final copy need?',
   },
   'zh-cn': {
@@ -58,7 +58,7 @@ const copy = {
     noScore:
       '清单只记录练习进度。网站不给照片打分，也无法确认你是否找回了细节。',
     noScript:
-      'JavaScript 已关闭。先想好答案，再展开解释，照着步骤练习。请自行记录，本页无法保存或重置进度。',
+      '无法使用 JavaScript 时，先想好答案，再展开解释，照着步骤练习。请自行记录进度，本页无法保存或重置。',
     size: '导出副本要多少像素才够？',
   },
 }[locale];
@@ -137,11 +137,13 @@ const lessonPath = '/learn/workflow/lightweight-editing/';
     ></p>
   </header>
 
-  <noscript>
-    <p class="mt-5 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm leading-6 text-amber-950 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-100">
-      {copy.noScript}
-    </p>
-  </noscript>
+  <p
+    data-static-help
+    data-pagefind-ignore
+    class="mt-5 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm leading-6 text-amber-950 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-100"
+  >
+    {copy.noScript}
+  </p>
 
   <section class="mt-7" aria-labelledby={`${prefix}-prediction`}>
     <h2

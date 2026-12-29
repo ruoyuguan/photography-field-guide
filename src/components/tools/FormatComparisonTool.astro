@@ -240,11 +240,13 @@ const summary = t.summary
           );
         })}
       </div>
-      <noscript>
-        <p class="mt-5 rounded-lg border border-neutral-300 p-4 leading-7 dark:border-neutral-700">
-          {t.noScript}
-        </p>
-      </noscript>
+      <p
+        data-static-help
+        data-pagefind-ignore
+        class="mt-5 rounded-lg border border-neutral-300 p-4 leading-7 dark:border-neutral-700"
+      >
+        {t.noScript}
+      </p>
     </section>
     <details class="mt-6 rounded-2xl border border-neutral-300 p-5 dark:border-neutral-700">
       <summary class="cursor-pointer text-lg font-bold text-neutral-900 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-600 dark:text-neutral-100">
@@ -400,6 +402,8 @@ const summary = t.summary
         b.addEventListener('change', render);
         render();
         controls.hidden = false;
+        const help = root.querySelector<HTMLElement>('[data-static-help]');
+        if (help) help.hidden = true;
         root.dataset.initialized = 'true';
       });
   }

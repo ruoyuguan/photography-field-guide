@@ -1,6 +1,16 @@
 ---
-import { LOCALE_INFO, MARKETING_LOCALES, alternatePaths } from '@utils/locale';
-const { locale, copy: t } = Astro.locals;
+import { getCopy } from '@/copy';
+import {
+  LOCALE_INFO,
+  MARKETING_LOCALES,
+  alternatePaths,
+  type MarketingLocale,
+} from '@utils/locale';
+interface Props {
+  locale?: MarketingLocale;
+}
+const { locale = Astro.locals.locale } = Astro.props;
+const t = getCopy(locale);
 const alternates = alternatePaths(Astro.url.pathname);
 ---
 

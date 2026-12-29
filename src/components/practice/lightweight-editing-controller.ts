@@ -334,15 +334,17 @@ function initialize(root: HTMLElement): void {
     render();
   });
 
+  render();
   root
     .querySelectorAll<HTMLElement>('[data-editing-interactive]')
     .forEach(el => {
       el.hidden = false;
     });
-  root.querySelectorAll<HTMLElement>('[data-editing-static]').forEach(el => {
-    el.hidden = true;
-  });
-  render();
+  root
+    .querySelectorAll<HTMLElement>('[data-static-help], [data-editing-static]')
+    .forEach(el => {
+      el.hidden = true;
+    });
 }
 
 export function initializeLightweightEditingPractice(): void {

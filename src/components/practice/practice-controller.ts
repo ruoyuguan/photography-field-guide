@@ -30,12 +30,9 @@ function revealInteractive(root: HTMLElement): void {
       element.hidden = false;
     });
   root
-    .querySelectorAll<HTMLElement>('[data-static-choices]')
-    .forEach(element => {
-      element.hidden = true;
-    });
-  root
-    .querySelectorAll<HTMLElement>('[data-static-reflection]')
+    .querySelectorAll<HTMLElement>(
+      '[data-static-help], [data-static-choices], [data-static-reflection]'
+    )
     .forEach(element => {
       element.hidden = true;
     });

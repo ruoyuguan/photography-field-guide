@@ -4,8 +4,15 @@ import NavLink from '@components/ui/links/NavLink.astro';
 import BrandLogo from '@components/BrandLogo.astro';
 import LanguagePicker from '@components/ui/LanguagePicker.astro';
 import { navLinks, exploreLinks } from '@data/navigation';
-import { localePath } from '@utils/locale';
-const { locale, copy: t } = Astro.locals;
+import { getCopy } from '@/copy';
+import { localePath, type MarketingLocale } from '@utils/locale';
+
+// The static 404 also renders an inert Chinese menu for deep missing URLs.
+interface Props {
+  locale?: MarketingLocale;
+}
+const { locale = Astro.locals.locale } = Astro.props;
+const t = getCopy(locale);
 ---
 
 <header class="sticky inset-x-0 top-4 z-50 w-full text-sm">
@@ -47,8 +54,8 @@ const { locale, copy: t } = Astro.locals;
             ))}
           </div>
         </details>
-        <LanguagePicker />
-        <ThemeIcon />
+        <LanguagePicker locale={locale} />
+        <ThemeIcon locale={locale} />
       </div>
     </details>
   </nav>

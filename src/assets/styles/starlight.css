@@ -112,6 +112,12 @@ mobile-starlight-toc .dropdown a {
   }
 }
 
+/* Pagefind renders custom metadata as tags. Our two fields contain search
+   aliases and segmented title words, which still belong in the index. */
+site-search #starlight__search .pagefind-ui__result-tags {
+  display: none;
+}
+
 /* Without scripting the native disclosure can't close itself after following
    a link. Let the list scroll away with the article instead of covering it. */
 @media (scripting: none) {

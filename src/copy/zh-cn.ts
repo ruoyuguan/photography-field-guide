@@ -68,9 +68,10 @@ export const zhCN: Copy = {
     },
   },
   notFound: {
-    title: '页面未找到',
-    subTitle: '这一帧暂时是空的。',
-    content: '页面可能已经移动，但你的摄影学习路径仍然在这里。',
+    title: '找不到这个页面',
+    content:
+      '这个链接可能已失效。你可以在教程目录里找到相关主题，或从首页重新开始。',
+    browse: '浏览教程',
     goHome: '返回首页',
     goBack: '返回上一页',
   },

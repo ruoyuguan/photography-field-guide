@@ -325,7 +325,7 @@ export async function checkDirectories(driver) {
           );
           assert.ok(
             await evaluate(
-              `document.querySelector('noscript').textContent.includes('${prefix ? 'JavaScript' : 'Filtering needs JavaScript'}')`
+              `document.querySelector('[data-static-help]').checkVisibility() && document.querySelector('[data-static-help]').innerText.includes('${prefix ? 'JavaScript' : 'Filtering needs JavaScript'}')`
             )
           );
           if (path === '/resources/')

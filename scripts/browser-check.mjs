@@ -1,5 +1,6 @@
 import { checkProjectPath } from './browser-project-checks.mjs';
 import { normalizeBase } from '../src/utils/deployment.ts';
+import { checkRecovery } from './browser-recovery-checks.mjs';
 import { checkTitles } from './browser-title-checks.mjs';
 import { checkDelivery } from './browser-delivery-checks.mjs';
 import { checkHome } from './browser-home-checks.mjs';
@@ -486,6 +487,17 @@ try {
       match,
       `No search result for ${query} points to ${expectedPath} after loading up to four pages: ${JSON.stringify(results)}. Search UI: ${await evaluate(`document.querySelector('dialog[open]')?.innerText`)}`
     );
+    // Search aliases must help matching without being printed as tags.
+    assert.doesNotMatch(
+      await evaluate(`document.querySelector('dialog[open]').innerText`),
+      /\b(?:lesson_words|search_aliases)\s*:/i,
+      `Search for ${query} exposed index fields`
+    );
+    assert.ok(
+      await evaluate(`[...document.querySelectorAll('dialog[open] .pagefind-ui__result-link')].some(a =>
+      a.checkVisibility() && a.innerText.trim() && new URL(a.href, location.origin).pathname === ${JSON.stringify(expectedPath)})`),
+      `Search for ${query} needs a visible result link`
+    );
     await evaluate(`(() => {
       const link = [...document.querySelectorAll('dialog[open] .pagefind-ui__result-link')].find(a => new URL(a.href, location.origin).pathname === ${JSON.stringify(expectedPath)});
       link.click();
@@ -511,7 +523,11 @@ try {
   const opticsChecks = () => checkOptics(lessonBrowser);
   if (projectChecks) {
     await checkProjectPath(lessonBrowser, previewBase);
+    await checkRecovery(lessonBrowser, previewBase);
     await checkTitles(lessonBrowser, previewBase);
+    assert.deepEqual(errors, [], 'Browser exceptions: ' + errors.join('\n'));
+  } else if (process.env.PFG_BROWSER_SCOPE === 'recovery') {
+    await checkRecovery(lessonBrowser);
     assert.deepEqual(errors, [], 'Browser exceptions: ' + errors.join('\n'));
   } else if (process.env.PFG_BROWSER_SCOPE === 'titles') {
     await checkTitles(lessonBrowser);
@@ -881,6 +897,7 @@ try {
     await checkTextContrast(lessonBrowser);
     await checkHome(lessonBrowser);
     await checkDelivery(lessonBrowser);
+    await checkRecovery(lessonBrowser);
     await checkTitles(lessonBrowser);
     await viewport(390, 844);
     for (const path of [

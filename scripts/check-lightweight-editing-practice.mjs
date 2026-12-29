@@ -117,7 +117,9 @@ for (const test of cases) {
     `${test.route}: missing interactive and static fallback representations`
   );
   assert.ok(
-    html.includes('<noscript>'),
+    /<p data-static-help[^>]*>[^<]*JavaScript/.test(
+      html.replace(/<noscript\b[^>]*>[\s\S]*?<\/noscript>/gi, '')
+    ),
     `${test.route}: missing no-script help`
   );
   for (const forbidden of [

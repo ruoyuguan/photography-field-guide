@@ -196,10 +196,10 @@ export const en = {
   },
 
   notFound: {
-    title: 'Page Not Found',
-    subTitle: 'This frame is empty.',
+    title: 'Page not found',
     content:
-      'The page may have moved, but your photography learning path is still right here.',
+      'This link may be out of date. Look for the topic in the lesson index or return to the home page.',
+    browse: 'Browse lessons',
     goHome: 'Go Home',
     goBack: 'Go Back',
   },

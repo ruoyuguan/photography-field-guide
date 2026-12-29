@@ -587,10 +587,20 @@ const EXPECTATIONS = {
     'data-exposure-tool',
     '当前无法使用 JavaScript',
   ],
-  '/404': ['<html lang="en"', 'This frame is empty.', 'noindex, nofollow'],
+  '/404': [
+    '<html lang="en"',
+    'Page not found',
+    'noindex, nofollow',
+    `data-recovery-prefix="${withBase('/zh-cn/')}"`,
+    `href="${withBase('/learn/')}"`,
+    'Browse lessons',
+    '页面未找到，返回中文首页',
+  ],
   '/zh-cn/404/': [
     '<html lang="zh-CN"',
-    '这一帧暂时是空的。',
+    '找不到这个页面',
+    `href="${withBase('/zh-cn/learn/')}"`,
+    '浏览教程',
     'noindex, nofollow',
   ],
   '/glossary/': [
@@ -820,6 +830,16 @@ try {
     const html = await res.text();
     if (res.status !== 404 || !html.includes('noindex, nofollow'))
       errors.push(`${route}: expected a noindex 404, got ${res.status}`);
+    else if (
+      route.startsWith('/zh-cn/') &&
+      (!html.includes(`data-recovery-prefix="${withBase('/zh-cn/')}"`) ||
+        !html
+          .match(/<p data-static-help>\s*<a [^>]*lang="zh-CN"[^>]*>/)?.[0]
+          .includes(`href="${withBase('/zh-cn/')}"`))
+    )
+      errors.push(
+        `${route}: shared 404 needs a Chinese recovery link without scripts`
+      );
     else console.log(`OK   ${withBase(route)} → 404 noindex`);
   }
   if (errors.length) throw new Error(errors.join('\n'));

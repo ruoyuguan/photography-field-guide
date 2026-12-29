@@ -50,7 +50,7 @@ const en = {
       'crop factor calculator equivalent focal length calculator angle of view',
     experiment:
       'Keep the camera in one place. Compare a 16 mm shot cropped to the central two-thirds of its width and height with an uncropped 24 mm shot on the same camera. Look for similar framing and the same near–far alignment.',
-    interactiveTitle: 'Build your comparison',
+    interactiveTitle: 'Match the angle of view',
     referenceHeading: 'Reference sensor',
     targetHeading: 'Target sensor',
     preset: 'Sensor preset',
@@ -98,7 +98,7 @@ const en = {
       'The selected axis is calculated with a rectilinear lens model. Triangle length is adjusted only to fit the diagram; its angle follows the result.',
     camera: 'Camera position',
     noScript:
-      'JavaScript is unavailable, so the controls are hidden. Static example: a 16 mm lens on a 1.5× APS-C sensor has a field of view similar to 24 mm on full frame. For real dimensions, crop factor = reference diagonal ÷ target diagonal.',
+      'If JavaScript is unavailable, try this calculation. A 16 mm lens on 1.5× APS-C gives roughly the same diagonal angle of view as a 24 mm lens on full frame (16 × 1.5 = 24). The lens stays at 16 mm. To find the crop factor, divide the reference diagonal by the target diagonal.',
     formulaTitle: 'How the calculation works',
     formulas: [
       'crop factor c = √(wᵣ² + hᵣ²) ÷ √(wₜ² + hₜ²)',
@@ -251,7 +251,7 @@ const zhCN: ToolsCopy = {
     searchAliases: '画幅 系数 裁切 系数 等效 焦距 计算器 计算 器 视角',
     experiment:
       '固定机位，用同一台相机分别在 16 mm 和 24 mm 拍一张照片。把 16 mm 照片居中裁到原宽、原高的三分之二，与完整的 24 mm 照片比较。取景范围是否接近？远近物体的相对位置是否一致？',
-    interactiveTitle: '设置比较条件',
+    interactiveTitle: '怎样得到相同的视角？',
     referenceHeading: '参考传感器',
     targetHeading: '目标传感器',
     preset: '传感器预设',
@@ -295,7 +295,7 @@ const zhCN: ToolsCopy = {
       '所选方向按直线投影模型计算。三角形长度仅为适应画面而调整，夹角跟随计算结果。',
     camera: '相机位置',
     noScript:
-      '当前无法使用 JavaScript，因此交互控件已隐藏。静态示例：16 mm 镜头用于 1.5× APS-C 传感器时，视角约等于全画幅上的 24 mm。按真实尺寸计算时，画幅系数＝参考画幅对角线÷目标画幅对角线。',
+      '如果当前无法使用 JavaScript，可以这样算。16 mm 镜头用于 1.5× APS-C 传感器时，对角线视角与全画幅上的 24 mm 镜头相近（16 × 1.5 = 24）。镜头的实际焦距仍是 16 mm。画幅系数等于参考画幅的对角线长度除以目标画幅的对角线长度。',
     formulaTitle: '模型公式',
     formulas: [
       '画幅系数 c＝√(wᵣ²＋hᵣ²)÷√(wₜ²＋hₜ²)',

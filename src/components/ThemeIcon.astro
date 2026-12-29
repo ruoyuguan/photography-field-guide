@@ -1,11 +1,15 @@
 ---
 import Icon from '@components/ui/icons/Icon.astro';
 
+import { getCopy } from '@/copy';
+import type { MarketingLocale } from '@utils/locale';
+
 interface Props {
   location?: 'main' | 'desktop' | 'mobile';
+  locale?: MarketingLocale;
 }
-const { location = 'main' } = Astro.props;
-const { copy: t } = Astro.locals;
+const { location = 'main', locale = Astro.locals.locale } = Astro.props;
+const t = getCopy(locale);
 const suffix = location === 'mobile' ? '-mobile' : '';
 ---
 

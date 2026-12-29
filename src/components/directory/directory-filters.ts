@@ -40,12 +40,14 @@ function initialize(root: HTMLElement): void {
         .replace('{total}', String(items.length));
     if (empty) empty.hidden = shown !== 0;
   };
-  form.hidden = false;
   form.addEventListener('input', apply);
   form.addEventListener('change', apply);
   // Apply after the browser restores the form values, even in a hidden tab.
   form.addEventListener('reset', () => window.setTimeout(apply, 0));
   apply();
+  form.hidden = false;
+  const help = root.querySelector<HTMLElement>('[data-static-help]');
+  if (help) help.hidden = true;
 
   // Carry only known bilingual item IDs. Never send the reader's search text.
   const updateAlternates = (id: string) => {
