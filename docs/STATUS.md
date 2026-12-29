@@ -1,6 +1,14 @@
 # 当前项目状态
 
-更新于 2026-12-29（Asia/Shanghai）。[英文首页](https://ruoyuguan.github.io/photography-field-guide/)和[中文首页](https://ruoyuguan.github.io/photography-field-guide/zh-cn/)已发布。当前网站代码为 [`f3732a7`](https://github.com/ruoyuguan/photography-field-guide/commit/f3732a78755adc80f94b438f2bc3e977728b2949)，对应 [Pages #15](https://github.com/ruoyuguan/photography-field-guide/actions/runs/52447448790)。仅更新文档不会触发发布。
+更新于 2026-12-29（Asia/Shanghai）。[英文首页](https://ruoyuguan.github.io/photography-field-guide/)和[中文首页](https://ruoyuguan.github.io/photography-field-guide/zh-cn/)已发布。当前网站代码为 [`5aa1efa`](https://github.com/ruoyuguan/photography-field-guide/commit/5aa1efa5834c289472d4e28dced46bc9e0c470ab)，对应 [Pages #16](https://github.com/ruoyuguan/photography-field-guide/actions/runs/52451498949)。仅更新文档不会触发发布。
+
+## 练习中的键盘操作（2026-12-29）
+
+- 重置练习或从轻量后期的清单回到题目时，原先只有焦点位置改变，读者看不到标题的焦点框。修改两套练习模板，让标题、答案和操作按钮在两种主题中都有清晰的焦点框。给输入控件预留滚动空间，避免只看到圆点或方框却读不完旁边的文字。练习答案、完成条件和存储方式保持不变。
+- Chrome 在 320 × 640、390 × 844、683 × 384 和 1366 × 768 视口中按键。只修正标题时，396 次移动中有 20 次单选和 18 次勾选的文字显示不全。补齐滚动留白后，默认动效、减少动效及公网复测各 396 次，均可读完整条文字。另比较普通与强制色彩模式各 24 组。两种部署路径都把重置、Tab、方向键、三步观察和三项自评纳入 `scripts/browser-recovery-checks.mjs`。
+- macOS WKWebView 的首个测试窗口处于隐藏状态，页面没有获得焦点。改用可接收焦点的临时窗口后，12 页的标题和 108 个选项、勾选项都能完整显示。WebKit 用程序设置焦点，Chrome 用模拟按键。未用读屏软件或实体手机验证。
+- 根路径和项目子路径各构建 152 个页面，115 项单测、两套静态检查、根路径完整 Chrome 回归和子路径浏览器检查均通过。额外检查了 152 页两种主题的 33,636 个纯色背景文字节点，未发现低于脚本阈值的页面。54 篇教程在五档宽度下通过 200 处图示文字和 120 个表格布局检查。覆盖范围不含所有背景、字号和辅助技术。
+- [CI #38](https://github.com/ruoyuguan/photography-field-guide/actions/runs/52451333191) 和 [Pages #16](https://github.com/ruoyuguan/photography-field-guide/actions/runs/52451498949) 成功，部署提交为 `5aa1efa`。重新比对 152 个线上 HTML 文档的标题、语言、正文和对应网址，逐页确认 12 个练习页面的焦点样式已更新，浏览器核对搜索、双语切换、照片排查、六个练习、静态说明与失效链接。个人主页根路径的 HTML 与本轮发布前一致。截图及临时浏览器记录保存在本地。
 
 ## 读者入口与发布核对（2026-12-29）
 
