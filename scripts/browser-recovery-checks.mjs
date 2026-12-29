@@ -2,6 +2,95 @@ import assert from 'node:assert/strict';
 import { practiceCatalog } from '../src/data_files/practice-catalog.ts';
 import { lessonActions } from './browser-lesson-helpers.mjs';
 
+// In the temporary browser profile, confirm a reset using the keyboard.
+// Focus can reach the right element even when CSS hides its indicator.
+async function checkPracticeReturn({ call, evaluate, until }, key, path) {
+  await evaluate('window.confirm = () => true');
+  await key('[data-reset-mission]', 'Space');
+  await until(
+    "document.activeElement?.matches('[data-prediction-heading]:focus-visible')"
+  );
+  const landing = await evaluate(`(() => {
+    const heading = document.activeElement;
+    const box = heading.getBoundingClientRect();
+    const nav = document.querySelector('header nav').getBoundingClientRect();
+    const style = getComputedStyle(heading);
+    const edge = parseFloat(style.outlineWidth) + parseFloat(style.outlineOffset);
+    return {
+      visible: box.top - edge >= Math.max(0, nav.bottom) && box.bottom + edge <= innerHeight &&
+        heading.contains(document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2)),
+      indicator: !['none', 'hidden'].includes(style.outlineStyle) &&
+        parseFloat(style.outlineWidth) >= 2 && style.outlineColor !== 'rgba(0, 0, 0, 0)'
+    };
+  })()`);
+  assert.ok(
+    landing.indicator,
+    path + ' needs a visible focus indicator on the question heading'
+  );
+  assert.ok(
+    landing.visible,
+    path + ' question heading must clear the navigation'
+  );
+  // Use native focus order. Moving focus to a selector here would hide
+  // skipped controls and change the browser's own scroll position.
+  const press = async (key, number) => {
+    for (const type of ['keyDown', 'keyUp'])
+      await call('Input.dispatchKeyEvent', {
+        type,
+        key,
+        code: key,
+        windowsVirtualKeyCode: number,
+        nativeVirtualKeyCode: number,
+      });
+  };
+  const controls =
+    '[data-prediction-choice], [data-observation-step], [data-reflection-check]';
+  const { choices, steps, checks, limit } = await evaluate(`({
+    choices: document.querySelectorAll('[data-prediction-choice]').length,
+    steps: document.querySelectorAll('[data-observation-step]').length,
+    checks: document.querySelectorAll('[data-reflection-check]').length,
+    limit: document.querySelectorAll('main :is(a, input, button, summary, [tabindex])').length
+  })`);
+  assert.ok(
+    choices >= 2 && steps && checks,
+    path + ' expected a prediction, steps and self-review'
+  );
+  let visited = 0;
+  for (let i = 0; i < limit && visited < choices + steps + checks; i++) {
+    if (visited > 0 && visited < choices) await press('ArrowDown', 40);
+    else await press('Tab', 9);
+    // The small input can be on screen while the end of its label is cut off.
+    const result = await evaluate(`(() => {
+      const input = document.activeElement;
+      if (!input.matches('${controls}')) return null;
+      const label = input.closest('label');
+      const box = label.getBoundingClientRect();
+      const nav = document.querySelector('header nav').getBoundingClientRect();
+      return {
+        index: [...document.querySelectorAll('${controls}')].indexOf(input),
+        visible: box.top >= nav.bottom && box.bottom <= innerHeight &&
+          getComputedStyle(label).outlineStyle !== 'none'
+      };
+    })()`);
+    if (visited >= choices && result === null) continue;
+    assert.equal(
+      result?.index,
+      visited,
+      path + ' keyboard order at item ' + (visited + 1)
+    );
+    assert.ok(
+      result.visible,
+      path + ' should show all of item ' + (visited + 1)
+    );
+    visited++;
+  }
+  assert.equal(
+    visited,
+    choices + steps + checks,
+    path + ' missed an answer or check'
+  );
+}
+
 // Pages serves the same static 404 file even for a deep Chinese URL.
 // Exercise the missing URL itself, including the deployment prefix.
 export async function checkRecovery(driver, base = '') {
@@ -124,7 +213,11 @@ export async function checkRecovery(driver, base = '') {
           );
           assert.equal(state.visible, blocked, path + ' static instructions');
           assert.equal(state.interactive, !blocked, path + ' active controls');
-          if (!blocked) continue;
+          if (!blocked) {
+            if (selector === '[data-prediction-form]')
+              await checkPracticeReturn(driver, key, path);
+            continue;
+          }
           assert.match(state.text, /JavaScript/, path + ' explanation');
           if (route === '/tools/crop-factor/') {
             assert.match(state.text, /16 × 1\.5 = 24/);
@@ -147,6 +240,12 @@ export async function checkRecovery(driver, base = '') {
     await call('Emulation.setScriptExecutionDisabled', { value: false });
     await viewport(1366, 768);
   }
+  console.log(
+    'OK reset, visible keyboard focus, Tab, arrow keys and full prediction, step and review labels on ' +
+      practiceCatalog.length * 2 +
+      ' practice pages at ' +
+      (base || '/')
+  );
   // Inline code can still run when an external file fails to download.
   // In this state <noscript> would not be displayed by the browser.
   await call('Network.enable');

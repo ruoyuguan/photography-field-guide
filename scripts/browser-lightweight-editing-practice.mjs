@@ -333,6 +333,11 @@ try {
       await evaluate(`(()=>{
       const node=document.activeElement;
       const r=node.getBoundingClientRect();
+      if (node.matches('[data-prediction-heading]')) {
+        const style = getComputedStyle(node);
+        if (!node.matches(':focus-visible') || style.outlineStyle === 'none' || parseFloat(style.outlineWidth) < 2)
+          return false;
+      }
       return r.top>=0 && r.bottom<=innerHeight && node.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2));
     })()`),
       true,
