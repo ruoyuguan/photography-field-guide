@@ -2,6 +2,8 @@
 
 **English** | **[简体中文 →](README.zh-CN.md)**
 
+[Open the guide](https://ruoyuguan.github.io/photography-field-guide/) · [Start learning](https://ruoyuguan.github.io/photography-field-guide/learn/) · [Why is my photo blurry?](https://ruoyuguan.github.io/photography-field-guide/learn/exposure/shutter-speed/#blur-check) · [Try a field exercise](https://ruoyuguan.github.io/photography-field-guide/practice/)
+
 A bilingual photography learning site for beginners, built with Astro, Starlight, and Tailwind CSS. English is the default language. Simplified Chinese is available under `/zh-cn/`.
 
 The project is based on the open-source [ScrewFast](https://github.com/mearashadowfax/ScrewFast) template and retains its MIT license.
@@ -30,7 +32,7 @@ AI assistants supported the development of this project. The project owner direc
 - Camera and lens guides, 13 published resources and three ways to read the same manufacturer sample page. Page captions, embedded EXIF and original files are tracked separately.
 - Localized navigation, language switching, documentation search, 404 pages, metadata, and root / subpath deployment checks.
 
-The current source includes 80 structured records. Of those, 79 are public and one reference is held for review. The build produces 152 HTML pages. See the [learning path and verification notes](docs/BLUR_REVIEW.md) for this local revision. The camera taxonomy and classification challenge are available on [GitHub Pages](https://ruoyuguan.github.io/photography-field-guide/cameras/). D13 was published in Pages run #7 at `cf6aaf7`; the current Pages release also includes the D14, D15, and D16 guides. D16 was published at `0d25c0f` in [Pages run #9](https://github.com/ruoyuguan/photography-field-guide/actions/runs/46791490719). See the [current project status](docs/STATUS.md), [taxonomy coverage plan](docs/CAMERA_TAXONOMY_PLAN.md), and [first-batch taxonomy review](docs/CAMERA_TAXONOMY_REVIEW.md). The [C6 integration review](docs/C6_INTEGRATION_REVIEW.md) records that earlier batch.
+Of 80 structured records, 79 are public and one reference is awaiting review. The build generates 150 content pages and two error documents. Explore [motion and focus](https://ruoyuguan.github.io/photography-field-guide/learn/exposure/shutter-speed/#blur-check) or try the [camera classification challenge](https://ruoyuguan.github.io/photography-field-guide/cameras/). See the [learning path review](docs/BLUR_REVIEW.md) for design decisions and [project status](docs/STATUS.md) for release evidence. The [taxonomy coverage plan](docs/CAMERA_TAXONOMY_PLAN.md), [initial taxonomy review](docs/CAMERA_TAXONOMY_REVIEW.md) and [editing practice integration notes](docs/C6_INTEGRATION_REVIEW.md) describe the earlier work.
 
 ### Routes
 
@@ -95,15 +97,18 @@ pnpm test:browser
 
 The browser check uses an installed Google Chrome (override `CHROME_BIN` if necessary) and a temporary production preview. It uses a profile in the system temporary directory and closes only its own Chrome and preview processes. Normal completion, errors, SIGINT, and SIGTERM share the cleanup routine. SIGKILL or a system crash cannot run JavaScript cleanup. It is not part of CI; Starlight disables actual Pagefind search in the development server.
 
+After a root build, use `PFG_BROWSER_SCOPE=recovery pnpm test:browser` to check missing URLs, static instructions and recovery when scripts load.
+
 Test a GitHub Pages project subpath with:
 
 ```bash
 SITE_BASE=/photography-field-guide pnpm build
 SITE_BASE=/photography-field-guide pnpm test:smoke
 SITE_BASE=/photography-field-guide pnpm test:build
+SITE_BASE=/photography-field-guide PFG_BROWSER_SCOPE=project pnpm test:browser
 ```
 
-Run the ordinary root-path build again after a subpath test so `dist/` matches the default local configuration. CI runs both variants.
+Run the ordinary root-path build again after a subpath test so `dist/` matches the default local configuration. CI runs both builds and their static checks. Run the browser checks locally.
 
 ## Project map
 
@@ -127,11 +132,13 @@ Published non-orientation articles need real sources and a review date. Unpublis
 
 The output is a static site suitable for services such as GitHub Pages, Vercel, or Netlify. `SITE_ORIGIN` controls the public origin (default `https://ruoyuguan.github.io`); `SITE_BASE` independently controls the deployment prefix (default `/`). Do not combine the base into the origin.
 
-A manual-only GitHub Pages workflow is prepared for the MVP at `/photography-field-guide/`. It does not deploy on push or pull requests. See [the MVP release scope and steps](docs/MVP_RELEASE.md). The repository's Pages deployment record shows the status of the public site. The root static host can serve `404.html` for missing pages. `/zh-cn/404/` is also generated, but locale-specific fallback behavior depends on the eventual host; valid Chinese pages must not be rewritten to it.
+The site runs on GitHub Pages under `/photography-field-guide/`. Publishing requires a manual run of the [Pages workflow](.github/workflows/pages.yml). An ordinary push runs checks only. See [project status](docs/STATUS.md) for releases and [the MVP guide](docs/MVP_RELEASE.md) for initial setup.
+
+Pages returns a shared `404.html` for missing URLs. A script selects the menu, message and recovery links from the language prefix while preserving the URL and HTTP 404 status. With scripts disabled, the English fallback also offers a direct link to the Chinese home page. `/zh-cn/404/` is a separate translated error document.
 
 The old `/start-here/` and `/basics/...` routes were retired without redirects during pre-release development. Check redirect needs before changing URLs readers already use.
 
-The repository may remain private during development. Making it public is a separate decision from running it locally.
+Share the website links at the top of this page. Repository visibility and website publishing are separate settings.
 
 ## Brand assets
 
@@ -145,6 +152,6 @@ python scripts/generate_brand_assets.py
 
 MIT. See [`LICENSE`](LICENSE). ScrewFast's original copyright and license notices are preserved.
 
-For sharing with friends while keeping the development repository private and avoiding third-party GitHub access, see [the sharing options](docs/SHARING_WITHOUT_GITHUB_ACCESS.md).
+See [sharing options](docs/SHARING_WITHOUT_GITHUB_ACCESS.md) for the earlier discussion of private development repositories.
 
 Content review dates use the maintainer’s Asia/Shanghai authoring day, including in UTC CI builds. The current entry-path review and limits are in [docs/LEARNING_PATH_UX_REVIEW.md](docs/LEARNING_PATH_UX_REVIEW.md). Use `PFG_BROWSER_SCOPE=learning-paths pnpm test:browser` or `PFG_BROWSER_SCOPE=taxonomy pnpm test:browser` to check one area. The default command runs the full suite.

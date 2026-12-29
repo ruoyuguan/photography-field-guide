@@ -1,10 +1,12 @@
 # 让朋友查看网站，同时保留私有开发仓库
 
-更新与资料核对：2026-10-29。本文是发布方案，不表示网站已经上线；本轮没有创建账号、仓库、授权或部署。
+> **现在可以直接访问[中文首页](https://ruoyuguan.github.io/photography-field-guide/zh-cn/)和[英文首页](https://ruoyuguan.github.io/photography-field-guide/)。** 2026-12-29 的[发布核对](STATUS.md)已确认网站上线。下文保留 2026 年 10 月的方案和当时的访问结果。
 
-## 目前可以分享哪个网址
+这份方案写于 2026-10-29。当时项目仍在本地开发，尚未部署。
 
-`http://localhost:7100/` 是本机开发地址，外地朋友不能通过这个地址访问你的电脑。原先预期的 `https://ruoyuguan.github.io/photography-field-guide/` 本轮实测仍为 HTTP 404。只有部署成功并从外部打开检查后，才能把实际网址交给朋友。
+## 2026-10-29 的访问记录
+
+`http://localhost:7100/` 是本机开发地址，外地朋友不能通过这个地址访问你的电脑。原先预期的 `https://ruoyuguan.github.io/photography-field-guide/` 在 2026-10-29 实测返回 HTTP 404。现在请使用本文顶部的已发布地址。
 
 源码仓库是否公开，与网页是否可以公开访问，是两项不同的选择。公开网页中的文字、图片、HTML、CSS 与浏览器 JavaScript 都可被访问；可以继续私有保存开发文档、MDX 源文件和 Git 历史。
 

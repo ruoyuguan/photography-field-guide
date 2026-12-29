@@ -2,6 +2,8 @@
 
 **[English](README.md)** | **简体中文**
 
+[打开中文网站](https://ruoyuguan.github.io/photography-field-guide/zh-cn/) · [从头学摄影](https://ruoyuguan.github.io/photography-field-guide/zh-cn/learn/) · [照片为什么拍糊了？](https://ruoyuguan.github.io/photography-field-guide/zh-cn/learn/exposure/shutter-speed/#blur-check) · [开始练习](https://ruoyuguan.github.io/photography-field-guide/zh-cn/practice/)
+
 一个面向摄影新手的中英双语学习网站，使用 Astro、Starlight 和 Tailwind CSS 构建。英文为默认语言。简体中文内容位于 `/zh-cn/`。
 
 本项目基于开源的 [ScrewFast](https://github.com/mearashadowfax/ScrewFast) 模板构建，并保留其 MIT 许可证。
@@ -30,7 +32,7 @@ AI 助手为本项目的开发提供支持。项目负责人主导工作，并�
 - 相机与镜头指南、13 个公开资源，以及同一厂商样片页的三种读法。图注信息、文件内嵌 EXIF 和原始文件可用性分别记录。
 - 本地化导航、语言切换、文档搜索、404 页面、元数据，以及根路径／子路径部署检查。
 
-当前有 80 条结构化记录，其中 79 条公开，1 条资源暂缓展示、等待复核。构建生成 152 个 HTML 页面。本地修订见[从照片拍糊到复拍与交付](docs/BLUR_REVIEW.md)。相机分类与分类挑战已发布至 [GitHub Pages](https://ruoyuguan.github.io/photography-field-guide/zh-cn/cameras/)。D13 已以 `cf6aaf7` 随 Pages 工作流 #7 发布；当前 Pages 版本也包含 D14、D15 与 D16 指南。D16 已以 `0d25c0f` 随 [Pages 工作流 #9](https://github.com/ruoyuguan/photography-field-guide/actions/runs/46791490719) 发布。参见 [当前项目状态](docs/STATUS.md)、[相机分类覆盖计划](docs/CAMERA_TAXONOMY_PLAN.md) 与 [分类首批验收](docs/CAMERA_TAXONOMY_REVIEW.md)。既有 [C6 集成审查](docs/C6_INTEGRATION_REVIEW.md) 记录当时的检查。
+当前的 80 条结构化记录中有 79 条公开，1 条资料待复查。构建生成 150 个内容页面和 2 个错误页文件。可以从[照片模糊排查](https://ruoyuguan.github.io/photography-field-guide/zh-cn/learn/exposure/shutter-speed/#blur-check)进入复拍练习，也可以尝试[相机分类挑战](https://ruoyuguan.github.io/photography-field-guide/zh-cn/cameras/)。[学习路径复核](docs/BLUR_REVIEW.md)记录了设计依据，[当前项目状态](docs/STATUS.md)记录了发布与验证范围。另见[分类覆盖计划](docs/CAMERA_TAXONOMY_PLAN.md)、[首批分类验收](docs/CAMERA_TAXONOMY_REVIEW.md)和[轻量后期练习集成](docs/C6_INTEGRATION_REVIEW.md)。
 
 ### 路由
 
@@ -95,15 +97,18 @@ pnpm test:browser
 
 浏览器检查使用已安装的 Google Chrome（必要时通过 `CHROME_BIN` 覆盖）和临时生产预览。它在系统临时目录中使用用户配置文件，并且只关闭自己启动的 Chrome 与预览进程。正常完成、错误、SIGINT 和 SIGTERM 共用清理流程。SIGKILL 或系统崩溃无法执行 JavaScript 清理。该检查不属于 CI；Starlight 会在开发服务器中禁用实际的 Pagefind 搜索。
 
+单独验证失效链接、无脚本说明和交互恢复时，可在根路径构建后执行 `PFG_BROWSER_SCOPE=recovery pnpm test:browser`。
+
 测试 GitHub Pages 项目子路径：
 
 ```bash
 SITE_BASE=/photography-field-guide pnpm build
 SITE_BASE=/photography-field-guide pnpm test:smoke
 SITE_BASE=/photography-field-guide pnpm test:build
+SITE_BASE=/photography-field-guide PFG_BROWSER_SCOPE=project pnpm test:browser
 ```
 
-子路径测试后，再次运行普通的根路径构建，使 `dist/` 与默认本地配置一致。CI 会运行两种构建。
+子路径测试后，再次运行普通的根路径构建，使 `dist/` 与默认本地配置一致。CI 会运行两种构建和相应的静态检查。浏览器检查在本地运行。
 
 ## 项目结构
 
@@ -127,11 +132,13 @@ SITE_BASE=/photography-field-guide pnpm test:build
 
 输出为静态网站，适合部署到 GitHub Pages、Vercel 或 Netlify 等服务。`SITE_ORIGIN` 控制公开源站（默认 `https://ruoyuguan.github.io`）；`SITE_BASE` 独立控制部署前缀（默认 `/`）。不要将前缀合并进源站。
 
-MVP 已在 `/photography-field-guide/` 准备好仅手动触发的 GitHub Pages 工作流。它不会因推送或拉取请求自动部署。发布范围和步骤见 [MVP 发布说明](docs/MVP_RELEASE.md)。公网状态以摄影仓库的 Pages 部署记录为准。根路径静态托管可以为缺失页面提供 `404.html`。系统也会生成 `/zh-cn/404/`，但特定语言的回退行为取决于最终托管平台；不得将有效中文页面重写到该页面。
+摄影网站使用 GitHub Pages 项目路径 `/photography-field-guide/`。发布需要手动运行[发布工作流](.github/workflows/pages.yml)。普通推送只触发检查。历次发布见[项目状态](docs/STATUS.md)，初次配置见 [MVP 发布说明](docs/MVP_RELEASE.md)。
+
+Pages 为失效网址返回共用的 `404.html`。脚本按地址中的语言前缀选择菜单、说明与返回链接，保留原网址和 HTTP 404。关闭脚本时，英文错误页上也有直达中文首页的链接。`/zh-cn/404/` 是独立的中文错误页。
 
 旧的 `/start-here/` 与 `/basics/...` 路由在发布准备阶段已停用，未设置重定向。今后改动读者已使用的网址前，先评估是否需要重定向。
 
-开发期间仓库可以保持私有。公开仓库与本地运行是两个独立决定。
+直接分享本页顶部的网站链接即可。仓库的可见性和网站的发布状态分别管理。
 
 ## 品牌资源
 
@@ -145,6 +152,6 @@ python scripts/generate_brand_assets.py
 
 MIT。见 [`LICENSE`](LICENSE)。保留 ScrewFast 的原始版权与许可证声明。
 
-如果希望在不公开开发仓库、也不要求第三方访问 GitHub 的情况下与朋友分享，请参阅[分享方案](docs/SHARING_WITHOUT_GITHUB_ACCESS.md)。
+关于早期考虑过的私有仓库方案，参阅[分享方式对照](docs/SHARING_WITHOUT_GITHUB_ACCESS.md)。
 
 内容审查日期采用维护者在 Asia/Shanghai 时区的创作日期，包括 UTC 环境下的 CI 构建。当前入口路径审查与限制见 [学习路径 UX 审查](docs/LEARNING_PATH_UX_REVIEW.md)。可用 `PFG_BROWSER_SCOPE=learning-paths pnpm test:browser` 检查学习路径，或用 `PFG_BROWSER_SCOPE=taxonomy pnpm test:browser` 检查相机分类。默认命令运行完整套件。

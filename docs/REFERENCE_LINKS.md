@@ -1,6 +1,6 @@
 # 重要网址与引用入口汇总
 
-更新于 2026-12-26。下列目录和课程记录来自正式项目。第 4 节保留原始候选，文末保留各批次当时的核查记录。每个日期仅适用于注明的检查范围。
+项目入口更新于 2026-12-29。下列目录和课程记录来自正式项目。第 4 节保留原始候选，文末保留各批次当时的核查记录。每个日期仅适用于注明的检查范围。
 
 ## 1. 开发与项目入口
 
@@ -15,7 +15,15 @@
 
 唯一开发目录：/Users/ruoyu/photography-field-guide。项目工作状态见 [STATUS.md](STATUS.md)，原始完整需求见 [PROJECT_BRIEF.md](PROJECT_BRIEF.md)。
 
-[站点首页](https://ruoyuguan.github.io/photography-field-guide/)和[中文首页](https://ruoyuguan.github.io/photography-field-guide/zh-cn/)采用项目子路径。公开版本以上次发布记录为准。本地预览端口以启动信息为准，外地读者无法使用开发机上的 localhost。
+直接分享[英文首页](https://ruoyuguan.github.io/photography-field-guide/)或[中文首页](https://ruoyuguan.github.io/photography-field-guide/zh-cn/)。个人主页仍在[域名根路径](https://ruoyuguan.github.io/)。本地 `localhost` 地址只供本机预览。2026-12-29 复查了以下入口和[核对入口时的发布记录](https://github.com/ruoyuguan/photography-field-guide/actions/runs/52447448790)。这个日期只适用于网站本身。
+
+| 想做什么               | English                                                                                                                 | 简体中文                                                                                                                 |
+| ---------------------- | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| 从第一课开始           | [Learn](https://ruoyuguan.github.io/photography-field-guide/learn/)                                                     | [教程导览](https://ruoyuguan.github.io/photography-field-guide/zh-cn/learn/)                                             |
+| 查找照片没拍清楚的原因 | [Why is my photo blurry?](https://ruoyuguan.github.io/photography-field-guide/learn/exposure/shutter-speed/#blur-check) | [照片为什么拍糊了？](https://ruoyuguan.github.io/photography-field-guide/zh-cn/learn/exposure/shutter-speed/#blur-check) |
+| 选择一项本地练习       | [Practice](https://ruoyuguan.github.io/photography-field-guide/practice/)                                               | [练习目录](https://ruoyuguan.github.io/photography-field-guide/zh-cn/practice/)                                          |
+| 比较不同画幅的取景     | [Crop factor](https://ruoyuguan.github.io/photography-field-guide/tools/crop-factor/)                                   | [画幅系数与等效焦距](https://ruoyuguan.github.io/photography-field-guide/zh-cn/tools/crop-factor/)                       |
+| 准备网页或冲印副本     | [Export size](https://ruoyuguan.github.io/photography-field-guide/learn/workflow/backup-and-export/#export-size)        | [导出尺寸](https://ruoyuguan.github.io/photography-field-guide/zh-cn/learn/workflow/backup-and-export/#export-size)      |
 
 ## 2. 资源目录与复查队列
 

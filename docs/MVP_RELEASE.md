@@ -1,6 +1,8 @@
 # Photography Field Guide — MVP v0.1 预览版
 
-整理日期：2026-10-30（Asia/Shanghai）。这是当前本地代码的首发范围和发布准备，不是已发布版本或 Git 标签。
+> **现在可以直接访问[中文首页](https://ruoyuguan.github.io/photography-field-guide/zh-cn/)和[英文首页](https://ruoyuguan.github.io/photography-field-guide/)。** 2026-12-29 的[发布核对](STATUS.md)已确认网站上线。下文保留 2026 年 10 月的方案和当时的访问结果。
+
+2026-10-30（Asia/Shanghai）整理了当时的首发范围和发布准备。本文没有创建版本标签。
 
 ## 首发目标
 
@@ -44,7 +46,7 @@
 
 GitHub 将账号站放在根路径，将项目站放在仓库名对应的子路径。这是两个仓库各自发布的网站；本次配置只从摄影仓库构建并上传 `dist/`，不向 `ruoyuguan.github.io` 个人主页仓库写文件。[GitHub 官方地址规则](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages)
 
-截至本轮只读查询：个人主页 HTTP 200，摄影项目预期地址 HTTP 404。上表是**发布成功后的预计地址**，不是现在可分享的网站。将来改仓库名或启用自定义域名，应同步调整配置和验收。
+2026-10-30 查询时，个人主页返回 HTTP 200，摄影项目预计地址返回 HTTP 404。上表保留首发时预计使用的路径，现行分享入口见本文顶部。将来改仓库名或启用自定义域名，应同步调整配置和验收。
 
 两个路径共享同一浏览器来源，不构成完全隔离的站点。摄影任务使用独立前缀键，重置只删除摄影进度；不能把子路径隔离解释为安全边界。localhost 的进度不会自动同步到 github.io。
 
@@ -70,7 +72,7 @@ GitHub 将账号站放在根路径，将项目站放在仓库名对应的子路�
 
 发布目标仅为摄影仓库，不改个人主页仓库、根路径首页或其 Pages 设置。GitHub Free 的公开仓库条件和 Sources 设置见 [官方文档](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)。
 
-## 尚未完成的事项
+## 2026-10-30 尚未完成的事项
 
 用户已授权提交与推送 MVP；公开仓库与实际部署仍不在本次操作范围内。线上 Pages 开关、环境保护规则、Actions 实际安装／运行、生产 404 回退与朋友所在网络的访问效果，仍需首次实际部署后确认。后续用 [读者试用指南](READER_TRIAL_GUIDE.md) 收集具体困惑，再决定扩写内容。
 
