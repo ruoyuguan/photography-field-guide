@@ -9,7 +9,7 @@ draft: false
 prerequisites: [pasm-modes]
 relatedConcepts: [exposure-compensation, metering, exposure, exposure-stop]
 relatedTools: [exposure-stops]
-lastReviewed: '2026-12-26'
+lastReviewed: '2026-12-29'
 sources:
   - url: 'https://cdn.cambridgeincolour.com/tutorials/camera-metering.htm'
     title: 'Camera Metering and Exposure — Cambridge in Colour'
@@ -94,11 +94,15 @@ import ExposureDecisions from '@components/learn/ExposureDecisions.astro';
 
 ## 拍三张对照，再把补偿归零
 
-**没有 EV 刻度？** 找找拍摄界面里调明暗的滑块。如果有，拍一张原来的，再调亮一点拍一张。看浅色物体上的纹理还在不在，拍完把滑块调回原位。没有读数时，无法确定这次调了几档。没有滑块也可以先做上面的两张照片对照。
+**没有 EV 刻度？** 用一盏亮度稳定的灯照着浅色毛巾。支稳手机，让一处纹路占住画面中央。用普通拍照模式拍第一张，尽量保持构图和焦点不变。若有拍摄明暗滑块，只把它往亮处挪一点，再拍第二张，随后调回原位。用同样大小看同一处纹路。没有刻度，就不能确定调了几档。
+
+**也没有滑块？** 先做上面两张都是 F4、1/250 秒的对照题。还想实拍，保持手机和毛巾不动，把照着毛巾的灯移远，拍第二张，再把灯放回原位。比较两张照片上同一处纹路。若手机挪动了或闪光灯亮了，尽量关掉闪光灯，恢复原来的摆放，再拍一对。两张看起来一样亮也正常。这一组改变的是照明，不能用来测量曝光补偿。
+
+能设光圈和曝光补偿时，再试三张对照。
 
 1. 找一个带浅色纹理的静物，固定光线、构图、焦点和测光区域。关掉闪光灯和自动 ISO，用 A 模式，稳住相机。
 2. 分别用 0、−1、+1 EV 拍摄，每次都记下光圈、快门和 ISO。如果起点是 1/250 秒，理想情况下，后两张分别会用 1/500 秒和 1/125 秒。
-3. 比较纹理、阴影和 [RGB 直方图](../dynamic-range-histograms/)。如果有参数到了极限，也记下来。
+3. 比较同一处纹理和阴影。能查看 [RGB 直方图](../dynamic-range-histograms/)时，再对照各通道。若参数达到极限，就记录实际数值。光线或构图变了，恢复原来的条件，重拍整组。
 4. 把曝光补偿归零，恢复常用设置。再[选一张，解释你为什么选它](../../field-practice/photo-review/)。
 
 ## 继续学习

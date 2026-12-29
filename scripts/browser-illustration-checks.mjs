@@ -199,8 +199,23 @@ export async function checkIllustrations(driver, allRoutes = false) {
         const slug = route.split('/').at(-2);
         await navigate(prefix + route);
         await until("document.fonts.status==='loaded'");
+        if (slug === 'camera-viewfinding') {
+          // Include the narrower fifth diagram inside the SLR disclosure.
+          const panel = 'details:has([data-optical-state="exposure"])';
+          await key(panel + ' > summary', 'Space');
+          await until(
+            `document.querySelector('${panel}[open] svg text')?.checkVisibility()`
+          );
+        }
         await noOverflow(prefix + route + ' ' + w);
         const result = await evaluate('(' + measureArticle.toString() + ')()');
+        if (slug === 'camera-viewfinding') {
+          assert.equal(
+            result.labels.length,
+            25,
+            'Five complete optical diagrams'
+          );
+        }
         const small = result.labels.filter(t => t.pixels < 12 || t.clipped);
         labels += result.labels.length;
         tables += result.tableCount;

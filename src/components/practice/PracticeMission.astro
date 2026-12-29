@@ -1,4 +1,7 @@
 ---
+import '@styles/practice.css';
+import PracticePrediction from './PracticePrediction.astro';
+import { practicePathCopy } from '@copy/practice-paths';
 import {
   practiceUiCopy,
   type PracticeLocale,
@@ -30,7 +33,7 @@ const readLesson =
   data-practice-mission
   data-mission-id={mission.id}
   data-locale={locale}
-  class="mx-auto max-w-6xl py-6 sm:py-8"
+  class="practice-page mx-auto max-w-6xl py-6 sm:py-8"
 >
   <a
     href={`${localePath(locale, '/practice/')}#mission-${mission.id}`}
@@ -101,103 +104,12 @@ const readLesson =
     {ui.noScript}
   </p>
 
-  <section class="mt-7" aria-labelledby={`${prefix}-prediction`}>
-    <h2
-      id={`${prefix}-prediction`}
-      data-prediction-heading
-      tabindex="-1"
-      class="scroll-mt-32 rounded-sm text-2xl font-bold text-neutral-900 focus:outline-2 focus:outline-offset-4 focus:outline-amber-800 dark:text-neutral-100 dark:focus:outline-amber-400"
-    >
-      {ui.prediction}
-    </h2>
-    <div class="mt-3 rounded-2xl border border-neutral-300 bg-neutral-50 p-5 dark:border-neutral-700 dark:bg-neutral-900/60">
-      <h3 class="text-base font-bold text-neutral-900 dark:text-neutral-100">
-        {t.prediction.title}
-      </h3>
-      <p class="mt-2 max-w-4xl text-sm leading-6 text-neutral-700 dark:text-neutral-300">
-        {t.prediction.question}
-      </p>
-      <ul
-        data-static-choices
-        class="mt-4 list-disc space-y-3 ps-5 text-sm leading-6 text-neutral-700 dark:text-neutral-300"
-      >
-        {t.prediction.choices.map(choice => (
-          <li>{choice.label}</li>
-        ))}
-      </ul>
-      <form data-prediction-form data-practice-interactive hidden class="mt-4">
-        <fieldset>
-          <legend class="sr-only">{t.prediction.question}</legend>
-          {/* Leave space above focused controls for the sticky header and below for wrapped labels. */}
-          <div class="space-y-3">
-            {t.prediction.choices.map(choice => (
-              <label class="flex cursor-pointer items-start gap-3 rounded-xl border border-neutral-300 bg-white p-3 text-sm leading-6 text-neutral-800 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-amber-800 dark:focus-within:outline-amber-400 dark:border-neutral-600 dark:bg-neutral-950 dark:text-neutral-200">
-                <input
-                  type="radio"
-                  name={`${prefix}-prediction`}
-                  value={choice.id}
-                  data-prediction-choice
-                  class="mt-1.5 shrink-0 scroll-mt-32 scroll-mb-44"
-                />
-                <span>{choice.label}</span>
-              </label>
-            ))}
-          </div>
-        </fieldset>
-        <p
-          data-quiz-feedback
-          hidden
-          role="status"
-          class="mt-3 rounded-lg p-3 text-sm leading-6"
-        ></p>
-        <div class="mt-4 flex flex-wrap gap-3">
-          <button
-            type="submit"
-            data-check-answer
-            class="min-h-11 rounded-lg bg-neutral-900 px-4 py-2.5 text-sm font-bold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-800 dark:focus-visible:outline-amber-400 dark:bg-amber-400 dark:text-neutral-950"
-          >
-            {ui.checkAnswer}
-          </button>
-          <button
-            type="button"
-            data-retry-answer
-            hidden
-            class="min-h-11 rounded-lg border border-neutral-400 px-4 py-2.5 text-sm font-semibold text-neutral-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-800 dark:focus-visible:outline-amber-400 dark:border-neutral-500 dark:text-neutral-200"
-          >
-            {ui.retry}
-          </button>
-          <button
-            type="button"
-            data-show-answer
-            class="min-h-11 rounded-lg border border-neutral-400 px-4 py-2.5 text-sm font-semibold text-neutral-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-800 dark:focus-visible:outline-amber-400 dark:border-neutral-500 dark:text-neutral-200"
-          >
-            {ui.showAnswer}
-          </button>
-        </div>
-      </form>
-      <div class="mt-4 grid gap-3 sm:grid-cols-2">
-        <details class="rounded-xl bg-neutral-100 px-3 open:pb-3 dark:bg-neutral-800/70">
-          <summary class="min-h-11 py-3 cursor-pointer text-sm font-semibold text-neutral-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-800 dark:focus-visible:outline-amber-400 dark:text-neutral-200">
-            {ui.hint}
-          </summary>
-          <p class="mt-2 text-sm leading-6 text-neutral-600 dark:text-neutral-400">
-            {t.prediction.hint}
-          </p>
-        </details>
-        <details
-          data-answer-details
-          class="rounded-xl bg-neutral-100 px-3 open:pb-3 dark:bg-neutral-800/70"
-        >
-          <summary class="min-h-11 py-3 cursor-pointer text-sm font-semibold text-neutral-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-800 dark:focus-visible:outline-amber-400 dark:text-neutral-200">
-            {ui.answerTitle}
-          </summary>
-          <p class="mt-2 text-sm leading-6 text-neutral-600 dark:text-neutral-400">
-            {t.prediction.explanation}
-          </p>
-        </details>
-      </div>
-    </div>
-  </section>
+  <PracticePrediction
+    locale={locale}
+    prefix={prefix}
+    prediction={t.prediction}
+    ui={ui}
+  />
 
   <section class="mt-8" aria-labelledby={`${prefix}-observation`}>
     <h2
@@ -238,7 +150,8 @@ const readLesson =
               step="1"
               value="0"
               aria-valuetext={ui.modelFront}
-              class="mt-3 w-full accent-amber-600"
+              aria-describedby={`${prefix}-lamp-position ${prefix}-model-direction`}
+              class="mt-3 min-h-11 w-full scroll-mt-32 scroll-mb-44 cursor-pointer accent-amber-600 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-800 dark:focus-visible:outline-amber-400"
             />
             <div class="mt-1 flex justify-between gap-4 text-xs font-medium text-neutral-600 dark:text-neutral-400">
               <span>{ui.modelFront}</span>
@@ -246,45 +159,49 @@ const readLesson =
             </div>
             <p class="mt-3 text-sm leading-6 text-neutral-700 dark:text-neutral-300">
               <strong>
-                {ui.directionValue}:{' '}
-                <span data-direction-label>{ui.modelFront}</span>.
+                {ui.directionValue}
+                {locale === 'zh-cn' ? '：' : ': '}
+                <span id={`${prefix}-lamp-position`} data-direction-label>
+                  {ui.modelFront}
+                </span>
+                {locale === 'zh-cn' ? '。' : '.'}
               </strong>{' '}
-              <span data-direction-description>{ui.frontDescription}</span>
+              <span id={`${prefix}-model-direction`} data-direction-description>
+                {ui.frontDescription}
+              </span>
             </p>
           </div>
           <div class="mt-4 grid gap-4 md:grid-cols-2">
-            <figure
-              data-direction-model="front"
-              class="rounded-xl border border-neutral-300 p-3 dark:border-neutral-600"
-            >
-              <figcaption class="text-sm font-bold text-neutral-900 dark:text-neutral-100">
-                A · {ui.modelFront}
-              </figcaption>
-              <LightDirectionDiagram
-                locale={locale}
-                direction="front"
-                prefix={`${prefix}-front`}
-              />
-              <p class="text-xs leading-5 text-neutral-600 dark:text-neutral-400">
-                {ui.frontDescription}
-              </p>
-            </figure>
-            <figure
-              data-direction-model="side"
-              class="rounded-xl border border-neutral-300 p-3 dark:border-neutral-600"
-            >
-              <figcaption class="text-sm font-bold text-neutral-900 dark:text-neutral-100">
-                B · {ui.modelSide}
-              </figcaption>
-              <LightDirectionDiagram
-                locale={locale}
-                direction="side"
-                prefix={`${prefix}-side`}
-              />
-              <p class="text-xs leading-5 text-neutral-600 dark:text-neutral-400">
-                {ui.sideDescription}
-              </p>
-            </figure>
+            {(['front', 'side'] as const).map(direction => (
+              <figure
+                data-direction-model={direction}
+                class="rounded-xl border border-neutral-300 p-3 aria-[current=true]:outline-2 aria-[current=true]:outline-amber-800 dark:border-neutral-600 dark:aria-[current=true]:outline-amber-400"
+              >
+                <figcaption class="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-sm font-bold text-neutral-900 dark:text-neutral-100">
+                  <span>
+                    {direction === 'front'
+                      ? `A · ${ui.modelFront}`
+                      : `B · ${ui.modelSide}`}
+                  </span>
+                  <span
+                    data-current-lamp
+                    class="rounded-md bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-950 dark:bg-amber-400 dark:text-neutral-950"
+                  >
+                    {practicePathCopy[locale].currentLamp}
+                  </span>
+                </figcaption>
+                <LightDirectionDiagram
+                  locale={locale}
+                  direction={direction}
+                  prefix={`${prefix}-${direction}`}
+                />
+                <p class="text-sm leading-6 text-neutral-700 dark:text-neutral-300">
+                  {direction === 'front'
+                    ? ui.frontDescription
+                    : ui.sideDescription}
+                </p>
+              </figure>
+            ))}
           </div>
           <p class="mt-2 text-xs text-neutral-500 dark:text-neutral-400">
             {ui.view}
@@ -307,21 +224,44 @@ const readLesson =
           <h3
             id={step.followUp?.anchor}
             tabindex={step.followUp ? -1 : undefined}
-            class="scroll-mt-32 text-sm font-bold text-neutral-900 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-800 dark:focus-visible:outline-amber-400 dark:text-neutral-100"
+            class="text-sm font-bold text-neutral-900 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-800 dark:focus-visible:outline-amber-400 dark:text-neutral-100"
           >
             {index + 1}. {step.title}
           </h3>
-          <p class="mt-2 text-sm leading-6 text-neutral-600 dark:text-neutral-400">
-            {step.detail}
-          </p>
           {step.autoTip && (
             <p
               data-auto-tip
+              id={`${prefix}-auto-${step.id}`}
               class="mt-3 border-s-2 border-amber-600 ps-3 text-sm leading-6 text-neutral-700 dark:text-neutral-300"
             >
               <strong>{ui.autoLabel}</strong> {step.autoTip}
             </p>
           )}
+          <p
+            data-step-detail
+            id={`${prefix}-step-${step.id}`}
+            class="mt-2 text-sm leading-6 text-neutral-600 dark:text-neutral-400"
+          >
+            {step.detail}
+          </p>
+          <label
+            data-practice-interactive
+            hidden
+            class="-mx-2 mt-3 flex min-h-11 cursor-pointer items-start gap-2 rounded-lg px-2 py-2 text-sm font-semibold text-neutral-700 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-amber-800 dark:focus-within:outline-amber-400 dark:text-neutral-300"
+          >
+            <input
+              type="checkbox"
+              data-observation-step={step.id}
+              aria-describedby={
+                step.autoTip
+                  ? `${prefix}-auto-${step.id} ${prefix}-step-${step.id}`
+                  : `${prefix}-step-${step.id}`
+              }
+              aria-label={`${ui.markStep} · ${index + 1}. ${step.title}`}
+              class="mt-0.5 shrink-0 scroll-mt-32 scroll-mb-44"
+            />
+            <span>{ui.markStep}</span>
+          </label>
           {step.followUp && (
             <a
               data-step-follow-up
@@ -331,19 +271,6 @@ const readLesson =
               {step.followUp.label}
             </a>
           )}
-          <label
-            data-practice-interactive
-            hidden
-            class="-mx-2 mt-3 flex min-h-11 cursor-pointer items-start gap-2 rounded-lg px-2 py-2 text-sm font-semibold text-neutral-700 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-amber-800 dark:focus-within:outline-amber-400 dark:text-neutral-300"
-          >
-            <input
-              type="checkbox"
-              data-observation-step={step.id}
-              aria-label={`${ui.markStep} · ${index + 1}. ${step.title}`}
-              class="mt-0.5 shrink-0 scroll-mt-32 scroll-mb-44"
-            />
-            <span>{ui.markStep}</span>
-          </label>
         </section>
       ))}
     </div>
@@ -381,7 +308,13 @@ const readLesson =
           <li>{check.label}</li>
         ))}
       </ul>
-      <div data-practice-interactive hidden class="mt-4 space-y-3">
+      <div
+        data-practice-interactive
+        hidden
+        role="group"
+        aria-labelledby={`${prefix}-reflection`}
+        class="mt-4 space-y-3"
+      >
         {t.reflection.checks.map(check => (
           <label class="flex cursor-pointer items-start gap-3 rounded-xl border border-neutral-300 bg-white p-3 text-sm leading-6 text-neutral-800 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-amber-800 dark:focus-within:outline-amber-400 dark:border-neutral-600 dark:bg-neutral-950 dark:text-neutral-200">
             <input
@@ -407,7 +340,7 @@ const readLesson =
         <button
           type="button"
           data-complete-mission
-          class="min-h-11 rounded-lg bg-neutral-900 px-4 py-2.5 text-sm font-bold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-800 dark:focus-visible:outline-amber-400 disabled:cursor-not-allowed disabled:opacity-60 dark:bg-amber-400 dark:text-neutral-950"
+          class="min-h-11 rounded-lg aria-disabled:cursor-default aria-disabled:bg-neutral-600 dark:aria-disabled:bg-neutral-300 bg-neutral-900 px-4 py-2.5 text-sm font-bold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-800 dark:focus-visible:outline-amber-400 disabled:cursor-not-allowed disabled:opacity-60 dark:bg-amber-400 dark:text-neutral-950"
         >
           {ui.complete}
         </button>
@@ -422,6 +355,7 @@ const readLesson =
       <p
         data-completion-feedback
         role="status"
+        aria-atomic="true"
         class="mt-3 text-sm font-semibold text-neutral-800 dark:text-neutral-200"
       ></p>
       <p class="mt-2 text-xs leading-5 text-neutral-500 dark:text-neutral-400">
@@ -438,15 +372,9 @@ const readLesson =
 </article>
 
 <style>
-  [data-practice-mission][data-direction='front'] [data-direction-model='side'],
-  [data-practice-mission][data-direction='side']
-    [data-direction-model='front'] {
-    opacity: 0.5;
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    [data-direction-model] {
-      transition: opacity 120ms ease-out;
-    }
+  /* Keep the diagrams aligned and equally legible when the selection changes. */
+  [data-direction-model]:not([aria-current='true']) [data-current-lamp] {
+    visibility: hidden;
   }
 </style>
 

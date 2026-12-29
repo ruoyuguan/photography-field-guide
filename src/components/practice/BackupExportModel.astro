@@ -107,6 +107,7 @@ const copy = {
 <div
   class="not-content"
   data-backup-export-model
+  role="group"
   aria-labelledby={`${prefix}-workflow-title`}
 >
   <p
@@ -142,7 +143,7 @@ const copy = {
         data-recovery-check={'id' in scenario ? scenario.id : undefined}
         class="rounded-xl border border-neutral-300 px-4 dark:border-neutral-700"
       >
-        <summary class="min-h-11 py-3 cursor-pointer text-base font-semibold text-neutral-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-500 dark:text-neutral-200">
+        <summary class="min-h-11 py-3 cursor-pointer text-base font-semibold text-neutral-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-800 dark:focus-visible:outline-amber-400 dark:text-neutral-200">
           {scenario.title}
         </summary>
         <p class="pb-3 text-base leading-7 text-neutral-700 dark:text-neutral-300">

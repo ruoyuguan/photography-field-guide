@@ -298,13 +298,20 @@ try {
     await writeFile(resolve(OUTPUT, name), Buffer.from(data, 'base64'));
   }
   async function selectLanguage(path) {
+    // The URL and heading can change before the fallback link is replaced.
+    // Verify both the real destination option and the new menu's selection.
+    const picker = `[...document.querySelectorAll('[data-lesson-language] select')].find(el => el.checkVisibility())`;
+    await until(`document.readyState === 'complete' && !!(${picker})`);
     await evaluate(`(() => {
-      const select = [...document.querySelectorAll('starlight-lang-select select')].find(element => element.getClientRects().length > 0);
-      if (!select) throw new Error('No visible language select');
+      const select = ${picker};
       select.value = ${JSON.stringify(path)};
+      if (select.value !== ${JSON.stringify(path)}) throw new Error('Missing destination option');
       select.dispatchEvent(new Event('change', { bubbles: true }));
     })()`);
-    await until(`location.pathname === ${JSON.stringify(path)}`);
+    await until(`location.pathname === ${JSON.stringify(path)} &&
+      document.readyState === 'complete' &&
+      (${picker})?.value === ${JSON.stringify(path)} &&
+      document.querySelector('[data-lightweight-editing-model]')?.checkVisibility()`);
   }
   async function search(path, query, expectedPath) {
     await navigate(path);

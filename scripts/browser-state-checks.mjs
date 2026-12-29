@@ -295,7 +295,7 @@ export async function checkState({
     await click('[data-reset-mission]');
     assert.ok(
       await evaluate(
-        `document.querySelector('[data-completion-feedback]').textContent.includes('for this page only')`
+        `document.querySelector('[data-reset-result]').textContent.includes('for this page only')`
       )
     );
     assert.equal(

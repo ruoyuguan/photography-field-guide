@@ -1,0 +1,38 @@
+/* Keep a long word or button from widening a grid column. */
+.practice-page {
+  overflow-wrap: anywhere;
+}
+
+/* A large default font can leave less than 19 em for the whole page.
+   Give that space to the instructions and the labels inside the cards. */
+@media (width < 19rem) {
+  .practice-page h1 {
+    font-size: clamp(1.5rem, 15vw, 1.875rem);
+    line-height: 1.2;
+  }
+
+  .practice-page
+    :is(.border, button, [data-practice-open], [data-suggestion-link]) {
+    padding-inline: min(0.6rem, 3vw);
+  }
+
+  .practice-page label {
+    column-gap: 0.35rem;
+  }
+
+  .practice-page [data-mission-jump] {
+    padding-inline: 0;
+    column-gap: 0.3rem;
+  }
+
+  .practice-page [data-return-directory] {
+    margin-inline-start: 0;
+  }
+}
+
+/* When the header scrolls away, reserve just enough room for focus rings. */
+@media (height < 23rem) {
+  .practice-page :is(a, summary, input, button, [tabindex]) {
+    scroll-margin-block: 0.5rem;
+  }
+}

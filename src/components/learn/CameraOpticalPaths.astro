@@ -325,6 +325,16 @@ const points = {
     border-top: 1px solid #737373;
     padding-top: 0.5rem;
   }
+  /* The exposure view sits inside a disclosure. Allow for its inset and
+     a desktop scrollbar when the viewport narrows to 320 CSS pixels. */
+  @media (max-width: 24rem) {
+    .optical-path {
+      padding-inline: 0.625rem;
+    }
+    .number text {
+      font-size: 23px;
+    }
+  }
   @media (min-width: 40rem) {
     .path-labels {
       grid-template-columns: 1fr 1fr;

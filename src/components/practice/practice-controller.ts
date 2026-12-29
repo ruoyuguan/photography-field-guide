@@ -1,4 +1,12 @@
 import {
+  renderCompletion,
+  returnToItem,
+  showCompletion,
+  setMessage,
+  setupPredictionPanel,
+  syncMission,
+} from './practice-feedback';
+import {
   createPracticeIndexStore,
   PRACTICE_PROGRESS_KEYS,
 } from '@utils/practice/index-progress';
@@ -53,14 +61,15 @@ function initializeMission(root: HTMLElement): void {
   );
   if (!form || !answer) return;
   let quizFeedback: string | null = null;
-  let completionFeedback: string | null = null;
+  let resetMessage: string | null = null;
 
   const current = (): MissionProgress =>
     store.getState().missions[mission.id] ?? emptyMissionProgress(mission);
-  let draftChoiceId = current().prediction.choiceId;
+  let rendered = current();
+  let draftChoiceId = rendered.prediction.choiceId;
   let hasDraftChoice = false;
   const markActivity = (progress: MissionProgress) => {
-    completionFeedback = null;
+    resetMessage = null;
     if (progress.status !== 'completed') progress.status = 'in-progress';
   };
   const setQuizFeedback = (message: string | null) => {
@@ -71,17 +80,23 @@ function initializeMission(root: HTMLElement): void {
     if (!slider) return;
     const side = slider.value === '1';
     root.dataset.direction = side ? 'side' : 'front';
+    root
+      .querySelectorAll<HTMLElement>('[data-direction-model]')
+      .forEach(model => {
+        if (model.dataset.directionModel === root.dataset.direction)
+          model.setAttribute('aria-current', 'true');
+        else model.removeAttribute('aria-current');
+      });
     const label = side ? ui.modelSide : ui.modelFront;
     slider.setAttribute('aria-valuetext', label);
     const labelElement = root.querySelector('[data-direction-label]');
     const description = root.querySelector('[data-direction-description]');
-    if (labelElement) labelElement.textContent = label;
-    if (description)
-      description.textContent = side ? ui.sideDescription : ui.frontDescription;
+    setMessage(labelElement, label);
+    setMessage(description, side ? ui.sideDescription : ui.frontDescription);
   };
 
-  const render = () => {
-    const progress = current();
+  const render = (progress = current()) => {
+    rendered = progress;
     const status = root.querySelector('[data-mission-status]');
     if (status)
       status.textContent =
@@ -122,57 +137,47 @@ function initializeMission(root: HTMLElement): void {
         );
       });
 
-    const feedback = root.querySelector<HTMLElement>('[data-quiz-feedback]');
-    const derivedFeedback = predictionFeedback(
-      mission,
-      locale,
-      progress.prediction.choiceId
+    panel.render(
+      quizFeedback ??
+        predictionFeedback(mission, locale, progress.prediction.choiceId),
+      progress.prediction.choiceId,
+      progress.prediction.solved,
+      hasDraftChoice
     );
-    const feedbackText = quizFeedback ?? derivedFeedback;
-    if (feedback) {
-      feedback.hidden = !feedbackText;
-      feedback.textContent = feedbackText ?? '';
-      feedback.dataset.choiceId = progress.prediction.choiceId ?? '';
-      feedback.className =
-        'mt-3 rounded-lg bg-amber-50 p-3 text-sm leading-6 text-amber-950 dark:bg-amber-950/40 dark:text-amber-100';
-    }
-    const retry = root.querySelector<HTMLButtonElement>('[data-retry-answer]');
-    if (retry)
-      retry.hidden =
-        hasDraftChoice ||
-        !(progress.prediction.choiceId && !progress.prediction.solved);
+    panel.resetMessage(resetMessage);
     const complete = root.querySelector<HTMLButtonElement>(
       '[data-complete-mission]'
     );
-    if (complete) {
-      complete.textContent =
-        progress.status === 'completed' ? ui.completed : ui.complete;
-      complete.setAttribute(
-        'aria-pressed',
-        String(progress.status === 'completed')
+    const finished = progress.status === 'completed';
+    if (complete)
+      renderCompletion(
+        complete,
+        finished ? practiceCopy[locale].completed : ui.complete,
+        finished
       );
-    }
-    const completion = root.querySelector('[data-completion-feedback]');
-    if (completion)
-      completion.textContent =
-        completionFeedback ??
-        (progress.status === 'completed' ? ui.completed : '');
+    setMessage(
+      root.querySelector('[data-completion-feedback]'),
+      finished ? ui.completed : ''
+    );
   };
 
   form.addEventListener('submit', event => {
     event.preventDefault();
+    resetMessage = null;
     const selected = form.querySelector<HTMLInputElement>(
       '[data-prediction-choice]:checked'
     );
     if (!selected) {
       setQuizFeedback(ui.chooseFirst);
       render();
+      panel.showResult();
       return;
     }
     const response = predictionFeedback(mission, locale, selected.value);
     if (response === null) {
       setQuizFeedback(ui.chooseFirst);
       render();
+      panel.showResult();
       return;
     }
     store.update(mission.id, progress => {
@@ -183,6 +188,7 @@ function initializeMission(root: HTMLElement): void {
     hasDraftChoice = false;
     setQuizFeedback(response);
     render();
+    panel.showResult();
   });
   root
     .querySelectorAll<HTMLInputElement>('[data-prediction-choice]')
@@ -191,7 +197,7 @@ function initializeMission(root: HTMLElement): void {
         draftChoiceId = input.value;
         hasDraftChoice = draftChoiceId !== current().prediction.choiceId;
         setQuizFeedback(hasDraftChoice ? '' : null);
-        completionFeedback = null;
+        resetMessage = null;
         render();
       })
     );
@@ -205,26 +211,20 @@ function initializeMission(root: HTMLElement): void {
     hasDraftChoice = false;
     setQuizFeedback('');
     render();
-    root.querySelector<HTMLInputElement>('[data-prediction-choice]')?.focus();
+    returnToItem(
+      form.querySelector<HTMLInputElement>('[data-prediction-choice]')!
+    );
   });
-  root.querySelector('[data-show-answer]')?.addEventListener('click', () => {
+  const recordReveal = () => {
+    if (current().prediction.revealed) return;
     store.update(mission.id, progress => {
       progress.prediction.revealed = true;
       markActivity(progress);
     });
-    answer.open = true;
     render();
-    answer.querySelector('summary')?.focus();
-  });
+  };
+  const panel = setupPredictionPanel(root, form, recordReveal);
   answer.open = current().prediction.revealed;
-  answer.addEventListener('toggle', () => {
-    if (!answer.open || current().prediction.revealed) return;
-    store.update(mission.id, progress => {
-      progress.prediction.revealed = true;
-      markActivity(progress);
-    });
-    render();
-  });
 
   slider?.addEventListener('input', renderDirection);
   root
@@ -261,11 +261,13 @@ function initializeMission(root: HTMLElement): void {
   root
     .querySelector('[data-complete-mission]')
     ?.addEventListener('click', () => {
-      completionFeedback = null;
+      if (current().status === 'completed') return;
+      resetMessage = null;
       store.update(mission.id, progress => {
         progress.status = 'completed';
       });
       render();
+      showCompletion(root);
     });
   root.querySelector('[data-reset-mission]')?.addEventListener('click', () => {
     if (!window.confirm(ui.confirmReset)) return;
@@ -276,7 +278,7 @@ function initializeMission(root: HTMLElement): void {
     if (slider) slider.value = '0';
     answer.open = false;
     setQuizFeedback('');
-    completionFeedback =
+    resetMessage =
       store.getNotice() === 'memory' ? ui.resetMemory : ui.resetDone;
     renderDirection();
     render();
@@ -287,11 +289,16 @@ function initializeMission(root: HTMLElement): void {
     if (event.key !== null && event.key !== PRACTICE_STORAGE_KEY) return;
     if (!root.isConnected) return;
     const progress = current();
-    if (!hasDraftChoice) draftChoiceId = progress.prediction.choiceId;
-    if (!progress.prediction.revealed) answer.open = false;
-    setQuizFeedback(hasDraftChoice ? '' : null);
-    completionFeedback = null;
-    render();
+    // Five missions share this key. An unrelated change must not dismiss
+    // a local message such as “choose an answer first”.
+    if (JSON.stringify(rendered) === JSON.stringify(progress)) return;
+    syncMission(root, () => {
+      if (!hasDraftChoice) draftChoiceId = progress.prediction.choiceId;
+      if (!progress.prediction.revealed) answer.open = false;
+      setQuizFeedback(hasDraftChoice ? '' : null);
+      resetMessage = null;
+      render(progress);
+    });
   });
 
   renderDirection();
@@ -309,6 +316,10 @@ function initializeIndex(root: HTMLElement): void {
       const id = card.dataset.practiceCard ?? '';
       const progress = store.getStatus(id);
       const status = card.querySelector('[data-card-status]');
+      if (status)
+        card
+          .querySelector('[data-practice-open]')
+          ?.setAttribute('aria-describedby', status.id);
       if (status)
         status.textContent =
           progress === 'completed'
@@ -348,11 +359,10 @@ function initializeIndex(root: HTMLElement): void {
         link.setAttribute('href', href);
         link.textContent = `${mode.action}: ${target.copy[locale].title} →`;
       }
-      if (summary)
-        summary.textContent = pathCopy.summary(
-          suggestion.completedCount,
-          suggestion.totalCount
-        );
+      setMessage(
+        summary,
+        pathCopy.summary(suggestion.completedCount, suggestion.totalCount)
+      );
     }
     const storage = root.querySelector('[data-storage-notice]');
     if (storage)

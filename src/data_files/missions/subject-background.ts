@@ -24,7 +24,7 @@ export const subjectBackgroundMission: PracticeMission = {
         'One background distraction to compare and one contextual element you may want to keep',
       ],
       prerequisites:
-        'Auto mode works. Use the same lens for both shots and turn off simulated background blur so you can see the edges.',
+        'Use auto mode or lock exposure if you can. Use one lens and switch off simulated background blur if available.',
       prediction: {
         title: 'Before you change your viewpoint',
         question:
@@ -40,9 +40,9 @@ export const subjectBackgroundMission: PracticeMission = {
           {
             id: 'automatic-blur',
             label:
-              'The aperture must open and the background must become blurred, even though no lens setting changed.',
+              'A sideways step must open the aperture and blur the background.',
             explanation:
-              'This choice treats camera movement as an aperture adjustment. The exercise keeps lens and exposure settings unchanged, so a sideways step does not open the aperture. Small distance changes may affect blur, but they do not guarantee it; the prediction to test here is relative alignment.',
+              'Moving sideways can change which edges line up. Autofocus or automatic exposure may change other settings, but the move does not require a wider aperture or guarantee a blurrier background. Follow the same two edges in both photos.',
           },
           {
             id: 'relative-alignment',
@@ -57,7 +57,7 @@ export const subjectBackgroundMission: PracticeMission = {
         correct:
           'A position change followed by reframing changes near–far alignment. That can separate a background element from the subject without changing the lens.',
         incorrect:
-          'A sideways move does not automatically improve a photograph, impose a composition rule, or change aperture. Look for the change in relative alignment.',
+          'A sideways move can change which edges line up. It does not require a wider aperture or guarantee a stronger composition. The camera may also adjust its settings.',
         explanation:
           'When you move the camera and aim back at a nearby subject, near and far elements project into a different relative alignment. This parallax can move an overlapping pole or bright shape away from the subject. The exact amount depends on camera movement and scene distances, and a small handheld reframe only keeps subject size approximately consistent. The second frame is another compositional possibility, not an automatic aesthetic improvement.',
       },
@@ -77,21 +77,21 @@ export const subjectBackgroundMission: PracticeMission = {
           },
           {
             id: 'make-initial-photo',
-            title: 'Make the initial photograph',
+            title: 'Line up two edges',
             detail:
-              'Focus on a stationary subject. Scan all four edges for a distraction and look for a detail that helps show the place. If possible, fix aperture, shutter speed and ISO. Take the first photo.',
+              'Stand a book behind a mug. In the frame, let the right edge of the book just touch the left edge of the mug. Aim at the middle of the rim. Note the camera position and pick a detail to keep at the edge of the frame. Take the first photo.',
+            autoTip:
+              'Use ordinary photo mode at one zoom setting. Keep the mug and book still. Compare where their edges overlap even if brightness changes.',
           },
           {
             id: 'make-shifted-photo',
-            title: 'Shift safely and make the second photograph',
+            title: 'Move sideways and aim back',
             detail:
-              'Check that you have room. Take a small step sideways and aim back at the subject. Keep its size about the same without zooming. Focus on the same point on the subject and take another photo.',
-            autoTip:
-              'Compare where the outlines overlap, even if the brightness changed. If your phone switched lenses or the subject grew much larger, step back and repeat the pair with one lens.',
+              'Check that you have room. Slide the camera slightly to your left at the same height. Aim back at the middle of the rim. Keep the mug about the same size without zooming. Take the second photo. Still touching? That counts. If the view jumps or the mug changes size a lot, step back, line up the edges again and repeat both shots.',
           },
         ],
         checklist: [
-          'Did the subject and background become more separated, or did a different overlap appear?',
+          'At the same viewing size, do the two edges touch, separate or overlap more?',
           'What did you remove or retain at the edges, and why?',
           'What do foreground, background, and negative space contribute? Did subject size, light, or another condition also change?',
         ],
@@ -135,7 +135,7 @@ export const subjectBackgroundMission: PracticeMission = {
         '一个用于对照的背景干扰，以及一个可能希望保留的环境元素',
       ],
       prerequisites:
-        '可以用自动模式。两张都用同一支镜头，先关掉模拟背景虚化，方便比较轮廓。',
+        '可以用自动模式，也可以锁定曝光。两张尽量用同一支镜头，能关掉模拟背景虚化就先关掉。',
       prediction: {
         title: '改变视点之前',
         question:
@@ -149,9 +149,9 @@ export const subjectBackgroundMission: PracticeMission = {
           },
           {
             id: 'automatic-blur',
-            label: '即使没有调整镜头设置，光圈也一定会开大，背景一定会变模糊。',
+            label: '只要往旁边挪一步，光圈就一定会开大，背景一定会变模糊。',
             explanation:
-              '这个选项把相机移动当成了光圈调整。本练习保持镜头与曝光设置不变，侧移不会让光圈开大。微小距离变化可能影响虚化，却不保证背景变模糊；这里要验证的是相对对齐关系。',
+              '侧移能改变轮廓的相对位置。自动对焦或自动曝光可能同时调整其他设置，但侧移本身并不要求开大光圈，也不能保证背景更模糊。请在两张照片里找同样的两条边。',
           },
           {
             id: 'relative-alignment',
@@ -165,7 +165,7 @@ export const subjectBackgroundMission: PracticeMission = {
         correct:
           '改变机位再重新构图，会改变远近元素的相对对齐关系。不换镜头，也可能让背景元素与主体分离。',
         incorrect:
-          '侧移不会自动让照片更好，不会强制套用构图规则，也不会改变光圈。应观察相对对齐关系的变化。',
+          '侧移能改变哪些边缘对齐，不要求开大光圈，也不能保证构图更好。相机还可能自动调整设置。',
         explanation:
           '移动相机并重新对准近处主体时，近处与远处元素会形成不同的相对对齐关系。这种视差可以让重叠的竖杆或亮斑从主体旁边移开。具体变化取决于机位移动量与场景距离；手持小幅重新构图只能让主体大小近似一致。第二个画面是另一种构图可能，不自动代表审美上的进步。',
       },
@@ -185,21 +185,21 @@ export const subjectBackgroundMission: PracticeMission = {
           },
           {
             id: 'make-initial-photo',
-            title: '拍摄初始画面',
+            title: '让两条边碰在一起',
             detail:
-              '对准静止的主体合焦，沿四边找一个干扰，再找一处能交代地点的细节。如能手动设置，固定光圈、快门和 ISO。拍第一张。',
+              '把书立在杯子后方。在画面里，让书的右边刚好碰到杯口左侧。对准杯沿中点，记住机位，在画面边缘选一处想保留的细节，拍第一张。',
+            autoTip:
+              '用普通拍照模式，两张都不变焦。杯子和书留在原处。即使画面亮度变了，仍然可以看两条边在哪里重叠。',
           },
           {
             id: 'make-shifted-photo',
-            title: '安全侧移，拍摄第二张',
+            title: '侧移后重新对准杯子',
             detail:
-              '先看脚下，确认可以安全移动。向旁边挪一小步，不变焦，重新对准主体，让它看起来差不多大。对焦在同一处，拍第二张。',
-            autoTip:
-              '即使亮度变了，仍可以比较轮廓在哪里重叠。如果手机自动换了镜头，或主体明显变大，退远一点，用同一支镜头重拍两张。',
+              '确认旁边有空间，保持相机高度，向自己的左手边平移一点。重新对准杯沿中点，不变焦，让杯子看起来差不多大，拍第二张。两条边还碰在一起也算观察结果。若视野突然跳变或杯子大小明显变了，退远一点，重新对齐两条边，重拍两张。',
           },
         ],
         checklist: [
-          '主体与背景是否更分离了，还是出现了新的重叠？',
+          '用同样大小看两张照片。两条边还碰在一起、错开了，还是重叠更多了？',
           '你在边缘移除或保留了什么？为什么？',
           '前景、背景与留白分别贡献了什么？主体大小、光线或其他条件是否也变了？',
         ],

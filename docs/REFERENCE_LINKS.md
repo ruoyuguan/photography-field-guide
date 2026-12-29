@@ -186,3 +186,10 @@
 - Cambridge in Colour 的[传感器](https://cdn.cambridgeincolour.com/tutorials/camera-sensors.htm)开头介绍感光单元，[画幅](https://cdn.cambridgeincolour.com/tutorials/digital-camera-sensor-size.htm)讨论视角与匹配景深，[曝光](https://cdn.cambridgeincolour.com/tutorials/camera-exposure.htm)说明光圈档位和光量，[景深](https://cdn.cambridgeincolour.com/tutorials/depth-of-field.htm)说明弥散圆、观看条件和焦距比较。此次实际读取并引用 CDN 版本。
 - Edmund Optics [几何光学图 8 下方](https://www.edmundoptics.com/knowledge-center/application-notes/optics/geometrical-optics-101-paraxial-ray-tracing-calculations/)说明入瞳，[光圈与通光量公式 1、表 1](https://www.edmundoptics.com/knowledge-center/application-notes/imaging/lens-iris-aperture-setting/)支持 F 值、孔径面积与高倍率修正。
 - [蔡司《Depth of Field and Bokeh》第 26 页](https://lenspire.zeiss.com/photo/app/uploads/2018/02/cln35_en_web_special_bokeh.pdf#page=26)中 The quantity of blurriness 说明在固定拍摄条件下，背景距离与模糊圆大小的关系。侧视图只标位置和清晰范围，没有模拟具体镜头的散景。
+
+## 自动模式与练习操作核查（2026-12-29）
+
+- [Apple 相机工具](https://support.apple.com/guide/iphone/iph3dc593597/ios)中的手动调整对焦与曝光说明了自动调整、点按和锁定。[Apple 微距说明](https://support.apple.com/guide/iphone/iphfaacf2eb0/ios)只用来举例说明受支持机型可能近距离自动换镜头，画面发糊时可以退开。两条都不能推广为所有手机具备的功能。
+- 复核 [X-T5 拍摄模式](https://fujifilm-dsc.com/en/manual/x-t5/taking_photo/shooting_mode/)、[自动 ISO](https://fujifilm-dsc.com/en/manual/x-t5/taking_photo/iso/)、[测光](https://fujifilm-dsc.com/en/manual/x-t5/taking_photo/photometry/)及[曝光补偿](https://fujifilm-dsc.com/en/manual/x-t5/taking_photo/exposure/)。机型示例只能说明该手册所述条件。手机自动调整明暗后，凭照片外观无法反推具体设置。
+- [Cambridge in Colour 灯光方向与距离](https://cdn.cambridgeincolour.com/tutorials/portrait-lighting.htm)支持观察受光与投影。[镜头与视点](https://cdn.cambridgeincolour.com/tutorials/camera-lenses.htm)和[尼康构图说明](https://www.nikonusa.com/learn-and-explore/c/tips-and-techniques/composing-photographs)用于区分机位、焦距和背景安排。[组照叙事示例](https://digital-photography-school.com/shoot-sequence-photos-capture-story/)提供用不同照片补充信息的思路。杯子、书边和阅读角是本站练习设计。
+- 操作顺序、状态说明及搜索权重的技术依据见[本轮检查记录](PRACTICE_ORDER_REVIEW.md)。其余旧链接只做构建时的结构比对，本轮没有全部重新访问。

@@ -28,6 +28,14 @@
 
     function refresh() {
       const theme = read();
+      // The focused action can disappear on a click, a system change or an
+      // update from a different tab. Keep focus in this same set of controls.
+      const current = document.activeElement;
+      const group =
+        current?.matches('button[data-pfg-theme]') &&
+        current.dataset.pfgTheme === theme
+          ? current.parentElement
+          : null;
       const root = document.documentElement;
       root.dataset.theme = theme;
       root.classList.toggle('dark', theme === 'dark');
@@ -38,6 +46,9 @@
         button.hidden = hide;
         button.classList.toggle('hidden', hide);
       }
+      group
+        ?.querySelector('button[data-pfg-theme]:not([hidden])')
+        ?.focus({ preventScroll: true });
     }
     window.pfgRefreshTheme = refresh;
     refresh();
@@ -56,7 +67,6 @@
       if (!button) return;
       const choice = button.dataset.pfgTheme;
       if (choice !== 'dark' && choice !== 'light') return;
-      const hadFocus = document.activeElement === button;
       try {
         localStorage.setItem(key, choice);
         temporary = undefined;
@@ -64,10 +74,6 @@
         temporary = choice;
       }
       refresh();
-      if (hadFocus)
-        button.parentElement
-          .querySelector('button[data-pfg-theme]:not([hidden])')
-          ?.focus({ preventScroll: true });
     });
   })();
 </script>

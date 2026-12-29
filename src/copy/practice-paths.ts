@@ -6,6 +6,11 @@ interface SuggestionCopy {
   action: string;
 }
 interface PathCopy {
+  currentLamp: string;
+  backToChoices: string;
+  correctPrediction: string;
+  incorrectPrediction: string;
+  draft: string;
   mapTitle: string;
   mapIntro: string;
   capture: string;
@@ -24,6 +29,11 @@ interface PathCopy {
 
 export const practicePathCopy: Record<MarketingLocale, PathCopy> = {
   en: {
+    currentLamp: 'Current',
+    backToChoices: 'Back to choices',
+    correctPrediction: 'Correct',
+    incorrectPrediction: 'Not quite',
+    draft: 'Check this choice to see the explanation.',
     mapTitle: 'Find a mission',
     mapIntro:
       'Choose where to begin. The numbers suggest a route; every mission is open.',
@@ -67,6 +77,11 @@ export const practicePathCopy: Record<MarketingLocale, PathCopy> = {
     },
   },
   'zh-cn': {
+    currentLamp: '当前灯位',
+    backToChoices: '返回选项',
+    correctPrediction: '答对了',
+    incorrectPrediction: '再想一想',
+    draft: '检查后才会显示这次选择的解释。',
     mapTitle: '找到适合的任务',
     mapIntro: '按现在的需要选起点。编号只是建议路线，每个任务都可以直接进入。',
     capture: '准备拍新的照片',

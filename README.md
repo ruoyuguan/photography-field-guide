@@ -99,6 +99,8 @@ The browser check uses an installed Google Chrome (override `CHROME_BIN` if nece
 
 After a root build, use `PFG_BROWSER_SCOPE=recovery pnpm test:browser` to check missing URLs, static instructions and recovery when scripts load.
 
+Use `PFG_BROWSER_SCOPE=practice-order pnpm test:browser` to follow the six missions in both languages. The checks cover keyboard focus, names and descriptions in Chrome’s accessibility tree, feedback, drafts, progress changes from a second document, and the first Tab after returning from a lesson. They also exercise the navigation menu and prediction form with larger browser text at 390 × 844 and 683 × 384. Use `PFG_BROWSER_SCOPE=titles pnpm test:browser` for bilingual lesson and gear searches, the linked ISO comparison, and exercises that work without manual camera controls or JavaScript. Both checks also run in the full and project-path suites. See the [review notes](docs/PRACTICE_ORDER_REVIEW.md) for the scope and limits of these checks.
+
 Test a GitHub Pages project subpath with:
 
 ```bash

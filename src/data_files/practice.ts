@@ -122,7 +122,6 @@ export const practiceUiCopy = {
     checkAnswer: 'Check answer',
     retry: 'Try another answer',
     hint: 'Need a hint?',
-    showAnswer: 'Show answer and explanation',
     answerTitle: 'Answer and explanation',
     chooseFirst: 'Choose one prediction before checking.',
     correct: 'That prediction fits the model.',
@@ -184,7 +183,6 @@ export const practiceUiCopy = {
     checkAnswer: '检查答案',
     retry: '换个答案重试',
     hint: '需要提示？',
-    showAnswer: '查看答案与解释',
     answerTitle: '答案与解释',
     chooseFirst: '请先选择一个预测，再检查。',
     correct: '这个预测符合图中的条件。',
@@ -277,7 +275,7 @@ export const missions: PracticeMission[] = [
               label:
                 'Every part of the scene must become brighter because the lamp moved.',
               explanation:
-                'This choice assumes that moving a light adds illumination everywhere. At a similar lamp distance, changing direction can brighten some surfaces and darken others because their orientation and occlusion change. Compare particular surfaces instead of expecting the whole scene to brighten.',
+                'This choice assumes that moving a light adds illumination everywhere. At a similar lamp distance, changing direction can brighten some surfaces and darken others as the angle of the incoming light and the shadows change. Compare particular surfaces instead of expecting the whole scene to brighten.',
             },
           ],
           correctChoiceId: 'left-surfaces-right-shadow',
@@ -305,21 +303,21 @@ export const missions: PracticeMission[] = [
             },
             {
               id: 'make-front-photo',
-              title: 'Make the front-light photo',
+              title: 'Light the mug from the front',
               detail:
-                'Set the lamp near the camera, a little above the object. Focus on the object. Keep the framing still. If available, lock focus and exposure or fix aperture, shutter speed and ISO. Take a photo.',
+                'Steady the camera and put a mug on a plain table. Aim the lamp at the mug from beside the camera, just above the rim. Take the first photo. Can the mug itself hide part of its shadow?',
+              autoTip:
+                'Use ordinary photo mode, with flash off if possible. Look for the shadow on the table first. The camera may change brightness, so follow the shadow and the lit side of the mug.',
             },
             {
               id: 'make-side-photo',
-              title: 'Move the light to camera-left',
+              title: 'Move only the lamp to camera-left',
               detail:
-                'Leave the camera and object in place. Keep the lamp at about the same height and distance from the object, with the same power. Take a second photo without adjusting the camera.',
-              autoTip:
-                'Compare which side catches direct light and where the shadow falls. If the camera adjusted exposure, a brighter photo alone cannot tell you which lamp position gave the object more light.',
+                'Keep the mug and camera still. Swing the lamp to your left as you face the mug. Keep power, height and distance to the mug about the same. Aim it back at the mug and take the second photo. If flash fired, try switching it off. If other lights hid the shadow, dim them. Repeat both shots after a change.',
             },
           ],
           checklist: [
-            'Which camera-visible surfaces are brighter or darker?',
+            'At the same viewing size, which side of the mug catches direct light in each photo?',
             'Where does the cast shadow point, and what actually blocks the light?',
             'Did distance, room light, exposure, or framing also change? Note that before drawing a conclusion.',
           ],
@@ -337,15 +335,15 @@ export const missions: PracticeMission[] = [
             {
               id: 'shadow-evidence',
               label:
-                'I can describe the cast-shadow direction without assuming it must be completely dark.',
+                'I can trace the shadow or explain where the mug hides it and what I would check next.',
             },
             {
               id: 'controlled-variables',
               label:
-                'I checked whether another important condition changed between the two frames.',
+                'I checked what else changed and marked any settings I could not verify as unknown.',
             },
           ],
-          note: 'If the comparison was unclear, repeat it with less ambient light or a simpler background. That is a new experiment, not a failed photograph.',
+          note: 'Unsure what changed? Return the lamp to the first spot. If the first shadow comes back, that supports your observation. If flash keeps firing, compare the two positions by eye and leave the photo steps unchecked.',
         },
       },
       'zh-cn': {
@@ -385,7 +383,7 @@ export const missions: PracticeMission[] = [
               id: 'always-brighter',
               label: '因为台灯移动了，画面每个部分都一定更亮。',
               explanation:
-                '这个选项假设移动光源会让所有地方都增加受光。灯距近似不变时，方向变化会改变表面朝向与遮挡，某些表面可能变亮，另一些可能变暗。应比较具体表面，而不是预期整幅画面都变亮。',
+                '这个选项假设移动光源会让所有地方都增加受光。灯距近似不变时，光线照向表面的角度和被挡住的部分会改变，某些表面可能变亮，另一些可能变暗。应比较具体表面，而不是预期整幅画面都变亮。',
             },
           ],
           correctChoiceId: 'left-surfaces-right-shadow',
@@ -411,21 +409,21 @@ export const missions: PracticeMission[] = [
             },
             {
               id: 'make-front-photo',
-              title: '拍摄正面光照片',
+              title: '从正面照亮杯子',
               detail:
-                '台灯靠近相机，略高于物体。对准物体合焦，保持构图不变。如果可以，锁定对焦和曝光，或手动固定光圈、快门和 ISO。拍下第一张。',
+                '把杯子放在素色桌面上，支稳相机。把灯放在相机旁，略高于杯口，照向杯子。拍第一张，看看杯子本身有没有挡住一部分投影。',
+              autoTip:
+                '用普通拍照模式，能关闪光灯就关掉。先用眼睛找桌上的影子。相机可能自己调整亮度，比较时看影子指向哪边、杯子哪一面受光。',
             },
             {
               id: 'make-side-photo',
-              title: '把灯移到相机左侧，再拍一张',
+              title: '只把灯移到相机左侧',
               detail:
-                '相机和物体留在原处。保持灯的亮度设置不变，灯的高度和它到物体的距离尽量与第一张相同。直接拍第二张。',
-              autoTip:
-                '比较哪一面直接照到了光、影子落在哪里。相机可能自己调亮了照片，不能只看整张照片的亮度就判断物体收到了更多光。',
+                '相机和杯子不动。面向杯子，把灯移到你的左手边，保持功率、高度和灯到杯子的距离大致不变。让灯仍照向杯子，拍第二张。若闪光灯亮了，试着关掉它。若其他灯冲淡了影子，调暗那些灯。改变条件后重拍两张。',
             },
           ],
           checklist: [
-            '相机能看到的哪些表面变亮或变暗了？',
+            '用同样大小看两张照片。每张里，杯子的哪一面直接照到了光？',
             '投影指向哪里？究竟是什么挡住了光？',
             '灯距、环境光、曝光或构图是否也改变了？下结论前先检查。',
           ],
@@ -440,14 +438,15 @@ export const missions: PracticeMission[] = [
             },
             {
               id: 'shadow-evidence',
-              label: '我能描述投影方向，同时不假设阴影一定全黑。',
+              label:
+                '我能指出影子的方向，或说明杯子挡住了哪一段、下一次要怎样看清。',
             },
             {
               id: 'controlled-variables',
-              label: '我检查了两张照片之间是否还有重要条件发生变化。',
+              label: '我检查了还有什么发生了变化，不知道的设置也照实记下了。',
             },
           ],
-          note: '如果对照不清楚，可以减少环境光或换一个更简单的背景再试。这是新的实验，不代表照片失败。',
+          note: '还不确定？把灯放回原位，看影子能否也回到原来的位置。若闪光灯始终会亮，直接用眼睛比较两个灯位，实拍步骤可以不勾。',
         },
       },
     },

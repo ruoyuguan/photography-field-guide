@@ -9,7 +9,7 @@ draft: false
 prerequisites: [exposure-compensation, iso, raw-jpeg-exif]
 relatedConcepts: [exposure, exposure-compensation, iso, image-noise, raw, jpeg]
 relatedTools: [exposure-stops]
-lastReviewed: '2026-12-24'
+lastReviewed: '2026-12-29'
 sources:
   - url: 'https://cdn.cambridgeincolour.com/tutorials/histograms1.htm'
     title: '理解相机直方图：影调与反差——Cambridge in Colour'
@@ -131,12 +131,16 @@ import HistogramExamples from '@components/learn/HistogramExamples.astro';
 
 选择同时具有明亮纹理和暗部纹理的静态场景，例如一只浅色杯子靠近一本处于阴影中的书。使用自己的相机或手机；本站没有提供实拍样片或 EXIF。
 
+**没有 EV 刻度或直方图？** 支稳相机先拍一张，回看杯子和书上各一处纹理。能调拍摄亮度时，保持机位和光线不变，稍微调暗再拍一张，然后恢复原设置。没有滑块就对照上面的示意图，说出最想保留的纹理。看不到纹理不等于证实通道截断，也不能猜测相差几档。
+
+能设置曝光补偿并查看参数时，再做三张对照。
+
 1. <strong>建立基线。</strong>在设备允许时，保持构图、对焦、光线、光圈和 ISO
    一致。使用 A 模式与固定
    ISO，便于进行直接的曝光补偿比较。记录初始设置，以及你希望保留的重要细节。
 2. <strong>制作对照组。</strong>分别以 <strong>−1 EV、0 EV 和 +1 EV</strong>
    拍摄。记录实际快门时间、光圈和
-   ISO，辨认自动系统改变了什么。如果设备不能这样操作，只比较已有文件，不要假装拍摄条件相同。
+   ISO，辨认相机改变了什么。拍完把补偿恢复到原值。
 3. <strong>同时检查照片与图。</strong>
    在可比较的观看尺寸下，检查亮部和暗部纹理、整体意图、边缘尖峰，以及可用时的独立
    RGB 通道。随后在可信软件中检查实际文件；保留原片，不要把它们上传到本站。
@@ -145,7 +149,7 @@ import HistogramExamples from '@components/learn/HistogramExamples.astro';
 
 单一场景不能建立相机的动态范围测量结果，也不能产生通用曝光规则。它能帮助你理解当前显示、设置和文件在一个可重复情境中的表现。
 
-以 0 EV 那张为基准，把实际光圈、快门时间和 ISO 填入[曝光档位计算器](../../../tools/exposure-stops/)，分别与另外两张比较。传感器单位面积收到的光量是否正好增减了一档？判断高光或阴影是否截断，还要查看照片和 RGB 直方图。
+三张都有参数时，以 0 EV 那张为基准，把实际光圈、快门时间和 ISO 填入[曝光档位计算器](../../../tools/exposure-stops/)，分别与另外两张比较。传感器单位面积收到的光量是否正好增减了一档？判断高光或阴影是否截断，还要查看照片和 RGB 直方图。
 
 <details data-histogram-check="right-edge">
 <summary>自测：右边缘有尖峰，就一定说明照片毁了吗？</summary>

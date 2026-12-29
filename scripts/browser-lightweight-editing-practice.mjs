@@ -620,9 +620,7 @@ try {
     '未开始'
   );
   assert.match(
-    await evaluate(
-      `document.querySelector('[data-completion-feedback]').textContent`
-    ),
+    await evaluate(`document.querySelector('[data-reset-result]').textContent`),
     /其他任务进度与偏好设置均已保留/
   );
   pass('Single-task reset preserves shared mission data and theme');

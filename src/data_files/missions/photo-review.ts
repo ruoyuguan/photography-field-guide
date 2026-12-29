@@ -15,11 +15,11 @@ export const photoReviewMission: PracticeMission = {
       title: 'Select, review, reshoot',
       lessonTitle: 'Photo Selection and Review',
       intro:
-        'Turn a small set of photographs into a selection you can explain and one useful idea for the next shoot.',
+        'Two comparison shots or three photos from a story are enough. Which would you keep together, and what would you try next time?',
       duration: 'About 20 minutes',
-      goal: 'Group similar frames, compare their purpose and technical usability, make a small selection without deleting the originals, and choose one specific change to test next time.',
+      goal: 'Compare what your photos show and whether the details you need are clear. Keep the originals and choose one change to test next time.',
       equipment: [
-        'About 9–24 photographs from one short shoot; photos from any earlier mission or another session are equally welcome',
+        'Photos from the same shoot. If you took many, try a batch of 9–24.',
         'Any local camera, phone, or computer viewer that can show photographs side by side or in a consistent sequence',
         'An optional notebook for reasons and one next action; written notes stay outside this website',
       ],
@@ -66,16 +66,15 @@ export const photoReviewMission: PracticeMission = {
         title: 'Group first, compare second, then choose one next change',
         intro:
           'Use your own local viewer. The six concept frames demonstrate comparison groups, not automatic picks. Do not upload or delete photographs for this mission.',
-        modelTitle:
-          'A small contact sheet is a comparison space, not a scorecard',
+        modelTitle: 'What changes between the two frames in each pair?',
         modelNote:
           'Original concept illustrations, not sample photographs or real EXIF. Similar frames are grouped to make differences easier to inspect; none is an objectively winning image.',
         steps: [
           {
             id: 'group-similar-frames',
-            title: 'Group similar frames without deleting',
+            title: 'Start with a pair or a story',
             detail:
-              'Choose about 9–24 photographs from one shoot. Group near-duplicates or frames intended for the same role. Keep the originals and use flags, albums, or another reversible local method if available.',
+              'Put two shots of the same subject side by side or swipe between them. For a story, name what each photo adds. Group similar frames if you have extras. Keep every original and mark candidates with a flag or a note.',
           },
           {
             id: 'compare-purpose-and-technique',
@@ -90,31 +89,31 @@ export const photoReviewMission: PracticeMission = {
           },
           {
             id: 'plan-next-experiment',
-            title: 'Turn one weakness into a next-shoot experiment',
+            title: 'Choose one change to test',
             detail:
-              'If you have more than one selected frame, compare at least two orders. Identify one information or technical gap and write one action for the next shoot: change the lamp direction, shift the viewpoint, adjust shutter time for the motion, or redefine a repeated role.',
+              'For a story, try a different order. For a pair, name one visible difference or say what stayed the same. Pick one change for next time. For example, on auto, hold the framing steady and move the lamp farther to the side. Compare shadow direction even if the camera changes brightness.',
           },
         ],
         checklist: [
-          'What does each selected frame contribute, and what did one unselected near-duplicate help you notice?',
+          'What would be missing if you left one frame out? You can keep both sides of a comparison.',
           'Which observed issue is technical, which is an editorial choice, and does either prevent the intended use?',
           'What single condition will you change next time, and what visible result will you compare?',
         ],
       },
       reflection: {
-        title: 'Close the loop with evidence, not a score',
+        title: 'What did the comparison tell you?',
         intro:
           'Select only statements you can support with your own photographs. There is no automatic aesthetic judgment or requirement to keep a particular number.',
         checks: [
           {
             id: 'explain-selection',
             label:
-              'I can explain why each selected frame belongs and what one unselected near-duplicate helped me learn.',
+              'I can explain what each photo adds or repeats and why I made my selection.',
           },
           {
             id: 'review-technical-purpose',
             label:
-              'I separated technical usability from editorial fit and checked whether the observed issue actually interferes with my intended use.',
+              'I checked whether focus, motion or brightness gets in the way of what I want to show.',
           },
           {
             id: 'choose-next-change',
@@ -132,11 +131,11 @@ export const photoReviewMission: PracticeMission = {
       title: '筛选、复盘、再拍',
       lessonTitle: '照片筛选与复盘',
       intro:
-        '把一小组照片整理成能够解释的选择，并得到一个对下一次拍摄有用的改进想法。',
+        '两张用来对照的照片或三张组照就够了。哪几张值得放在一起看？下次想试试什么？',
       duration: '约 20 分钟',
-      goal: '将近似画面分组，比较它们的用途与技术可用性，在不删除原片的情况下完成小组筛选，并确定下一次要测试的一项具体改动。',
+      goal: '比较每张照片拍到了什么、需要看清的地方是否清楚。保留原片，选一项改动留到下次试。',
       equipment: [
-        '同一次短拍摄的约 9–24 张照片；可以使用此前任何任务或其他拍摄的照片',
+        '同一次拍摄的照片。拍得多，可以先选其中的 9–24 张来比较。',
         '任意能并排或按一致顺序显示照片的本地相机、手机或电脑查看器',
         '可选的纸质或本地笔记，用来记录理由和下一步；文字不会写入本网站',
       ],
@@ -181,15 +180,15 @@ export const photoReviewMission: PracticeMission = {
         title: '先分组，再比较，最后只选一项改动',
         intro:
           '使用自己的本地查看器。六格概念图演示比较分组，不是自动入选结果。本任务不要求上传或删除照片。',
-        modelTitle: '小型接触表是比较空间，不是记分卡',
+        modelTitle: '每一组的两张照片有什么不同？',
         modelNote:
           '原创概念插图，不是实拍样片或真实 EXIF。把近似画面分组，是为了更容易检查差别；没有哪张是客观获胜的照片。',
         steps: [
           {
             id: 'group-similar-frames',
-            title: '将近似画面分组，不删除原片',
+            title: '从一对照片或一组故事开始',
             detail:
-              '选择同一次拍摄的约 9–24 张照片，把近似重复或承担相同预期角色的画面归为一组。保留原片；如果查看器支持，可使用旗标、相册或其他可撤销的本地整理方式。',
+              '把同一个主体的两张照片并排放，或来回滑动查看。看组照时，说说每张多讲了什么。还有相似的照片，再把它们放在一起。保留所有原片，用旗标或笔记标出候选。',
           },
           {
             id: 'compare-purpose-and-technique',
@@ -204,31 +203,29 @@ export const photoReviewMission: PracticeMission = {
           },
           {
             id: 'plan-next-experiment',
-            title: '把一个薄弱点变成下一次实验',
+            title: '选一件下次要试的事',
             detail:
-              '如果入选多于一张，至少比较两种排序。找出一个信息或技术缺口，并写下下一次拍摄的一项行动：改变灯位、移动机位、根据运动调整快门时间，或重新定义重复的角色。',
+              '组照可以试着换个顺序。两张对照可以指出一处差别，或说说什么没变。选一项下次要试的改动。例如用自动模式试灯位时，固定机位，把灯再往侧面移一点。即使相机自动调了亮度，也可以比较投影方向。',
           },
         ],
         checklist: [
-          '每张入选照片贡献了什么？一张未选的近似画面又让你注意到了什么？',
+          '少了其中一张，会看不出什么？用来对照的两张可以都留。',
           '哪个问题属于技术表现，哪个属于编辑选择？它们是否真的妨碍本次用途？',
           '下一次只改变哪个条件？准备比较哪一个可见结果？',
         ],
       },
       reflection: {
-        title: '用照片支持你的复盘，而不是打分',
+        title: '对照之后，你发现了什么？',
         intro:
           '只勾选能用自己的照片支持的陈述。没有自动审美判断，也不要求保留固定数量。',
         checks: [
           {
             id: 'explain-selection',
-            label:
-              '我能解释每张入选照片为何保留，以及一张未选近似画面让我学到了什么。',
+            label: '我能说出每张照片增加或重复了什么，也能解释自己的取舍。',
           },
           {
             id: 'review-technical-purpose',
-            label:
-              '我区分了技术可用性与照片对本次用途的贡献，并检查观察到的问题是否真的妨碍本次用途。',
+            label: '我检查了对焦、运动或明暗是否妨碍别人看清我想展示的内容。',
           },
           {
             id: 'choose-next-change',

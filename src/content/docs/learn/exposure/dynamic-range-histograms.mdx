@@ -9,7 +9,7 @@ draft: false
 prerequisites: [exposure-compensation, iso, raw-jpeg-exif]
 relatedConcepts: [exposure, exposure-compensation, iso, image-noise, raw, jpeg]
 relatedTools: [exposure-stops]
-lastReviewed: '2026-12-24'
+lastReviewed: '2026-12-29'
 sources:
   - url: 'https://cdn.cambridgeincolour.com/tutorials/histograms1.htm'
     title: 'Understanding Camera Histograms: Tones and Contrast — Cambridge in Colour'
@@ -122,14 +122,18 @@ The percentages and menu names are camera controls, not direct measurements of t
 
 Choose a static scene with a textured bright area and a textured dark area, such as a pale cup near a shaded book. Use your own camera or phone; no sample photograph or EXIF is supplied here.
 
+**No EV scale or histogram?** Steady the camera and take one photo. Inspect one texture on the cup and one on the book. If you have a capture brightness slider, keep the light and viewpoint steady, set it a little darker and take another photo. Restore the setting. Without a slider, use the drawings above to decide which texture matters most. Missing texture alone cannot prove channel clipping or tell you the difference in stops.
+
+If your camera shows exposure compensation and settings, try the three-frame comparison.
+
 1. **Create a baseline.** Keep framing, focus, lighting, aperture and ISO consistent where your camera allows. Use A mode with fixed ISO for a straightforward exposure-compensation comparison. Record the initial settings and the important details you want to preserve.
-2. **Make a controlled set.** Photograph at **−1 EV, 0 EV and +1 EV**. Record the actual shutter time, aperture and ISO to identify what automation changed. If your device cannot do this, compare existing files only without pretending the capture conditions matched.
+2. **Make a controlled set.** Photograph at **−1 EV, 0 EV and +1 EV**. Record the actual shutter time, aperture and ISO to see what the camera changed. Restore your original compensation setting afterward.
 3. **Inspect image and graph together.** At a comparable viewing size, check the bright and dark textures, the overall intention, edge spikes and separate RGB channels if available. Then examine your actual files in software you trust; keep the originals and do not upload them here.
 4. **Choose one next change.** Perhaps protect a bright cup, allow an unimportant lamp to clip, or capture more light for a shadow. State which evidence supports that choice and which trade-off you accept.
 
 One scene cannot establish a camera's measured dynamic range or a universal exposure rule. It can teach you how your current display, settings and files behave in one repeatable situation.
 
-Choose the 0 EV frame as your reference. In the [exposure stops calculator](../../../tools/exposure-stops/), compare its actual aperture, shutter time and ISO with each of the other two frames in turn. Did the light exposure change by a full stop each way? Use the photos and RGB histograms to check for clipping.
+If all three frames have settings, use the 0 EV frame as your reference. In the [exposure stops calculator](../../../tools/exposure-stops/), compare its actual aperture, shutter time and ISO with each of the other two frames in turn. Did the light exposure change by a full stop each way? Use the photos and RGB histograms to check for clipping.
 
 <details data-histogram-check="right-edge">
 <summary>Self-check: does a spike at the right edge always mean the photograph is ruined?</summary>

@@ -14,12 +14,10 @@ const t = getCopy(locale);
 const alternates = alternatePaths(Astro.url.pathname);
 ---
 
-<details name="pfg-nav-choice" class="language-picker relative">
-  <summary
-    class="cursor-pointer rounded-lg px-2 py-2 text-sm text-neutral-700 outline-offset-4 focus-visible:outline-2 dark:text-neutral-200"
-    aria-label={t.layout.changeLanguage}
-  >
+<details class="language-picker relative">
+  <summary class="cursor-pointer rounded-lg px-2 py-2 text-sm text-neutral-700 outline-offset-4 focus-visible:outline-2 dark:text-neutral-200">
     {LOCALE_INFO[locale].label}
+    <span class="sr-only"> · {t.layout.changeLanguage}</span>
   </summary>
   <div class="absolute right-0 z-60 mt-2 min-w-32 rounded-xl border border-neutral-300 bg-neutral-50 p-2 shadow-lg dark:border-neutral-600 dark:bg-neutral-900">
     {MARKETING_LOCALES.map(item => (

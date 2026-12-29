@@ -56,7 +56,7 @@ const metadata = buildPageMetadata({
 
 <html
   lang={metadata.lang}
-  class="scrollbar-hide lenis lenis-smooth scroll-pt-16"
+  class="scrollbar-hide lenis lenis-smooth scroll-pt-26"
 >
   <head>
     <Meta metadata={metadata} />
@@ -76,10 +76,12 @@ const metadata = buildPageMetadata({
     Setting up the main structure of the page.
     The Navbar is placed at the top, with a slot for the main content and FooterSection at the bottom.
     */}
-    <div class="mx-auto w-full max-w-(--breakpoint-2xl) grow px-4 sm:px-6 lg:px-8">
+    <div class="mx-auto w-full max-w-(--breakpoint-2xl) grow px-4 max-[19rem]:px-2 sm:px-6 lg:px-8">
       <Navbar />
       <main
         id="main-content"
+        tabindex="-1"
+        class="focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-800 dark:focus-visible:outline-amber-400"
         data-pagefind-body={searchable && !noIndex ? '' : undefined}
       >
         <slot />
@@ -98,6 +100,13 @@ const metadata = buildPageMetadata({
       else init();
     </script>
     <style>
+      /* The navigation scrolls with the document on very short screens. */
+      @media (height < 23rem) {
+        html {
+          scroll-padding-top: 0.5rem;
+        }
+      }
+
       /* CSS rules for the page scrollbar */
       .scrollbar-hide::-webkit-scrollbar {
         display: none;

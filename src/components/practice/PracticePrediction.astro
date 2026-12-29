@@ -1,0 +1,175 @@
+---
+import { practicePathCopy } from '@copy/practice-paths';
+import type { MarketingLocale } from '@utils/locale';
+
+interface Props {
+  locale: MarketingLocale;
+  prefix: string;
+  editing?: boolean;
+  prediction: {
+    title: string;
+    question: string;
+    choices: readonly { id: string; label: string }[];
+    hint: string;
+    explanation: string;
+  };
+  ui: {
+    prediction: string;
+    checkAnswer: string;
+    retry: string;
+    hint: string;
+    answerTitle: string;
+  };
+}
+const { locale, prefix, prediction, ui, editing = false } = Astro.props;
+const copy = practicePathCopy[locale];
+const returnStyle =
+  'mt-2 min-h-11 rounded-md px-2 text-sm font-semibold text-amber-800 underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-800 dark:text-amber-300 dark:focus-visible:outline-amber-400';
+const helpers = [
+  { id: 'hint', title: ui.hint, body: prediction.hint },
+  { id: 'explanation', title: ui.answerTitle, body: prediction.explanation },
+];
+---
+
+<section class="mt-7" aria-labelledby={`${prefix}-prediction`}>
+  <h2
+    id={`${prefix}-prediction`}
+    data-prediction-heading
+    aria-describedby={`${prefix}-reset`}
+    tabindex="-1"
+    class="scroll-mt-32 rounded-sm text-2xl font-bold text-neutral-900 focus:outline-2 focus:outline-offset-4 focus:outline-amber-800 dark:text-neutral-100 dark:focus:outline-amber-400"
+  >
+    {ui.prediction}
+  </h2>
+  <p
+    id={`${prefix}-reset`}
+    data-reset-result
+    hidden
+    class="mt-2 text-sm font-semibold text-neutral-700 dark:text-neutral-200"
+  ></p>
+  <div class="mt-3 rounded-2xl border border-neutral-300 bg-neutral-50 p-4 sm:p-5 dark:border-neutral-700 dark:bg-neutral-900/60">
+    <h3 class="text-base font-bold text-neutral-900 dark:text-neutral-100">
+      {prediction.title}
+    </h3>
+    <p
+      id={`${prefix}-question`}
+      class="mt-2 max-w-4xl text-sm leading-6 text-neutral-700 dark:text-neutral-300"
+    >
+      {prediction.question}
+    </p>
+    <ul
+      data-static-choices={!editing || undefined}
+      data-editing-static={editing || undefined}
+      class="mt-4 list-disc space-y-3 ps-5 text-sm leading-6 text-neutral-700 dark:text-neutral-300"
+    >
+      {prediction.choices.map(choice => (
+        <li>{choice.label}</li>
+      ))}
+    </ul>
+    <form
+      data-prediction-form
+      data-practice-interactive={!editing || undefined}
+      data-editing-interactive={editing || undefined}
+      hidden
+      class="mt-4"
+    >
+      <fieldset aria-labelledby={`${prefix}-question`}>
+        {/* Leave space above focused controls for the sticky header and below for wrapped labels. */}
+        <div class="space-y-3">
+          {prediction.choices.map(choice => (
+            <label class="flex min-h-11 cursor-pointer items-start gap-3 rounded-xl border border-neutral-300 bg-white p-3 text-sm leading-6 text-neutral-800 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-amber-800 dark:focus-within:outline-amber-400 dark:border-neutral-600 dark:bg-neutral-950 dark:text-neutral-200">
+              <input
+                type="radio"
+                name={`${prefix}-prediction`}
+                value={choice.id}
+                data-prediction-choice
+                class="mt-1.5 shrink-0 scroll-mt-32 scroll-mb-44"
+              />
+              <span>{choice.label}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      <button
+        type="submit"
+        data-check-answer
+        class="mt-4 min-h-11 scroll-mt-32 rounded-lg bg-neutral-900 px-4 py-2.5 text-sm font-bold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-800 dark:bg-amber-400 dark:text-neutral-950 dark:focus-visible:outline-amber-400"
+      >
+        {ui.checkAnswer}
+      </button>
+      <p
+        id={`${prefix}-draft`}
+        data-prediction-draft
+        hidden
+        class="mt-2 text-sm leading-6 text-neutral-700 dark:text-neutral-300"
+      >
+        {copy.draft}
+      </p>
+      <div data-quiz-status role="status" aria-atomic="true">
+        <div
+          data-quiz-panel
+          hidden
+          class="mt-3 rounded-lg bg-amber-50 p-3 text-sm leading-6 text-amber-950 data-[correct=true]:bg-emerald-50 data-[correct=true]:text-emerald-950 dark:bg-amber-950/40 dark:text-amber-100 dark:data-[correct=true]:bg-emerald-950/40 dark:data-[correct=true]:text-emerald-100"
+        >
+          <strong
+            data-quiz-verdict
+            hidden
+            data-right={copy.correctPrediction}
+            data-wrong={copy.incorrectPrediction}
+          ></strong>
+          <p id={`${prefix}-result`} data-quiz-feedback hidden></p>
+        </div>
+      </div>
+      <button
+        type="button"
+        data-back-to-choices
+        data-empty-return
+        hidden
+        class={returnStyle}
+      >
+        {copy.backToChoices} <span aria-hidden="true">↑</span>
+      </button>
+      <button
+        type="button"
+        data-retry-answer
+        aria-describedby={`${prefix}-result`}
+        hidden
+        class="mt-3 min-h-11 scroll-mt-32 rounded-lg border border-neutral-400 px-4 py-2.5 text-sm font-semibold text-neutral-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-800 dark:border-neutral-500 dark:text-neutral-200 dark:focus-visible:outline-amber-400"
+      >
+        {ui.retry}
+      </button>
+    </form>
+    <div class="mt-4 grid items-start gap-3 sm:grid-cols-2">
+      {helpers.map(({ id, title, body }) => (
+        <details
+          data-hint-details={id === 'hint' || undefined}
+          data-answer-details={id === 'explanation' || undefined}
+          class="rounded-xl bg-neutral-100 px-3 open:pb-3 dark:bg-neutral-800/70"
+        >
+          <summary
+            data-show-answer={id === 'explanation' || undefined}
+            class="min-h-11 scroll-mt-32 cursor-pointer py-3 text-sm font-semibold text-neutral-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-800 dark:text-neutral-200 dark:focus-visible:outline-amber-400"
+          >
+            {title}
+          </summary>
+          <p
+            id={`${prefix}-${id}`}
+            class="mt-2 text-sm leading-6 text-neutral-600 dark:text-neutral-400"
+          >
+            {body}
+          </p>
+          <button
+            type="button"
+            data-back-to-choices
+            hidden
+            data-practice-interactive={!editing || undefined}
+            data-editing-interactive={editing || undefined}
+            class={returnStyle}
+          >
+            {copy.backToChoices} <span aria-hidden="true">↑</span>
+          </button>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

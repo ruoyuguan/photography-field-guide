@@ -44,7 +44,7 @@ export const lightweightEditingMission = {
             label:
               'Compare the face and window before and after. A clearer face does not tell me how much detail the file kept outside.',
             feedback:
-              'Yes. On a separate copy, try reducing the highlights to see whether the window holds detail hidden by the preview. Detail missing from the capture cannot be recovered this way.',
+              'On a separate copy, try reducing the highlights to see whether the window holds detail hidden by the preview. Detail missing from the capture cannot be recovered this way.',
           },
           {
             id: 'neutralize-and-crop-together',
@@ -142,7 +142,7 @@ export const lightweightEditingMission = {
             label:
               '对照调整前后的人脸和窗外。脸看清了，还得单独看文件里有没有窗外的细节。',
             feedback:
-              '对。可以在另一份副本上试着压低高光，看看预览里没显示的窗外细节是否还在。拍摄时没有记录的细节，这样也找不回来。',
+              '可以在另一份副本上试着压低高光，看看预览里没显示的窗外细节是否还在。拍摄时没有记录的细节，这样也找不回来。',
           },
           {
             id: 'neutralize-and-crop-together',

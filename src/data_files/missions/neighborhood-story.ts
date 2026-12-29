@@ -63,30 +63,32 @@ export const neighborhoodStoryMission: PracticeMission = {
       },
       observation: {
         heading: '2 · Make and review three photos',
-        title: 'Use three information roles, not three equipment rules',
+        title: 'Give each photo a job',
         intro:
-          'The concept frames stay visible. Plan your own sentence first, then make three photographs in any order that suits the place and conditions.',
+          'Start with one sentence about your place. Take the three photos in any order. The steps use a reading corner as an example.',
         modelTitle: 'Three connected views of one cafe corner',
         modelNote:
           'Original concept illustration, not sample photography or an exact perspective simulation. Repeated amber color and the bicycle/bell details connect the frames; these are possible roles, not the only correct template.',
         steps: [
           {
             id: 'make-environment-photo',
-            title: 'Make an environment photograph',
+            title: 'Where are we?',
             detail:
-              'Finish this sentence first: “This place is distinctive because …” Then include enough surroundings to orient a viewer. Check the edges and retain elements that support that sentence.',
+              'Finish “This place feels … because …” Include enough surroundings to locate it. For a reading corner, show how a chair sits by a window. Check the frame edges before shooting.',
+            autoTip:
+              'Choose a still scene in steady light. Steady the camera and pause before each shot. Without shutter or focus controls, check the saved photo to see if the clue you need is clear.',
           },
           {
             id: 'make-subject-photo',
-            title: 'Make a subject photograph',
+            title: 'What happens here?',
             detail:
-              'Choose one object, activity, or relationship within the place. Move or reframe to clarify it without losing all context. Focus deliberately and choose a shutter time appropriate to any movement.',
+              'Show the object or activity that matters. In the reading corner, frame an open book on the chair. If movement hides the clue, wait for a pause or choose a still trace of the activity and retake this frame.',
           },
           {
             id: 'make-detail-photo',
-            title: 'Make a detail photograph',
+            title: 'What did the wider view miss?',
             detail:
-              'Find a small feature that supports the same idea: wear, a label, a repeated shape, or a trace of use. Get close only where safe and permitted; confirm focus and do not assume you need a macro lens.',
+              'Try a dog-eared page. Only move closer where safe and permitted. If the crease looks soft, back up, let the camera refocus and try again. If two photos say the same thing, replace just one. Compare two orders for the set.',
           },
         ],
         checklist: [
@@ -113,7 +115,7 @@ export const neighborhoodStoryMission: PracticeMission = {
           {
             id: 'technical-review',
             label:
-              'I checked focus, motion, exposure, and color in relation to each frame’s purpose rather than applying one setting rule to all three.',
+              'I checked whether motion, sharpness, brightness or color hid a clue. I can name a frame to retry or explain why the set works.',
           },
         ],
         note: 'Keep a near-duplicate or an unclear frame while reviewing. It can show you what to change on the next walk; do not delete useful evidence just to make the set look finished.',
@@ -172,30 +174,32 @@ export const neighborhoodStoryMission: PracticeMission = {
       },
       observation: {
         heading: '2 · 实拍并复盘三张照片',
-        title: '使用三种信息角色，而不是三条器材规则',
+        title: '让每张照片说一件事',
         intro:
-          '概念图始终保留。先用一句话写下自己的意图，再按适合现场的条件与顺序拍摄三张照片。',
+          '先想一句话描述这个地方，再按方便的顺序拍三张。步骤里的读书角只是一个例子。',
         modelTitle: '同一个小店街角的三种视角',
         modelNote:
           '原创概念插图，不是实拍样片或精确透视模拟。重复出现的琥珀色与自行车、车铃线索连接三格；这些只是可能的信息角色，不是唯一正确模板。',
         steps: [
           {
             id: 'make-environment-photo',
-            title: '拍一张环境照片',
+            title: '这是哪里？',
             detail:
-              '先补完一句话：“这个地方特别之处在于……”再保留足以帮助观者定位的周围环境。检查边缘，留下支持这句话的元素。',
+              '先想一句“这里给我……的感觉，因为……”。拍进足以交代地点的环境。例如拍读书角，先让人看清椅子和窗户的位置。拍前检查四条边。',
+            autoTip:
+              '选光线稳定的静物场景。每张都先把相机拿稳，稍等再拍。不能调快门或选对焦点也没关系，回看拍好的照片，看看要交代的线索是否清楚。',
           },
           {
             id: 'make-subject-photo',
-            title: '拍一张主体照片',
+            title: '这里发生了什么？',
             detail:
-              '选择此地的一个对象、活动或关系。通过移动或重新构图把它表达清楚，同时不要失去全部环境信息。主动选择对焦点，并根据运动情况选择快门时间。',
+              '拍下重要的物件或活动。例如把椅子上摊开的书作为主体。若运动让线索看不清，等动作停下来，或改拍活动留下的静物，只重拍这一张。',
           },
           {
             id: 'make-detail-photo',
-            title: '拍一张细节照片',
+            title: '远看漏掉了什么？',
             detail:
-              '寻找能支持同一想法的小特征：磨损、标签、重复形状或使用痕迹。只在安全且允许的位置靠近；确认对焦，不要默认必须使用微距镜头。',
+              '试试书页的折角。只在安全且允许时靠近。如果折痕发糊，退开一点，等相机重新对焦再拍。若两张照片说的是同一件事，只替换其中一张，再给整组照片试两种顺序。',
           },
         ],
         checklist: [
@@ -221,7 +225,7 @@ export const neighborhoodStoryMission: PracticeMission = {
           {
             id: 'technical-review',
             label:
-              '我根据每张图的目的检查了对焦、运动、曝光与颜色，而不是把同一个参数规则套给全部三张照片。',
+              '我检查了运动、清晰度、明暗或颜色有没有掩盖线索。我能指出要重拍哪一张，或说出这组三张为什么合用。',
           },
         ],
         note: '复盘时先保留近似重复或意思不清的画面。它能提示下一次散步要改变什么；不要只为了让整组看起来完成就删掉有用的证据。',

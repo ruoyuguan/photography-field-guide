@@ -17,6 +17,7 @@ import { resolve } from 'node:path';
 import { checkTools } from './browser-tool-checks.mjs';
 import { checkDirectories } from './browser-directory-checks.mjs';
 import { checkPractice } from './browser-practice-checks.mjs';
+import { checkPracticeOrder } from './browser-practice-order.mjs';
 import { checkFraming } from './browser-framing-checks.mjs';
 import { checkStory } from './browser-story-checks.mjs';
 import { checkPhotoReview } from './browser-review-checks.mjs';
@@ -135,8 +136,14 @@ function cdp(socket) {
     if (!handler) return;
     pending.delete(message.id);
     clearTimeout(handler.timer);
-    if (message.error) handler.reject(new Error(JSON.stringify(message.error)));
-    else handler.resolve(message.result);
+    if (message.error) {
+      const { code, message: detail } = message.error;
+      handler.reject(
+        new Error(`${handler.method} (${code}): ${detail}`, {
+          cause: { method: handler.method, code, detail },
+        })
+      );
+    } else handler.resolve(message.result);
   });
   return (method, params = {}, sessionId) =>
     new Promise((resolve, reject) => {
@@ -145,7 +152,7 @@ function cdp(socket) {
         pending.delete(messageId);
         reject(new Error(`CDP timed out: ${method}`));
       }, 15000);
-      pending.set(messageId, { resolve, reject, timer });
+      pending.set(messageId, { method, resolve, reject, timer });
       socket.send(JSON.stringify({ id: messageId, method, params, sessionId }));
     });
 }
@@ -355,7 +362,25 @@ try {
   async function until(expression, timeout = 15000) {
     const start = Date.now();
     while (Date.now() - start < timeout) {
-      if (await evaluate(expression)) return;
+      try {
+        if (await evaluate(expression)) return;
+      } catch (error) {
+        // A document can be replaced while Chrome reads a wait condition.
+        // Retry only that observation within the original deadline. Never
+        // replay a click, key press, navigation or a thrown page exception.
+        const { method, code, detail } = error.cause ?? {};
+        if (
+          method !== 'Runtime.evaluate' ||
+          code !== -32000 ||
+          detail !== 'Inspected target navigated or closed' ||
+          stopping
+        )
+          throw error;
+        console.log(
+          'Navigation interrupted an observation. Rechecking:',
+          expression.slice(0, 120)
+        );
+      }
       await sleep(100);
     }
     const state = await evaluate(
@@ -525,6 +550,10 @@ try {
     await checkProjectPath(lessonBrowser, previewBase);
     await checkRecovery(lessonBrowser, previewBase);
     await checkTitles(lessonBrowser, previewBase);
+    await checkPracticeOrder(lessonBrowser, previewBase);
+    assert.deepEqual(errors, [], 'Browser exceptions: ' + errors.join('\n'));
+  } else if (process.env.PFG_BROWSER_SCOPE === 'practice-order') {
+    await checkPracticeOrder(lessonBrowser);
     assert.deepEqual(errors, [], 'Browser exceptions: ' + errors.join('\n'));
   } else if (process.env.PFG_BROWSER_SCOPE === 'recovery') {
     await checkRecovery(lessonBrowser);
@@ -899,6 +928,7 @@ try {
     await checkDelivery(lessonBrowser);
     await checkRecovery(lessonBrowser);
     await checkTitles(lessonBrowser);
+    await checkPracticeOrder(lessonBrowser);
     await viewport(390, 844);
     for (const path of [
       '/',
