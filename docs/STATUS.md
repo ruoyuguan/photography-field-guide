@@ -1,15 +1,17 @@
 # 当前项目状态
 
-更新于 2026-12-29（Asia/Shanghai）。[英文首页](https://ruoyuguan.github.io/photography-field-guide/)和[中文首页](https://ruoyuguan.github.io/photography-field-guide/zh-cn/)已发布。当前网站代码为 [`5aa1efa`](https://github.com/ruoyuguan/photography-field-guide/commit/5aa1efa5834c289472d4e28dced46bc9e0c470ab)，对应 [Pages #16](https://github.com/ruoyuguan/photography-field-guide/actions/runs/52451498949)。仅更新文档不会触发发布。
+更新于 2026-12-29（Asia/Shanghai）。[英文首页](https://ruoyuguan.github.io/photography-field-guide/)和[中文首页](https://ruoyuguan.github.io/photography-field-guide/zh-cn/)已发布。当前网站代码为 [`c02cba1`](https://github.com/ruoyuguan/photography-field-guide/commit/c02cba12e7f7fbded8346831858223f77d563a37)，对应 [Pages #17](https://github.com/ruoyuguan/photography-field-guide/actions/runs/52510105655)。仅更新文档不会触发发布。
 
-## 自动模式实拍与辅助操作顺序（2026-12-29，本地）
+## 自动模式实拍与辅助操作顺序（2026-12-29，已发布）
 
 - 从 `68a7e4b` 开始，在原有 18 对教程中补上自动相机能做的对照或替代练习。光线看影子，构图看两条边，组照看每张增加了什么。两张就能进入复盘，看不出差别也可以保留两张。没有新增栏目或存储字段。
 - 窗边入门课、构图课和任务都从书的右边碰到杯口左侧开始。向左平移后再对准杯沿中点，不需要杯子上有字。用“手机拍照”和 `phone camera` 搜索，第一项就是入门课。
 - 练习目录的入口能读出任务名。六个任务共用作答与反馈界面，动作说明关联到勾选项。从提示可以带着选择返回，换答案后须重新检查。复盘、备份与轻量后期从教程回到对应步骤后，第一次 Tab 就到该步勾选项。另一页重置同一任务时，只有原操作失效才转移焦点。
 - “跳到主要内容”直接把焦点移入正文。语言按钮的可读名称从当前语言开始，另一页切换明暗时保留原操作位置。两种语言、有无脚本的 24 个页面状态均核对浏览器提供的阅读顺序和折叠内容。
 - 另测 20、24 和 32 像素默认字号，修复练习目录超宽、焦点落在屏幕下缘、展开语言菜单后标题移出屏幕的问题。短屏不再把导航固定在顶部。目录和六个任务的 210 个放大显示状态复测通过。
-- 实拍、重试、跨标签页同步、两种部署路径和浏览器证据见[自动模式与操作顺序验收](PRACTICE_ORDER_REVIEW.md)。这一轮是本地开发，没有提交或发布。实机拍摄、读屏软件的具体播报和读者试用仍待验证。
+- 代码 [`c02cba1`](https://github.com/ruoyuguan/photography-field-guide/commit/c02cba12e7f7fbded8346831858223f77d563a37) 通过 [CI #40](https://github.com/ruoyuguan/photography-field-guide/actions/runs/52509865580) 和 [Pages #17](https://github.com/ruoyuguan/photography-field-guide/actions/runs/52510105655)。GitHub 于北京时间 19:24 确认部署成功。发布包的 SHA-256 与 GitHub 提供的摘要一致。上传与部署各有一条 Node.js 20 弃用提醒，两步均已成功。
+- 逐一读取公网的 150 个站点地图页面、2 份错误页和 213 份静态资源。解压 HTTP 响应后，365 份文件均与发布包逐字节一致。另测中英文无效路径均返回 404。个人主页根地址的 HTML 在发布前后保持一致。
+- 公网 Chrome 复测了两种语言的入门搜索、从教程返回复盘时的焦点、轻量后期的重试和进度恢复。图文对照 18 组、辅助功能树与折叠内容 24 组、灯位按键操作 10 次均通过。检查范围与复测过程见[自动模式与操作顺序验收](PRACTICE_ORDER_REVIEW.md)。实机拍摄、读屏软件的具体播报和读者试用仍待验证。
 
 ## 练习中的键盘操作（2026-12-29）
 

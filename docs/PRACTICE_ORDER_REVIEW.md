@@ -1,12 +1,12 @@
 # 默认相机实拍与练习操作顺序
 
-2026-12-29 · 本地开发与验收
+2026-12-29 · 本地验收与公网复测
 
 **只用自动模式也能从拍摄走到复盘。** 试着把杯子放在桌上，支稳手机，拍两张只改变灯位的照片。先看影子，再看亮度。影子被杯子挡住了、曝光自动变化或两张区别很小，都可以成为复盘的起点。练习不要求上传照片、读取拍摄参数或判断哪一张更美。
 
 ## 核对范围
 
-开工时 `main` 和本地记录的 `origin/main` 都指向 `68a7e4bce6f9e90d9f0017d5f90ea85fc75438f4`，工作区干净。留存的 `stash@{0}` 为 Kimi Phase 3B。没有应用或清除它。上一次网站发布见 [STATUS](STATUS.md)，本轮只改本地工作区。
+开工时 `main` 和本地记录的 `origin/main` 都指向 `68a7e4bce6f9e90d9f0017d5f90ea85fc75438f4`，工作区干净。留存的 `stash@{0}` 为 Kimi Phase 3B。没有应用或清除它。先在本地验收，随后按授权提交和发布。当前版本见[发布记录](STATUS.md)。
 
 对照 `AI_GUIDE.md`、`README.md`、`package.json`、`astro.config.mjs`、[路线图](ROADMAP.md)、[学习路径](LEARNING_LOOP_REVIEW.md)、[问题库](QUESTION_BANK.md)、[复拍记录](BLUR_REVIEW.md)、[开发流程](DEVELOPMENT_WORKFLOW_PROMPT.md)、[内容规范](CONTENT_GUIDELINES.md)和[资料清单](REFERENCE_LINKS.md)，再从两种语言的实际页面检查步骤、链接和进度。开工时重新跑了单测、根路径构建、路由和静态检查。它们都通过，但没有检测出以下操作缺口。
 
@@ -123,8 +123,16 @@
 - `wk-views.log`、`wk-form.log` 记录 macOS WKWebView。连续替换测试窗口内容时出现 `document.hasFocus()` 为假的情况。单页使用独立的临时窗口并先要求文档获得焦点，中文 390 × 844 和英文 320 × 640 共 108 个控件可见，文字完整。另跑 12 页空答、重试、提示、正确作答、六次勾选和完成流程。WebKit 使用程序设置焦点和激活元素，Chrome 使用模拟按键。
 - 截图以实际浏览器页面为准。`gallery` 包含普通拍照示范、提示、答错重试、无脚本说明及计算读数。`final-roundtrip`、`final-arrows`、`numbers` 保存返回步骤、反向按键和图示对照。`root-screens`、`project-screens` 保留两种路径的回归截图。人工抽看了其中一部分，没有逐张审核所有截图。
 
+## 公网复测
+
+[Pages #17](https://github.com/ruoyuguan/photography-field-guide/actions/runs/52510105655) 发布了 [`c02cba1`](https://github.com/ruoyuguan/photography-field-guide/commit/c02cba12e7f7fbded8346831858223f77d563a37)。用临时 Chrome 配置访问公开网址，复查了以下路径。
+
+- 在英文桌面端搜索 `phone camera`，在中文深色触控模拟中搜索“手机拍照”。首条结果均为相应语言的入门课，点开后核对目标地址。另从中文自动对焦教程进入[照片复盘](https://ruoyuguan.github.io/photography-field-guide/zh-cn/practice/photo-review/#review-sharpness)，依次核对步骤标题、勾选项和可选教程的键盘焦点。
+- 在 1366 × 890、390 × 844 和关闭脚本的 320 × 640 视口，核对两种语言的入门课、构图课、整理画面任务。18 组均使用同一对边。另用 390 × 844 检查六个任务在两种语言、开启和关闭脚本时的 24 组阅读顺序，确认提示和答案可以分别展开和收回。
+- 首次复用旧版发布检查时，脚本按滚动留白的样式统计控件，将两个语言版本的灯位滑块也计入九个答题和勾选控件，触发误报。按用途分别核对每页三项选择、三步观察、三项自评，再检查光线练习独有的滑块和说明引用，12 页均通过。按 Home、右方向键、左方向键、End、Home，两种语言共十次操作，焦点始终留在滑块，灯位与阴影说明同步更新。此次调整只涉及临时发布检查脚本。
+
 ## 尚未验证
 
 - Chrome 的辅助功能树显示了说明和状态，滑块在底层仍可能报告数值 0、1。本轮没有操作 VoiceOver、NVDA 或 TalkBack，不能保证各软件的实际朗读顺序，也未进行完整 WCAG 审核。
 - 没有使用实体手机或相机拍照，没有做读者研究。尚需观察真实使用者能否在参数不可见、相机自动换镜头和两张结果相近时正确复做及解释。
-- 构建的类型检查为 0 错误、0 警告和 3 个原有模板提示，涉及 `InsightDetail.astro`、`PricingSection.astro` 和 `Bookmark.astro`。没有发布或修改线上设置。后续先观察实际设备和读者使用这些路径，再依据具体缺口决定是否增加内容。
+- 构建的类型检查为 0 错误、0 警告和 3 个原有模板提示，涉及 `InsightDetail.astro`、`PricingSection.astro` 和 `Bookmark.astro`。发布沿用原有站点设置。后续先观察实际设备和读者使用这些路径，再依据具体缺口决定是否增加内容。
