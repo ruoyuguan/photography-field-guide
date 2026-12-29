@@ -1,6 +1,6 @@
 ---
 title: RAW、JPEG、HEIF 与 EXIF
-description: 分清供显影使用的传感器数据、处理后的图像格式和可编辑的元数据。
+description: 一张留着调色，一张准备分享。比较同一次曝光的两份文件，读懂样片图注，再核对本地导出副本中的拍摄信息。
 translationKey: raw-jpeg-exif
 category: image-quality
 difficulty: beginner
@@ -9,80 +9,113 @@ draft: false
 prerequisites: [digital-camera-works]
 relatedConcepts: [raw, jpeg, exif, iso]
 relatedTools: []
-lastReviewed: '2026-12-24'
+lastReviewed: '2026-12-26'
 sources:
   - url: 'https://www.adobe.com/creativecloud/file-types/image/comparison/jpeg-vs-raw.html'
     title: 'JPEG vs. RAW — Adobe'
-    locator: 'Compression, editing, and file-use comparison'
-    accessedOn: '2026-12-24'
-    supports: 'RAW 工作流程保留供后续显影的数据；JPEG 提供经过处理、广泛可用的图像，两者在压缩和编辑方面有不同的取舍。'
+    locator: 'Editing, file size and sharing'
+    accessedOn: '2026-12-26'
+    supports: 'JPEG 和 RAW 在编辑、存储和兼容性上的取舍。机型实际的 RAW 压缩选项另查 X-T5 手册。'
   - url: 'https://helpx.adobe.com/lightroom-classic/desktop/organize-photos-in-lightroom-classic/metadata-basics-actions.html'
     title: 'Metadata basics and actions — Adobe Lightroom Classic'
-    locator: 'Metadata editing; EXIF; GPS'
-    accessedOn: '2026-12-24'
-    supports: '元数据可以查看和编辑；分享时，位置元数据涉及隐私。'
-  - url: 'https://fujifilm-x.com/global/products/cameras/x-t5/specifications/'
-    title: 'FUJIFILM X-T5 Specifications — FUJIFILM'
-    locator: 'File Format Of Still Image'
-    accessedOn: '2026-12-24'
-    supports: 'X-T5 官方规格列出 JPEG、HEIF、RAW 和 TIFF 静态图像格式，其中 TIFF 仅用于机内 RAW 转换。'
+    locator: 'Metadata panel, EXIF and GPS'
+    accessedOn: '2026-12-26'
+    supports: '元数据面板可显示拍摄参数和位置，部分信息可以编辑或移除。'
+  - url: 'https://fujifilm-dsc.com/en/manual/x-t5/menu_shooting/image_quality_setting/'
+    title: 'Image Quality Setting (Still Photography) — FUJIFILM X-T5 Owner’s Manual'
+    locator: 'IMAGE QUALITY, RAW RECORDING, SELECT JPEG/HEIF'
+    accessedOn: '2026-12-26'
+    supports: '这款机型能同时保存 RAW 和处理好的照片，可选 JPEG 或 HEIF，RAW 有不压缩、无损压缩和有损压缩三种记录方式。'
+  - url: 'https://www.fujifilm-x.com/global/products/cameras/x-t5/specifications/'
+    title: 'FUJIFILM X-T5 Specifications'
+    locator: 'File Format of Still Image'
+    accessedOn: '2026-12-26'
+    supports: '规格表在机内 RAW 转换项下列出 TIFF，回放手册另有 HEIF 转换路径。'
+  - url: 'https://fujifilm-dsc.com/en/manual/x-t5/playback/menu_playback/'
+    title: 'The Playback Menu — FUJIFILM X-T5 Owner’s Manual'
+    locator: 'RAW CONVERSION, HEIF TO JPEG/TIFF CONVERSION'
+    accessedOn: '2026-12-26'
+    supports: '回放时可将 RAW 转换成新副本，另一项 HEIF 转换菜单也提供 8 位和 16 位 TIFF。'
+  - url: 'https://www.fujifilm-x.com/global/products/lenses/xf16-50mmf28-48-r-lm-wr/'
+    title: 'XF16-50mmF2.8-4.8 R LM WR — FUJIFILM'
+    locator: 'Caption for Shiho Kawahara’s 50 mm photograph'
+    accessedOn: '2026-12-26'
+    supports: '图注明确列出机身、镜头和参数。本次未检查文件内的元数据或原片。'
 sidebar:
   order: 1
+head:
+  - tag: meta
+    attrs:
+      data-pagefind-meta: search_aliases[content]
+      content: RAW JPEG HEIF EXIF TIFF 机内转换 图注 样片 原片 分享副本 元数据 文件格式
 ---
 
-相机菜单可能提供 RAW、JPEG、HEIF 等输出，软件又会谈到 EXIF。它们相关，却不能互换。
+<strong>今天要发照片，过几天还想仔细调色，怎么存？</strong>
+如果相机和软件支持、存储卡空间也够，可以试试 RAW＋JPEG。分享前检查 JPEG 副本，把
+RAW 留给后期。在再次使用存储卡前，先备份并核对这两份文件。
 
-<strong>简短回答：</strong>RAW 保存用于显影的传感器数据；JPEG 与 HEIF
-是具有各自压缩特性的处理后图像文件；EXIF 是文件元数据，不是图像格式。
+## 按一次快门，存下了什么？
 
-## 四个不同的问题
+对着静止的场景，用 **f/4、1/125 秒、ISO 400** 拍一张。选择 RAW＋JPEG 后，一次曝光得到两个文件。把它们并排打开，如果颜色或阴影有差异，先看看两边是怎样处理照片的。
 
-| 术语 | 回答什么？                           | 不能保证什么？                   |
-| ---- | ------------------------------------ | -------------------------------- |
-| RAW  | 有哪些传感器数据可供显影？           | 通用查看、永不改变或已成品的图像 |
-| JPEG | 怎样编码经过处理且广泛支持的图像？   | 全部原始信息或无限次重新编辑     |
-| HEIF | 怎样利用 HEIF 格式存储处理后的图像？ | 所有应用或网站都有相同支持       |
-| EXIF | 记录了哪些设置、时间、标识或位置？   | 准确、完整、真实或隐私安全       |
+- <strong>RAW</strong>
+  保留供显影使用的拍摄数据。预览可能已经有了成片的样子，你还可以用兼容的软件重新调整白平衡和影调。
+- <strong>JPEG</strong>
+  是已经处理好的照片，大多数设备都能打开。它通常采用有损压缩。保留源文件，每次从源文件重新导出，避免反复压缩同一张
+  JPEG。
+- <strong>HEIF</strong>
+  也能保存处理好的照片。先在接收方会用的设备或应用里试着打开一份，确认兼容性。
+- <strong>EXIF</strong>
+  是随文件保存的拍摄信息，可能包括参数、日期、机身或位置。同一次曝光得到的两个文件，保留的字段也可能不同。
 
-RAW 不是单一通用文件类型，而是一组因相机而异的格式，分享前通常需要转换。JPEG 的色彩和影调已经过处理，并采用有损压缩；反复编辑保存可能累积损失。HEIF 的支持和功能取决于生成文件的相机与接收软件。
+## 什么时候值得保留 RAW？
 
-## 一次拍摄，不同种类的信息
+想重新调白平衡、找回细微的影调层次，RAW 通常给你更多余地。拍摄时就丢掉的细节，换一种格式也可能救不回来。先看[高光警告和直方图](../../exposure/dynamic-range-histograms/)。如果存储空间有限，又需要马上交片，只拍 JPEG 也可以。
 
-假设相机使用 **F4、1/125 秒、ISO 400**。保存 RAW＋JPEG 不会产生两次不同的入射光曝光。之后 RAW 显影与机内 JPEG 可以在白平衡、反差、锐化和降噪上不同。EXIF 可能同时记录这些标称设置，但字段可能缺失、被修改或被移除。
+<details data-clarity-note="file-options">
+<summary>为什么用 X-T5 拍照时选不到 TIFF？</summary>
 
-<strong>标称相机设置不是完整的物理测量。</strong>
-它不能确定主体距离、精确光谱、对焦准确性，也不能证明画廊图片是否经过编辑。
+先看文件在<strong>哪一步</strong>生成。X-T5 的拍摄菜单可以选 JPEG 或 HEIF，也能同时保存 RAW。RAW 本身可选不压缩、无损压缩或有损压缩。
 
-## 为什么保留 RAW？
+[规格表](https://www.fujifilm-x.com/global/products/cameras/x-t5/specifications/)把 TIFF 列在机内 RAW 转换下。[回放菜单](https://fujifilm-dsc.com/en/manual/x-t5/playback/menu_playback/)还介绍了另一条路径，可以把已有的 HEIF 转为 8 位或 16 位 TIFF。两种做法都是在<strong>拍摄后</strong>生成副本。把处理过的 HEIF 转成 TIFF，无法还原已经丢失的 RAW 数据。实际选项请核对自己的机型和固件。
 
-根据捕获和软件条件，RAW 通常给后期白平衡与影调显影更多空间，但占用更多存储并需要处理。需要即时交付、小文件和兼容性时，JPEG 可能更合适。应按工作流程选择，不要认为一种格式永远更好。
+</details>
 
-X-T5 官方规格列出 JPEG、HEIF、RAW 和 TIFF 静态图像格式，其中 TIFF 仅用于机内 RAW 转换。这不表示它们存储的信息和行为完全相同。
+## 图注能证明什么？
 
-## EXIF、学习与隐私
+看一看[同一张样片下的机身和镜头](../../../galleries/#fujifilm-x-t5-xf16-50-official)。厂商给 Shiho Kawahara 的照片标了 **50 mm、f/4.8、1/125 秒、ISO 400**。你只读了网页，没有打开照片文件。下面哪句话有依据？
 
-EXIF 可帮助复习光圈、时间、ISO 和镜头信息，但它是有局限的证据：可以编辑，软件可以移除，画廊说明也可能手工填写。条目标注“页面展示曝光信息”，不表示提供原始文件下载。
+<details name="caption-check" data-clarity-choice="caption-file">
+<summary>文件里有 EXIF，还能下载原片</summary>
 
-分享前检查位置、序列号等身份信息。隐私需要时用已验证行为的工具移除位置元数据。
+回想一下，你看到的参数写在网页上。图注可以手工填写，导出的副本也可能丢失元数据。要确认文件里的 EXIF 和原片能否下载，还需要各自的证据。再试另一个选项。
 
-## 常见误区
+</details>
 
-- <strong>RAW 中的预览与 RAW 数据有相同编辑空间。</strong>
-  内嵌预览与传感器数据用途不同。
-- <strong>EXIF 能证明所有画廊说明。</strong>
-  它不是密码学证明，也可能在导出时丢失。
-- <strong>JPEG 和 RAW 只是扩展名不同。</strong>数据和处理流程有根本区别。
+<details name="caption-check" data-clarity-choice="caption-only">
+<summary>厂商给这张照片标注了这组参数</summary>
 
-## 练习：比较工作流程，不只是文件大小
+对。图注对应这一张照片。文件内是否保留 EXIF、能否获取原片，两件事都还不知道。即便看到文件中的 EXIF，部分字段也可能被编辑过。
 
-用静止场景和一组示例曝光参数保存 RAW＋JPEG，在可信软件中打开，做适度白平衡调整并导出副本。记录编辑了哪个文件、哪些元数据被保留。不要为了查看 EXIF 把私人原图上传到陌生网站。
+</details>
+
+## 检查真正要发出去的副本
+
+1. 选一张自己拍的、不含敏感内容的照片。如果有配套的 RAW 和 JPEG，试着各调一点[白平衡](../white-balance/)。只有一张 JPEG 也可以做后两步。
+2. 保留源文件，另存一份准备分享的副本。在本地打开<strong>刚导出的那份文件</strong>，按接收方的观看尺寸，和源文件对照。
+3. 查看副本的元数据，检查拍摄参数、位置和可能暴露身份的信息。如有不想公开的内容，调整导出设置后再检查新副本。有些查看器只显示部分字段，拿不准时先别分享。
+
+全程无需上传照片。选出打算分享的文件，说出你核对过的一项信息。然后试试[备份与导出练习](../../../practice/backup-and-export/)，或做一次[轻量后期](../../workflow/lightweight-editing/)。
 
 ## 继续学习
 
-先读[动态范围与直方图](../../exposure/dynamic-range-histograms/)，比较源文件与处理后文件中的影调证据，再继续阅读[分辨率与真实画质](../resolution-and-image-quality/)、[白平衡与色温](../white-balance/)和[胶片模拟、配方与 RAW 显影](../film-simulations/)。复习[数码相机如何工作](../../getting-started/digital-camera-works/)与 [ISO](../../exposure/iso/)，分清捕获和呈现。在[样片目录](../../../galleries/)查看有明确范围的外部样片；目录会区分页面曝光说明和原始文件可用性。
+如果两个版本看起来不同，先[按相同尺寸比较细节](../resolution-and-image-quality/)，再看[机内色彩设置](../film-simulations/)。想追溯拍摄过程，可以复习[数码相机如何工作](../../getting-started/digital-camera-works/)和 [ISO](../../exposure/iso/)。
 
 ## 资料来源
 
-- [Adobe：JPEG 与 RAW（英文）](https://www.adobe.com/creativecloud/file-types/image/comparison/jpeg-vs-raw.html)
-- [Adobe Lightroom Classic：元数据基础与操作（英文）](https://helpx.adobe.com/lightroom-classic/desktop/organize-photos-in-lightroom-classic/metadata-basics-actions.html)
-- [富士 X-T5：官方规格（英文）](https://fujifilm-x.com/global/products/cameras/x-t5/specifications/)，重点是静态图像文件格式及 TIFF 的使用限制。访问日期：2026-12-24。
+- [Adobe 对比 JPEG 与 RAW（英文）](https://www.adobe.com/creativecloud/file-types/image/comparison/jpeg-vs-raw.html)
+- [Adobe Lightroom Classic 元数据面板（英文）](https://helpx.adobe.com/lightroom-classic/desktop/organize-photos-in-lightroom-classic/metadata-basics-actions.html)
+- [富士 X-T5 拍摄菜单与 RAW 压缩选项（英文）](https://fujifilm-dsc.com/en/manual/x-t5/menu_shooting/image_quality_setting/)
+- [富士 X-T5 静态照片格式规格（英文）](https://www.fujifilm-x.com/global/products/cameras/x-t5/specifications/)
+- [富士 X-T5 回放菜单与 HEIF 转换（英文）](https://fujifilm-dsc.com/en/manual/x-t5/playback/menu_playback/)
+- [富士 XF16-50mm 镜头样片与图注（英文）](https://www.fujifilm-x.com/global/products/lenses/xf16-50mmf28-48-r-lm-wr/)

@@ -1,33 +1,50 @@
 {
   "id": "f-number",
-  "term": { "en": "F-number", "zh-cn": "F 值" },
+  "term": {
+    "en": "F-number",
+    "zh-cn": "F 值"
+  },
   "aliases": {
     "en": ["f-stop", "f/number", "aperture value"],
     "zh-cn": ["光圈值", "光圈系数", "f 值"]
   },
   "shortDefinition": {
-    "en": "Focal length divided by entrance-pupil diameter under the usual photographic model; smaller numbers indicate wider relative openings.",
-    "zh-cn": "在通常摄影模型中为焦距除以入瞳直径，数值越小表示相对开孔越大。"
+    "en": "For normal shooting distances, divide the focal length by the diameter of the entrance pupil, the opening you see from the front of the lens.",
+    "zh-cn": "在日常拍摄距离下，F 值等于焦距除以入瞳直径。入瞳就是从镜头前方看进去时看到的有效开口。"
   },
   "misconceptions": {
     "en": [
-      "The physical f-number does not change merely because the sensor format changes."
+      "A larger f-number means a smaller relative opening. In close-up work, effective aperture may need a separate calculation."
     ],
-    "zh-cn": ["仅仅更换传感器画幅，不会改变实际 F 值。"]
+    "zh-cn": ["F 值越大，相对开口越小。高倍率近摄时，还要考虑有效光圈。"]
   },
   "example": {
-    "en": "F4 describes half the entrance-pupil diameter of F2 at a given focal length.",
-    "zh-cn": "在给定焦距下，F4 的入瞳直径是 F2 的一半。"
+    "en": "On a 50 mm lens, f/2 means an entrance pupil about 25 mm across. At f/4 it is about 12.5 mm across, with a quarter of the area.",
+    "zh-cn": "一支 50 mm 镜头在 f/2 时，入瞳直径约为 25 mm。收到 f/4 时，直径约为 12.5 mm，面积剩下四分之一。"
   },
   "articleKey": "aperture",
   "relatedTerms": ["aperture", "exposure-stop", "depth-of-field"],
   "sources": [
     {
-      "url": "https://www.cambridgeincolour.com/tutorials/camera-exposure.htm",
+      "url": "https://www.edmundoptics.com/knowledge-center/application-notes/optics/geometrical-optics-101-paraxial-ray-tracing-calculations/",
+      "title": "Geometrical Optics 101 — Edmund Optics",
+      "locator": "Figure 8 and the following paragraph",
+      "accessedOn": "2026-12-26",
+      "supports": "The entrance pupil is the image of the aperture stop as viewed from object space."
+    },
+    {
+      "url": "https://www.edmundoptics.com/knowledge-center/application-notes/imaging/lens-iris-aperture-setting/",
+      "title": "System Throughput, f/#, and Numerical Aperture — Edmund Optics",
+      "locator": "Equation 1, Table 1 and working f-number",
+      "accessedOn": "2026-12-26",
+      "supports": "F-number and effective diameter, light throughput and high magnification limits."
+    },
+    {
+      "url": "https://cdn.cambridgeincolour.com/tutorials/camera-exposure.htm",
       "title": "Camera Exposure — Cambridge in Colour",
-      "locator": "F-stop and aperture area",
-      "accessedOn": "2026-10-28",
-      "supports": "The inverse f-number scale and its relationship to aperture area."
+      "locator": "Shutter Speed and Aperture Setting, By the Numbers",
+      "accessedOn": "2026-12-26",
+      "supports": "Doubling time doubles exposure for fixed light and aperture. F-number and light vary by an inverse square. The gain model is separate."
     }
   ],
   "reviewStatus": "published"

@@ -1,9 +1,12 @@
 {
   "id": "fujifilm-xf16-50-official",
   "resourceId": "fujifilm-xf16-50-samples",
-  "scope": { "type": "lens", "lensId": "fujifilm-xf16-50" },
+  "scope": {
+    "type": "lens",
+    "lensId": "fujifilm-xf16-50"
+  },
   "subjectTags": ["official-samples", "lens"],
-  "hasExif": "yes",
+  "hasExif": "unknown",
   "hasOriginalFiles": "unknown",
   "imageRightsNote": {
     "en": "Link only. Photographs remain on the manufacturer's website; no reuse or redistribution rights are claimed.",
@@ -12,16 +15,21 @@
   "verification": {
     "availability": "accessible",
     "identity": "confirmed",
-    "scopeEvidence": "The official product page presents samples for the named XF16-50mmF2.8-4.8 R LM WR; individual captions should still be read for their specific equipment.",
+    "scopeEvidence": "Nikola Krstic's 16 mm photo on the X-T5 and Rachel Claire's 50 mm photo on the X-T50 both name the XF16-50mmF2.8-4.8 R LM WR.",
     "rights": {
       "use": "link-only",
       "evidence": "No photograph is copied or hotlinked."
     },
     "status": "verified",
-    "lastChecked": "2026-10-28",
-    "lastVerified": "2026-10-28",
+    "lastChecked": "2026-12-26",
+    "lastVerified": "2026-12-26",
     "resolvedUrl": "https://www.fujifilm-x.com/global/products/lenses/xf16-50mmf28-48-r-lm-wr/",
-    "evidence": "The page is the named lens's official product page and contains its sample gallery with exposure captions."
+    "evidence": "Read the captions on the lens product page. No file was downloaded or inspected. Neither embedded metadata nor original-file availability is established."
   },
-  "reviewStatus": "published"
+  "reviewStatus": "published",
+  "scopeNote": {
+    "en": "Compare the 16 mm and 50 mm captions for the XF16-50mmF2.8-4.8 R LM WR. They show how the lens was used on different bodies. The framing also depends on where each photographer stood.",
+    "zh-cn": "对照 XF16-50mmF2.8-4.8 R LM WR 在 16 mm 和 50 mm 的图注。两张照片可用不同机身拍摄，取景范围还受拍摄位置影响。"
+  },
+  "exposureCaption": "yes"
 }

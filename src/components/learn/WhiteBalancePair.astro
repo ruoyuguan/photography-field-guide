@@ -1,0 +1,126 @@
+---
+import type { MarketingLocale } from '@utils/locale';
+interface Props {
+  locale: MarketingLocale;
+}
+const { locale } = Astro.props;
+const zh = locale === 'zh-cn';
+const rows = [
+  {
+    key: 'light',
+    heading: zh
+      ? '换灯，白平衡固定在 4500 K'
+      : 'Change the light. Keep WB at 4500 K.',
+    warmFirst: true,
+    name: zh ? '光源' : 'Light',
+  },
+  {
+    key: 'camera',
+    heading: zh
+      ? '灯光保持在 4500 K，只调白平衡'
+      : 'Keep the light at 4500 K. Change only WB.',
+    warmFirst: false,
+    name: zh ? '白平衡' : 'WB',
+  },
+];
+---
+
+<figure
+  id="kelvin-pair"
+  data-learn-target
+  tabindex="-1"
+  aria-labelledby="kelvin-caption"
+  data-lesson-diagram="white-balance"
+  class="not-content wb-pair"
+>
+  <figcaption id="kelvin-caption">
+    {zh
+      ? '同一张灰卡，为什么一个变冷、一个变暖？'
+      : 'One grey card. Which change makes it look warmer?'}
+  </figcaption>
+  {rows.map(({ key, heading, warmFirst, name }) => (
+    <div class="row" data-wb-variable={key}>
+      <strong>{heading}</strong>
+      <div class="pair">
+        {[3200, 6500].map((k, i) => {
+          const warm = warmFirst === (i === 0);
+          return (
+            <div data-look={warm ? 'warm' : 'cool'} data-k={k}>
+              <span>
+                {name} {k} K
+              </span>
+              <span class="sample" aria-hidden="true">
+                <span></span>
+              </span>
+              <b>{warm ? (zh ? '偏暖' : 'Warmer') : zh ? '偏冷' : 'Cooler'}</b>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  ))}
+  <p>
+    {zh
+      ? '假设两盏灯都接近常见白光，照度相同，曝光和其他设置固定。只比较冷暖方向，图中颜色没有经过测量。'
+      : 'Assume two near-white lights of equal illuminance. Hold exposure and all other settings steady. The colors illustrate the direction of the change only.'}
+  </p>
+</figure>
+<style>
+  .wb-pair {
+    margin-block: 1.2rem;
+    padding: clamp(0.85rem, 2vw, 1.35rem);
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.85rem;
+    background: var(--sl-color-gray-7, var(--sl-color-black));
+    color: var(--sl-color-white);
+    line-height: 1.5;
+    font-variant-numeric: tabular-nums;
+  }
+  figcaption {
+    font-size: 1.07rem;
+    font-weight: 700;
+    text-wrap: balance;
+  }
+  .row {
+    margin-top: 0.9rem;
+    border-top: 1px solid var(--sl-color-gray-5);
+    padding-top: 0.85rem;
+  }
+  strong {
+    display: block;
+    font-size: 1rem;
+    text-wrap: pretty;
+  }
+  .pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    font-size: 0.94rem;
+    text-align: center;
+    margin-top: 0.6rem;
+  }
+  .sample {
+    display: grid;
+    place-items: center;
+    background: #444443;
+    height: clamp(3.3rem, 8vw, 5rem);
+    margin-block: 0.35rem;
+    border-radius: 0.45rem;
+  }
+  .sample span {
+    width: 65%;
+    height: 70%;
+    border-radius: 2px;
+  }
+  [data-look='warm'] .sample span {
+    background: #dcb88e;
+  }
+  [data-look='cool'] .sample span {
+    background: #99bad7;
+  }
+  p {
+    font-size: 0.9rem;
+    margin: 1rem 0 0;
+    color: var(--sl-color-gray-2);
+  }
+</style>

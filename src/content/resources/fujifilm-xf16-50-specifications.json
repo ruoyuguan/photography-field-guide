@@ -11,22 +11,23 @@
   "languages": ["en"],
   "audience": ["beginner", "intermediate"],
   "purpose": {
-    "en": "Verify actual focal-length endpoints, full-frame equivalent range, and endpoint aperture specifications.",
-    "zh-cn": "核实实际焦距端点、全画幅等效范围和端点光圈规格。"
+    "en": "Read the physical focal length, equivalent field of view and maximum aperture at each end.",
+    "zh-cn": "分别找出实际焦距、等效视角和变焦两端的最大光圈。"
   },
   "editorialNote": {
-    "en": "Only endpoint maximum apertures are listed; intermediate values are not inferred by interpolation.",
-    "zh-cn": "规格仅列出两端最大光圈，本站不通过插值推断中间焦距数值。"
+    "en": "The table gives the endpoints. It does not specify exactly where the maximum aperture changes as you zoom.",
+    "zh-cn": "表里给出变焦两端的规格。转动变焦环时，最大光圈在哪个焦距改变，不能只看端点推算。"
   },
   "tags": ["lens", "focal-length", "aperture", "fujifilm-xf16-50"],
   "verification": {
     "availability": "accessible",
     "identity": "confirmed",
     "status": "verified",
-    "lastChecked": "2026-10-28",
-    "lastVerified": "2026-10-28",
+    "lastChecked": "2026-12-26",
+    "lastVerified": "2026-12-26",
     "resolvedUrl": "https://www.fujifilm-x.com/global/products/lenses/xf16-50mmf28-48-r-lm-wr/specifications/",
-    "evidence": "The official specification lists 16–50 mm, 24–76 mm equivalent, F2.8–F4.8 maximum, and F22 minimum aperture."
+    "evidence": "Read the focal-length and aperture rows. The published endpoints are 16–50 mm, 24–76 mm equivalent, F2.8–F4.8 and F22."
   },
-  "reviewStatus": "published"
+  "reviewStatus": "published",
+  "articleKey": "aperture"
 }

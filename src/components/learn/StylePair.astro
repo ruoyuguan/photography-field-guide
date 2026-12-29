@@ -1,0 +1,113 @@
+---
+import type { MarketingLocale } from '@utils/locale';
+interface Props {
+  locale: MarketingLocale;
+}
+const { locale } = Astro.props;
+const zh = locale === 'zh-cn';
+const versions = [
+  ['A', 'PROVIA/STANDARD', 4500],
+  ['B', 'ASTIA/SOFT', 4500],
+  ['C', 'ASTIA/SOFT', 5500],
+] as const;
+---
+
+<figure
+  id="style-pair"
+  data-lesson-diagram="rendering"
+  data-learn-target
+  tabindex="-1"
+  aria-labelledby="style-question"
+  class="not-content"
+>
+  <figcaption id="style-question">
+    {zh
+      ? '哪两份副本只换了胶片模拟？'
+      : 'Which two copies differ only in Film Simulation?'}
+  </figcaption>
+  <p>
+    {zh
+      ? '假设同一份 X-T5 RAW 显影三次。除表中两项外，所有设置都相同。'
+      : 'Imagine developing one X-T5 RAW file three times. Keep every other setting, including WB shift, fixed.'}
+  </p>
+  <div class="versions">
+    {versions.map(([id, look, k]) => (
+      <div data-version={id}>
+        <strong>{id}</strong>
+        <span data-style>{look}</span>
+        <span data-k={k}>
+          {zh ? '白平衡' : 'WB'} {k} K
+        </span>
+      </div>
+    ))}
+  </div>
+  <p class="note">
+    {zh
+      ? '这是对照用的设置示例。白平衡偏移也固定，不模拟某一种胶片的颜色。'
+      : 'Example settings for comparison. These labels do not simulate film colors.'}
+  </p>
+</figure>
+<style>
+  figure {
+    color: var(--sl-color-white);
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.85rem;
+    margin-block: 1.2rem;
+    padding: clamp(0.85rem, 2vw, 1.25rem);
+    background: var(--sl-color-gray-7, var(--sl-color-black));
+    line-height: 1.55;
+    container-type: inline-size;
+  }
+  figcaption {
+    font-weight: 700;
+    font-size: 1.07rem;
+    text-wrap: balance;
+  }
+  p {
+    color: var(--sl-color-gray-2);
+    font-size: 0.95rem;
+    margin-block: 0.65rem;
+  }
+  .versions {
+    margin-top: 1rem;
+    font-size: 0.95rem;
+  }
+  .versions div {
+    display: grid;
+    grid-template-columns: 2rem minmax(0, 1fr) auto;
+    gap: 0.75rem;
+    align-items: center;
+    border-block-start: 1px solid var(--sl-color-gray-5);
+    padding-block: 0.65rem;
+  }
+  strong {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    color: var(--sl-color-text-accent);
+    border: 1px solid currentColor;
+    font-size: 1rem;
+  }
+  [data-style] {
+    font-weight: 650;
+    overflow-wrap: anywhere;
+  }
+  [data-k] {
+    font-variant-numeric: tabular-nums;
+  }
+  @container (width < 23rem) {
+    .versions div {
+      grid-template-columns: 2rem 1fr;
+      gap: 0 0.75rem;
+    }
+    strong {
+      grid-row: span 2;
+    }
+  }
+  .note {
+    font-size: 0.89rem;
+    margin-bottom: 0;
+  }
+</style>

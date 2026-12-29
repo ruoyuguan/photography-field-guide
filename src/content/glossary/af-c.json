@@ -1,13 +1,16 @@
 {
   "id": "af-c",
-  "term": { "en": "Continuous Autofocus", "zh-cn": "连续自动对焦" },
+  "term": {
+    "en": "Continuous Autofocus",
+    "zh-cn": "连续自动对焦"
+  },
   "aliases": {
     "en": ["AF-C", "continuous AF", "AI Servo"],
     "zh-cn": ["AF-C", "连续对焦", "连续 AF"]
   },
   "shortDefinition": {
     "en": "On an X-T5 with normal half-press operation, autofocus continually adjusts to changes in subject distance.",
-    "zh-cn": "在 X-T5 正常半按快门操作时，自动对焦随主体距离变化持续调整。"
+    "zh-cn": "在 X-T5 的常规设置下，半按快门期间，相机会随主体距离的变化持续调整对焦。"
   },
   "misconceptions": {
     "en": [
@@ -26,7 +29,7 @@
       "url": "https://fujifilm-dsc.com/en/manual/x-t5/taking_photo/autofocus/",
       "title": "Autofocus — FUJIFILM X-T5 Owner’s Manual",
       "locator": "Focus Mode C (AF-C)",
-      "accessedOn": "2026-10-28",
+      "accessedOn": "2026-12-26",
       "supports": "Continuous-AF adjustment for changes in subject distance."
     }
   ],

@@ -1,6 +1,6 @@
 ---
 title: What Is Photography?
-description: Start with light, time, framing, and observation instead of a list of camera settings.
+description: Try two pictures at a window. Compare edges, focus and motion before learning about settings.
 translationKey: what-is-photography
 category: getting-started
 difficulty: beginner
@@ -8,57 +8,91 @@ reviewStatus: published
 draft: false
 prerequisites: []
 relatedConcepts: [exposure, focal-length, field-of-view]
-relatedTools: []
-lastReviewed: '2026-12-24'
+relatedTools: [exposure-stops]
+lastReviewed: '2026-12-26'
 sources:
-  - url: 'https://www.cambridgeincolour.com/tutorials/camera-exposure.htm'
+  - url: 'https://www.nikonusa.com/learn-and-explore/c/tips-and-techniques/composing-photographs'
+    title: 'Composing Photographs — Nikon'
+    locator: 'Opening marsh grass example and background comparison'
+    accessedOn: '2026-12-26'
+    supports: 'A different camera angle can separate a subject from a distracting background.'
+  - url: 'https://cdn.cambridgeincolour.com/tutorials/camera-lenses.htm'
+    title: 'Understanding Camera Lenses — Cambridge in Colour'
+    locator: 'Influence of Lens Focal Length'
+    accessedOn: '2026-12-26'
+    supports: 'Moving to change framing changes perspective. Focal length alone does not move the viewpoint.'
+  - url: 'https://cdn.cambridgeincolour.com/tutorials/camera-exposure.htm'
     title: 'Camera Exposure — Cambridge in Colour'
-    locator: 'Aperture and shutter speed'
-    accessedOn: '2026-12-24'
-    supports: 'The camera controls exposure through the light admitted by the lens and the duration of the exposure.'
+    locator: 'Shutter Speed and Aperture Setting, By the Numbers'
+    accessedOn: '2026-12-26'
+    supports: 'Doubling time doubles exposure for fixed light and aperture. F-number and light vary by an inverse square. The gain model is separate.'
+  - url: 'https://www.dpreview.com/articles/8148042898/exposure-vs-brightening/'
+    title: 'Exposure vs. Brightening — DPReview contributor gollywop'
+    locator: 'Background and definitions'
+    accessedOn: '2026-12-26'
+    supports: 'Physical exposure per unit area, gain and processing, and the distinction between sensor saturation and rendered clipping.'
 sidebar:
   order: 1
 ---
 
-A new camera presents dozens of choices. It is tempting to ask for one “best setting,” but that question leaves out the subject, the light, and the picture you want.
+import WindowPair from '@components/learn/WindowPair.astro';
 
-**Short answer:** photography is the deliberate recording of light over time. A useful beginner decision is not “Which number is best?” but “What should be sharp, bright, included, or emphasized?”
+**Short answer.** A photograph records light over time. Before your first frame, decide what should catch the eye. Then look at the edges and ask which details need to be clear. A phone or a camera in auto mode is enough to start.
 
-## A frame has four basic decisions
+<WindowPair locale="en" />
 
-| Decision  | Question to ask                                 | Camera connection                     |
-| --------- | ----------------------------------------------- | ------------------------------------- |
-| Light     | How much light reaches the sensor?              | Aperture and shutter time             |
-| Time      | Should movement freeze or blur?                 | Shutter speed                         |
-| Framing   | What belongs inside the picture?                | Camera position, focal length, sensor |
-| Rendering | How should the captured signal become an image? | ISO, RAW development, JPEG processing |
+## Try two frames by a window
 
-Focus is a separate choice, not a guarantee supplied by a fast shutter. Composition is not a formula that a more expensive camera performs for you.
+1. Put a cup next to a window, with a book standing farther back. Use one lens or the same zoom setting. Focus on the front of the cup and take a picture.
+2. Look for a book edge that seems to grow out of the rim. Move a small step sideways, aim at the same cup and refocus. Take a second picture.
+3. View both at the same size. Did the book edge move relative to the cup? Did a new object enter the frame? Keep whichever version better shows what matters to you.
 
-## Worked example: a person walking in shade
+No camera handy? Compare the edges above, then try [Subject and Background](../../composition/subject-and-background/). The pole and the person play the same roles as the book and cup.
 
-Suppose your example settings are **50 mm, F4, 1/125 s, ISO 400**. This is a starting point, not a universal recommendation. The walking motion may be reasonably frozen, but a passing bicycle could blur. The aperture affects the range of acceptable focus; ISO affects the camera's output mapping, not how many photons entered.
+## What did you change?
 
-If the result is too dark, first decide which trade-off you can accept: more time, a wider available aperture, or a brighter rendered output. If the person is soft because autofocus missed, increasing ISO will not fix it.
+| Decision | What to look for                                  | What you can try                             |
+| -------- | ------------------------------------------------- | -------------------------------------------- |
+| Framing  | Do two edges collide?                             | Move a little, then reframe.                 |
+| Focus    | Is the book sharper than the rim?                 | Put the focus point on the rim.              |
+| Time     | Is a moving hand streaked while the cup is sharp? | Try a shorter shutter time.                  |
+| Light    | Has the bright side of the cup lost texture?      | Try a lower exposure and compare the detail. |
 
-## The most useful habit: change one thing
+**Change one thing on purpose, then check what else moved.** A camera in an automatic mode can change several settings when you reframe. This pair tests alignment. A brightness difference alone cannot tell you what caused it. For a lighting comparison, keep the camera still and try [moving one light](../../composition/understanding-light/).
 
-Take one frame, change one control, and compare. Keep the camera position and subject unchanged. Ask what changed beyond brightness: background rendering, movement, noise, or framing? A controlled comparison teaches more than memorizing a “sunny-day rule.”
+## A moving subject changes the question
 
-## Common misconceptions
+Imagine a person walking in shade at **50 mm, F4, 1/125 s and ISO 400**. The street sign is sharp, but a swinging hand leaves a trail. You want a shorter trail. You have room to adjust the shutter and ISO.
 
-- **A good camera automatically makes a good photograph.** Equipment expands options; it does not choose your subject or timing.
-- **There is one correct exposure.** There can be several valid interpretations. Check important highlights and shadows rather than treating a meter reading as a verdict.
-- **Manual mode is the only serious mode.** Semi-automatic modes can be deliberate choices when you understand what the camera changes.
+<details name="first-shot" data-clarity-choice="first-iso">
+<summary>Keep 1/125 s and raise only ISO</summary>
 
-## Practice: the same scene, three intentions
+This can brighten the picture. The hand still has the same time to move. Try changing the length of the exposure instead.
 
-Photograph a static object near a window. Make one frame that includes the room, one closer frame, and one that emphasizes a small detail. Change your position before changing lenses. Then write down which decision mattered most. This exercise uses example intentions, not prescribed exposure settings.
+</details>
+
+<details name="first-shot" data-clarity-choice="first-time">
+<summary>Try 1/500 s and check the result</summary>
+
+With the same motion in the frame, the hand travels about a quarter as far during the exposure. At F4 in unchanged light, each unit of sensor area also gets a quarter as much light. A faster shutter cannot correct a missed focus.
+
+</details>
+
+[Compare the trails](../../exposure/shutter-speed/#motion-lab) or [see what happens at ISO 1600](../../../tools/exposure-stops/?example=motion). This example explains a trade-off. The best time depends on movement, distance and how large you show the picture.
+
+## Which photo would you keep?
+
+Choose one frame and finish this sentence in your own words. “I kept it because I can see … even though …” A little motion can be the point of the photograph. You decide whether the blur helps.
+
+Try a third picture that shows just one detail. You now have a starting point for [telling a story in three photos](../../field-practice/neighborhood-story/). To compare your own pictures, [start a review](../../../practice/photo-review/). Your files stay with you.
 
 ## Continue
 
-Next, follow the signal through the camera in [How a Digital Camera Works](../digital-camera-works/). After learning aperture, shutter speed, and ISO separately, use the [exposure triangle](../../exposure/exposure-triangle/) to review how the three settings relate. Find unfamiliar words in the [glossary](../../../glossary/).
+Follow one exposure through [How a Digital Camera Works](../digital-camera-works/). Use the [glossary](../../../glossary/) as needed. Once you know the individual controls, [the exposure triangle](../../exposure/exposure-triangle/) brings them together.
 
 ## Sources
 
-- [Cambridge in Colour: Camera Exposure](https://www.cambridgeincolour.com/tutorials/camera-exposure.htm)
+- [Composing Photographs — Nikon](https://www.nikonusa.com/learn-and-explore/c/tips-and-techniques/composing-photographs)
+- [Understanding Camera Lenses — Cambridge in Colour](https://cdn.cambridgeincolour.com/tutorials/camera-lenses.htm)
+- [Camera Exposure — Cambridge in Colour](https://cdn.cambridgeincolour.com/tutorials/camera-exposure.htm)
+- [Exposure vs. Brightening — DPReview contributor gollywop](https://www.dpreview.com/articles/8148042898/exposure-vs-brightening/)

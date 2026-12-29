@@ -1,65 +1,87 @@
 ---
 title: The Exposure Triangle
-description: Understand aperture, shutter speed, and ISO as separate creative and technical controls.
+description: Decide whether motion or depth of field matters more, then check what aperture, shutter time and ISO did to light and output.
 translationKey: exposure-triangle
 category: exposure
 difficulty: beginner
 reviewStatus: published
 draft: false
 prerequisites: [sensor-formats, aperture, shutter-speed, iso]
-relatedConcepts: []
+relatedConcepts: [aperture, shutter-speed, iso, exposure, depth-of-field]
 relatedTools: [exposure-stops]
-lastReviewed: '2026-12-24'
+lastReviewed: '2026-12-26'
 sources:
-  - url: 'https://www.cambridgeincolour.com/tutorials/camera-exposure.htm'
-    title: 'Camera Exposure: Aperture, ISO & Shutter Speed — Cambridge in Colour'
-    locator: 'Exposure Triangle; Aperture; Shutter Speed'
-    accessedOn: '2026-12-24'
-    supports: 'The roles of aperture and shutter duration, plus their relationships with depth of field and motion blur. Its simplified ISO “sensor sensitivity” language is not used as evidence for photon collection.'
-  - url: 'https://www.cambridgeincolour.com/tutorials/camera-sensors.htm'
-    title: 'How a Camera Sensor Works — Cambridge in Colour'
-    locator: 'Opening explanation of photosites and photon collection'
-    accessedOn: '2026-12-24'
-    supports: 'Sensors collect photons during the exposure and turn the resulting signal into digital values; changing output processing does not retroactively admit more light.'
+  - url: 'https://cdn.cambridgeincolour.com/tutorials/camera-exposure.htm'
+    title: 'Camera Exposure — Cambridge in Colour'
+    locator: 'Shutter Speed and Aperture Setting, By the Numbers'
+    accessedOn: '2026-12-26'
+    supports: 'Doubling time doubles exposure for fixed light and aperture. F-number and light vary by an inverse square. The gain model is separate.'
+  - url: 'https://cdn.cambridgeincolour.com/tutorials/camera-sensors.htm'
+    title: 'Understanding Digital Camera Sensors — Cambridge in Colour'
+    locator: 'Initial discussion of photosites and photons'
+    accessedOn: '2026-12-26'
+    supports: 'Photosites collect light during exposure and create a measurable signal.'
+  - url: 'https://www.dpreview.com/articles/8148042898/exposure-vs-brightening/'
+    title: 'Exposure vs. Brightening — DPReview contributor gollywop'
+    locator: 'Background and definitions'
+    accessedOn: '2026-12-26'
+    supports: 'Physical exposure per unit area, gain and processing, and the distinction between sensor saturation and rendered clipping.'
 sidebar:
   order: 7
+head:
+  - tag: meta
+    attrs:
+      data-pagefind-meta: search_aliases[content]
+      content: exposure triangle first settings ISO aperture shutter speed
 ---
 
-Aperture, shutter speed, and ISO are often grouped as the **exposure triangle**. They all influence image brightness, but they do not all change the amount of light reaching the sensor.
+import ExposurePair from '@components/learn/ExposurePair.astro';
 
-## Aperture
+**Which setting should I change first?** Decide what has to be clear. For a moving hand, choose the shutter time first. For a cup and a card at different distances, start with focus and aperture. Then check whether you can collect enough light and how you want to render it.
 
-Aperture is the opening through which light passes. The f-number is approximately the lens focal length divided by the entrance-pupil diameter.
+## One scene, two priorities
 
-- For the same lens, focus setting, and scene, a **lower f-number** such as f/1.8 delivers more light per unit area per unit time than f/5.6. When comparing different lenses, transmission and other conditions also matter.
-- Aperture also influences **depth of field** and background blur, together with focal length, focus distance, sensor size, and background distance.
+Put the cup in front of the card and move a hand through the frame. Keep the light, camera, lens, focus distance and framing steady.
 
-## Shutter speed
+- **You want the hand to look still.** Choose a shorter [shutter time](../shutter-speed/#motion-lab). You give up light. Try a wider aperture if the depth of field allows it. If you need to keep both settings, [raising ISO](../iso/) can brighten the result.
+- **You want the cup and card to look clear.** Check the [focus point](../../image-quality/autofocus/#focus-test). Then try a smaller opening, such as F8 instead of F4. Can you leave the shutter open longer?
 
-Shutter speed controls how long the sensor collects light during the exposure.
+<ExposurePair locale="en" example="aperture" />
 
-- With the aperture and scene unchanged, a **longer exposure time** collects more light but can increase motion blur.
-- A **shorter exposure time** collects less light but usually reduces motion blur.
+Closing from F4 to F8 gives a quarter as much light per second in this model. A fourfold increase in time restores the light per unit area. More of the still scene may look acceptably sharp, but the moving hand can leave a longer trail.
 
-## ISO
+### What if the hand must look still too?
 
-ISO is a standardized sensitivity setting. Changing it can affect how the captured signal is amplified, processed, and rendered into an image.
+Keep the same scene. You need F8 and 1/500 s, and you want as much light per unit area as at F4 and 1/500 s.
 
-- Higher ISO can make the image brighter.
-- Higher ISO does **not** allow more light through the lens.
-- With the scene, aperture, and shutter speed fixed, raising ISO does not increase the number of photons that reached the sensor.
+<details name="triangle-choice" data-clarity-choice="tri-iso">
+<summary>Raise ISO from 400 to 1600</summary>
 
-## A warning about “equivalent aperture”
+This can bring the nominal output back, but the smaller aperture still lets through a quarter as much light. Look at the light result separately.
 
-Crop factor must not be applied directly to your exposure settings. Moving a 50 mm f/1.8 lens to an APS-C camera does not change its marked focal length or f-number, and you do not need to multiply shutter speed or ISO by the crop factor to obtain a normal exposure.
+</details>
 
-Light per unit area and the total light collected across the whole sensor are different quantities; total light also depends on sensor area. Other equivalence discussions—such as depth of field or noise—require their own conditions and should be explained separately from exposure brightness.
+<details name="triangle-choice" data-clarity-choice="tri-light">
+<summary>Keep both settings and add light to the scene</summary>
 
-**Try it yourself:** compare two settings with the [exposure stops calculator](../../../tools/exposure-stops/). Start by changing only ISO and watch the light-exposure result remain unchanged.
+That can increase exposure. For the same surface, the light reflected toward the camera would have to rise by a factor of four to make up those two stops. A lamp can also change shadows. Check the result.
 
-Return to [Sensor formats](../../sensor-lens/sensor-formats/) or review [Equivalent focal length](../../sensor-lens/equivalent-focal-length/).
+</details>
+
+## What each control changes
+
+- **Aperture.** A lower f-number means a wider opening relative to focal length. At the same focus and transmission it admits more light per second per unit area. It also affects the [range that looks sharp](../../sensor-lens/depth-of-field/).
+- **Shutter.** More time means more light in steady illumination. A moving point can travel farther during that time.
+- **ISO.** Gain or processing can change how the signal is rendered. When an automatic mode also changes aperture or time, check all three values before attributing a difference to ISO.
+
+## What about a different sensor size?
+
+A 50 mm lens set to F1.8 keeps those markings on APS-C. For a normal exposure, do not multiply aperture, time or ISO by crop factor. At the same scene luminance, aperture, time and transmission, a comparable patch receives similar light **per unit area**. Total light over the frame also depends on area and the brightness distribution across the view.
+
+See [sensor formats](../../sensor-lens/sensor-formats/) and [equivalent focal length](../../sensor-lens/equivalent-focal-length/) for framing. Next, [count the stops](../exposure-stops/) or [repeat the F4 and F8 test](../aperture/) with your camera in manual mode.
 
 ## Sources
 
-- [Cambridge in Colour: Camera Exposure](https://www.cambridgeincolour.com/tutorials/camera-exposure.htm)
-- [Cambridge in Colour: How a Camera Sensor Works](https://www.cambridgeincolour.com/tutorials/camera-sensors.htm)
+- [Camera Exposure — Cambridge in Colour](https://cdn.cambridgeincolour.com/tutorials/camera-exposure.htm)
+- [Understanding Digital Camera Sensors — Cambridge in Colour](https://cdn.cambridgeincolour.com/tutorials/camera-sensors.htm)
+- [Exposure vs. Brightening — DPReview contributor gollywop](https://www.dpreview.com/articles/8148042898/exposure-vs-brightening/)

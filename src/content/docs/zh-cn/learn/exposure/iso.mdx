@@ -1,6 +1,6 @@
 ---
 title: ISO、信号与画面亮度
-description: 理解 ISO 怎样影响增益、处理和画面亮度，以及它为什么不会创造更多光。
+description: 为什么提高 ISO 能让画面更亮，却没有多收光？拍两张对照，分别检查噪点、运动和高光。
 translationKey: iso
 category: exposure
 difficulty: beginner
@@ -9,64 +9,98 @@ draft: false
 prerequisites: [aperture, shutter-speed]
 relatedConcepts: [iso, exposure, image-noise, raw]
 relatedTools: [exposure-stops]
-lastReviewed: '2026-12-24'
+lastReviewed: '2026-12-26'
 sources:
-  - url: 'https://photographylife.com/what-is-iso-in-photography'
-    title: 'What Is ISO in Photography? — Photography Life'
-    locator: 'What is ISO?; Common ISO myths; ISO and brightness'
-    accessedOn: '2026-12-24'
-    supports: 'ISO 是标准化的感光度设置，可影响增益、处理和输出亮度，而不是增加到达传感器的光子。'
+  - url: 'https://www.dpreview.com/articles/8148042898/exposure-vs-brightening/'
+    title: 'Exposure vs. Brightening — DPReview contributor gollywop'
+    locator: 'Background and definitions'
+    accessedOn: '2026-12-26'
+    supports: '单位面积曝光、增益与处理，以及感光单元饱和与输出截断的区别。'
+  - url: 'https://www.dpreview.com/articles/0388507676/sources-of-noise-part-two-electronic-noise/'
+    title: 'Sources of camera noise part two: Electronic Noise — DPReview'
+    locator: 'At low ISOs and At high ISOs'
+    accessedOn: '2026-12-26'
+    supports: '读出噪声、增益、随相机变化的影响及高光取舍。'
+  - url: 'https://homes.psd.uchicago.edu/~ejmartin/pix/20d/tests/noise/noise.html'
+    title: 'Noise, Dynamic Range and Bit Depth in Digital SLRs — Emil Martinec'
+    locator: 'Photon shot noise and Sensor read noise'
+    accessedOn: '2026-12-26'
+    supports: '在泊松模型中，标准差随平均计数的平方根变化。真实相机还存在其他噪声。'
+  - url: 'https://fujifilm-dsc.com/en/manual/x-t5/taking_photo/iso/'
+    title: 'Sensitivity — FUJIFILM X-T5 Owner’s Manual'
+    locator: 'AUTO and MIN. SHUTTER SPEED'
+    accessedOn: '2026-12-26'
+    supports: '此机型自动 ISO 达到上限后，若仍欠曝，可能使用更慢的快门。'
 sidebar:
   order: 3
+head:
+  - tag: meta
+    attrs:
+      data-pagefind-meta: search_aliases[content]
+      content: ISO 噪点 高 ISO 感光度 噪声 为什么 亮度 提高 进光 量 高感 光子 散粒 噪声
 ---
 
-ISO 常被简化为“让传感器更敏感”，听起来像是传感器收集了额外的光。这种说法掩盖了<strong>捕获的光</strong>与<strong>呈现的图像</strong>之间的重要区别。
+import ExposurePair from '@components/learn/ExposurePair.astro';
 
-<strong>简短回答：</strong>ISO
-是相机上标准化的感光度设置。根据相机和文件的不同，调整 ISO
-可以影响信号增益、处理和画面亮度。在场景、光圈和快门时间固定时，提高 ISO
-不会增加光子，也不会改变传感器接收到的光曝光。它与噪点的关系取决于整个捕获和处理过程。
+<strong>提高 ISO 会多收光吗？</strong>光线、镜头、光圈和快门时间不变，调高 ISO
+可以让画面更亮，传感器收到的光量仍然一样。
 
-## 曝光不等于画面亮度
+## 先只改 ISO
 
-对同一场景，光圈和快门时间共同决定传感器接收到的光曝光。ISO 相关增益或处理再影响信号及其呈现。不同相机的内部实现不同，RAW 转换软件也可能用不同方式解释同一文件。不能只凭场景亮度、F 值、快门和 ISO 精确预测 JPEG 像素值。
+把一张白色标签放在深色布料旁边。猜一猜，只把 ISO 翻倍，下面哪个结果会变？
 
-| 同一场景与相机        | 曝光期间收集的光               | 通常的输出表现                       |
-| --------------------- | ------------------------------ | ------------------------------------ |
-| F4、1/125 秒、ISO 400 | 参考示例                       | 参考呈现                             |
-| F4、1/125 秒、ISO 800 | 在这项比较中不变               | 通常更亮                             |
-| F4、1/250 秒、ISO 800 | 曝光时间减半，因此收集的光更少 | 常用于维持亮度，但噪点和运动呈现不同 |
+<ExposurePair locale="zh-cn" example="iso" />
 
-## 为什么高 ISO 常显得噪点更多？
+ISO 是相机的标准化感光度设置。相机可以放大信号，也可以改变处理方式。这里的<strong>标称输出</strong>是一个简化估计，算到影调处理之前为止。它翻倍时，JPEG 里每个像素的数值未必翻倍。
 
-弱光下，你可能需要缩短曝光时间，或者镜头已经开到可用的最大光圈。提高 ISO 可以维持画面亮度，但信噪比可能变差，因为<strong>捕获的光更少</strong>，并不只是 ISO 数字大。固定光圈和快门时，ISO 与读出噪声、高光、处理之间的关系取决于相机。
+### 先拍两张，再加一张
 
-因此，“永远用最低 ISO”可能适得其反：它可能迫使快门慢到产生运动模糊，或造成之后需要大幅提亮的欠曝。
+1. 支稳相机，选手动曝光（M），关闭自动 ISO，保持光线、构图、焦点和照片风格不变。先试 **F2.8、1/125 秒、ISO 400**。也可以整组改用另一个光圈。给亮部留些余地。
+2. 保持光圈和时间不变，只改为 **ISO 800**。和第一张对比，白标签和深色布料有什么变化？标签上还有细节吗？看一看[高光警告和直方图](../dynamic-range-histograms/)。
+3. 保持 ISO 800，时间缩短到 **1/250 秒**。这次也和<strong>第一张</strong>比。模型中两张亮度相近，但第三张单位面积只收到一半的光。按相同大小看暗部纹理。没有看出差别，也可以如实记下。
 
-## 示例设置
+不能手动调参数时，用计算器做同一组比较。没有脚本也可以根据上图在纸上算一遍，把时间减半。
 
-假设静止主体在 **F2.8、1/60 秒、ISO 400** 下合适，而运动主体在你的示例条件下需要 **1/250 秒**。曝光时间约减少两档，把 ISO 从 400 提高到 1600，可提供两档标称亮度补偿。两次拍摄并不在物理上相同：较短的曝光收集的光更少，运动呈现也不同。
+## 噪点从哪里来？
 
-## 自动 ISO 仍然需要你做决定
+暗处本来收到的光就少，随机波动更容易显出来。提高 ISO 的<strong>同时</strong>缩短曝光时间，少收的光可能就是画面看起来更粗糙的重要原因。相机还会引入读出噪声。固定曝光后，改变 ISO 对暗部细节和高光余量的影响取决于机型和处理方式。
 
-自动 ISO 让相机在你配置的范围内选择 ISO。根据拍摄模式和机型，你通常可以设置 ISO 上限、最低快门速度或曝光补偿。要检查实际 ISO、光圈和快门速度，包括 ISO 到达上限后相机会怎样处理。应依据主体和意图设置这些限制；自动 ISO 不是独立的曝光模式，也不保证结果合适。
+<details data-clarity-note="noise">
+<summary>为什么多收些光，信号看起来更稳定？</summary>
 
-## 常见误区
+假设画面里一小块区域平均探测到 **400** 个光子。在简化的散粒噪声模型里，典型波动大小是平均计数的平方根，约为 **20** 个，占 5%。如果平均只有 **100** 个，典型波动约 **10** 个，占 10%。光子少时，波动在信号里<strong>所占的比例更大</strong>。
 
-- <strong>提高 ISO 会让传感器收集更多光。</strong>
-  光圈、曝光时长、场景光和传感器面积决定集光，ISO 不增加光子。
-- <strong>高 ISO 是噪点唯一原因。</strong>
-  光子散粒噪声、读出、温度、处理和观看尺寸都有影响。
-- <strong>最低 ISO 永远最好。</strong>它可能牺牲必要的凝固运动能力或可用亮度。
+这里假设光线稳定、光子独立到达，忽略读出噪声、处理和截断。数字是模型示例，没有对应某台相机的实测值。只提高 ISO 不会让更多光子到达。
 
-## 练习：把光线与 ISO 分开
+</details>
 
-拍摄静止主体，固定光圈和快门，用 ISO 400 与 1600 示例值各拍一张，观察亮度和高光截断。接着缩短时间并提高 ISO，维持大致亮度，在相同观看尺寸下比较细节和噪点。不要根据一个 JPEG 预设推断所有传感器的表现。
+### 总选最低 ISO 吗？
 
-## 继续学习
+你需要 1/500 秒把挥动的手拍清楚。光圈已经开到你能接受的最大值，ISO 400 时测光建议 1/125 秒。现场光线不变。
 
-用[曝光档位工具](../../../tools/exposure-stops/)比较标称参数变化，再读[测光模式与自动 ISO](../metering-modes/)，配置并测试自动限制，而不把它们当作保证。[RAW、JPEG、HEIF 与 EXIF](../../image-quality/raw-jpeg-exif/)说明输出显影的位置，[动态范围与直方图](../dynamic-range-histograms/)把高光余量、阴影噪点与实际照片证据联系起来。运动问题可复习[快门速度](../shutter-speed/)。
+<details name="iso-choice" data-clarity-choice="iso-slow">
+<summary>保留 ISO 400，接受 1/125 秒</summary>
 
-## 资料来源
+这样能多收光，但手在画面中以相同速度移动时，拖影可能长到四倍。想保留动作轨迹可以试试。想把手拍清楚，就先保住所需的快门时间。
 
-- [Photography Life：什么是摄影中的 ISO（英文）](https://photographylife.com/what-is-iso-in-photography)
+</details>
+
+<details name="iso-choice" data-clarity-choice="iso-fast">
+<summary>保留 1/500 秒，试试 ISO 1600</summary>
+
+想把手拍清楚，可以先这样试。少收两档光后，模型中的标称输出回到了原来的水平。看手的轮廓，也看暗部纹理。有条件时，再增加照明试一次。
+
+</details>
+
+## 自动 ISO 到底选了什么？
+
+可以让相机选 ISO，自己控制其他设置。拍完要看实际快门时间、光圈和 ISO。以 X-T5 为例，如果 ISO 到达上限后依然欠曝，相机可能使用比你设的最低快门速度更慢的快门。详见[测光模式与自动 ISO](../metering-modes/)。
+
+手还是发糊，就去[比较拖影长度](../shutter-speed/#motion-lab)。两种文件看起来不同，可以查[RAW 和显影后的图像](../../image-quality/raw-jpeg-exif/)。最后[选好下一张要改的一项设置](../../field-practice/photo-review/)。
+
+## 参考资料
+
+- [DPReview 撰稿人 gollywop · 曝光与提亮](https://www.dpreview.com/articles/8148042898/exposure-vs-brightening/)
+- [DPReview · 读出噪声及其与增益的关系](https://www.dpreview.com/articles/0388507676/sources-of-noise-part-two-electronic-noise/)
+- [Emil Martinec · 光子散粒噪声与读出噪声](https://homes.psd.uchicago.edu/~ejmartin/pix/20d/tests/noise/noise.html)
+- [富士 X-T5 · 自动 ISO 的设置和边界](https://fujifilm-dsc.com/en/manual/x-t5/taking_photo/iso/)

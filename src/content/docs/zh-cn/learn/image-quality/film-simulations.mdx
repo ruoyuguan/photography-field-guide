@@ -1,6 +1,6 @@
 ---
 title: 胶片模拟、配方与 RAW 显影
-description: 分清富士胶片模拟、社区配方、RAW 显影、LUT 与软件预设，再选择适合自己的呈现流程。
+description: 同一张 RAW 的三个版本里，哪一组只改了胶片模拟？先看白平衡和风格，再读配方、预设和查找表。
 translationKey: film-simulations
 category: image-quality
 difficulty: beginner
@@ -10,160 +10,123 @@ prerequisites: [raw-jpeg-exif, white-balance]
 relatedConcepts:
   [film-simulation, film-simulation-recipe, raw, jpeg, white-balance, lut]
 relatedTools: []
-lastReviewed: '2026-10-28'
+lastReviewed: '2026-12-26'
 sources:
   - url: 'https://fujifilm-dsc.com/en/manual/x-t5/menu_shooting/image_quality_setting/'
-    title: 'IMAGE QUALITY SETTING (Still Photography) — FUJIFILM X-T5 Owner’s Manual'
-    locator: 'FILM SIMULATION; GRAIN EFFECT; WHITE BALANCE; TONE CURVE; COLOR; SHARPNESS'
-    accessedOn: '2026-10-28'
-    supports: 'Fujifilm’s camera-side film-simulation choices and their coexistence with separate tone, color, sharpness, grain, and white-balance settings.'
+    title: 'Film Simulation — FUJIFILM X-T5 Owner’s Manual'
+    locator: 'Film Simulation, Grain Effect, White Balance, Tone Curve, Color and Sharpness'
+    accessedOn: '2026-12-26'
+    supports: 'X-T5 的内置 PROVIA/STANDARD 与 ASTIA/SOFT 选项，以及可以分别设置的其他图像质量选项。'
   - url: 'https://fujifilm-dsc.com/en/manual/x-t5/playback/menu_playback/'
-    title: 'The Playback Menu — FUJIFILM X-T5 Owner’s Manual'
-    locator: 'RAW CONVERSION; Saving RAW Pictures in Another Format'
-    accessedOn: '2026-10-28'
-    supports: 'X-T5 RAW conversion and its adjustable film simulation, white-balance, tone, color, and output settings.'
+    title: 'RAW Conversion — FUJIFILM X-T5 Owner’s Manual'
+    locator: 'The Playback Menu, Saving RAW Pictures in Another Format'
+    accessedOn: '2026-12-26'
+    supports: '从同一份 RAW 选择胶片模拟、白平衡、白平衡偏移和影调选项，预览并另存副本。'
   - url: 'https://fujixweekly.com/fujifilm-x-trans-v-recipes/'
     title: 'Fujifilm X-Trans V Recipes — Fuji X Weekly'
-    locator: 'Compatibility statement and community recipe directory'
-    accessedOn: '2026-10-28'
-    supports: 'A third-party collection organized for stated camera generations, including X-T5; suggested adaptation of selected earlier-generation recipes rather than universal compatibility.'
+    locator: 'Camera list and exceptions in the introduction'
+    accessedOn: '2026-12-26'
+    supports: '这一第三方配方目录的适用机型包括 X-T5，作者说明了部分较早配方需要的调整。'
   - url: 'https://helpx.adobe.com/photoshop/desktop/save-and-export/export-files-to-different-formats/export-color-lookup-tables.html'
-    title: 'Export color lookup tables in Photoshop — Adobe'
-    locator: 'Color lookup tables; application and color-mode requirements'
-    accessedOn: '2026-10-28'
-    supports: 'LUTs as a way to save and apply color grades in compatible applications, with format and color-mode dependencies.'
+    title: 'Export color lookup tables — Adobe Photoshop'
+    locator: 'Color Lookup Tables and export formats by document color mode'
+    accessedOn: '2026-12-26'
+    supports: '查找表的调色用途、可用应用和文档色彩模式对导出格式的限制。'
+  - url: 'https://helpx.adobe.com/lightroom-classic/desktop/process-and-develop-photos/apply-presets.html'
+    title: 'Apply Presets in Lightroom Classic — Adobe'
+    locator: 'Applying and creating presets'
+    accessedOn: '2026-12-26'
+    supports: 'Lightroom Classic 预设可以应用预先保存的调整。'
 sidebar:
   order: 4
+head:
+  - tag: meta
+    attrs:
+      data-pagefind-meta: search_aliases[content]
+      content: 胶片 模拟 胶片模拟 配方 胶片 配方 富士 直出 白平衡 偏移 RAW 显影 预设 查找表 LUT
 ---
 
-为什么两张光圈、快门和 ISO 相同的 JPEG 看起来完全不同？曝光设置只描述了结果的一部分。色彩、影调、锐度和颗粒可能接受了不同的呈现决策。
+import StylePair from '@components/learn/StylePair.astro';
 
-**简短回答：** 富士 **Film Simulation（胶片模拟）** 是相机内一个已命名的呈现选项；第三方 **Film Simulation Recipe（胶片模拟配方）** 则是以这些选项为基础的一组相机设置建议。RAW 显影是在之后产生新的呈现，LUT 与软件预设是另一些软件侧工具，不是相机菜单的同义词。
+**胶片模拟是相机内置的一种风格。配方会告诉你，这种风格还要搭配哪些设置。** 如果一张照片更暖，先查白平衡有没有一起改。可以用下面三份设置试一试。
+
+<StylePair locale="zh-cn" />
+
+<details name="style-check" data-clarity-choice="style-ac">
+<summary>A 和 C</summary>
+
+两处都变了。即使 C 看上去更暖，也很难把变化归给胶片模拟。先找白平衡数字相同的两份。
+
+</details>
+
+<details name="style-check" data-clarity-choice="style-ab">
+<summary>A 和 B</summary>
+
+两份都用 4500 K，只把 PROVIA 换成了 ASTIA。可以比较红色的深浅，或看杯子暗面和亮面的差别有没有变。哪种更合适，取决于照片的用途。
+
+</details>
+
+<details name="style-check" data-clarity-choice="style-bc">
+<summary>B 和 C</summary>
+
+两份都用 ASTIA，只有白平衡从 4500 K 调到 5500 K。这一对能帮你观察冷暖变化。要比较胶片模拟，请再找一组白平衡相同的副本。
+
+</details>
 
 ## 先分清五件事
 
-| 术语               | 在哪里起作用？                                     | 应核查什么？                                     |
-| ------------------ | -------------------------------------------------- | ------------------------------------------------ |
-| **富士胶片模拟**   | 兼容富士相机图像呈现流程中的一个已命名选项         | 相机型号、所选选项及关联图像质量设置             |
-| **胶片模拟配方**   | 第三方建议的一组相机设置                           | 适用代际／型号、每个菜单项、假设条件与自己的测试 |
-| **RAW 显影／转换** | 把传感器数据处理成已呈现图像，可在机内或软件中完成 | 转换器、可用控制、输入数据与输出色彩管理         |
-| **LUT（查找表）**  | 兼容软件或设备使用的颜色数值映射                   | 输入／输出预期、色彩空间、应用与设计用途         |
-| **软件预设**       | 编辑应用中保存的指令或调整                         | 支持的应用／版本、可用控制和底层图像             |
-
-所以，一种“风格”不是通用文件格式。把配方数字抄进无关软件，或把 LUT 当作富士菜单设置，都跳过了让这些指令有意义的系统。
+| 名称          | 你会做什么                       | 先检查什么                           |
+| ------------- | -------------------------------- | ------------------------------------ |
+| 富士胶片模拟  | 在相机上选一种内置风格           | 机型、可用风格和其他图像设置         |
+| 胶片模拟配方  | 按作者的建议设置几项参数         | 适用机型、每个菜单项和拍摄条件       |
+| RAW 显影      | 在相机或软件里从原始数据生成照片 | 支持的文件、处理选项和输出格式       |
+| LUT（查找表） | 按一张表转换颜色数值             | 输入和输出的色彩空间、软件和文件格式 |
+| 软件预设      | 一次应用一组保存好的调整         | 预设包含哪些改动，适用于什么照片     |
 
 ## 内置选项到底做什么？
 
-X-T5 说明书列出 **PROVIA/STANDARD**、**Velvia/VIVID**、**ASTIA/SOFT**、**CLASSIC CHROME**、**REALA ACE**、黑白选项等胶片模拟。说明书描述其呈现特征，例如更鲜艳或更柔和的色彩与反差，并建议根据主体与创作意图选择调色风格。
+以 X-T5 为例，**FILM SIMULATION** 菜单里有 PROVIA/STANDARD、ASTIA/SOFT、Velvia/VIVID 等选项。富士把 ASTIA 描述为色彩和反差较柔和的风格。拿同一个场景验证，看看你最在意的那处颜色或反差有没有变化。
 
-这些是厂商的呈现指导，不保证所有显示器上结果一致，也不是某选项客观最适合某题材的证明。胶片模拟能与独立的影调、锐度设置组合；白平衡、颗粒、色彩效果等其他图像质量控制也会继续改变交付图像。
-
-<svg
-  viewBox="0 0 760 330"
-  role="img"
-  aria-label="四条独立呈现路径：相机内置胶片模拟、一组配方设置、后期 RAW 显影，以及兼容软件中的 LUT"
-  style="max-width:100%;height:auto;background:#171717;border-radius:16px"
->
-  <g font-size="17">
-    <text x="26" y="34" fill="#fbbf24">
-      内置胶片模拟
-    </text>
-    <text x="26" y="61" fill="#d4d4d4">
-      相机中一个已命名的呈现选项
-    </text>
-    <path d="M 282 52 H 320" stroke="#fbbf24" stroke-width="2" />
-    <text x="336" y="59" fill="#ffffff">
-      机内 JPEG／HEIF
-    </text>
-    <text x="26" y="109" fill="#fbbf24">
-      第三方配方
-    </text>
-    <text x="26" y="136" fill="#d4d4d4">
-      模拟＋白平衡＋影调＋其他设置
-    </text>
-    <path d="M 336 127 H 374" stroke="#fbbf24" stroke-width="2" />
-    <text x="390" y="134" fill="#ffffff">
-      一整套待测试的配置
-    </text>
-    <text x="26" y="184" fill="#fbbf24">
-      RAW 显影
-    </text>
-    <text x="26" y="211" fill="#d4d4d4">
-      拍摄后处理传感器数据
-    </text>
-    <path d="M 282 202 H 320" stroke="#fbbf24" stroke-width="2" />
-    <text x="336" y="209" fill="#ffffff">
-      新呈现的副本
-    </text>
-    <text x="26" y="259" fill="#fbbf24">
-      兼容软件中的 LUT
-    </text>
-    <text x="26" y="286" fill="#d4d4d4">
-      定义输入颜色 → 映射输出颜色
-    </text>
-    <text x="390" y="276" fill="#a3a3a3">
-      不同路径，不是等价文件。
-    </text>
-    <text x="26" y="316" fill="#a3a3a3">
-      仅为流程概念图，不是色彩或胶片匹配模拟。
-    </text>
-  </g>
-</svg>
-
-图中路径并不必须互斥。例如，机内图像仍可后期编辑，RAW 转换也可以提供胶片模拟控制。图的重点是：**风格名称不能描述完整处理路径。**
+还可以单独设置颗粒、影调曲线、锐度、白平衡和白平衡偏移。两张 JPEG 即使选择了同一种模拟，其他设置不同，外观也可能不同。
 
 ## 配方是一个待检验的假设
 
-Fuji X Weekly 有一个面向第五代富士相机的配方目录，并明确列出 X-T5。这是**该第三方对其目录所作的兼容性说明**，不证明所有配方适用于每台富士相机，也不证明不同传感器和固件上呈现一致。
+先看原作者的页面。比如 Fuji X Weekly 的 X-Trans V 目录列出了 X-T5，也写明某些旧配方需要调整。这是作者对适用范围的说明，具体机型和设置还需逐项比对。
 
-尝试配方前，记录：
-
-1. 作者与精确配方网址，不只依赖转载截图。
-2. 适用相机代际与型号，以及声明的例外或替代项。
-3. 每项必要设置：胶片模拟、白平衡与白平衡偏移、影调曲线、色彩、颗粒及其他指定选项。
-4. 拍摄假设，例如光线、曝光方法、ISO 相关限制，以及示例是 JPEG 还是经过后期。
-5. 自己的相机实际提供哪些选项。不要悄悄替换缺失设置，还把结果称为同一配方。
-
-配方名称可能让人想到真实胶片，但名称本身不是与胶片实测匹配的证据。传感器数据、照明、处理、输出媒介和观看条件仍然不同。
+- 对照机型、固件和原文中的例外说明。遇到缺少的选项，把自己的做法记成改版。
+- 记录胶片模拟、白平衡、偏移、影调、色彩、颗粒以及作者指定的其他设置。
+- 留意示例的光线、曝光和 ISO 条件，分清机内直出和后期处理。用胶片命名的配方也不能保证还原那种胶片。
 
 ## 示例：分离一个呈现变量
 
-这是**建议的比较**，不是样片或推荐风格。在 X-T5 上，用稳定光线拍摄静止场景，其中放入肤色倾向、绿色和中性物体。固定光圈、快门时间、ISO、对焦、构图与白平衡。
+在 X-T5 上回放一张 RAW，选择 **RAW CONVERSION**。从同一份原片开始，照[上面 A、B 两组设置](#style-pair)各做一次转换。固定文件类型、色彩、影调、锐度、颗粒、白平衡及偏移。按 **Q** 预览，按 **MENU/OK** 保存副本。用同一块屏幕、相同大小比较。
 
-先选 **PROVIA/STANDARD** 作为有文档的基线，保存 JPEG。随后只把胶片模拟改为 **ASTIA/SOFT**，保持影调曲线、色彩、锐度、颗粒与白平衡不变。比较两份输出，描述实际观察到的区别，不要由此推断所有风景或人像都必须用其中某项。
-
-如果同时保存了 RAW，在 X-T5 播放菜单中打开 **RAW CONVERSION（RAW 转换）**。说明书列出胶片模拟、白平衡、WB Shift、影调曲线、色彩、锐度等控制，用于创建转换副本。一次只改一个变量，保存标注清楚的独立副本，保留原始捕获以便继续处理。
-
-这些控制的可用性和行为是相机特定的。其他厂商可能把机内风格称为照片风格、创意外观等；共用一个宣传词不代表处理相同。
+没有 RAW 时，找一个光线稳定的静物，固定机位、光圈、快门、ISO 和白平衡，换一次相机自带的风格再拍。若使用手机，也可以在同一张照片的两个副本上比较内置风格。要先看清应用是否同时自动调整了明暗。
 
 ## LUT 与软件预设的位置
 
-LUT 按既定表格映射颜色数值。有些 LUT 用于技术变换，有些保存创意调色。Adobe 文档说明导出 LUT 涉及应用、格式和色彩模式条件。同一文件不会自动成为有效相机配方，也不必然适合校正每种输入图像。
+查找表按输入颜色查出对应的输出。Adobe Photoshop 能导出调色用的 LUT，可选格式受文档色彩模式影响。套用之前，先对照作者要求的输入，例如已经调好的照片和待转换的视频可能需要完全不同的处理。
 
-软件预设则可能保存滑块、曲线、配置文件或其他应用特定调整。有些预设系统内部使用 LUT，但二者不是同义词。应用之前，确认预期输入、输出色彩空间、软件，以及它是为 JPEG、Log 视频还是某种 RAW 转换流程设计的。
+Lightroom Classic 的预设可以一次应用多项调整，例如曝光和颜色。预设名称相近，也要检查具体改了哪些选项。相机配方里的参数通常无法逐项照搬进软件。
 
 ## 常见误区
 
-- **“胶片模拟改变到达传感器的实际光线。”** 它是呈现选择；光圈、快门时间、照明与 ISO 仍需分别分析。
-- **“配方只是胶片模拟的名称。”** 配方通常依赖多项设置，包括白平衡偏移与影调控制。
-- **“配方以胶片命名，就证明与胶片效果相同。”** 创意名称不是等价性的测量。
-- **“所有配方都兼容所有富士相机代际。”** 菜单选项和声明兼容性不同，应核查每个来源和机型。
-- **“LUT、预设和胶片模拟只是不同软件里的同一件事。”** 它们属于不同处理系统和输入假设。
-- **“保存 RAW 后，机内风格就没意义。”** 即时 JPEG 仍有用途，RAW 则保留另一条显影路径，选择取决于需要的工作流程。
+- 改胶片模拟不会让曝光时的传感器收到更多光。改变[曝光设置](../../exposure/exposure-stops/)时要另做对照。
+- 有 RAW 也可以保留喜欢的直出 JPEG。换一种软件重新显影，起点和选项可能不同。
+- 一组配方能提高操作效率。如果想知道哪一项改变了照片，先把设置拆开比较。
 
 ## 练习：先比较，再收集风格
 
-使用上面的固定场景，做两份只有**一个**呈现变量不同的输出。记录完整设置和观看条件，分别用一句话描述色彩、亮部／暗部反差，以及结果是否符合你的目的。能描述第一组比较之前，不要同时添加颗粒或改变白平衡。
-
-若想测试社区配方，选一个明确说明支持你相机代际的配方。沿署名链接核查每项设置，并在同一照明下与基线比较。缺少控制时停止并记录不兼容，不要猜。学习这些区别不需要下载应用或购买合集。
+先比较 A 和 B，再比较 B 和 C。挑一处你看得清的差别，用一句话说出改变了哪个设置、画面哪里变了、你为什么愿意保留或撤销。看不出明显差别也可以记录下来。没有相机时，直接用上方的选项练习判断。
 
 ## 继续学习
 
-复习[白平衡与色温](../white-balance/)分离重要的色彩变量，复习 [RAW、JPEG、HEIF 与 EXIF](../raw-jpeg-exif/)分清数据与处理后的文件。捕获的亮度方面可阅读[曝光档位](../../exposure/exposure-stops/)。[X-T5 器材指南](../../../gear/fujifilm-x-t5/)提供官方说明书入口。
+回到[白平衡的两组对照](../white-balance/#kelvin-pair)，或者在[轻量后期里比较一次冷暖](../../workflow/lightweight-editing/#edit-balance)。存原片和成片前可以查[文件格式](../raw-jpeg-exif/)。具体机身的说明书见 [X-T5 器材页](../../../gear/fujifilm-x-t5/)。
 
 ## 资料来源
 
-- [富士 X-T5 官方说明书：图像质量设置——胶片模拟（英文）](https://fujifilm-dsc.com/en/manual/x-t5/menu_shooting/image_quality_setting/)
-- [富士 X-T5 官方说明书：播放菜单——RAW 转换（英文）](https://fujifilm-dsc.com/en/manual/x-t5/playback/menu_playback/)
-- [Fuji X Weekly：Fujifilm X-Trans V 配方（英文）](https://fujixweekly.com/fujifilm-x-trans-v-recipes/)——第三方配方目录及其兼容性声明
-- [Adobe：在 Photoshop 中导出颜色查找表（英文）](https://helpx.adobe.com/photoshop/desktop/save-and-export/export-files-to-different-formats/export-color-lookup-tables.html)
+- [富士 X-T5 说明书 · 胶片模拟与图像质量设置（英文）](https://fujifilm-dsc.com/en/manual/x-t5/menu_shooting/image_quality_setting/)
+- [富士 X-T5 说明书 · 回放菜单中的 RAW 转换（英文）](https://fujifilm-dsc.com/en/manual/x-t5/playback/menu_playback/)
+- [Fuji X Weekly · X-Trans V 第三方配方目录（英文）](https://fujixweekly.com/fujifilm-x-trans-v-recipes/)
+- [Adobe Photoshop · 导出颜色查找表（英文）](https://helpx.adobe.com/photoshop/desktop/save-and-export/export-files-to-different-formats/export-color-lookup-tables.html)
+- [Adobe Lightroom Classic · 应用预设（英文）](https://helpx.adobe.com/lightroom-classic/desktop/process-and-develop-photos/apply-presets.html)

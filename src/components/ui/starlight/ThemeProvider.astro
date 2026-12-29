@@ -1,23 +1,14 @@
 ---
+import ThemePreference from '@components/ThemePreference.astro';
 import { Icon } from '@astrojs/starlight/components';
 ---
 
 {/* Keep Starlight's early theme/picker contract; browser storage is optional. */}
+<ThemePreference />
 <script is:inline>
   window.StarlightThemeProvider = (() => {
-    let storedTheme;
-    try {
-      storedTheme = localStorage.getItem('starlight-theme');
-    } catch {
-      /* Restricted storage. */
-    }
-    if (storedTheme !== 'light' && storedTheme !== 'dark') storedTheme = null;
-    const theme =
-      storedTheme ||
-      (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
-    document.documentElement.dataset.theme = theme;
     return {
-      updatePickers(value = storedTheme || 'auto') {
+      updatePickers(value = document.documentElement.dataset.theme || 'auto') {
         document.querySelectorAll('starlight-theme-select').forEach(picker => {
           const select = picker.querySelector('select');
           if (select) select.value = value;

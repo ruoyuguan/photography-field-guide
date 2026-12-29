@@ -3,6 +3,7 @@ import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 import starlight from '@astrojs/starlight';
 import mdx from '@astrojs/mdx';
+import lessonTables from './src/utils/lesson-tables.mjs';
 import {
   DEFAULT_SITE_ORIGIN,
   absoluteSiteUrl,
@@ -134,6 +135,7 @@ export default defineConfig({
       // Starlight applies Astro's base to this logical public asset path.
       favicon: '/favicon.ico',
       components: {
+        LanguageSelect: './src/components/ui/starlight/LanguageSelect.astro',
         ThemeProvider: './src/components/ui/starlight/ThemeProvider.astro',
         SiteTitle: './src/components/ui/starlight/SiteTitle.astro',
         Head: './src/components/ui/starlight/Head.astro',
@@ -152,6 +154,8 @@ export default defineConfig({
         },
       ],
     }),
+    // Process generated Starlight heading IDs before the MDX renderer consumes them.
+    lessonTables(),
     mdx(),
   ],
   experimental: {

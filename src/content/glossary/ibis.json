@@ -1,13 +1,16 @@
 {
   "id": "ibis",
-  "term": { "en": "In-body image stabilization", "zh-cn": "机身图像防抖" },
+  "term": {
+    "en": "In-body image stabilization",
+    "zh-cn": "机身图像防抖"
+  },
   "aliases": {
     "en": ["IBIS", "sensor-shift stabilization"],
     "zh-cn": ["机身防抖", "传感器位移防抖"]
   },
   "shortDefinition": {
-    "en": "A camera mechanism that moves the sensor to compensate for certain camera movements during capture.",
-    "zh-cn": "相机通过移动传感器补偿某些拍摄时相机运动的机构。"
+    "en": "The camera moves its sensor to compensate for some camera movement during an exposure.",
+    "zh-cn": "曝光时，相机通过移动传感器来补偿部分机身抖动。"
   },
   "misconceptions": {
     "en": [
@@ -23,11 +26,18 @@
   "relatedTerms": ["camera-shake", "shutter-speed", "sensor"],
   "sources": [
     {
-      "url": "https://fujifilm-x.com/global/products/cameras/x-t5/specifications/",
+      "url": "https://www.fujifilm-x.com/global/products/cameras/x-t5/specifications/",
       "title": "FUJIFILM X-T5 Specifications",
-      "locator": "Image Stabilizer",
-      "accessedOn": "2026-10-28",
+      "locator": "Image Stabilizer, mechanism and compensation effect notes",
+      "accessedOn": "2026-12-26",
       "supports": "The presence and mechanism of in-body stabilization in this specific camera."
+    },
+    {
+      "url": "https://www.nikon.com/company/technology/technology_fields/software_and_systems/image_stabilization/",
+      "title": "Image Stabilization — Nikon",
+      "locator": "Principle of optical image stabilization",
+      "accessedOn": "2026-12-26",
+      "supports": "Lens shift and sensor shift can compensate for camera shake."
     }
   ],
   "reviewStatus": "published"

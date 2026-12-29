@@ -1,0 +1,131 @@
+---
+import type { MarketingLocale } from '@utils/locale';
+
+interface Props {
+  locale: MarketingLocale;
+  kind: 'pupil' | 'shadow';
+}
+const { locale, kind } = Astro.props;
+const zh = locale === 'zh-cn';
+const panels = {
+  pupil: [
+    [
+      'F2',
+      zh ? '直径 25 mm，面积是 F4 的 4 倍' : '25 mm across · 4× the area at F4',
+    ],
+    [
+      'F4',
+      zh ? '直径 12.5 mm，作为面积基准' : '12.5 mm across · reference area',
+    ],
+  ],
+  shadow: zh
+    ? [
+        ['硬光', '明暗在很窄的范围内切换。'],
+        ['柔光', '明暗在更宽的范围内过渡。'],
+      ]
+    : [
+        ['Harder light', 'The change from light to shade is abrupt.'],
+        ['Softer light', 'The same change takes more space.'],
+      ],
+};
+const captions = {
+  pupil: zh
+    ? '同一支 50 mm 镜头，比较金色圆的大小'
+    : 'Compare the gold circles on the same 50 mm lens',
+  shadow: zh
+    ? '两端的明暗相同，只改变影子边缘的宽度'
+    : 'Same light and dark ends, different shadow edges',
+};
+const notes = {
+  pupil: zh
+    ? '两圆按入瞳直径的比例绘制。'
+    : 'The circle diameters show the entrance pupil ratio.',
+  shadow: zh
+    ? '只比较过渡宽度，两条色带不代表实测亮度。'
+    : 'These bands illustrate transition width. They do not plot measured luminance.',
+};
+---
+
+<figure class="not-content comparison" data-lesson-diagram={kind}>
+  <figcaption>{captions[kind]}</figcaption>
+  <div class="pair">
+    {panels[kind].map(([heading, caption]) => (
+      <div class="sample">
+        <strong>{heading}</strong>
+        <div class="patch" aria-hidden="true"></div>
+        <p>{caption}</p>
+      </div>
+    ))}
+  </div>
+  <p class="note">{notes[kind]}</p>
+</figure>
+<style>
+  .comparison {
+    color: var(--sl-color-white);
+    background: var(--sl-color-gray-7, var(--sl-color-black));
+    border: 1px solid var(--sl-color-gray-5);
+    padding: clamp(0.8rem, 2vw, 1.25rem);
+    border-radius: 0.85rem;
+    margin-block: 1.2rem;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+  }
+  figcaption,
+  strong {
+    font-weight: 650;
+  }
+  .sample p {
+    text-wrap: balance;
+  }
+  .pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 1rem 0;
+    text-align: center;
+  }
+  .patch {
+    display: grid;
+    place-items: center;
+    margin: 0.6rem auto;
+    border-radius: 0.45rem;
+    width: 100%;
+    height: 4.25rem;
+    border: 1px solid #78716c;
+  }
+  [data-lesson-diagram='pupil'] .patch {
+    border: 0;
+    height: auto;
+    aspect-ratio: 1;
+    max-width: 8rem;
+    background: #292524;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 2px #78716c;
+  }
+  [data-lesson-diagram='pupil'] .patch::before {
+    content: '';
+    width: 72%;
+    aspect-ratio: 1;
+    background: #fbbf24;
+    border-radius: 50%;
+  }
+  [data-lesson-diagram='pupil'] .sample:last-child .patch::before {
+    width: 36%;
+  }
+  [data-lesson-diagram='shadow'] .patch {
+    background: linear-gradient(90deg, #f4f1e9 49%, #383838 51%);
+  }
+  [data-lesson-diagram='shadow'] .sample:last-child .patch {
+    background: linear-gradient(90deg, #f4f1e9 8%, #383838 92%);
+  }
+  p {
+    font-size: 0.9375rem;
+    color: var(--sl-color-gray-2);
+    margin: 0;
+  }
+  .note {
+    margin-top: 0.8rem;
+    font-size: 0.875rem;
+    color: var(--sl-color-gray-2);
+  }
+</style>

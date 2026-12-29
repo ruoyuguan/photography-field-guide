@@ -11,22 +11,23 @@
   "languages": ["en"],
   "audience": ["beginner"],
   "purpose": {
-    "en": "Compare 36 × 24 mm full frame with Nikon DX and see a 1.5× field-of-view example.",
-    "zh-cn": "比较 36 × 24 mm 全画幅与尼康 DX，并查看 1.5× 视角示例。"
+    "en": "Compare the DX and FX formats using Nikon’s 24 mm example.",
+    "zh-cn": "用尼康的 24 mm 例子比较 DX 和 FX 的取景范围。"
   },
   "editorialNote": {
-    "en": "Nikon dimensions are one manufacturer's examples, not a definition of every APS-C camera.",
-    "zh-cn": "尼康尺寸是该厂商示例，不是所有 APS-C 相机的定义。"
+    "en": "The approximate 1.5× conversion describes field of view. The lens keeps its physical focal length.",
+    "zh-cn": "约 1.5 倍用于换算视角。镜头的实际焦距保持不变。"
   },
   "tags": ["sensor", "full-frame", "aps-c", "crop-factor"],
   "verification": {
     "availability": "accessible",
     "identity": "confirmed",
     "status": "verified",
-    "lastChecked": "2026-10-28",
-    "lastVerified": "2026-10-28",
+    "lastChecked": "2026-12-26",
+    "lastVerified": "2026-12-26",
     "resolvedUrl": "https://www.nikonusa.com/learn-and-explore/c/products-and-innovation/the-dx-and-fx-formats",
-    "evidence": "The Nikon page describes 36 × 24 mm FX, approximately 24 × 16 mm DX, and a 1.5× view comparison."
+    "evidence": "The DX and FX comparison lists approximate dimensions and the 24 mm DX to 36 mm FX field-of-view example."
   },
-  "reviewStatus": "published"
+  "reviewStatus": "published",
+  "articleKey": "equivalent-focal-length"
 }

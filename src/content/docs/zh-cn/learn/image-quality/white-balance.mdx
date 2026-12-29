@@ -1,6 +1,6 @@
 ---
 title: 白平衡与色温
-description: 理解照明、色彩补偿与输出工作流程，选择自动、预设、自定义或 K 值白平衡。
+description: 白杯发蓝，白平衡 K 值该调高还是调低？用两排灰卡分清光源和相机补偿，试一次混合光和文件副本的对照。
 translationKey: white-balance
 category: image-quality
 difficulty: beginner
@@ -10,163 +10,135 @@ prerequisites: [digital-camera-works, raw-jpeg-exif]
 relatedConcepts:
   [white-balance, color-temperature, raw, jpeg, exposure-compensation]
 relatedTools: []
-lastReviewed: '2026-10-28'
+lastReviewed: '2026-12-26'
 sources:
   - url: 'https://fujifilm-dsc.com/en/manual/x-t5/menu_shooting/image_quality_setting/'
-    title: 'IMAGE QUALITY SETTING (Still Photography) — FUJIFILM X-T5 Owner’s Manual'
-    locator: 'WHITE BALANCE; Fine-Tuning White Balance; Custom White Balance; Color Temperature'
-    accessedOn: '2026-10-28'
-    supports: 'Automatic, preset, custom and Kelvin white-balance choices; 2500–10000 K selection and fine-tuning; white-reference measurement; source color-temperature descriptions.'
+    title: 'White Balance — FUJIFILM X-T5 Owner’s Manual'
+    locator: 'White Balance, Fine-Tuning, Custom White Balance and Color Temperature'
+    accessedOn: '2026-12-26'
+    supports: 'X-T5 的白平衡选项、自定义测量、2500–10000 K 范围、微调与光源冷暖。'
   - url: 'https://onlinemanual.nikonimglib.com/z7_z6/en-nsg/05_basic_settings_02.html'
-    title: 'Nikon 参考说明书——白平衡'
+    title: 'White Balance — Nikon Z 7 / Z 6 Reference Manual'
     locator: 'Choosing a Color Temperature'
-    accessedOn: '2026-10-28'
-    supports: '其他条件固定时，手动白平衡K值调高通常使照片偏暖，调低使照片偏冷的补偿方向。'
+    accessedOn: '2026-12-26'
+    supports: '照明固定时，手动白平衡色温调高通常使画面偏暖，调低通常使画面偏冷。'
+  - url: 'https://cdn.cambridgeincolour.com/tutorials/white-balance.htm'
+    title: 'Understanding White Balance — Cambridge in Colour'
+    locator: 'Background: Color Temperature, neutral references and In Mixed Lighting'
+    accessedOn: '2026-12-26'
+    supports: '相关色温、绿与洋红的微调、中性参照和全局白平衡在混合光下的限制。'
+  - url: 'https://www.energy.gov/sites/default/files/2016/08/f33/led-color-characteristics-factsheet.pdf'
+    title: 'LED Color Characteristics — US Department of Energy'
+    locator: 'Pages 1, 3 and 4, spectral power distributions, CCT and color rendering'
+    accessedOn: '2026-12-26'
+    supports: '相关色温相同的白光光谱仍可不同，物体颜色也可能不同。'
+  - url: 'https://helpx.adobe.com/lightroom-classic/desktop/process-and-develop-photos/image-tone-color.html'
+    title: 'Work with image tone and color — Adobe Lightroom Classic'
+    locator: 'Set the white balance, Specify a neutral area, Fine-tune the white balance using the Temp and Tint controls'
+    accessedOn: '2026-12-26'
+    supports: '中性区域取样、色温与色调控件、RAW 和已处理文件的色温刻度不同。'
 sidebar:
   order: 3
 head:
   - tag: meta
     attrs:
       data-pagefind-meta: search_aliases[content]
-      content: 白 平衡
+      content: 白 平衡 白平衡 色温 K 值 为什么 照片 发蓝 偏黄 偏色 变暖 变冷 自动 白平衡 灰卡 白杯
 ---
 
-为什么同一面白墙在台灯旁偏暖，在阴影里偏蓝，显示在手机上又不一样？光线变了，相机与显示设备也会决定怎样呈现它。
+import WhiteBalancePair from '@components/learn/WhiteBalancePair.astro';
 
-**简短回答：** 白平衡是一种色彩呈现调整，用来补偿照明的颜色。可以从自动白平衡开始，已知光源时使用预设，需要一致性时用参考物测量自定义白平衡。固定照明、曝光与其他呈现设置时，手动白平衡 K 值调高通常使画面偏暖，调低使画面偏冷。白平衡不能代替曝光补偿。
+**白杯拍得发蓝，先看它是偏色，还是太暗。** 如果杯子明暗合适，只是颜色比你想要的冷，先试白平衡。灯光不变时，把相机手动白平衡的 K 值调高一点，照片通常会暖一些。
+
+<WhiteBalancePair locale="zh-cn" />
+
+你在窗边拍一张灰卡。光线稳定，手动曝光，白平衡设为 4000 K。灰卡偏蓝，你想让它接近中性。先试哪一项？
+
+<details name="wb-check" data-clarity-choice="wb-lower">
+<summary>把白平衡调到 3200 K</summary>
+
+这是给偏暖的光做更多偏冷的补偿。光线没变，灰卡通常会更蓝。回到 4000 K，看图中第二排，再试另一个方向。
+
+</details>
+
+<details name="wb-check" data-clarity-choice="wb-raise">
+<summary>把白平衡调到 5000 K</summary>
+
+这会让相机按更偏蓝的光来补偿，画面通常会变暖。比较两张里的灰卡。如果变黄了，就往回调一点。5000 K 只是这次试验的下一步。
+
+</details>
 
 ## 中性是一种关系，不是固定颜色
 
-白色物体在不同照明下会反射不同的光。人眼视觉适应能力很强，我们可能仍觉得它是白色；相机则要作出呈现决策，才能得到预期的中性外观。白平衡在呈现过程中改变相对色彩响应，不会改变已经到达传感器的光谱。
+同一个白杯放在台灯下和窗边，会把不同颜色的光反射到相机里。白平衡会改变照片里各颜色通道的相对强度。拍商品时，你可能想让杯子看起来洁白。拍晚餐时，留一点暖意也许更接近你的感受。
 
-因此，不存在对所有意图都唯一正确的白平衡。你可能想让白衬衫保持中性，保留餐厅的暖色氛围，或主动制造色偏。它们是不同目标，不是三组曝光设置。
-
-**白平衡与曝光回答不同的问题。** 曝光补偿通过当前模式可用的曝光控制改变相机的亮度目标；白平衡改变色彩呈现。看起来偏暖不一定是过曝，看起来偏蓝也不一定是欠曝。
+若杯身太暗或高光丢失了纹理，检查[曝光和直方图](../../exposure/dynamic-range-histograms/)。白平衡不会改变拍摄时传感器已经收到的光。它会影响成片的颜色，处理后的通道读数和明暗也可能跟着变。
 
 ## 四种有用的选择方法
 
-| 方法                  | 你决定什么？                       | 可作为起点的情况                 |
-| --------------------- | ---------------------------------- | -------------------------------- |
-| **自动白平衡（AWB）** | 让相机根据场景估计呈现方式         | 光线变化，或先拍一张再评估结果   |
-| **光源预设**          | 选择日光、阴影、白炽灯等已命名条件 | 已知且较稳定的光源               |
-| **自定义白平衡**      | 在实际照明下测量参考物             | 产品拍摄，或可重复的中性参考     |
-| **K 值／色温设置**    | 指定用于补偿的光源色温假设         | 控制变量测试，或可重复的主动起点 |
+| 方法              | 怎么做                           | 什么时候试                         |
+| ----------------- | -------------------------------- | ---------------------------------- |
+| 自动白平衡（AWB） | 让相机估计，再看白杯和周围的颜色 | 光线经常变，想先拍一张             |
+| 光源预设          | 试日光、阴影或白炽灯             | 知道主要光源，想固定一组照片的设置 |
+| 自定义白平衡      | 在主体所在的光线下测量参考物     | 想让一批商品照片的白色接近一致     |
+| 手动色温（K）     | 选一个数值，前后比较             | 想控制照片偏暖或偏冷的程度         |
 
-这些是起始方法，不是优劣排名。不同相机和模式的自动行为不同；预设无法识别所有真实灯具；自定义参考物必须真的被你想参考的光照亮。
-
-X-T5 的自动选项包括 **AUTO**、**WHITE PRIORITY** 和 **AMBIENCE PRIORITY**。说明书将后两者分别描述为在白炽灯下倾向于更白或更暖的白色。因此，“自动”不意味着场景只有一种可能解释。
+同一盏白炽灯下，富士 X-T5 的 **WHITE PRIORITY** 更倾向于把白色还原得洁白，**AMBIENCE PRIORITY** 会多留一些暖意。两者和 **AUTO** 都是自动选项。其他机型请对照说明书。
 
 ## K 值数字是什么意思？
 
-色温用开尔文（K）描述光源的一种属性。按 X-T5 说明书的描述，较低色温的光偏黄或偏红，较高色温的光偏蓝。这说的是**光本身**，并不保证把相机 K 值调高就一定让每个画面朝同一个简单方向变化。
+**先看这个数写在哪里。** 灯上标的色温描述光源。比较接近常见白光的光源时，较低的数值通常更偏黄红，较高的数值通常更偏蓝。单位是开尔文，写作 K。
 
-选择 K 值时，你向相机提供了一个需要补偿的光源假设。最终外观取决于这个假设与实际照明之间的关系。微调坐标轴和混合光源还会引入更多变量。
+相机白平衡菜单里的数字告诉相机按哪种光源来补偿。把它调高，相机按更偏蓝的光来处理。实际光线没变，照片通常就暖了一些。
 
-控制变量时可以直接这样操作：固定光线、曝光与其他呈现设置，手动白平衡 K 值调高，照片通常偏暖；调低，通常偏冷。这是相机作补偿的方向，与“光源本身色温越高越偏蓝”的描述方向相反。先用同一个中性物体比较两档，再改其他设置。
+<details data-clarity-note="lamp">
+<summary>两盏灯都标 4500 K，拍出来为什么还不一样？</summary>
 
-一个具体菜单例子：X-T5 提供 **2500–10000 K**，可通过后指令拨盘以 10 K 为步长调整，另有白平衡微调。这是此相机此菜单的记录，不要直接套到其他机型或采用不同控制的软件上。
+灯具常用<strong>相关色温</strong>来表示光色接近哪一种温度下的黑体辐射。它只用一个数字概括颜色。两盏灯的光谱可能不同，一盏可能偏绿，另一盏可能让红布看起来更鲜艳。即使灰卡看起来相近，旁边的布料也未必一样。
 
-<svg
-  viewBox="0 0 760 300"
-  role="img"
-  aria-label="白平衡概念图：照明与白平衡是已呈现图像的两个不同输入，曝光亮度是另一项独立控制"
-  style="max-width:100%;height:auto;background:#171717;border-radius:16px"
->
-  <g font-size="17">
-    <text x="28" y="35" fill="#fbbf24">
-      1 · 光线照亮参考物
-    </text>
-    <rect x="40" y="59" width="128" height="68" rx="8" fill="#c89355" />
-    <text x="51" y="101" fill="#171717">
-      偏暖照明
-    </text>
-    <rect x="210" y="59" width="128" height="68" rx="8" fill="#afc6d9" />
-    <text x="230" y="101" fill="#171717">
-      偏冷照明
-    </text>
-    <text x="404" y="100" fill="#d4d4d4">
-      相机捕获光线
-    </text>
-    <path d="M 368 93 H 390" stroke="#fbbf24" stroke-width="2" />
-    <text x="28" y="168" fill="#fbbf24">
-      2 · 选择呈现决策
-    </text>
-    <rect
-      x="40"
-      y="188"
-      width="202"
-      height="54"
-      rx="8"
-      fill="none"
-      stroke="#d4d4d4"
-      stroke-width="2"
-    />
-    <text x="58" y="222" fill="#ffffff">
-      自动／预设／自定义／K
-    </text>
-    <path d="M 263 215 H 295" stroke="#fbbf24" stroke-width="2" />
-    <rect x="313" y="188" width="203" height="54" rx="8" fill="#f4f1e9" />
-    <text x="351" y="222" fill="#171717">
-      预期的呈现
-    </text>
-    <text x="557" y="208" fill="#d4d4d4">
-      另一项独立决策：
-    </text>
-    <text x="557" y="235" fill="#ffffff">
-      曝光亮度
-    </text>
-    <text x="28" y="279" fill="#a3a3a3">
-      仅为概念插图，不代表实测色彩变换。
-    </text>
-  </g>
-</svg>
+如果冷暖合适，灰卡却偏绿或偏洋红，看看设备是否提供白平衡微调。需要还原材质颜色时，把实物也放进测试画面里。
 
-两个色块表示不同照明，不是经过科学标定的色温色卡。关键是分清决策顺序：光到达传感器，白平衡参与解释这些数据，而亮度不是其中任何一项的同义词。
+</details>
 
 ## 可重复的 X-T5 示例
 
-假设你在一盏稳定台灯下拍摄白色产品卡。这是**建议的测试布置**，不是本站提供的实拍，也不是对某一灯具的断言。
+1. 找一盏稳定的灯，在白杯旁放一张白色参考卡。固定机位和曝光，先拍一张自动白平衡的照片。想保留后期比较的余地，可选 RAW＋JPEG。
+2. 在 **IMAGE QUALITY SETTING → WHITE BALANCE** 里选一个可用的 **CUSTOM** 位置。让同一盏灯照亮的参考卡填满测量框，按到底测量。提示 UNDER 时按说明提高曝光补偿，OVER 时降低，再测一次。拍对照组前恢复相同的曝光设置。
+3. 使用测得的值重拍。比较杯身的白色和旁边的材料。需要手动对照，也可以选择 **COLOR TEMPERATURE**。这台机身提供 2500–10000 K，后指令拨盘可按 10 K 微调。
 
-1. 保存 RAW＋JPEG，以便比较机内呈现与后期显影。
-2. 从 **AWB** 开始，检查白卡和附近材质，而不只看相机亮度预览。
-3. 在 **图像质量设置 → 白平衡** 中选择自定义位置。按 X-T5 说明书，让白色参考物在同一台灯下填满测量目标，完成测量。若相机提示 UNDER 或 OVER，按其曝光提示调整，再测一次。
-4. 使用这个自定义值再拍一张，然后测试光源预设或 K 值。记录完整选择，包括微调，不要只记“K”。
-5. 保持显示设置一致再比较。问自己需要中性材质、保留氛围，还是主动色偏。
-
-非正式测试的参考物不一定是昂贵附件，但纸张的颜色、亮度和荧光特性会不同。方便的纸张不等于经认证的色彩校准目标。
+普通纸张可能带颜色或荧光，用它观察变化方向即可。没有手动选项时，也可以在一张已有照片的副本上比较冷暖。
 
 ## 混合光与困难场景
 
-人物同时被窗边自然光和白炽灯照亮时，会接收到两种不同照明。一个全局白平衡无法让两种光源的光谱变得相同。可以改变照明、移动主体、选择优先照顾的光源，或保留这种差异作为场景的一部分。
-
-大面积有色主体或有限的场景信息也可能影响自动白平衡。若结果不符合意图，X-T5 说明书提供了自定义测量或适当光源选项作为替代。不要只凭未经校准的屏幕或小缩略图判断。
+杯子一半靠窗，一半受台灯照明。调好靠窗的一面，另一面仍可能偏黄。先决定哪一面需要接近中性。再试着关掉一盏灯或挪动杯子，观察两侧的差别是否缩小。
 
 ## RAW、JPEG 与编辑空间
 
-机内 JPEG 中，白平衡已参与交付图像的呈现；RAW 通常让你在显影时有更多重新解释白平衡的自由，因为处理对象是传感器数据。这不代表 RAW 能无限恢复，也不代表每种转换器都能得到与机内 JPEG 完全相同的外观。
+[RAW 显影](../raw-jpeg-exif/)通常有更大的白平衡调整余地。JPEG 也能调整，但拍摄时的白平衡已经影响了文件中的颜色。
 
-若色彩一致性重要，即使保存 RAW，也应尽量让照明和拍摄参考接近预期。记录光源、参考物和处理选择；单独的 K 值不能记录全部信息。
+以 Lightroom Classic 为例，RAW 的色温可按 K 调整，JPEG 的 **Temp** 则用 −100 到 +100 的相对刻度。不能把相机上的 4500 K 直接抄过去。处理偏绿或偏洋红时，再单独试 **Tint**。
 
 ## 常见误区
 
-- **“K 值越高，画面就一定越暖。”** 对光源色温的描述，与根据假设光源进行补偿后的结果，是两件事。应结合实际光线测试完整设置。
-- **“AWB 能测出每种光源的真实颜色。”** 它会根据场景估计，也可能主动保留氛围等意图。
-- **“白平衡能修复曝光问题。”** 它改变色彩呈现，不改变到达传感器的光量。亮度与色彩要分开诊断。
-- **“一个设置能让混合光的每个区域都中性。”** 全局调整不能让不同照明区域共享同一光源光谱。
-- **“用 RAW 就不必管拍摄白平衡。”** 后期自由度不消除实际限制、一致性需求和参考物的价值。
+- 白墙也可能是米黄色。用吸管选中它，软件会尝试把原本的米黄色也校正掉。
+- 亮得发白的反光点可能已经截断。用软件取样时，优先选择本来应当中性、仍有层次的浅灰区域。
 
 ## 练习：分离照明、设置与意图
 
-用一个静止浅色物体和一盏稳定灯具。固定光圈、快门时间、ISO、机位和构图，保存 RAW＋JPEG，比较 AWB、匹配预设和自定义白平衡结果。比较色彩时不要调整曝光补偿。
+找一个静止的浅色物体。在同一盏灯下，用两个手动 K 值各拍一张，固定曝光、机位、白平衡微调和照片风格。拍之前先猜哪张更暖，拍后用同一块屏幕比较。想还原材质和想保留氛围时，你的选择会一样吗？
 
-写下哪个选项最符合**中性记录**，哪个最符合**氛围表达**，两者不必相同。然后在安全距离加入第二种光源，重复比较，找出各选项影响了画面哪些区域。这是观察练习，不是评选普遍适用的最佳预设。
+**没有手动 K 值？** 在[一张照片的副本上试调色温](../../workflow/lightweight-editing/#edit-balance)。只动一次色温滑块，再撤销。观察哪边更暖就好，不要把软件里的滑块数值当成灯的色温。
+
+有第二盏不同色温的灯时，重新开始一组。固定白平衡，换灯，尽量让照度相近。分开记录颜色和亮度的变化。没有第二盏灯，可回到[两排灰卡](#kelvin-pair)比较。
 
 ## 继续学习
 
-复习 [RAW、JPEG、HEIF 与 EXIF](../raw-jpeg-exif/) 了解呈现流程，复习[曝光补偿](../../exposure/exposure-compensation/)分清亮度决策。继续阅读[胶片模拟、配方与 RAW 显影](../film-simulations/)，理解白平衡如何与其他图像呈现选项配合。
+如果还想辨别整张照片的风格，去[比较两种胶片模拟](../film-simulations/#style-pair)。已经有照片了，可以在[轻量后期里只调一次白平衡](../../workflow/lightweight-editing/#edit-balance)，再看要不要保留这次调整。
 
 ## 资料来源
 
-- [富士 X-T5 官方说明书：图像质量设置——白平衡（英文）](https://fujifilm-dsc.com/en/manual/x-t5/menu_shooting/image_quality_setting/)
-
-- [Nikon 参考说明书：白平衡——选择色温](https://onlinemanual.nikonimglib.com/z7_z6/en-nsg/05_basic_settings_02.html)
+- [富士 X-T5 说明书 · 白平衡（英文）](https://fujifilm-dsc.com/en/manual/x-t5/menu_shooting/image_quality_setting/)
+- [尼康 Z 7 / Z 6 参考说明书 · 选择色温（英文）](https://onlinemanual.nikonimglib.com/z7_z6/en-nsg/05_basic_settings_02.html)
+- [Cambridge in Colour · 白平衡与混合光（英文）](https://cdn.cambridgeincolour.com/tutorials/white-balance.htm)
+- [美国能源部 · LED 的颜色特性，第 1、3、4 页，PDF（英文）](https://www.energy.gov/sites/default/files/2016/08/f33/led-color-characteristics-factsheet.pdf)
+- [Adobe Lightroom Classic · 白平衡取样和调整（英文）](https://helpx.adobe.com/lightroom-classic/desktop/process-and-develop-photos/image-tone-color.html)

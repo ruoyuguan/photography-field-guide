@@ -1,6 +1,9 @@
 {
   "id": "adobe-jpeg-raw",
-  "title": { "en": "JPEG vs. RAW", "zh-cn": "JPEG 与 RAW 对比" },
+  "title": {
+    "en": "JPEG vs. RAW",
+    "zh-cn": "JPEG 与 RAW 对比"
+  },
   "provider": "Adobe",
   "providerType": "official",
   "category": "tutorial",
@@ -8,22 +11,23 @@
   "languages": ["en"],
   "audience": ["beginner"],
   "purpose": {
-    "en": "Compare sensor-oriented RAW development with processed, compressed JPEG delivery.",
-    "zh-cn": "比较面向传感器的 RAW 显影与已处理、压缩的 JPEG 交付。"
+    "en": "Compare a shareable JPEG with a RAW file you can develop in several ways.",
+    "zh-cn": "比较方便分享的 JPEG 和可以多次显影的 RAW 文件。"
   },
   "editorialNote": {
-    "en": "Adobe publishes imaging software; the comparison is a format overview, not a camera-independent image-quality test.",
-    "zh-cn": "Adobe 是影像软件厂商；该对比是格式概述，不是跨相机的画质测试。"
+    "en": "Start with the editing examples. RAW compression and processing vary by camera, so check the file settings on yours.",
+    "zh-cn": "先看两种文件的编辑示例。RAW 的压缩和处理方式因机型而异，请再查自己的相机设置。"
   },
   "tags": ["raw", "jpeg", "workflow", "compression"],
   "verification": {
     "availability": "accessible",
     "identity": "confirmed",
     "status": "verified",
-    "lastChecked": "2026-10-28",
-    "lastVerified": "2026-10-28",
+    "lastChecked": "2026-12-26",
+    "lastVerified": "2026-12-26",
     "resolvedUrl": "https://www.adobe.com/creativecloud/file-types/image/comparison/jpeg-vs-raw.html",
-    "evidence": "The article compares RAW development flexibility with JPEG compression and delivery."
+    "evidence": "Read the JPEG compression and editing sections. The generalization about all RAW files being uncompressed is excluded."
   },
-  "reviewStatus": "published"
+  "reviewStatus": "published",
+  "articleKey": "raw-jpeg-exif"
 }

@@ -102,12 +102,19 @@ export async function checkPracticeIntegration({
       localStorage.setItem(${JSON.stringify(SHARED_KEY)}, ${JSON.stringify(sharedRecord)});
       localStorage.setItem(${JSON.stringify(EDITING_KEY)}, ${JSON.stringify(editingRecord)});
       localStorage.setItem('hs_theme', 'light');
+      localStorage.setItem('photography-field-guide:theme:v1', 'dark');
       localStorage.setItem(${JSON.stringify(PREFERENCE_KEY)}, ${JSON.stringify(PREFERENCE_VALUE)});
     })()`);
   }
 
   async function assertPreservedPreferences() {
     assert.equal(await evaluate(`localStorage.getItem('hs_theme')`), 'light');
+    assert.equal(
+      await evaluate(
+        `localStorage.getItem('photography-field-guide:theme:v1')`
+      ),
+      'dark'
+    );
     assert.equal(
       await evaluate(`localStorage.getItem(${JSON.stringify(PREFERENCE_KEY)})`),
       PREFERENCE_VALUE

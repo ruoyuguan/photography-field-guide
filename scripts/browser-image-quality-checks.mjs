@@ -7,9 +7,9 @@ const EN_PATH = '/learn/image-quality/resolution-and-image-quality/';
 const ZH_PATH = `/zh-cn${EN_PATH}`;
 const STAGES = ['scene', 'optics', 'sensor', 'rendering', 'output'];
 const SOURCES = [
-  'https://fujifilm-x.com/global/products/cameras/x-t5/specifications/',
-  'https://www.cambridgeincolour.com/tutorials/lens-quality-mtf-resolution.htm',
-  'https://www.cambridgeincolour.com/tutorials/diffraction-photography.htm',
+  'https://www.fujifilm-x.com/global/products/cameras/x-t5/specifications/',
+  'https://cdn.cambridgeincolour.com/tutorials/lens-quality-mtf-resolution.htm',
+  'https://cdn.cambridgeincolour.com/tutorials/diffraction-photography.htm',
   'https://www.edmundoptics.com/knowledge-center/application-notes/imaging/modulation-transfer-function-mtf-and-mtf-curves/',
   'https://helpx.adobe.com/ph_fil/lightroom-cc/how-to/sharpen-photos.html',
 ];

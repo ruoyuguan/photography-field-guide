@@ -1,0 +1,242 @@
+---
+import type { MarketingLocale } from '@utils/locale';
+import {
+  modeExamples,
+  baseSettings,
+  type ModeExample,
+} from '@utils/photography/mode-examples';
+import { formatShutter } from '@components/tools/tool-dom';
+interface Props {
+  locale: MarketingLocale;
+  show: 'controls' | 'compensation';
+}
+const { locale, show } = Astro.props;
+const zh = locale === 'zh-cn';
+const change = show === 'compensation';
+const unit = zh ? '秒' : 's';
+const labels = zh
+  ? {
+      P: [
+        '程序自动',
+        '先交给相机搭配',
+        '相机选择光圈和快门。',
+        '这里相机延长了曝光时间，也可能选择别的组合。',
+      ],
+      A: [
+        '光圈优先',
+        '自己定光圈',
+        '相机选择快门。留意时间会不会太长。',
+        '光圈保持不变，曝光时间加倍。',
+      ],
+      S: [
+        '快门优先',
+        '自己定快门',
+        '相机选择光圈。留意镜头还能不能开大。',
+        '曝光时间不变。镜头得能开到 F2.8。',
+      ],
+      M: [
+        '手动，固定 ISO',
+        '自己定光圈和快门',
+        '光线变了，相机也不会替你改这三个参数。',
+        '没有可自动调整的参数。补偿可能不可用，或只影响测光提示。',
+      ],
+      auto: [
+        '手动，自动 ISO',
+        '自己定光圈和快门',
+        '相机还能在允许范围内调整 ISO。',
+        '只改变 ISO。机型须支持在这种设置下补偿。',
+      ],
+    }
+  : ({
+      P: [
+        'Program',
+        'Let the camera start',
+        'The camera pairs aperture and shutter speed.',
+        'Here the camera lengthens the exposure. Other pairings are possible.',
+      ],
+      A: [
+        'Aperture priority',
+        'Set the aperture',
+        'The camera sets shutter speed. Watch for a long exposure.',
+        'Aperture stays put. Exposure time doubles.',
+      ],
+      S: [
+        'Shutter priority',
+        'Set the shutter speed',
+        'The camera sets aperture. Check how wide the lens can open.',
+        'Time stays put. The lens must be able to open to F2.8.',
+      ],
+      M: [
+        'Manual, fixed ISO',
+        'Set aperture and shutter',
+        'None of the three settings follows a change in light.',
+        'No automatic control remains. Compensation may be unavailable or affect only the meter indication.',
+      ],
+      auto: [
+        'Manual, Auto ISO',
+        'Set aperture and shutter',
+        'The camera can still adjust ISO within its limits.',
+        'Only ISO changes. The camera must support compensation with these settings.',
+      ],
+    } satisfies Record<ModeExample, string[]>);
+const format = (ratio: number) =>
+  (Math.abs(ratio - Math.round(ratio)) > 0.001 ? '≈' : '') +
+  String(Number(ratio.toFixed(2))) +
+  '×';
+const settings = (s: (typeof modeExamples)[number]['after']) => [
+  'F' + s.fNumber,
+  formatShutter(s.shutterSeconds) + ' ' + unit,
+  'ISO ' + s.iso,
+];
+const baseline = settings(baseSettings);
+---
+
+<figure data-exposure-decisions={show} class="decision not-content">
+  <figcaption>
+    {change
+      ? zh
+        ? '同样请求 +1 EV，哪一项会变？'
+        : 'What can change when you ask for +1 EV?'
+      : zh
+        ? '先固定 ISO，最后一行再开启自动 ISO'
+        : 'Start with a fixed ISO. Only the last row uses Auto ISO.'}
+    {change && (
+      <span class="start">
+        {zh ? '起点' : 'Start'} · {baseline.join(' · ')}
+      </span>
+    )}
+  </figcaption>
+  {modeExamples.map(({ mode, after, light, nominal }) => (
+    <div class="row" data-mode={mode}>
+      <div>
+        <strong class="badge">{mode === 'auto' ? 'M' : mode}</strong>
+        <span class="name">{labels[mode][0]}</span>
+      </div>
+      <div>
+        {change ? (
+          <>
+            <div class="numbers">
+              {settings(after).map((value, index) => (
+                <span data-changed={value !== baseline[index] ? 'yes' : 'no'}>
+                  {value}
+                </span>
+              ))}
+            </div>
+            <p>{labels[mode][3]}</p>
+            <div class="results">
+              <span>
+                {zh ? '单位面积受光量' : 'Light per unit area'}{' '}
+                <b>{format(light)}</b>
+              </span>
+              <span>
+                {zh ? '标称输出' : 'Nominal output'} <b>{format(nominal)}</b>
+              </span>
+            </div>
+          </>
+        ) : (
+          <>
+            <strong>{labels[mode][1]}</strong>
+            <p>{labels[mode][2]}</p>
+          </>
+        )}
+      </div>
+    </div>
+  ))}
+  {change && (
+    <p class="key">
+      {zh
+        ? '下划线标出改变的参数，倍数都与起点相比。按理想镜头和线性 ISO 模型计算，未计影调处理。把标称 F2.8 直接代入，约得 2.04 倍，通常把这一步称为一档。'
+        : 'Underlined values changed. Ratios compare with the start, using an ideal lens and linear ISO model before tone processing. The rounded marking F2.8 gives about 2.04× in this calculation, conventionally one stop.'}
+    </p>
+  )}
+</figure>
+<style>
+  .decision {
+    --accent: var(--sl-color-text-accent);
+    line-height: 1.55;
+    margin-block: 1.25rem;
+    overflow-wrap: anywhere;
+    container-type: inline-size;
+  }
+  figcaption {
+    font-weight: 650;
+    color: var(--sl-color-white);
+    margin-bottom: 0.8rem;
+  }
+  .start {
+    display: block;
+    color: var(--accent);
+    font-size: 0.9375rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .row {
+    display: grid;
+    grid-template-columns: 10.5rem minmax(0, 1fr);
+    gap: 0.75rem;
+    padding: 1rem 0.2rem;
+    border-block-start: 1px solid var(--sl-color-gray-5);
+    font-size: 0.95rem;
+  }
+  .row > div:first-child {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+  }
+  .badge {
+    flex-shrink: 0;
+    text-align: center;
+    min-width: 1.9rem;
+    background: var(--sl-color-accent-low);
+    color: var(--sl-color-white);
+    border-radius: 0.35rem;
+    padding: 0.15rem;
+    font-size: 1rem;
+  }
+  .name,
+  .numbers {
+    color: var(--sl-color-white);
+    font-weight: 600;
+  }
+  .numbers,
+  .results {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.1rem 0.85rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .numbers span,
+  .results span {
+    white-space: nowrap;
+  }
+  [data-changed='yes'] {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+    color: var(--accent);
+  }
+  .results {
+    font-size: 0.875rem;
+    margin-top: 0.45rem;
+  }
+  .results b {
+    color: var(--sl-color-white);
+  }
+  p {
+    margin: 0.25rem 0 0;
+  }
+  .key {
+    border-block-start: 1px solid var(--sl-color-gray-5);
+    padding-top: 0.75rem;
+    font-size: 0.875rem;
+  }
+  @container (max-width:30rem) {
+    .row {
+      grid-template-columns: 1fr;
+      gap: 0.4rem;
+    }
+    .numbers,
+    .results {
+      column-gap: 0.65rem;
+    }
+  }
+</style>

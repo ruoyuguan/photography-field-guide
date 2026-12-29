@@ -8,3 +8,4 @@ pagefind.one_result: 找到 1 条与“[SEARCH_TERM]”相关的结果
 pagefind.alt_search: 未找到与“[SEARCH_TERM]”相关的结果。显示与“[DIFFERENT_TERM]”相关的结果
 pagefind.search_suggestion: 请尝试较短或不同的关键词。
 pagefind.searching: 正在搜索“[SEARCH_TERM]”……
+heading.anchorLabel: 前往“{{title}}”一节

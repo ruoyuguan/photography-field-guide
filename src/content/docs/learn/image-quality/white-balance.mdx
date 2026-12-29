@@ -1,6 +1,6 @@
 ---
 title: White Balance and Color Temperature
-description: Choose automatic, preset, custom, or Kelvin white balance by understanding the light, the compensation, and the output workflow.
+description: Compare light color with camera white balance, predict which Kelvin setting warms a blue cup, and check mixed lighting and editing limits.
 translationKey: white-balance
 category: image-quality
 difficulty: beginner
@@ -10,158 +10,135 @@ prerequisites: [digital-camera-works, raw-jpeg-exif]
 relatedConcepts:
   [white-balance, color-temperature, raw, jpeg, exposure-compensation]
 relatedTools: []
-lastReviewed: '2026-10-28'
+lastReviewed: '2026-12-26'
 sources:
   - url: 'https://fujifilm-dsc.com/en/manual/x-t5/menu_shooting/image_quality_setting/'
-    title: 'IMAGE QUALITY SETTING (Still Photography) — FUJIFILM X-T5 Owner’s Manual'
-    locator: 'WHITE BALANCE; Fine-Tuning White Balance; Custom White Balance; Color Temperature'
-    accessedOn: '2026-10-28'
-    supports: 'Automatic, preset, custom and Kelvin white-balance choices; 2500–10000 K selection and fine-tuning; white-reference measurement; source color-temperature descriptions.'
+    title: 'White Balance — FUJIFILM X-T5 Owner’s Manual'
+    locator: 'White Balance, Fine-Tuning, Custom White Balance and Color Temperature'
+    accessedOn: '2026-12-26'
+    supports: 'X-T5 white-balance choices, custom measurement, 2500–10000 K range, fine steps and source color.'
   - url: 'https://onlinemanual.nikonimglib.com/z7_z6/en-nsg/05_basic_settings_02.html'
-    title: 'Nikon reference manual — White Balance'
+    title: 'White Balance — Nikon Z 7 / Z 6 Reference Manual'
     locator: 'Choosing a Color Temperature'
-    accessedOn: '2026-10-28'
-    supports: 'Direction of manual Kelvin white-balance compensation: higher values render warmer, lower values render cooler, with other conditions fixed.'
+    accessedOn: '2026-12-26'
+    supports: 'At fixed lighting, raising manual WB temperature usually warms the picture and lowering it cools the picture.'
+  - url: 'https://cdn.cambridgeincolour.com/tutorials/white-balance.htm'
+    title: 'Understanding White Balance — Cambridge in Colour'
+    locator: 'Background: Color Temperature, neutral references and In Mixed Lighting'
+    accessedOn: '2026-12-26'
+    supports: 'Correlated color temperature, green–magenta adjustment, reference surfaces and the limits of one global balance under mixed light.'
+  - url: 'https://www.energy.gov/sites/default/files/2016/08/f33/led-color-characteristics-factsheet.pdf'
+    title: 'LED Color Characteristics — US Department of Energy'
+    locator: 'Pages 1, 3 and 4, spectral power distributions, CCT and color rendering'
+    accessedOn: '2026-12-26'
+    supports: 'White lights at the same correlated color temperature can have different spectra and render objects differently.'
+  - url: 'https://helpx.adobe.com/lightroom-classic/desktop/process-and-develop-photos/image-tone-color.html'
+    title: 'Work with image tone and color — Adobe Lightroom Classic'
+    locator: 'Set the white balance, Specify a neutral area, Fine-tune the white balance using the Temp and Tint controls'
+    accessedOn: '2026-12-26'
+    supports: 'Reference selection, temperature and tint controls, and different temperature scales for raw and rendered images.'
 sidebar:
   order: 3
+head:
+  - tag: meta
+    attrs:
+      data-pagefind-meta: search_aliases[content]
+      content: white balance color temperature Kelvin setting blue cast warm cool AWB grey card
 ---
 
-Why does the same white wall look warm beside a lamp, blue in the shade, and different again on your phone? The light changed, and your camera and display also make choices about how to render it.
+import WhiteBalancePair from '@components/learn/WhiteBalancePair.astro';
 
-**Short answer:** white balance is a color-rendering adjustment that compensates for the color of the illumination. Start with auto white balance, use a preset for a known light source, or measure a custom reference when consistency matters. With the illumination, exposure, and other rendering settings fixed, raising manual white-balance K usually makes the image warmer; lowering it makes the image cooler. White balance does not replace exposure compensation.
+**If a white cup looks blue, check its color and brightness separately.** If the brightness looks right but the cup looks too cool, try white balance (WB). In steady light, raising the camera's manual Kelvin setting usually makes the picture warmer.
+
+<WhiteBalancePair locale="en" />
+
+You photograph a grey card by a window. Light and manual exposure are steady. With white balance set to 4000 K, the card looks blue. You want it closer to neutral. Which change would you try first?
+
+<details name="wb-check" data-clarity-choice="wb-lower">
+<summary>Set white balance to 3200 K</summary>
+
+That tells the camera to compensate for warmer light by cooling the picture. In the same light, the card will usually look even bluer. Return to 4000 K and check the second row before trying the other direction.
+
+</details>
+
+<details name="wb-check" data-clarity-choice="wb-raise">
+<summary>Set white balance to 5000 K</summary>
+
+The camera compensates for a bluer source, so the picture will usually look warmer. Compare the card in both frames. If it now looks yellow, move back a little. Here, 5000 K is just a next step to try.
+
+</details>
 
 ## Neutral is a relationship, not a fixed color
 
-A white object reflects different illumination differently. Human vision adapts remarkably well, so we may still experience it as white; a camera needs a rendering decision to produce the intended neutral appearance. White balance changes the relative color response during rendering, rather than changing the spectrum that reached the sensor.
+A white cup reflects different colors of light under a lamp and beside a window. White balance changes the relative strengths of the color channels in the picture. For a product listing you might want a clean white cup. At dinner you might want to keep a little warmth.
 
-This is why there is no single white balance that is correct for every intention. You may want a white shirt to look neutral, preserve the warm atmosphere of a restaurant, or deliberately create a color cast. Those are different goals, not three exposure settings.
-
-**White balance and exposure answer different questions.** Exposure compensation changes the camera's brightness target through the exposure controls available in the current mode. White balance changes color rendering. A warm-looking photograph is not necessarily overexposed, and a blue-looking one is not necessarily underexposed.
+If the cup looks too dark or its highlights have lost texture, check [exposure and the histogram](../../exposure/dynamic-range-histograms/). White balance cannot change the light the sensor received during capture. It can change the rendered channel values and apparent brightness along with the color.
 
 ## Four useful ways to choose
 
-| Approach                               | What you decide                                                  | A useful starting situation                                    |
-| -------------------------------------- | ---------------------------------------------------------------- | -------------------------------------------------------------- |
-| **Auto white balance (AWB)**           | Let the camera estimate a rendering from the scene               | Changing light or a first frame before you evaluate the result |
-| **Source preset**                      | Select daylight, shade, incandescent, or another named condition | A known, reasonably consistent light source                    |
-| **Custom white balance**               | Measure a reference under the actual illumination                | Product photography or a repeatable neutral reference          |
-| **Kelvin / color-temperature setting** | Specify the source-temperature assumption used for compensation  | Controlled testing or a deliberately repeatable starting point |
+| Approach                 | What to do                                                       | When to try it                                               |
+| ------------------------ | ---------------------------------------------------------------- | ------------------------------------------------------------ |
+| Auto white balance (AWB) | Let the camera estimate, then check the cup and its surroundings | Light changes often and you want a first frame               |
+| Source preset            | Try daylight, shade or incandescent                              | You know the main light source and want a consistent setting |
+| Custom white balance     | Measure a reference in the light falling on the subject          | You want similar whites across a product series              |
+| Manual temperature (K)   | Pick a number and compare two versions                           | You want control over the warmth or coolness of the picture  |
 
-These are starting methods, not a ranking. Automatic behavior differs between cameras and modes; presets cannot identify every real lamp; a custom reference must actually be illuminated by the light you want to reference.
-
-On the X-T5, automatic options include **AUTO**, **WHITE PRIORITY**, and **AMBIENCE PRIORITY**. The manual describes the latter two as favoring whiter or warmer whites respectively under incandescent lighting. “Auto” therefore need not mean only one possible interpretation of the scene.
+Under incandescent light, the Fujifilm X-T5's **WHITE PRIORITY** favors whiter whites and **AMBIENCE PRIORITY** retains more warmth. Both are automatic choices alongside **AUTO**. Check your manual for the choices on a different camera.
 
 ## What the Kelvin number means
 
-Color temperature describes a property of a light source in kelvin (K). In the X-T5 manual's description, lower-temperature light has a yellow or red cast, while higher-temperature light is tinged blue. This statement is about **the light**, not a promise that raising the camera's Kelvin number always moves every image in one simple direction.
+**Where did you read the number?** A lamp label describes the light source. Among common white lights, lower color temperatures usually look more yellow or red, higher ones bluer. The unit is the kelvin (K).
 
-When you select a Kelvin value, you are giving the camera a source assumption to compensate for. The resulting appearance depends on the relationship between that assumption and the actual illumination. Fine-tuning axes and mixed sources add further degrees of freedom.
+The number in the camera's WB menu tells the camera which light to compensate for. Raise that number and the camera compensates for a bluer source. If the actual light stays the same, the picture usually looks warmer.
 
-A practical rule for a controlled comparison: keep the light, exposure, and other rendering settings fixed. Raising the camera’s manual white-balance K usually renders the image warmer; lowering it renders it cooler. This compensation direction is opposite to describing a light source itself as bluer at higher color temperatures. Try the two settings on the same neutral object before changing anything else.
+<details data-clarity-note="lamp">
+<summary>Why might two lamps marked 4500 K look different?</summary>
 
-For a concrete menu example, the X-T5 offers **2500–10000 K**, adjustable in 10 K increments with the rear command dial, plus white-balance fine-tuning. That documented range belongs to this camera and menu; do not transfer it automatically to another model or to software with different controls.
+A lamp's <strong>correlated color temperature</strong> describes the temperature of a blackbody radiator whose light is close in color. One number can only tell you so much. The two lamps may have different spectra. One might look a little green or make red cloth look more vivid. Even if the grey card looks similar under both lights, the fabric beside it may differ.
 
-<svg
-  viewBox="0 0 760 300"
-  role="img"
-  aria-label="Conceptual white-balance diagram: illumination and white balance are separate inputs to a rendered image; exposure brightness is a separate control"
-  style="max-width:100%;height:auto;background:#171717;border-radius:16px"
->
-  <g font-size="17">
-    <text x="28" y="35" fill="#fbbf24">
-      1 · illuminate a reference
-    </text>
-    <rect x="40" y="59" width="128" height="68" rx="8" fill="#c89355" />
-    <text x="51" y="101" fill="#171717">
-      warm light
-    </text>
-    <rect x="210" y="59" width="128" height="68" rx="8" fill="#afc6d9" />
-    <text x="230" y="101" fill="#171717">
-      cool light
-    </text>
-    <text x="404" y="100" fill="#d4d4d4">
-      light is captured
-    </text>
-    <path d="M 368 93 H 390" stroke="#fbbf24" stroke-width="2" />
-    <text x="28" y="168" fill="#fbbf24">
-      2 · choose a rendering decision
-    </text>
-    <rect
-      x="40"
-      y="188"
-      width="202"
-      height="54"
-      rx="8"
-      fill="none"
-      stroke="#d4d4d4"
-      stroke-width="2"
-    />
-    <text x="58" y="222" fill="#ffffff">
-      AWB / preset / custom / K
-    </text>
-    <path d="M 263 215 H 295" stroke="#fbbf24" stroke-width="2" />
-    <rect x="313" y="188" width="203" height="54" rx="8" fill="#f4f1e9" />
-    <text x="351" y="222" fill="#171717">
-      intended rendering
-    </text>
-    <text x="557" y="208" fill="#d4d4d4">
-      Separate decision:
-    </text>
-    <text x="557" y="235" fill="#ffffff">
-      exposure brightness
-    </text>
-    <text x="28" y="279" fill="#a3a3a3">
-      Concept illustration only — not a measured color transformation.
-    </text>
-  </g>
-</svg>
+If warmth looks right but the card looks green or magenta, check the WB fine-tuning controls. Include the actual material in the test when its color matters.
 
-The two patches indicate different illumination, not scientifically calibrated color-temperature swatches. The important distinction is the order of decisions: light reaches the sensor; white balance participates in interpreting it; brightness is not a synonym for either one.
+</details>
 
 ## A repeatable X-T5 example
 
-Suppose you photograph a white product card under one steady desk lamp. This is a **proposed test setup**, not a supplied photograph or a claim about a particular lamp.
+1. Put a white reference card next to the cup under one steady lamp. Fix the framing and exposure. Take a picture on AWB. Choose RAW plus JPEG if you want to compare the in-camera version with a later edit.
+2. Under **IMAGE QUALITY SETTING → WHITE BALANCE**, choose an available **CUSTOM** slot. Fill the measurement target with the white reference under that same lamp. Press the shutter button fully to measure. If the camera reports UNDER, follow the manual and raise exposure compensation. For OVER, lower it. Measure again. Restore matching exposure settings for your comparison.
+3. Repeat with the measured balance. Compare the white cup and the material beside it. For a manual comparison, choose **COLOR TEMPERATURE**. This camera offers 2500–10000 K with 10 K steps on the rear command dial.
 
-1. Save RAW plus JPEG so you can compare an in-camera rendering with later development.
-2. Begin with **AWB** and inspect the white card and nearby materials, not just the camera's brightness preview.
-3. Select a custom slot under **IMAGE QUALITY SETTING → WHITE BALANCE**. Following the X-T5 manual, fill the measurement target with a white reference under the same lamp and complete the measurement. If the camera reports UNDER or OVER, follow its exposure instruction and measure again.
-4. Make another frame with that custom value, then test a source preset or a Kelvin value. Record the complete choice, including fine-tuning, instead of recording only “K.”
-5. Compare the outputs at a consistent display setting. Ask whether you want neutral materials, preserved ambience, or a deliberate cast.
-
-A white reference need not be an expensive accessory for an informal test, but paper varies in color, brightness, and fluorescence. Do not treat a convenient sheet of paper as a certified color-calibration target.
+Ordinary paper may have a tint or fluorescent brighteners. Use it for a rough comparison. If your device lacks a manual setting, try a warmer and a cooler edit on a copy of an existing picture.
 
 ## Mixed light and difficult scenes
 
-A face lit by a window and a tungsten lamp receives two different kinds of illumination. One global white-balance choice cannot make both light sources spectrally identical. You can change the lighting, move the subject, choose which source matters most, or accept the difference as part of the scene.
-
-Automatic white balance can also be influenced by a dominant colored subject or limited scene information. If it does not deliver your intention, the X-T5 manual specifically allows custom measurement or a suitable source option as alternatives. Avoid judging a setting solely from an uncalibrated screen or a small thumbnail.
+One side of the cup faces the window and the other faces a lamp. When the window side looks neutral the other side might still look yellow. Choose which side matters most. Turn off one light or move the cup and see whether the difference between the sides shrinks.
 
 ## RAW, JPEG, and editing latitude
 
-With an in-camera JPEG, white balance is part of the delivered rendering. With RAW, you normally have more freedom to revisit it during development because you are reinterpreting sensor-oriented data. That does not mean RAW gives unlimited recovery, nor that every converter will produce the camera's exact JPEG look.
+[Developing a RAW file](../raw-jpeg-exif/) usually gives you more latitude to revisit white balance. A JPEG also allows changes, but the camera's balance already affects the colors in the file.
 
-If consistent color matters, get the illumination and capture reference as close to your intention as practical even when saving RAW. Record the light, reference, and processing choice; a Kelvin number alone does not document all of them.
+In Lightroom Classic, for example, the temperature of a RAW image can be set in kelvin. **Temp** for a JPEG uses a relative scale from −100 to +100. You cannot copy 4500 K straight across. Try **Tint** separately for a green or magenta cast.
 
 ## Common misconceptions
 
-- **“Higher K always means a warmer image.”** The description of source color temperature and the result of compensating for an assumed source are different statements. Test the complete setting against the actual light.
-- **“AWB measures the true color of every light source.”** It makes a scene-dependent estimate and may offer intentional interpretations such as preserving ambience.
-- **“White balance can fix an exposure problem.”** It changes color rendering, not the amount of light that reached the sensor. Diagnose brightness and color separately.
-- **“One setting neutralizes mixed lighting everywhere.”** A global adjustment cannot make differently illuminated regions share one source spectrum.
-- **“RAW makes capture white balance irrelevant.”** Later flexibility does not eliminate practical limits, consistency needs, or the usefulness of a reference.
+- A white wall may actually be cream. Sampling it with an eyedropper asks the editor to neutralize the cream color too.
+- A dazzling reflection may have clipped. When sampling in software, look for a light grey area that should be neutral and still shows detail.
 
 ## Practice: isolate illumination, setting, and intention
 
-Use one stationary, light-colored object and one constant lamp. Keep aperture, exposure time, ISO, camera position, and composition fixed. Save RAW plus JPEG, then compare AWB, a matching preset, and a custom white-balance result. Do not adjust exposure compensation during the color comparison.
+Find a stationary, pale object. Under one lamp, take two pictures with different manual WB temperatures. Hold exposure, framing, WB fine-tuning and picture style steady. Predict which will look warmer. Compare on one screen. Would you choose the same version to show the material as you would to remember the atmosphere?
 
-Write down which option best serves **neutral recording** and which best serves **atmospheric interpretation**. They need not be the same. Then introduce a second light at a safe distance, repeat the comparison, and identify which parts of the frame each option changes. This is an observation exercise, not a test of which preset is universally best.
+**No manual Kelvin setting?** [Try the temperature control on a copy](../../workflow/lightweight-editing/#edit-balance). Move only that slider, then undo. Notice which direction looks warmer. The slider position cannot tell you the actual temperature of the lamp.
+
+If you have a second lamp with a different color temperature, start a new pair. Fix WB and change lamps, keeping illuminance as similar as possible. Note changes in brightness and color separately. With one lamp you can use the [two rows of grey cards](#kelvin-pair) instead.
 
 ## Continue
 
-Review [RAW, JPEG, HEIF, and EXIF](../raw-jpeg-exif/) for the rendering workflow and [Exposure Compensation](../../exposure/exposure-compensation/) for the separate brightness decision. Continue to [Film Simulations, Recipes, and RAW Development](../film-simulations/) to see how white balance fits alongside other image-rendering choices.
+To explore the look of the whole picture, [compare two Film Simulations](../film-simulations/#style-pair). Already have a photo? [Try one white-balance adjustment](../../workflow/lightweight-editing/#edit-balance) and decide whether to keep it.
 
 ## Sources
 
-- [FUJIFILM X-T5 Owner’s Manual: IMAGE QUALITY SETTING — WHITE BALANCE](https://fujifilm-dsc.com/en/manual/x-t5/menu_shooting/image_quality_setting/)
-
-- [Nikon reference manual: White Balance — Choosing a Color Temperature](https://onlinemanual.nikonimglib.com/z7_z6/en-nsg/05_basic_settings_02.html)
+- [White Balance — FUJIFILM X-T5 Owner’s Manual](https://fujifilm-dsc.com/en/manual/x-t5/menu_shooting/image_quality_setting/)
+- [White Balance — Nikon Z 7 / Z 6 Reference Manual](https://onlinemanual.nikonimglib.com/z7_z6/en-nsg/05_basic_settings_02.html)
+- [Understanding White Balance — Cambridge in Colour](https://cdn.cambridgeincolour.com/tutorials/white-balance.htm)
+- [LED Color Characteristics — US Department of Energy](https://www.energy.gov/sites/default/files/2016/08/f33/led-color-characteristics-factsheet.pdf)
+- [Work with image tone and color — Adobe Lightroom Classic](https://helpx.adobe.com/lightroom-classic/desktop/process-and-develop-photos/image-tone-color.html)

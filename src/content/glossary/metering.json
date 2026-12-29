@@ -1,6 +1,9 @@
 {
   "id": "metering",
-  "term": { "en": "Metering", "zh-cn": "测光" },
+  "term": {
+    "en": "Metering",
+    "zh-cn": "测光"
+  },
   "aliases": {
     "en": ["light metering", "TTL metering", "reflected-light meter"],
     "zh-cn": ["相机测光", "反射式测光", "TTL 测光"]
@@ -25,10 +28,10 @@
   "relatedTerms": ["exposure", "exposure-compensation", "exposure-mode"],
   "sources": [
     {
-      "url": "https://www.cambridgeincolour.com/tutorials/camera-metering.htm",
+      "url": "https://cdn.cambridgeincolour.com/tutorials/camera-metering.htm",
       "title": "Camera Metering — Cambridge in Colour",
       "locator": "Incident vs. reflected light; metering options",
-      "accessedOn": "2026-10-28",
+      "accessedOn": "2026-12-26",
       "supports": "Reflected-light metering and the influence of subject reflectance and metering regions."
     }
   ],

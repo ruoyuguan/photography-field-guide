@@ -10,6 +10,7 @@ import {
   createLightweightEditingStore,
   emptyLightweightEditingProgress,
   isLightweightEditingReady,
+  nextEditingCheck,
   LIGHTWEIGHT_EDITING_STORAGE_KEY,
   parseLightweightEditingProgress,
   sanitizeLightweightEditingProgress,
@@ -47,6 +48,24 @@ function validProgress(): LightweightEditingProgress {
     reflectionCheckIds: [...LIGHTWEIGHT_EDITING_REFLECTION_IDS],
   };
 }
+
+test('C6 points to the first missing check and never saves or approves an unsubmitted answer', () => {
+  const complete = validProgress();
+  const snapshot = structuredClone(complete);
+  assert.equal(nextEditingCheck(complete), null);
+  assert.deepEqual(nextEditingCheck(complete, true), { kind: 'prediction' });
+  assert.deepEqual(complete, snapshot);
+  complete.reflectionCheckIds.splice(2, 1);
+  assert.deepEqual(nextEditingCheck(complete), {
+    kind: 'reflection',
+    index: 2,
+  });
+  complete.observationStepIds.splice(1, 1);
+  assert.deepEqual(nextEditingCheck(complete), { kind: 'step', index: 1 });
+  complete.prediction.choiceId = undefined;
+  assert.deepEqual(nextEditingCheck(complete), { kind: 'prediction' });
+  assert.equal(isLightweightEditingReady(complete), false);
+});
 
 test('C6 starts empty and supports persistent, bilingual-safe IDs without photo data', () => {
   assert.deepEqual(parseLightweightEditingProgress(null), {

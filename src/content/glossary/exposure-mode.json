@@ -1,6 +1,9 @@
 {
   "id": "exposure-mode",
-  "term": { "en": "Exposure Mode", "zh-cn": "曝光模式" },
+  "term": {
+    "en": "Exposure Mode",
+    "zh-cn": "曝光模式"
+  },
   "aliases": {
     "en": [
       "PASM",
@@ -20,18 +23,16 @@
     ]
   },
   "shortDefinition": {
-    "en": "A rule for dividing control of exposure variables—especially aperture and shutter speed—between photographer and camera.",
-    "zh-cn": "在摄影师与相机之间分配曝光变量控制权的规则，尤其涉及光圈与快门速度。"
+    "en": "The shooting mode tells you who sets aperture and shutter speed. Check ISO separately.",
+    "zh-cn": "拍摄模式决定光圈、快门各由谁设定。ISO 是否自动要另外看。"
   },
   "misconceptions": {
-    "en": [
-      "Manual exposure does not necessarily mean ISO and every other camera function are manual."
-    ],
-    "zh-cn": ["手动曝光不一定意味着 ISO 和其他所有相机功能也都是手动。"]
+    "en": ["Even in M the camera may still adjust ISO."],
+    "zh-cn": ["选了 M，ISO 仍可能由相机调整。"]
   },
   "example": {
-    "en": "In aperture priority with fixed ISO, you choose the aperture while the camera proposes shutter speed.",
-    "zh-cn": "在固定 ISO 的光圈优先模式下，你选择光圈，相机给出快门速度。"
+    "en": "In A at fixed ISO, you set aperture and the camera chooses a shutter speed.",
+    "zh-cn": "用 A 并固定 ISO，你设定光圈，相机选择快门速度。"
   },
   "articleKey": "pasm-modes",
   "relatedTerms": [
@@ -45,9 +46,16 @@
     {
       "url": "https://fujifilm-dsc.com/en/manual/x-t5/taking_photo/shooting_mode/",
       "title": "P, S, A, and M Modes — FUJIFILM X-T5 Owner’s Manual",
-      "locator": "Mode P; Mode S; Mode A; Mode M",
-      "accessedOn": "2026-10-28",
-      "supports": "The division of aperture and shutter-speed control in P, A, S, and M modes."
+      "locator": "Still photography, program shift and red values in S and A",
+      "accessedOn": "2026-12-26",
+      "supports": "Control positions, exposure limits and program shift restrictions on the X-T5."
+    },
+    {
+      "url": "https://cam.start.canon/en/C003/manual/html/UG-02_ShootingMode_0080.html",
+      "title": "M: Manual Exposure — Canon EOS R5 Product Manual",
+      "locator": "Exposure Compensation with ISO Auto, including the caution about flash",
+      "accessedOn": "2026-12-26",
+      "supports": "On this model, compensation in M with Auto ISO can change ISO. The manual excludes ISO Auto flash photography."
     }
   ],
   "reviewStatus": "published"

@@ -3,10 +3,60 @@ import StarlightHead from '@astrojs/starlight/components/Head.astro';
 import VtbotStarlight from 'astro-vtbot/components/starlight/Base.astro';
 import { validateContent } from '@utils/content-validation';
 
+import { getEntry, render } from 'astro:content';
+
+// Use the actual generated slugs, including Unicode and duplicate suffixes.
+// Both editions are authored with matching section order and heading depths.
+const { entry, headings } = Astro.locals.starlightRoute;
+const pairedId = entry.id.startsWith('zh-cn/')
+  ? entry.id.slice(6)
+  : 'zh-cn/' + entry.id;
+const pairs: [string, string][] = [];
+if (entry.id.startsWith('learn') || entry.id.startsWith('zh-cn/learn')) {
+  const partner = await getEntry('docs', pairedId);
+  if (
+    partner &&
+    !partner.data.draft &&
+    partner.data.reviewStatus === 'published'
+  ) {
+    const paired = (await render(partner)).headings;
+    if (
+      partner.data.translationKey !== entry.data.translationKey ||
+      paired.length !== headings.length ||
+      headings.some((h, i) => h.depth !== paired[i].depth)
+    ) {
+      throw new Error(
+        'Check translated heading order for ' + entry.id + ' and ' + pairedId
+      );
+    }
+    headings.forEach((h, i) => pairs.push([h.slug, paired[i].slug]));
+  }
+}
+
+// Chrome segments a Chinese search with Intl.Segmenter. The static index
+// may keep different compounds. Include the spoken title words as searchable
+// metadata, without changing the visible title, URL or translation identity.
+const titleWords = entry.id.startsWith('zh-cn/learn')
+  ? [
+      ...new Intl.Segmenter('zh-CN', { granularity: 'word' }).segment(
+        entry.data.title
+      ),
+    ]
+      .filter(part => part.isWordLike)
+      .map(part => part.segment)
+      .join(' ')
+  : '';
+
 await validateContent();
 ---
 
 <VtbotStarlight {...Astro.props} viewTransitionsFallback="animate">
+  {pairs.length > 0 && (
+    <meta name="pfg-sections" content={JSON.stringify(pairs)} />
+  )}
+  {titleWords && (
+    <meta data-pagefind-meta="lesson_words[content]" content={titleWords} />
+  )}
   <StarlightHead {...Astro.props}>
     <slot />
   </StarlightHead>
@@ -28,6 +78,31 @@ await validateContent();
 </style>
 
 <script>
+  function prepareSections() {
+    // Give the browser actual focus targets before a native or router jump.
+    // They should not enter the sequential Tab order.
+    for (const heading of document.querySelectorAll<HTMLElement>(
+      'main :is(h2,h3,h4)[id]:not([tabindex])'
+    ))
+      heading.tabIndex = -1;
+    if (!location.hash) return;
+    try {
+      const linked = document.getElementById(
+        decodeURIComponent(location.hash.slice(1))
+      );
+      const target = linked?.hasAttribute('data-section-alias')
+        ? linked.parentElement
+        : linked;
+      if (target?.matches('main :is(h2,h3,h4), main [data-learn-target]'))
+        target.focus({ preventScroll: true });
+    } catch {
+      // Ignore malformed fragments from external links.
+    }
+  }
+  prepareSections();
+  document.addEventListener('astro:page-load', prepareSections);
+  window.addEventListener('hashchange', prepareSections);
+
   // A hidden document cannot render an Astro view transition. Use the
   // browser's normal navigation for hidden pages and reduced-motion readers.
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');

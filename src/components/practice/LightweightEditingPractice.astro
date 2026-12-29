@@ -20,25 +20,23 @@ const copy = {
     status: 'Your progress',
     lesson: 'Review the lightweight editing lesson',
     equipment: 'What you need',
-    prediction: '1 · Predict the rendering change',
+    prediction: '1 · Make a prediction',
     check: 'Check prediction',
     retry: 'Try another answer',
     show: 'Show explanation',
     hint: 'Need a hint?',
     answer: 'Answer and reasoning',
-    local: '2 · Work locally on your own photograph',
+    local: '2 · Try it on a copy',
     localIntro:
-      'Complete these actions in your own software. Check an item only after doing it; this website receives no file, setting, dimension, or free-text note.',
-    mark: 'Mark this local step done',
-    reflection: '3 · Make your own review',
-    complete: 'Mark process review complete',
+      'Use your own editor. Check off each step after you try it. Your photos and notes stay with you.',
+    reflection: '3 · Review the result',
+    complete: 'Finish review',
     reset: 'Reset this practice only',
     noScore:
-      'Completion records your checklist, not mastery, photo quality, or a guarantee of detail recovery.',
+      'This checklist records your progress. It never scores your photo or verifies whether detail was recovered.',
     noScript:
-      'JavaScript is off. The prediction choices, hint, answer, three local actions, and self-review remain readable below. Use native details and a printed or manual checklist; interactive saving and reset are unavailable.',
-    continue: 'Continue with existing resources',
-    backup: 'Revisit Safe Backup and Export',
+      'JavaScript is off. Pick an answer, unfold the explanation and follow the steps. Keep your own checklist. Progress cannot be saved or reset here.',
+    size: 'How many pixels does the final copy need?',
   },
   'zh-cn': {
     eyebrow: '轻量后期引导练习',
@@ -46,24 +44,22 @@ const copy = {
     status: '你的进度',
     lesson: '复习轻量后期教程',
     equipment: '需要准备',
-    prediction: '1 · 预测呈现变化',
+    prediction: '1 · 先猜一猜',
     check: '检查预测',
     retry: '重新选择',
     show: '查看解释',
     hint: '需要提示？',
     answer: '答案与推理',
-    local: '2 · 在自己的照片上本地操作',
-    localIntro:
-      '在自己的软件中完成以下操作，做完后再勾选；本站不会接收文件、设置、尺寸或自由文本笔记。',
-    mark: '标记这项本地操作已完成',
-    reflection: '3 · 自主复盘',
-    complete: '标记流程复盘完成',
+    local: '2 · 在副本上试一试',
+    localIntro: '打开自己的编辑软件，每做完一步再勾选。照片和笔记留在你手里。',
+    reflection: '3 · 回看结果',
+    complete: '完成复盘',
     reset: '只重置本练习',
-    noScore: '完成只记录清单，不代表已经精通、照片好坏或细节恢复保证。',
+    noScore:
+      '清单只记录练习进度。网站不给照片打分，也无法确认你是否找回了细节。',
     noScript:
-      'JavaScript 已关闭。预测选项、提示、答案、三项本地操作与自主复盘仍可阅读。可使用原生展开控件和纸面清单；交互保存与重置不可用。',
-    continue: '继续使用现有内容',
-    backup: '回看安全备份与导出',
+      'JavaScript 已关闭。先想好答案，再展开解释，照着步骤练习。请自行记录，本页无法保存或重置进度。',
+    size: '导出副本要多少像素才够？',
   },
 }[locale];
 const lessonPath = '/learn/workflow/lightweight-editing/';
@@ -105,8 +101,8 @@ const lessonPath = '/learn/workflow/lightweight-editing/';
         {t.goal}
       </p>
     </div>
-    <details class="mt-3 rounded-xl border border-neutral-300 bg-neutral-50 px-4 py-3 dark:border-neutral-700 dark:bg-neutral-900/60">
-      <summary class="min-h-7 cursor-pointer text-sm font-semibold text-neutral-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-500 dark:text-neutral-200">
+    <details class="mt-3 rounded-xl border border-neutral-300 bg-neutral-50 px-4 open:pb-3 dark:border-neutral-700 dark:bg-neutral-900/60">
+      <summary class="min-h-11 py-3 cursor-pointer text-sm font-semibold text-neutral-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-500 dark:text-neutral-200">
         {copy.equipment}
       </summary>
       <ul class="mt-3 list-disc space-y-2 ps-5 text-sm leading-6 text-neutral-600 dark:text-neutral-400">
@@ -119,7 +115,11 @@ const lessonPath = '/learn/workflow/lightweight-editing/';
       </p>
     </details>
     <div class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
-      <p class="font-semibold text-neutral-700 dark:text-neutral-300">
+      <p
+        data-editing-interactive
+        hidden
+        class="font-semibold text-neutral-700 dark:text-neutral-300"
+      >
         {copy.status}: <span data-mission-status>{ui.notStarted}</span>
       </p>
       <a
@@ -131,10 +131,10 @@ const lessonPath = '/learn/workflow/lightweight-editing/';
     </div>
     <p
       data-storage-notice
+      data-editing-interactive
+      hidden
       class="mt-2 text-xs leading-5 text-neutral-500 dark:text-neutral-400"
-    >
-      {ui.storagePersistent}
-    </p>
+    ></p>
   </header>
 
   <noscript>
@@ -217,8 +217,8 @@ const lessonPath = '/learn/workflow/lightweight-editing/';
         </div>
       </form>
       <div class="mt-4 grid gap-3 sm:grid-cols-2">
-        <details class="rounded-xl bg-neutral-100 p-3 dark:bg-neutral-800/70">
-          <summary class="min-h-7 cursor-pointer text-sm font-semibold text-neutral-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-500 dark:text-neutral-200">
+        <details class="rounded-xl bg-neutral-100 px-3 open:pb-3 dark:bg-neutral-800/70">
+          <summary class="min-h-11 py-3 cursor-pointer text-sm font-semibold text-neutral-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-500 dark:text-neutral-200">
             {copy.hint}
           </summary>
           <p class="mt-2 text-sm leading-6 text-neutral-600 dark:text-neutral-400">
@@ -227,9 +227,9 @@ const lessonPath = '/learn/workflow/lightweight-editing/';
         </details>
         <details
           data-answer-details
-          class="rounded-xl bg-neutral-100 p-3 dark:bg-neutral-800/70"
+          class="rounded-xl bg-neutral-100 px-3 open:pb-3 dark:bg-neutral-800/70"
         >
-          <summary class="min-h-7 cursor-pointer text-sm font-semibold text-neutral-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-500 dark:text-neutral-200">
+          <summary class="min-h-11 py-3 cursor-pointer text-sm font-semibold text-neutral-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-500 dark:text-neutral-200">
             {copy.answer}
           </summary>
           <p class="mt-2 text-sm leading-6 text-neutral-600 dark:text-neutral-400">
@@ -241,7 +241,7 @@ const lessonPath = '/learn/workflow/lightweight-editing/';
   </section>
 
   <details class="mt-6 rounded-2xl border border-neutral-300 bg-white p-4 sm:p-5 dark:border-neutral-700 dark:bg-neutral-900/60">
-    <summary class="min-h-7 cursor-pointer text-base font-bold text-neutral-900 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-500 dark:text-neutral-100">
+    <summary class="min-h-11 py-3 cursor-pointer text-base font-bold text-neutral-900 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-500 dark:text-neutral-100">
       {t.modelTitle}
     </summary>
     <p class="mt-3 text-sm leading-6 text-neutral-600 dark:text-neutral-400">
@@ -265,16 +265,38 @@ const lessonPath = '/learn/workflow/lightweight-editing/';
     <div class="mt-4 grid gap-4 lg:grid-cols-3">
       {t.steps.map((step, index) => (
         <section class="rounded-2xl border border-neutral-300 bg-neutral-50 p-4 dark:border-neutral-700 dark:bg-neutral-900/60">
-          <h3 class="text-sm font-bold text-neutral-900 dark:text-neutral-100">
+          <h3
+            id={
+              step.id === 'export-and-inspect-derivative'
+                ? 'editing-export-step'
+                : undefined
+            }
+            tabindex={
+              step.id === 'export-and-inspect-derivative' ? -1 : undefined
+            }
+            class="scroll-mt-32 text-sm font-bold text-neutral-900 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-600 dark:text-neutral-100"
+          >
             {index + 1}. {step.title}
           </h3>
           <p class="mt-2 text-sm leading-6 text-neutral-600 dark:text-neutral-400">
             {step.detail}
           </p>
+          {step.id === 'export-and-inspect-derivative' && (
+            <a
+              data-step-follow-up
+              href={localePath(
+                locale,
+                '/learn/workflow/backup-and-export/#export-size'
+              )}
+              class="mt-2 inline-flex min-h-11 items-center text-sm font-semibold text-amber-800 underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600 dark:text-amber-300"
+            >
+              {copy.size}
+            </a>
+          )}
           <label
             data-editing-interactive
             hidden
-            class="-mx-2 mt-3 flex min-h-11 cursor-pointer items-start gap-2 rounded-lg px-2 py-2 text-xs font-semibold text-neutral-700 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-amber-500 dark:text-neutral-300"
+            class="-mx-2 mt-3 flex min-h-11 cursor-pointer items-start gap-2 rounded-lg px-2 py-2 text-sm font-semibold text-neutral-700 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-amber-500 dark:text-neutral-300"
           >
             <input
               type="checkbox"
@@ -325,14 +347,30 @@ const lessonPath = '/learn/workflow/lightweight-editing/';
       <p class="mt-4 text-sm leading-6 text-neutral-600 dark:text-neutral-400">
         {copy.noScore}
       </p>
+      <p
+        data-completion-feedback
+        id={`${prefix}-guidance`}
+        role="status"
+        class="mt-3 text-sm font-semibold text-neutral-800 dark:text-neutral-200"
+      ></p>
+      <button
+        type="button"
+        aria-describedby={`${prefix}-guidance`}
+        data-next-check
+        hidden
+        class="mt-3 min-h-11 rounded-lg px-2 text-sm font-semibold text-amber-800 underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600 dark:text-amber-300"
+      >
+        {ui.jump} ↑
+      </button>
       <div
         data-editing-interactive
         hidden
-        class="mt-5 flex flex-wrap items-center gap-3"
+        class="mt-3 flex flex-wrap items-center gap-3"
       >
         <button
           type="button"
           data-complete-mission
+          aria-describedby={`${prefix}-guidance`}
           data-label={copy.complete}
           class="min-h-11 rounded-lg bg-neutral-900 px-4 py-2.5 text-sm font-bold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500 disabled:cursor-not-allowed disabled:opacity-60 dark:bg-amber-400 dark:text-neutral-950"
         >
@@ -346,11 +384,6 @@ const lessonPath = '/learn/workflow/lightweight-editing/';
           {copy.reset}
         </button>
       </div>
-      <p
-        data-completion-feedback
-        role="status"
-        class="mt-3 text-sm font-semibold text-neutral-800 dark:text-neutral-200"
-      ></p>
     </div>
   </section>
 

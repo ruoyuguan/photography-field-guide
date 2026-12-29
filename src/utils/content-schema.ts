@@ -41,6 +41,8 @@ export const verificationSchema = z.object({
     .default('unchecked'),
   identity: z.enum(['unchecked', 'confirmed', 'mismatch']).default('unchecked'),
   scopeEvidence: nonEmpty.optional(),
+  exifEvidence: nonEmpty.optional(),
+  originalFileEvidence: nonEmpty.optional(),
   rights: z
     .object({
       use: z.enum(['link-only', 'licensed', 'unknown']),
@@ -153,6 +155,7 @@ export const cameraSchema = z.union([
       effectiveMegapixels: z.number().positive().optional(),
       hasIBIS: z.boolean().optional(),
       fileFormats: z.array(nonEmpty),
+      conversionOnlyFormats: z.array(nonEmpty).optional(),
     }),
     filmFrame: z.never().optional(),
   }),
@@ -181,6 +184,7 @@ export const lensSchema = z.object({
 });
 
 export const resourceSchema = z.object({
+  articleKey: entityIdSchema.optional(),
   id: entityIdSchema,
   title: localizedTextSchema,
   provider: nonEmpty,
@@ -217,6 +221,8 @@ export const gallerySchema = z.object({
     }),
   ]),
   subjectTags: z.array(nonEmpty).default([]),
+  scopeNote: localizedTextSchema,
+  exposureCaption: z.enum(['yes', 'no', 'unknown']),
   hasExif: z.enum(['yes', 'no', 'unknown']),
   hasOriginalFiles: z.enum(['yes', 'no', 'unknown']),
   imageRightsNote: localizedTextSchema,

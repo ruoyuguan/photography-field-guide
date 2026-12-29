@@ -1,0 +1,276 @@
+---
+import { blurCopy } from '@copy/blur-check';
+import {
+  shutterSamples,
+  referenceShutter,
+} from '@utils/photography/shutter-comparison';
+import type { MarketingLocale } from '@utils/locale';
+
+interface Props {
+  locale: MarketingLocale;
+}
+const { locale } = Astro.props;
+const t = blurCopy[locale].motion;
+const baseline = shutterSamples.find(
+  sample => sample.denominator === referenceShutter
+)!;
+const defaultIndex = shutterSamples.length - 1;
+const longest = shutterSamples[0].travelPx;
+const time = (n: number) => '1/' + n + ' ' + t.timeUnit;
+const number = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 });
+---
+
+<section
+  class="motion-lab not-content"
+  data-motion-lab
+  aria-labelledby="motion-lab"
+>
+  <h2 id="motion-lab" tabindex="-1" data-learn-target>
+    {t.title}
+  </h2>
+  <p>{t.premise}</p>
+  <p class="scale">{t.scale}</p>
+  <div class="row reference" data-motion-reference hidden>
+    <div class="legend">
+      <strong>
+        {t.reference} · {time(baseline.denominator)}
+      </strong>
+      <span>{baseline.travelPx} px</span>
+      <span>{t.ratio} ×1</span>
+    </div>
+    <div class="track" aria-hidden="true">
+      <div
+        class="bar"
+        style={{ width: (100 * baseline.travelPx) / longest + '%' }}
+      ></div>
+    </div>
+  </div>
+  <div aria-live="polite" aria-atomic="true">
+    {shutterSamples.map(sample => (
+      <div
+        class="row"
+        data-motion-sample={sample.denominator}
+        data-time={time(sample.denominator)}
+      >
+        <div class="legend">
+          <strong>
+            <span data-selection hidden>
+              {t.test} ·{' '}
+            </span>
+            {sample.denominator === referenceShutter && (
+              <span data-static-reference>{t.reference} · </span>
+            )}
+            {time(sample.denominator)}
+          </strong>
+          <span>{sample.travelPx} px</span>
+          <span>
+            {t.ratio} ×{number.format(sample.exposureRatio)}
+          </span>
+        </div>
+        <div class="track" aria-hidden="true">
+          <div
+            class="bar"
+            style={{ width: (100 * sample.travelPx) / longest + '%' }}
+          ></div>
+        </div>
+      </div>
+    ))}
+  </div>
+  <div data-motion-controls hidden>
+    <div class="labels">
+      <label for="shutter-choice">{t.control}</label>
+      <button type="button">{t.reset}</button>
+    </div>
+    <input
+      type="range"
+      min="0"
+      max={defaultIndex}
+      step="1"
+      value={defaultIndex}
+      id="shutter-choice"
+      aria-describedby="motion-note"
+    />
+    <div class="labels">
+      <span>
+        {t.slower} · {time(shutterSamples[0].denominator)}
+      </span>
+      <span>
+        {t.faster} · {time(shutterSamples[defaultIndex].denominator)}
+      </span>
+    </div>
+  </div>
+  <p class="note" id="motion-note">
+    {t.note}
+  </p>
+</section>
+
+<style>
+  .motion-lab {
+    padding: clamp(0.75rem, 3vw, 1.2rem);
+    border-radius: 1rem;
+    border: 1px solid var(--sl-color-gray-5);
+    margin: 1.5rem 0;
+    background: var(--sl-color-bg);
+    font-variant-numeric: tabular-nums;
+  }
+  h2 {
+    font-weight: 700;
+    color: var(--sl-color-white);
+    font-size: 1.3rem;
+    line-height: 1.35;
+  }
+  p {
+    margin-top: 0.6rem;
+    line-height: 1.6;
+  }
+  .scale,
+  .labels,
+  .note {
+    font-size: 0.925rem;
+    color: var(--sl-color-gray-2);
+  }
+  .scale {
+    margin-top: 1rem;
+  }
+  .row {
+    margin-block: 0.6rem 1rem;
+  }
+  .legend {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 0.25rem 0.8rem;
+    align-items: baseline;
+    line-height: 1.4;
+  }
+  .legend span {
+    white-space: nowrap;
+  }
+  .legend > span:first-of-type {
+    font-weight: 700;
+  }
+  .track {
+    margin-top: 0.35rem;
+    height: 0.8rem;
+    background: var(--sl-color-gray-6);
+    border-inline-start: 1px solid var(--sl-color-gray-3);
+  }
+  .bar {
+    height: 100%;
+    background: var(--sl-color-text-accent);
+    border-inline-end: 2px solid var(--sl-color-white);
+  }
+  .reference .bar {
+    background: var(--sl-color-gray-3);
+  }
+  .labels {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    line-height: 1.4;
+  }
+  label {
+    font-weight: 600;
+    color: var(--sl-color-white);
+  }
+  input {
+    display: block;
+    min-height: 2.75rem;
+    width: 100%;
+    margin: 0;
+    accent-color: var(--sl-color-text-accent);
+    cursor: pointer;
+  }
+  button {
+    min-height: 2.75rem;
+    padding: 0.4rem;
+    color: var(--sl-color-text-accent);
+    background: none;
+    border: 0;
+    font: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    cursor: pointer;
+  }
+  :is(button, input):focus-visible {
+    outline: 2px solid var(--sl-color-text-accent);
+    outline-offset: 2px;
+  }
+  .note {
+    margin-top: 1rem;
+  }
+  @media (max-width: 33rem) {
+    .legend {
+      grid-template-columns: 1fr auto;
+      gap: 0.2rem 0.45rem;
+    }
+    .legend strong {
+      grid-column: 1/-1;
+    }
+  }
+  @media (forced-colors: active) {
+    .bar {
+      background: CanvasText;
+      forced-color-adjust: none;
+    }
+    .track {
+      outline: 1px solid CanvasText;
+    }
+  }
+</style>
+
+<script>
+  function mountShutterLesson() {
+    document
+      .querySelectorAll<HTMLElement>('[data-motion-lab]')
+      .forEach(root => {
+        const controls = root.querySelector<HTMLElement>(
+          '[data-motion-controls]'
+        );
+        const reference = root.querySelector<HTMLElement>(
+          '[data-motion-reference]'
+        );
+        const marker = root.querySelector<HTMLElement>(
+          '[data-static-reference]'
+        );
+        const slider = controls?.querySelector('input');
+        const reset = controls?.querySelector('button');
+        const rows = [
+          ...root.querySelectorAll<HTMLElement>('[data-motion-sample]'),
+        ];
+        if (
+          !controls ||
+          !reference ||
+          !marker ||
+          !slider ||
+          !reset ||
+          !rows.length ||
+          root.dataset.mounted
+        )
+          return;
+        function display(index: number) {
+          rows.forEach((row, i) => {
+            row.hidden = i !== index;
+          });
+          slider!.setAttribute('aria-valuetext', rows[index].dataset.time!);
+        }
+        root
+          .querySelectorAll<HTMLElement>('[data-selection]')
+          .forEach(label => (label.hidden = false));
+        slider.addEventListener('input', () => display(slider.valueAsNumber));
+        reset.addEventListener('click', () => {
+          slider.value = slider.defaultValue;
+          display(slider.valueAsNumber);
+          slider.focus({ preventScroll: true });
+        });
+        display(slider.valueAsNumber);
+        marker.hidden = true;
+        reference.hidden = false;
+        controls.hidden = false;
+        root.dataset.mounted = 'true';
+      });
+  }
+  mountShutterLesson();
+  document.addEventListener('astro:page-load', mountShutterLesson);
+</script>

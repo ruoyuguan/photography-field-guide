@@ -1,13 +1,16 @@
 {
   "id": "shutter-speed",
-  "term": { "en": "Shutter speed", "zh-cn": "快门速度" },
+  "term": {
+    "en": "Shutter speed",
+    "zh-cn": "快门速度"
+  },
   "aliases": {
     "en": ["exposure time", "shutter duration"],
     "zh-cn": ["曝光时间", "快门时间"]
   },
   "shortDefinition": {
-    "en": "The duration over which the camera collects light for an exposure, affecting motion rendering and exposure.",
-    "zh-cn": "相机为一次曝光收集光线的持续时间，影响运动呈现和曝光。"
+    "en": "How long each part of the image collects light. Shortening this time reduces motion trails for the same movement across the frame.",
+    "zh-cn": "画面各处记录光线的时长。物体在画面内移动的速度不变时，曝光时间越短，拖影越短。"
   },
   "misconceptions": {
     "en": [
@@ -23,10 +26,10 @@
   "relatedTerms": ["exposure", "camera-shake", "ibis"],
   "sources": [
     {
-      "url": "https://www.cambridgeincolour.com/tutorials/camera-shutter-speed.htm",
-      "title": "Camera Shutter Speed — Cambridge in Colour",
-      "locator": "Exposure duration and motion",
-      "accessedOn": "2026-10-28",
+      "url": "https://cdn.cambridgeincolour.com/tutorials/camera-shutter-speed.htm",
+      "title": "Using Camera Shutter Speed Creatively — Cambridge in Colour",
+      "locator": "Conveying Motion and Moving with the Subject & Panning",
+      "accessedOn": "2026-12-26",
       "supports": "The relationship between shutter duration and motion rendering."
     }
   ],

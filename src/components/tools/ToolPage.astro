@@ -16,7 +16,15 @@ const t = tool === 'crop-factor' ? copy.crop : copy.exposure;
 const articleKeys =
   tool === 'crop-factor'
     ? ['sensor-formats', 'equivalent-focal-length']
-    : ['exposure-stops', 'metering-modes', 'dynamic-range-histograms'];
+    : [
+        'exposure-stops',
+        'iso',
+        'exposure-triangle',
+        'shutter-speed',
+        'aperture',
+        'metering-modes',
+        'dynamic-range-histograms',
+      ];
 const articles = await getArticleLinks(locale);
 const lessons = articleKeys.map(key => requiredArticle(articles, key));
 ---

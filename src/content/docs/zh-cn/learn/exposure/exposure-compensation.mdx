@@ -1,6 +1,6 @@
 ---
 title: 不靠猜测的曝光补偿
-description: 调整自动曝光目标，同时看清测光、参数联动和物理限制。
+description: 加一档补偿，变的是快门、光圈还是 ISO？用三张照片检查重要细节。
 translationKey: exposure-compensation
 category: exposure
 difficulty: beginner
@@ -9,120 +9,106 @@ draft: false
 prerequisites: [pasm-modes]
 relatedConcepts: [exposure-compensation, metering, exposure, exposure-stop]
 relatedTools: [exposure-stops]
-lastReviewed: '2026-10-28'
+lastReviewed: '2026-12-26'
 sources:
-  - url: 'https://www.cambridgeincolour.com/tutorials/camera-metering.htm'
-    title: 'Camera Metering — Cambridge in Colour'
-    locator: 'Incident vs. reflected light; exposure compensation'
-    accessedOn: '2026-10-28'
-    supports: 'Reflected-light metering, subject reflectance, and compensation as a change to the metered exposure target.'
+  - url: 'https://cdn.cambridgeincolour.com/tutorials/camera-metering.htm'
+    title: 'Camera Metering and Exposure — Cambridge in Colour'
+    locator: 'Reflected light, subject reflectance and Exposure Compensation'
+    accessedOn: '2026-12-26'
+    supports: '主体反射率能影响测光结果。曝光补偿用于调整自动目标。'
+  - url: 'https://cdn.cambridgeincolour.com/tutorials/camera-exposure.htm'
+    title: 'Camera Exposure — Cambridge in Colour'
+    locator: 'Shutter Speed and Aperture Setting, By the Numbers'
+    accessedOn: '2026-12-26'
+    supports: '光线和光圈固定时，曝光时间加倍，受光量加倍。F 值与受光量呈平方反比。ISO 另行建模。'
+  - url: 'https://www.dpreview.com/articles/8148042898/exposure-vs-brightening/'
+    title: 'Exposure vs. Brightening — DPReview contributor gollywop'
+    locator: 'Background and definitions'
+    accessedOn: '2026-12-26'
+    supports: '单位面积曝光、增益与处理，以及感光单元饱和与输出截断的区别。'
   - url: 'https://fujifilm-dsc.com/en/manual/x-t5/taking_photo/exposure/'
     title: 'Exposure Compensation — FUJIFILM X-T5 Owner’s Manual'
-    locator: 'Exposure compensation; C (Custom)'
-    accessedOn: '2026-10-28'
-    supports: 'X-T5 exposure-compensation controls, mode-dependent range, and preview limitations.'
+    locator: 'Exposure Compensation and C (Custom)'
+    accessedOn: '2026-12-26'
+    supports: '补偿拨盘、模式限制，以及预览可能不准的条件。'
+  - url: 'https://cam.start.canon/en/C003/manual/html/UG-02_ShootingMode_0080.html'
+    title: 'M: Manual Exposure — Canon EOS R5 Product Manual'
+    locator: 'Exposure Compensation with ISO Auto, including the caution about flash'
+    accessedOn: '2026-12-26'
+    supports: 'EOS R5 在 M 与自动 ISO 配合时可使用补偿。说明书明确排除自动 ISO 下的闪光拍摄。'
 sidebar:
   order: 6
+head:
+  - tag: meta
+    attrs:
+      data-pagefind-meta: search_aliases[content]
+      content: 曝光补偿 照片 太 暗 亮 过曝 欠曝 太暗 太亮 补偿
 ---
 
-为什么雪景有时拍成灰色，逆光人物有时太暗？相机测量的是反射光，却不知道哪些影调和细节对你最重要。
+import ExposureDecisions from '@components/learn/ExposureDecisions.astro';
 
 <strong>简短回答：</strong>
-曝光补偿要求自动曝光系统采用更亮或更暗的目标。正值请求更亮的结果，负值请求更暗的结果。它并不总改变同一个参数，也无法越过镜头、快门、ISO
-或现场光线的限制。
+白墙拍成灰墙，试着加一点曝光补偿。深色外套拍得发白，试着减一点。从零开始，比较你最在意的地方。同样拍白墙，每次合适的数值也可能不同。
 
-## 补偿的是目标，不是固定拨盘
+## 调到 +1 EV，究竟要求相机做什么？
 
-机内反射式测光系统评估从场景反射回来的光。主体反射率、取景范围和测光算法都会影响它给出的结果。在同一照明下，白色物体比深色物体反射更多光；相机不能只凭亮度知道你想保留什么影调。
+相机测的是反射回来的光。它不知道你希望墙是白的还是灰的。**0 EV** 表示没有对测光目标做偏移。**+1 EV** 希望相机在自动目标上增加一档，**−1 EV** 则希望减少一档。
 
-曝光补偿给自动目标增加偏移。**+1 EV** 请求比原自动目标多一档曝光或标称输出；**−1 EV** 请求少一档。物理上究竟改变什么，取决于哪些变量仍处于自动状态。
+假设你在稳定的光线下拍一个静物，关闭闪光灯，镜头和快门都还有调整余地。下面每行从同一组参数出发，只有最后一行开启了自动 ISO。
 
-| 情况                   | 对 +1 EV 的一种典型响应            | 需要观察                 |
-| ---------------------- | ---------------------------------- | ------------------------ |
-| P、固定 ISO            | 另一组光圈—快门组合                | 运动与景深               |
-| A、固定 ISO            | 更长快门时间                       | 相机抖动和主体运动       |
-| S、固定 ISO            | 更大光圈                           | 可用光圈范围与景深       |
-| M、光圈快门 ISO 均固定 | 没有剩余自动变量，需要直接调整设置 | 测光指示与预期结果       |
-| 任意模式配合自动 ISO   | ISO 可能参与，取决于机型与配置     | 噪点、高光余量和实际设置 |
+<ExposureDecisions locale="zh-cn" show="compensation" />
 
-表格描述常见行为，不是所有相机统一的规格。请检查自己的相机实际改变了哪些设置。
+光圈和 ISO 不变，曝光时间加倍，单位面积受光量也加倍。只把 ISO 调高一倍，受光量不变。两种情况下，最终 JPEG 或屏幕看起来都未必亮一倍。可以在工具里[只改一次 ISO](../../../tools/exposure-stops/?example=iso)。
 
-<svg
-  viewBox="0 0 720 190"
-  role="img"
-  aria-label="负、零、正曝光补偿分别请求更暗、不变和更亮的自动目标"
-  style="max-width:100%;height:auto;background:#171717;border-radius:16px"
->
-  <g text-anchor="middle" font-size="18">
-    <rect x="38" y="42" width="180" height="86" rx="12" fill="#404040" />
-    <text x="128" y="79" fill="white">
-      −1 EV
-    </text>
-    <text x="128" y="108" fill="#d4d4d4" font-size="16">
-      更暗目标
-    </text>
-    <rect x="270" y="42" width="180" height="86" rx="12" fill="#737373" />
-    <text x="360" y="79" fill="white">
-      0 EV
-    </text>
-    <text x="360" y="108" fill="white" font-size="16">
-      测光目标
-    </text>
-    <rect x="502" y="42" width="180" height="86" rx="12" fill="#d4d4d4" />
-    <text x="592" y="79" fill="#171717">
-      +1 EV
-    </text>
-    <text x="592" y="108" fill="#171717" font-size="16">
-      更亮目标
-    </text>
-  </g>
-  <text x="360" y="165" fill="#d4d4d4" font-size="16" text-anchor="middle">
-    概念目标，不预测实际像素值
-  </text>
-</svg>
+## 你最想保留哪一处细节？
 
-## 有理由地使用补偿
+- **白墙或雪地。** 如果白色显得太暗，先往正方向调一小步。再加之前，检查纹理还在不在。
+- **深色外套。** 如果被拍成灰色，试着往负方向调。衣服上的褶皱还看得清吗？
+- **窗前的人。** 加补偿可能让脸亮起来，也可能丢失窗外的细节。两边都想要，可以换个位置，或给脸补一点光。
 
-- <strong>雪景或白色墙面：</strong>
-  若自动结果让重要白色区域比预期更暗，可尝试正补偿，并检查高光细节。
-- <strong>占据大部分画面的深色主体：</strong>
-  若自动结果比预期更亮，可尝试负补偿，而不是要求每张画面都接近中灰。
-- <strong>逆光人物：</strong>
-  正补偿可能让人物更亮，也可能牺牲背景高光。改变测光区域、光线、机位或曝光决策可能更合适。
-- <strong>有意低调或高调呈现：</strong>
-  用补偿支持表达，而不是一味把相机“纠正”到平均亮度。
+比较之前先选好[测光区域](../metering-modes/)。中途改变测光区域或构图，起点也会跟着变。
 
-没有适用于所有雪景或人像的固定补偿数字。从控制变量的对比开始，检查画面中真正重要的部分。
+## 看清机型和设置的限制
 
-## X-T5 示例与预览限制
+**富士 X-T5。** 拍照片时可用曝光补偿拨盘。拨到 C，可通过前指令拨盘在 −5 到 +5 EV 之间调整，实际范围受模式限制。补偿超出 ±3 EV，或使用 DR200、DR400 等动态范围设置时，预览可能不准。半按快门再看一眼，拍完也要回放确认。
 
-转动专用曝光补偿拨盘。拨盘设到 **C** 时，可用前指令拨盘选择 **−5 至 +5 EV**；可用范围取决于拍摄模式。说明书还指出，超过 **±3 EV** 或采用某些动态范围设置时，拍摄显示可能无法准确反映效果。预览是判断信息，不是对最终文件的保证。
+**佳能 EOS R5。** 这款相机在 M 模式下开启自动 ISO 后，可以通过调整 ISO 执行曝光补偿。说明书特别指出，自动 ISO 配合闪光拍摄时，曝光补偿不生效。其他机型请先查自己的说明书。如果用 M 把三项都固定了，想改变结果就要直接调整参数。
 
-当 M 模式的光圈、快门和 ISO 都固定时，没有剩余自动曝光变量去追求补偿目标。使用自动 ISO 或自定义控件时，应核实具体机型行为，不要默认 M 一定启用或一定禁用补偿。
+## 传感器多收到了光吗？
 
-## 常见误区
+你的相机支持在 M 加自动 ISO 时使用曝光补偿。光线和构图不变，闪光灯关闭。两张照片都是 F4、1/250 秒，ISO 从 400 变成 800。
 
-- **“+1 EV 总能让光子翻倍。”** 在现场照明不变时，补偿只有通过改变光圈或快门才能增加光曝光；如果自动系统只改变 ISO，收集到的光子不会翻倍。
-- **“零补偿就是正确曝光。”** 它只是未经修改的自动目标，不一定符合主体和表达意图。
-- **“负补偿只是让 JPEG 变暗。”** 它可能改变拍摄设置，从而影响传感器曝光、运动、清晰范围或噪点。
-- **“补偿能消除所有高光溢出。”** 若场景和可用设置无法容纳高光，补偿也无法把它们保留下来。
+<details name="comp-choice" data-clarity-choice="comp-more">
+<summary>多了一倍，因为我加了 1 EV</summary>
 
-## 练习：拍一组三张对比
+看看哪一项真的变了。如果曝光时间从 1/250 秒延长到 1/125 秒，受光量才会在这里加倍。现在两张都是 1/250 秒。只看光圈和曝光时间，再判断一次。
 
-选择同时具有亮部和暗部细节的静态场景。使用 A 模式、固定 ISO，保持对焦和构图不变，从中间光圈开始。
+</details>
 
-1. 分别以 **−1 EV、0 EV、+1 EV** 拍摄。
-2. 记录三张实际使用的光圈、快门和 ISO。
-3. 比较重要高光、阴影和整体观感，辨认相机改变了哪个设置。
-4. 换成浅色主体，再换成深色主体重复练习，不默认两者需要相同补偿。
+<details name="comp-choice" data-clarity-choice="comp-iso">
+<summary>一样多，因为只有 ISO 变了</summary>
 
-思考：变化是帮助了主体，还是只让画面平均更亮？整体亮度之外还出现了什么取舍？
+对。按这里的模型，标称输出加倍了。场景、光圈和曝光时间没变，单位面积受光量也没变。再看一下输出照片中最亮的地方，细节还在吗？
+
+</details>
+
+## 拍三张对照，再把补偿归零
+
+**没有 EV 刻度？** 找找拍摄界面里调明暗的滑块。如果有，拍一张原来的，再调亮一点拍一张。看浅色物体上的纹理还在不在，拍完把滑块调回原位。没有读数时，无法确定这次调了几档。没有滑块也可以先做上面的两张照片对照。
+
+1. 找一个带浅色纹理的静物，固定光线、构图、焦点和测光区域。关掉闪光灯和自动 ISO，用 A 模式，稳住相机。
+2. 分别用 0、−1、+1 EV 拍摄，每次都记下光圈、快门和 ISO。如果起点是 1/250 秒，理想情况下，后两张分别会用 1/500 秒和 1/125 秒。
+3. 比较纹理、阴影和 [RGB 直方图](../dynamic-range-histograms/)。如果有参数到了极限，也记下来。
+4. 把曝光补偿归零，恢复常用设置。再[选一张，解释你为什么选它](../../field-practice/photo-review/)。
 
 ## 继续学习
 
-复习[P、A、S、M 模式](../pasm-modes/)，预测相机会调整哪个自动变量；阅读[测光模式与自动 ISO](../metering-modes/)，选择测光区域并理解自动范围的限制。通过[曝光档位](../exposure-stops/)和[曝光档位工具](../../../tools/exposure-stops/)分清光曝光与 ISO 标称输出。继续阅读[动态范围与直方图](../dynamic-range-histograms/)，检查改变后哪些重要高光与阴影细节得到保留。
+复习 [P、A、S、M 模式](../pasm-modes/)，找出相机还能调哪一项。再读[曝光档位](../exposure-stops/)，把实拍参数放进[计算器](../../../tools/exposure-stops/)比较。
 
 ## 资料来源
 
-- [Cambridge in Colour：相机测光（英文）](https://www.cambridgeincolour.com/tutorials/camera-metering.htm)
-- [富士 X-T5 官方说明书：曝光补偿（英文）](https://fujifilm-dsc.com/en/manual/x-t5/taking_photo/exposure/)
+- [Cambridge in Colour · 测光与补偿（英文）](https://cdn.cambridgeincolour.com/tutorials/camera-metering.htm)
+- [Cambridge in Colour · 曝光（英文）](https://cdn.cambridgeincolour.com/tutorials/camera-exposure.htm)
+- [DPReview 投稿 · 受光与提亮（英文）](https://www.dpreview.com/articles/8148042898/exposure-vs-brightening/)
+- [富士 X-T5 说明书 · 曝光补偿（英文）](https://fujifilm-dsc.com/en/manual/x-t5/taking_photo/exposure/)
+- [佳能 EOS R5 说明书 · 手动曝光与自动 ISO（英文）](https://cam.start.canon/en/C003/manual/html/UG-02_ShootingMode_0080.html)

@@ -40,7 +40,13 @@ export interface PracticeMission {
         intro: string;
         modelTitle: string;
         modelNote: string;
-        steps: { id: string; title: string; detail: string }[];
+        steps: {
+          id: string;
+          title: string;
+          detail: string;
+          autoTip?: string;
+          followUp?: { anchor: string; path: string; label: string };
+        }[];
         checklist: string[];
       };
       reflection: {
@@ -107,8 +113,9 @@ export const practiceUiCopy = {
     readLesson: 'Read Understanding Light',
     goal: 'Your goal',
     duration: 'Time',
-    equipment: 'You need',
-    prerequisites: 'Useful prior knowledge',
+    equipment: 'What you need',
+    prerequisites: 'Before you start',
+    autoLabel: 'Using auto exposure?',
     prediction: '1 · Predict',
     observation: '2 · Observe and make two photos',
     reflection: '3 · Review it yourself',
@@ -169,7 +176,8 @@ export const practiceUiCopy = {
     goal: '你的目标',
     duration: '用时',
     equipment: '需要准备',
-    prerequisites: '有帮助的先修知识',
+    prerequisites: '开始前',
+    autoLabel: '只能自动曝光？',
     prediction: '1 · 先预测',
     observation: '2 · 观察并拍两张照片',
     reflection: '3 · 自己复盘',
@@ -197,7 +205,7 @@ export const practiceUiCopy = {
     shadow: '投影',
     view: '俯视概念图',
     observationChecklist: '照片中要比较什么',
-    markStep: '将此操作标记为完成',
+    markStep: '这一步做完了',
     reflectionIntro: '这里没有审美评分。只勾选你有画面依据的观察。',
     complete: '将任务标记为完成',
     completed: '你已将此任务标记为完成。',
@@ -232,24 +240,23 @@ export const missions: PracticeMission[] = [
       en: {
         metaTitle: 'Light detective: front versus side light',
         metaDescription:
-          'Predict how moving one lamp changes visible surfaces and shadows, compare a concept model, and review two controlled photographs.',
+          'Move a lamp from the front to the side. Predict which way the shadow will fall, then check your two photographs.',
         title: 'Light detective',
         lessonTitle: 'Understanding Light',
-        intro:
-          'Find out what changes when only the direction of one lamp changes.',
+        intro: 'Move one lamp. Which way will the shadow go?',
         duration: 'About 15 minutes',
-        goal: 'Explain the visible difference between front light and light from camera-left, using surfaces and shadows as evidence.',
+        goal: 'Take two photos. Point to the side of the object that catches the light, then trace its shadow.',
         equipment: [
-          'Any camera or phone that lets you keep the same framing and exposure',
+          'A camera or phone, propped up so the frame stays still',
           'One small, stable object such as a mug, and one movable lamp',
-          'A safe, dim room with little other light; keep the lamp and cables secure',
+          'A dim room with a clear path for moving the lamp. Keep its base and cable secure.',
         ],
         prerequisites:
-          'A basic exposure control is enough. This task is not about focal length, depth of field, white balance, or exposure compensation.',
+          'Auto mode is fine. Watch the shadow on a plain surface. If you can lock focus and exposure, do that for both shots.',
         prediction: {
           title: 'Before you move the lamp',
           question:
-            'Keep the object, camera, exposure, lamp, and approximate lamp distance fixed. Move the lamp from near the camera to camera-left. Which result is the best prediction?',
+            'Imagine the camera, object and exposure settings stay fixed. Move the same lamp from near the camera to its left, keeping the lamp about as far from the object. What do you expect?',
           choices: [
             {
               id: 'longer-focal-length',
@@ -294,19 +301,21 @@ export const missions: PracticeMission[] = [
               id: 'compare-model',
               title: 'Compare the two diagram positions',
               detail:
-                'Move the direction slider. Name the lit surface and the cast-shadow direction before continuing.',
+                'Compare both lamp positions. Which surface faces the lamp? Where does the shadow fall?',
             },
             {
               id: 'make-front-photo',
               title: 'Make the front-light photo',
               detail:
-                'Place the lamp near the camera axis, slightly above the object if needed. Keep the object, camera, zoom, focus, aperture, shutter time, and ISO fixed. Use a safe exposure you can repeat.',
+                'Set the lamp near the camera, a little above the object. Focus on the object. Keep the framing still. If available, lock focus and exposure or fix aperture, shutter speed and ISO. Take a photo.',
             },
             {
               id: 'make-side-photo',
-              title: 'Make the camera-left photo without changing exposure',
+              title: 'Move the light to camera-left',
               detail:
-                'Move only the lamp to camera-left at a similar distance. Do not move the object or camera, and do not use auto exposure compensation between frames. Make the second photo.',
+                'Leave the camera and object in place. Keep the lamp at about the same height and distance from the object, with the same power. Take a second photo without adjusting the camera.',
+              autoTip:
+                'Compare which side catches direct light and where the shadow falls. If the camera adjusted exposure, a brighter photo alone cannot tell you which lamp position gave the object more light.',
             },
           ],
           checklist: [
@@ -318,7 +327,7 @@ export const missions: PracticeMission[] = [
         reflection: {
           title: 'Use your photographs as evidence',
           intro:
-            'This is self-review, not a judgment of whether your photographs are good.',
+            'Look at your pair of photos. Check only what you can point to.',
           checks: [
             {
               id: 'surface-evidence',
@@ -342,23 +351,23 @@ export const missions: PracticeMission[] = [
       'zh-cn': {
         metaTitle: '光线侦探：正面光与侧光',
         metaDescription:
-          '预测移动一盏灯后受光表面与阴影的变化，比较概念图，并复盘两张控制变量的照片。',
+          '把台灯从正面移到左侧。先猜影子会往哪边落，再拍两张照片验证。',
         title: '光线侦探',
         lessonTitle: '看懂光线',
-        intro: '只改变一盏灯的方向，看看画面到底发生了什么。',
+        intro: '把台灯挪到左边。影子会往哪边落？',
         duration: '约 15 分钟',
-        goal: '用受光表面和阴影作为证据，解释正面光与来自画面左侧的光有什么可见差别。',
+        goal: '拍两张照片。指出物体哪一面照到了光，再沿着影子看它伸向哪边。',
         equipment: [
-          '任意能保持构图和曝光一致的相机或手机',
+          '相机或手机，找个稳当的位置支好',
           '一个稳定的小物体，例如马克杯，以及一盏可移动的台灯',
-          '其他光线较弱的安全房间；固定好灯具和电线',
+          '其他光线较弱的房间，给灯留出移动的地方，放稳灯座、理好电线',
         ],
         prerequisites:
-          '会保持基本曝光一致即可。本任务不讨论焦距、景深、白平衡或曝光补偿。',
+          '可以用自动模式。把杯子放在素色桌面上，让投影看得清。能锁定对焦和曝光的话，两张都用同一组设置。',
         prediction: {
           title: '移动台灯之前',
           question:
-            '固定物体、相机、曝光、台灯和近似灯距，只把台灯从相机附近移到画面左侧。哪个预测最合理？',
+            '假设相机、物体和曝光设置都不变。把同一盏灯从相机旁移到画面左侧，灯与物体的距离大致不变。你觉得会发生什么？',
           choices: [
             {
               id: 'longer-focal-length',
@@ -398,19 +407,21 @@ export const missions: PracticeMission[] = [
             {
               id: 'compare-model',
               title: '比较图中的两个灯位',
-              detail: '移动方向滑块。继续之前，先说出受光表面与投影方向。',
+              detail: '比较两个灯位。哪一面朝着灯？投影落在哪里？',
             },
             {
               id: 'make-front-photo',
               title: '拍摄正面光照片',
               detail:
-                '把台灯放在相机轴线附近，需要时略高于物体。固定物体、相机、变焦、对焦、光圈、快门时间和 ISO，使用安全且可重复的曝光。',
+                '台灯靠近相机，略高于物体。对准物体合焦，保持构图不变。如果可以，锁定对焦和曝光，或手动固定光圈、快门和 ISO。拍下第一张。',
             },
             {
               id: 'make-side-photo',
-              title: '不改变曝光，拍摄左侧光照片',
+              title: '把灯移到相机左侧，再拍一张',
               detail:
-                '只把台灯以近似距离移到画面左侧。不要移动物体或相机，也不要在两张照片之间重新进行自动曝光补偿。拍下第二张。',
+                '相机和物体留在原处。保持灯的亮度设置不变，灯的高度和它到物体的距离尽量与第一张相同。直接拍第二张。',
+              autoTip:
+                '比较哪一面直接照到了光、影子落在哪里。相机可能自己调亮了照片，不能只看整张照片的亮度就判断物体收到了更多光。',
             },
           ],
           checklist: [
@@ -421,7 +432,7 @@ export const missions: PracticeMission[] = [
         },
         reflection: {
           title: '用自己的照片寻找证据',
-          intro: '这只是自我复盘，不评价照片好不好。',
+          intro: '把两张照片放在一起。只勾选你能指出依据的观察。',
           checks: [
             {
               id: 'surface-evidence',

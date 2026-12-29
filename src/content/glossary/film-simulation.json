@@ -1,25 +1,26 @@
 {
   "id": "film-simulation",
-  "term": { "en": "Film Simulation", "zh-cn": "胶片模拟" },
+  "term": {
+    "en": "Film Simulation",
+    "zh-cn": "胶片模拟"
+  },
   "aliases": {
     "en": ["Fujifilm simulation", "film look"],
     "zh-cn": ["富士胶片模拟", "胶片风格"]
   },
   "shortDefinition": {
-    "en": "Fujifilm's named in-camera rendering options for interpreting color and tone with different creative palettes.",
-    "zh-cn": "富士相机内已命名的呈现选项，用不同创意调色风格解释色彩与影调。"
+    "en": "A built-in Fujifilm option that shapes the color and contrast of a picture.",
+    "zh-cn": "富士相机里用来选择照片色彩、反差等特征的内置选项。"
   },
   "misconceptions": {
     "en": [
-      "A Film Simulation is not a third-party recipe, a universal software LUT, or proof of an identical match to a named film stock."
+      "Two JPEGs with the same Film Simulation may still have different white balance or tone settings."
     ],
-    "zh-cn": [
-      "胶片模拟不是第三方配方、通用软件 LUT，也不证明与某款胶片完全一致。"
-    ]
+    "zh-cn": ["两张 JPEG 选了同一种胶片模拟，白平衡或影调设置仍可能不同。"]
   },
   "example": {
-    "en": "On an X-T5, a Film Simulation can be combined with separate tone, sharpness, grain, and white-balance settings.",
-    "zh-cn": "X-T5 上，胶片模拟可与独立的影调、锐度、颗粒和白平衡设置组合。"
+    "en": "On an X-T5, develop one RAW twice and switch just PROVIA/STANDARD to ASTIA/SOFT.",
+    "zh-cn": "在 X-T5 上用同一张 RAW 显影两次，只把 PROVIA/STANDARD 换成 ASTIA/SOFT。"
   },
   "articleKey": "film-simulations",
   "relatedTerms": [
@@ -32,10 +33,17 @@
   "sources": [
     {
       "url": "https://fujifilm-dsc.com/en/manual/x-t5/menu_shooting/image_quality_setting/",
-      "title": "IMAGE QUALITY SETTING (Still Photography) — FUJIFILM X-T5 Owner’s Manual",
-      "locator": "FILM SIMULATION",
-      "accessedOn": "2026-10-28",
-      "supports": "The camera's film-simulation palette and its combination with other rendering controls."
+      "title": "Film Simulation — FUJIFILM X-T5 Owner’s Manual",
+      "locator": "Film Simulation, Grain Effect, White Balance, Tone Curve, Color and Sharpness",
+      "accessedOn": "2026-12-26",
+      "supports": "Built-in PROVIA/STANDARD and ASTIA/SOFT options and separate image-quality settings."
+    },
+    {
+      "url": "https://fujifilm-dsc.com/en/manual/x-t5/playback/menu_playback/",
+      "title": "RAW Conversion — FUJIFILM X-T5 Owner’s Manual",
+      "locator": "The Playback Menu, Saving RAW Pictures in Another Format",
+      "accessedOn": "2026-12-26",
+      "supports": "Previewing and saving a new copy with chosen Film Simulation, white balance, WB shift and tone settings."
     }
   ],
   "reviewStatus": "published"

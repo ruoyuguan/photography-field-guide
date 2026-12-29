@@ -26,7 +26,7 @@ const docs = localePath(locale, '/learn/');
     display: flex;
     align-items: center;
     gap: 0.8rem;
-    margin-right: 1rem;
+    margin-inline-end: 0.25rem;
     white-space: nowrap;
   }
 
@@ -57,5 +57,35 @@ const docs = localePath(locale, '/learn/');
   .site-title a:focus-visible {
     outline: 2px solid var(--sl-color-accent);
     outline-offset: 4px;
+  }
+  @media (width < 30rem) {
+    .site-title {
+      gap: 0.6rem;
+      margin: 0;
+    }
+    .main-logo {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      font-size: 0.875rem;
+      line-height: 1.1;
+      min-height: 2.75rem;
+    }
+    .docs-logo {
+      display: flex;
+      align-items: center;
+      min-height: 2.75rem;
+      padding-left: 0.6rem;
+      letter-spacing: 0.04em;
+      font-size: 0.75rem;
+    }
+  }
+  @media (width < 22rem) {
+    .site-title {
+      gap: 0.4rem;
+    }
+    .docs-logo {
+      padding-left: 0.4rem;
+    }
   }
 </style>

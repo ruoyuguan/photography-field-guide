@@ -79,9 +79,14 @@ export const photoReviewMission: PracticeMission = {
           },
           {
             id: 'compare-purpose-and-technique',
-            title: 'Compare purpose and technical usability',
+            title: 'Which details matter in this photo?',
             detail:
-              'Within each group, compare frames at a consistent display size. Ask what each adds, then zoom only as needed to inspect intended focus, motion, and important highlights. Keep a small set of candidates; for a three-frame story, choose up to one for each useful role rather than forcing a quota.',
+              'Compare each group at the same size. What does each photo add? Zoom in only to check focus, motion and important highlights. If a detail is soft, decide whether you needed it sharp. Keep a shortlist. For a three-frame story, pick at most one photo per role. You can leave a role open.',
+            followUp: {
+              anchor: 'review-sharpness',
+              path: '/learn/exposure/shutter-speed/#blur-check',
+              label: 'Why is my photo blurry? Check one frame',
+            },
           },
           {
             id: 'plan-next-experiment',
@@ -188,9 +193,14 @@ export const photoReviewMission: PracticeMission = {
           },
           {
             id: 'compare-purpose-and-technique',
-            title: '比较表达用途与技术可用性',
+            title: '这张照片里哪些细节很重要？',
             detail:
-              '在每组内以一致的显示大小比较，先问每张图新增了什么，再按需放大检查预期对焦位置、运动与重要高光。保留少量候选；三格组照可为每种有用角色至多选一张，但不硬凑数量。',
+              '按相同大小比较同组照片。每张多讲了什么？需要时再放大检查焦点、运动和重要的亮部。有细节发糊，先问自己这里需不需要清楚。留下几张候选。做三张组照时，每个用途最多选一张，缺一张也可以。',
+            followUp: {
+              anchor: 'review-sharpness',
+              path: '/learn/exposure/shutter-speed/#blur-check',
+              label: '照片为什么拍糊了？用一张照片排查',
+            },
           },
           {
             id: 'plan-next-experiment',

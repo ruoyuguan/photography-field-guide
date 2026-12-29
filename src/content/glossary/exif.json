@@ -1,23 +1,28 @@
 {
   "id": "exif",
-  "term": { "en": "EXIF", "zh-cn": "EXIF 元数据" },
+  "term": {
+    "en": "EXIF",
+    "zh-cn": "EXIF 元数据"
+  },
   "aliases": {
     "en": ["metadata", "shooting metadata"],
     "zh-cn": ["元数据", "拍摄参数", "拍摄信息"]
   },
   "shortDefinition": {
-    "en": "Metadata fields that can describe a file's settings, timestamps, equipment, and other information.",
-    "zh-cn": "可描述文件设置、时间、器材和其他信息的元数据字段。"
+    "en": "Information stored with a photo, such as camera settings, time and sometimes location.",
+    "zh-cn": "随照片保存的一组信息，可能包含相机设置、拍摄时间和位置。"
   },
   "misconceptions": {
     "en": [
-      "EXIF can be missing or edited; it is not proof of every shooting condition or original-file availability."
+      "A website can list the settings even when no EXIF is available to inspect. Some metadata can also be edited or removed during export."
     ],
-    "zh-cn": ["EXIF 可能缺失或被编辑，不能证明全部拍摄条件或原始文件可用。"]
+    "zh-cn": [
+      "网页可以手写拍摄参数。只读图注，无法确定文件里有没有 EXIF。部分字段还可以被编辑或在导出时移除。"
+    ]
   },
   "example": {
-    "en": "A gallery caption may show focal length and ISO without offering an original downloadable file.",
-    "zh-cn": "画廊说明可以展示焦距和 ISO，但不提供原始文件下载。"
+    "en": "A caption says 50 mm and ISO 400. To find out what the exported JPEG contains, open that file locally and check its metadata panel.",
+    "zh-cn": "图注写着 50 mm、ISO 400。想知道导出的 JPEG 本身是否保留这两个字段，在本地打开那份副本，查看元数据面板。"
   },
   "articleKey": "raw-jpeg-exif",
   "relatedTerms": ["raw", "jpeg", "focal-length"],
@@ -25,9 +30,16 @@
     {
       "url": "https://helpx.adobe.com/lightroom-classic/desktop/organize-photos-in-lightroom-classic/metadata-basics-actions.html",
       "title": "Metadata basics and actions — Adobe Lightroom Classic",
-      "locator": "Metadata editing and GPS",
-      "accessedOn": "2026-10-28",
-      "supports": "Metadata inspection, editing, and privacy considerations."
+      "locator": "Metadata panel, EXIF and GPS",
+      "accessedOn": "2026-12-26",
+      "supports": "The panel shows camera settings and may include location. Metadata can be edited or removed."
+    },
+    {
+      "url": "https://www.fujifilm-x.com/global/products/lenses/xf16-50mmf28-48-r-lm-wr/",
+      "title": "XF16-50mmF2.8-4.8 R LM WR — FUJIFILM",
+      "locator": "Caption for Shiho Kawahara’s 50 mm photograph",
+      "accessedOn": "2026-12-26",
+      "supports": "This caption identifies the body and lens and lists the settings. Embedded metadata and original files have not been inspected."
     }
   ],
   "reviewStatus": "published"

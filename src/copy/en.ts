@@ -27,8 +27,8 @@ export const en = {
     skipToContent: 'Skip to content',
     changeLanguage: 'Change language',
     toggleNavigation: 'Toggle navigation',
-    darkTheme: 'Dark Theme Toggle',
-    lightTheme: 'Light Theme Toggle',
+    darkTheme: 'Switch to dark mode',
+    lightTheme: 'Switch to light mode',
     toggleTheme: 'Toggle theme',
   },
 
@@ -210,30 +210,44 @@ export const en = {
       subTitle: 'Learn the camera fundamentals that shape every photograph.',
       btn: 'Start learning',
     },
-    eyebrow: 'A practical bilingual guide for new photographers',
+    eyebrow: 'A bilingual field guide for beginners',
     hero: {
       title:
-        'Understand your camera.<br /><span class="text-amber-500 dark:text-amber-400">See the light.</span>',
+        'Understand your camera.<br /><span class="text-amber-700 dark:text-amber-400">See the light.</span>',
       subTitle:
-        'Clear explanations and visual experiments help you connect sensor size, focal length, aperture, shutter speed, and ISO—without the jargon wall.',
+        'Take two photos. Change one setting. Compare the brightness, the motion or the background.',
       primaryBtn: 'Start learning',
-      secondaryBtn: 'Compare sensor sizes',
+      secondaryBtn: 'Compare formats',
+    },
+    questions: {
+      heading: 'What do you notice?',
+      blur: 'Why is it blurry?',
+      brightness: 'Too dark or bright?',
+      colour: 'Colors look off?',
+      background: 'Background too sharp?',
     },
     sensor: {
-      title: 'One lens. Different fields of view.',
+      title: 'Will the lighthouse fit?',
       caption:
-        'A dimensionally proportional crop with the same lens and camera position',
+        'Keep the lens, focal length and viewpoint fixed. Watch the left edge as you switch frames.',
       fullFrame: 'Full frame',
       apsc: 'APS-C',
-      fullFrameSize: '36 × 24 mm',
-      apscSize: '23.5 × 15.7 mm (Fujifilm X-T5)',
-      note: 'Drawn to scale: 10 SVG units represent 1 mm. The APS-C rectangle is an X-T5 example, not a universal APS-C size. The diagram compares sensor areas; it does not change the lens focal length.',
+      switchLabel: 'Show the area recorded',
+      both: 'Both frames',
+      only: 'X-T5 only',
+      description:
+        'An illustration of a lake. The outer solid frame includes the lighthouse on the left and the boat near the center. Only the boat fits in the inner dashed frame.',
+      note: 'The smaller X-T5 sensor records the center of the scene. The boat stays in view and the lighthouse drops out. The focal length stays the same.',
+      learn: 'How sensor size works',
     },
+    directoryHeading: 'Explore the guide',
+    camerasIntro:
+      'Can a camera be both mirrorless and full frame? Compare the features behind each name.',
     cta: {
-      title: 'Build understanding before buying more gear.',
+      title: 'Try your first pair of photos',
       subTitle:
-        'Start with a short orientation, then explore the basics at your own pace in English or Chinese.',
-      button: 'Read the orientation',
+        'Put a cup by a window with a book behind it. Take one photo, step sideways and take another. Where did the edge of the book go?',
+      button: 'Try the window exercise',
     },
   },
 

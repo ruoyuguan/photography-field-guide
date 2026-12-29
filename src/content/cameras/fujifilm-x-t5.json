@@ -10,7 +10,8 @@
   "specifications": {
     "effectiveMegapixels": 40.2,
     "hasIBIS": true,
-    "fileFormats": ["JPEG", "HEIF", "RAW", "TIFF"]
+    "fileFormats": ["JPEG", "HEIF", "RAW", "TIFF"],
+    "conversionOnlyFormats": ["TIFF"]
   },
   "description": {
     "en": "An APS-C X-mount camera used as a concrete sensor-dimension example, not as a generic definition of every APS-C camera.",
@@ -22,24 +23,34 @@
     "sensor-formats",
     "pasm-modes",
     "exposure-compensation",
+    "shutter-speed",
     "autofocus",
     "white-balance",
-    "film-simulations"
+    "film-simulations",
+    "metering-modes",
+    "raw-jpeg-exif"
   ],
   "sources": [
     {
-      "url": "https://fujifilm-x.com/global/products/cameras/x-t5/specifications/",
-      "title": "FUJIFILM X-T5 Specifications",
-      "locator": "Image Sensor; Number Of Effective Pixels; Lens Mount; Image Stabilizer; File Format Of Still Image",
-      "accessedOn": "2026-10-28",
-      "supports": "The 23.5 × 15.7 mm sensor, 40.2 million effective pixels, X mount, sensor-shift stabilization, and listed still-image formats."
-    },
-    {
       "url": "https://www.fujifilm-x.com/global/products/cameras/x-t5/specifications/",
       "title": "FUJIFILM X-T5 Specifications",
-      "locator": "Image Sensor; Lens Mount; Shutter Speed; Viewfinder",
-      "accessedOn": "2026-11-05",
-      "supports": "X-T5 APS-C dimensions, CMOS product name, X mount, shutter options and electronic viewfinder."
+      "locator": "Image Sensor, Number of Effective Pixels, Lens Mount, File Format of Still Image, Shutter Speed, Viewfinder, Image Stabilizer and compensation notes",
+      "accessedOn": "2026-12-26",
+      "supports": "23.5 × 15.7 mm APS-C CMOS, 40.2 million effective pixels, X mount, shutter options and EVF. The seven-stop sensor-shift rating is a CIPA pitch/yaw result with the XF35mmF1.4 R. JPEG, HEIF and RAW are available at capture. The sheet lists TIFF under RAW conversion. See the playback manual for a second route from HEIF."
+    },
+    {
+      "url": "https://fujifilm-dsc.com/en/manual/x-t5/menu_shooting/image_quality_setting/",
+      "title": "Image Quality Setting (Still Photography) — FUJIFILM X-T5 Owner’s Manual",
+      "locator": "IMAGE QUALITY, RAW RECORDING, SELECT JPEG/HEIF",
+      "accessedOn": "2026-12-26",
+      "supports": "Paired RAW and rendered capture, JPEG and HEIF options, and uncompressed, lossless and lossy RAW modes on this model."
+    },
+    {
+      "url": "https://fujifilm-dsc.com/en/manual/x-t5/playback/menu_playback/",
+      "title": "The Playback Menu — FUJIFILM X-T5 Owner’s Manual",
+      "locator": "RAW CONVERSION, HEIF TO JPEG/TIFF CONVERSION",
+      "accessedOn": "2026-12-26",
+      "supports": "Playback can produce a new copy from RAW. The separate HEIF conversion menu also offers 8-bit and 16-bit TIFF."
     }
   ],
   "reviewStatus": "published",
@@ -109,13 +120,13 @@
   "lessonNotes": {
     "en": [
       "Its 23.5 × 15.7 mm sensor is one real APS-C example, not a universal APS-C dimension. Use it to distinguish physical size, crop factor, and equivalent field of view.",
-      "The official specification lists a five-axis sensor-shift stabilization mechanism. It can compensate for some camera motion; it cannot freeze a moving subject.",
-      "JPEG, HEIF, RAW, and TIFF are listed separately. RAW conversion and EXIF metadata are not interchangeable with the image encoding itself."
+      "Five-axis sensor-shift stabilization can reduce camera shake. The seven-stop rating was measured for pitch and yaw under CIPA conditions with the XF35mmF1.4 R. A moving subject can still blur.",
+      "Choose JPEG, HEIF or RAW for capture. TIFF is created later. The spec sheet lists RAW conversion, and the playback menu also lets you convert a HEIF photo to TIFF."
     ],
     "zh-cn": [
       "23.5 × 15.7 mm 传感器是一个真实的 APS-C 示例，不是所有 APS-C 的统一尺寸。可用它区分物理尺寸、画幅系数和等效视角。",
-      "官方规格列出五轴传感器位移防抖机构。它可补偿部分相机运动，但不能凝固移动的主体。",
-      "JPEG、HEIF、RAW 和 TIFF 分别列出。RAW 转换与 EXIF 元数据都不能和图像编码本身混为一谈。"
+      "五轴传感器位移防抖能减轻部分相机抖动。标称七档是在搭配 XF35mmF1.4 R 镜头时，按 CIPA 条件测量俯仰和偏航得到的结果。移动的主体仍可能有拖影。",
+      "拍摄时可以选择 JPEG、HEIF 或 RAW。TIFF 要在拍摄后转换生成。规格表列出了 RAW 转换，回放菜单还支持把 HEIF 照片转为 TIFF。"
     ]
   }
 }

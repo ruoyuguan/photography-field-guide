@@ -68,6 +68,44 @@ export function syncRange(
   );
 }
 
+// Keep arbitrary typed numbers on the scale. A native fixed step anchored to
+// the minimum would silently move ISO 800 to 812.75 before the first keypress.
+export function shiftedLogValue(
+  current: number,
+  direction: number,
+  step: number,
+  min: number,
+  max: number
+): number {
+  return Math.min(max, Math.max(min, current + direction * step));
+}
+
+export function enableLogKeys(slider: HTMLInputElement): void {
+  const step = Number(slider.dataset.logStep);
+  if (slider.dataset.scale !== 'log2' || !(step > 0)) return;
+  slider.addEventListener('keydown', event => {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    const direction =
+      event.key === 'ArrowLeft' || event.key === 'ArrowDown'
+        ? -1
+        : event.key === 'ArrowRight' || event.key === 'ArrowUp'
+          ? 1
+          : 0;
+    if (!direction) return;
+    event.preventDefault();
+    slider.value = String(
+      shiftedLogValue(
+        slider.valueAsNumber,
+        direction,
+        step,
+        Number(slider.min),
+        Number(slider.max)
+      )
+    );
+    slider.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+}
+
 export function applyRange(root: HTMLElement, name: string): void {
   const slider = range(root, name);
   const numeric = Number(slider.value);

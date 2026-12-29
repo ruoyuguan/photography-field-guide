@@ -1,6 +1,6 @@
 ---
 title: ISO, Signal, and Image Brightness
-description: Understand how ISO affects gain, processing, and image brightness without creating more light.
+description: Why can ISO make a photo brighter without collecting extra light? Try a matched pair and check for noise, motion and clipped highlights.
 translationKey: iso
 category: exposure
 difficulty: beginner
@@ -9,59 +9,97 @@ draft: false
 prerequisites: [aperture, shutter-speed]
 relatedConcepts: [iso, exposure, image-noise, raw]
 relatedTools: [exposure-stops]
-lastReviewed: '2026-12-24'
+lastReviewed: '2026-12-26'
 sources:
-  - url: 'https://photographylife.com/what-is-iso-in-photography'
-    title: 'What Is ISO in Photography? — Photography Life'
-    locator: 'What is ISO?; Common ISO myths; ISO and brightness'
-    accessedOn: '2026-12-24'
-    supports: 'ISO is a standardized sensitivity setting that can affect gain, processing, and output brightness rather than increasing the photons reaching the sensor.'
+  - url: 'https://www.dpreview.com/articles/8148042898/exposure-vs-brightening/'
+    title: 'Exposure vs. Brightening — DPReview contributor gollywop'
+    locator: 'Background and definitions'
+    accessedOn: '2026-12-26'
+    supports: 'Physical exposure per unit area, gain and processing, and the distinction between sensor saturation and rendered clipping.'
+  - url: 'https://www.dpreview.com/articles/0388507676/sources-of-noise-part-two-electronic-noise/'
+    title: 'Sources of camera noise part two: Electronic Noise — DPReview'
+    locator: 'At low ISOs and At high ISOs'
+    accessedOn: '2026-12-26'
+    supports: 'Read noise, gain, sensor-dependent behavior and the highlight trade-off.'
+  - url: 'https://homes.psd.uchicago.edu/~ejmartin/pix/20d/tests/noise/noise.html'
+    title: 'Noise, Dynamic Range and Bit Depth in Digital SLRs — Emil Martinec'
+    locator: 'Photon shot noise and Sensor read noise'
+    accessedOn: '2026-12-26'
+    supports: 'Under a Poisson model the standard deviation scales as the square root of the average count. Other noise sources matter in real cameras.'
+  - url: 'https://fujifilm-dsc.com/en/manual/x-t5/taking_photo/iso/'
+    title: 'Sensitivity — FUJIFILM X-T5 Owner’s Manual'
+    locator: 'AUTO and MIN. SHUTTER SPEED'
+    accessedOn: '2026-12-26'
+    supports: 'On this camera Auto ISO may allow a slower shutter after reaching the selected ISO limit.'
 sidebar:
   order: 3
+head:
+  - tag: meta
+    attrs:
+      data-pagefind-meta: search_aliases[content]
+      content: high ISO noise brighter image gain photo noise ISO sensitivity
 ---
 
-ISO is often reduced to “making the sensor more sensitive.” That shorthand can make it sound as if the sensor collects extra light. It hides the important distinction between **light captured** and **image rendered**.
+import ExposurePair from '@components/learn/ExposurePair.astro';
 
-**Short answer:** ISO is a standardized camera sensitivity setting. Depending on the camera and file, changing it can affect signal gain, processing, and image brightness. With the scene, aperture, and shutter time fixed, raising ISO does not add photons or change the light exposure at the sensor. Its noise consequences depend on the whole capture and processing chain.
+**Will raising ISO bring in more light?** Keep the light, lens, aperture and shutter time the same. Raising ISO can make the picture look brighter. The sensor gets the same light.
 
-## Exposure is not the same as image brightness
+## Try changing only ISO
 
-For a given scene, aperture and shutter duration determine the light exposure at the sensor. ISO-related gain or processing then influences the signal and its rendering. Cameras differ internally, and RAW converters can interpret the same file differently. You cannot predict exact JPEG pixel values from scene luminance, F-number, shutter time, and ISO alone.
+Look at a white label beside a dark cloth. Predict what will change if you double ISO and leave everything else alone.
 
-| Same scene and camera | Light collected during the exposure                | Typical output behavior                                                        |
-| --------------------- | -------------------------------------------------- | ------------------------------------------------------------------------------ |
-| F4, 1/125 s, ISO 400  | Reference example                                  | Reference rendering                                                            |
-| F4, 1/125 s, ISO 800  | Unchanged in this comparison                       | Usually brighter                                                               |
-| F4, 1/250 s, ISO 800  | Half the exposure time, so less light is collected | A common way to maintain brightness, with different noise and motion rendering |
+<ExposurePair locale="en" example="iso" />
 
-## Why higher ISO often looks noisier
+ISO is a standardized sensitivity setting. A camera can amplify the signal or change how it is processed. Here **nominal output** means a simple estimate of the change before tone processing. Twice the nominal output does not predict twice the value of every JPEG pixel.
 
-In low light, you may need a shorter exposure, or the lens may already be at its widest usable aperture. Raising ISO can maintain image brightness, but the picture can have a poorer signal-to-noise ratio because **less light was captured**, not simply because the ISO number is large. At a fixed aperture and shutter time, the relationship between ISO, read noise, highlights, and processing is camera-dependent.
+### Take two frames, then a third
 
-The advice “always use the lowest ISO” can therefore be counterproductive if it forces a motion-blurring shutter speed or an underexposure you later brighten dramatically.
+1. Support the camera. Use manual exposure (M), disable Auto ISO and keep the light, framing, focus and picture style steady. Try **F2.8, 1/125 s, ISO 400**. If needed, choose a different aperture for the whole set. Leave some room in the highlights.
+2. Keep that aperture and time. Change only to **ISO 800**. Compare the label and the cloth with the first frame. Has the label lost detail? Check the [highlight warning and histogram](../dynamic-range-histograms/).
+3. Leave ISO at 800 and shorten the exposure to **1/250 s**. Compare with the **first** frame. The model gives similar brightness with half as much light per unit area. At the same viewing size, inspect shadow texture. If nothing looks different, record that too.
 
-## Worked example settings
+No manual settings? Run the same comparison in the calculator. Without scripts, use the figures above and halve the time on paper.
 
-Suppose a static subject works at **F2.8, 1/60 s, ISO 400**, but a moving subject needs **1/250 s** in your example conditions. That is about two stops less exposure time. Raising ISO from 400 to 1600 provides two stops of nominal brightness compensation. It does not make the two captures physically identical: the faster exposure collects less light, and motion rendering differs.
+## Where does the noise come from?
 
-## Auto ISO is still a decision
+A dim patch may collect so little light that random fluctuations stand out. When you raise ISO **and** shorten the time, less light can account for much of the extra grain. The camera also contributes read noise. At a fixed exposure the effect of changing ISO on shadow detail and highlight room depends on the camera and processing.
 
-Auto ISO lets the camera choose an ISO setting within your configured range. Depending on the mode and camera, you may be able to set ISO limits, a minimum shutter speed, or exposure compensation. Check the actual ISO, aperture, and shutter speed, including what happens when ISO reaches its limit. Set those limits for the subject and your intent; Auto ISO is not an independent exposure mode or a guarantee of a suitable result.
+<details data-clarity-note="noise">
+<summary>Why does collecting more light make a steadier signal?</summary>
 
-## Common misconceptions
+Imagine counting **400** detected photons on average in a small patch. In a simple shot-noise model, the typical fluctuation is the square root of the mean, about **20**, or 5%. With only **100**, it is about **10**, or 10%. The smaller count fluctuates more **relative to the signal**.
 
-- **Raising ISO makes the sensor collect more light.** Aperture, exposure duration, scene light, and sensor area determine light collection; ISO does not add photons.
-- **High ISO is the sole cause of noise.** Photon shot noise, readout, temperature, processing, and viewing size all contribute.
-- **The lowest ISO always gives the best picture.** It may sacrifice necessary motion freezing or usable brightness.
+This example assumes independent arrivals in steady light and ignores read noise, processing and clipping. These are model counts, not a measurement from a camera. Raising ISO alone cannot produce the extra arrivals.
 
-## Practice: separate light from ISO
+</details>
 
-With a stationary subject, keep aperture and shutter time fixed and make example frames at ISO 400 and 1600. Observe brightness and highlight clipping. Next, shorten exposure time while increasing ISO to maintain approximate brightness. Compare detail and noise at the same viewing size. Avoid drawing universal sensor conclusions from one JPEG preset.
+### Would you always choose the lowest ISO?
 
-## Continue
+You need 1/500 s for a moving hand. At your widest useful aperture, the meter suggests 1/125 s at ISO 400. The light will not change.
 
-Use the [exposure-stops tool](../../../tools/exposure-stops/) to compare nominal setting changes, and read [Metering Modes and Auto ISO](../metering-modes/) to configure and test automatic limits without treating them as guarantees. [RAW, JPEG, HEIF, and EXIF](../../image-quality/raw-jpeg-exif/) shows where output development fits, while [Dynamic Range and Histograms](../dynamic-range-histograms/) connects highlight headroom and shadow noise to actual image evidence. For motion, revisit [Shutter Speed](../shutter-speed/).
+<details name="iso-choice" data-clarity-choice="iso-slow">
+<summary>Keep ISO 400 and accept 1/125 s</summary>
+
+That collects more light, but a hand moving at the same speed can leave a trail four times as long. Try this if the trail is intentional. Otherwise keep the time you need.
+
+</details>
+
+<details name="iso-choice" data-clarity-choice="iso-fast">
+<summary>Keep 1/500 s and try ISO 1600</summary>
+
+A useful start if the hand needs to look still. The model restores nominal output after a two-stop loss of light. Check both the hand and the shadow texture. If possible, add light and retry.
+
+</details>
+
+## Check what Auto ISO actually chose
+
+Auto ISO can delegate the ISO decision while you choose other settings. Check the recorded time, aperture and ISO. On the X-T5, if the set ISO ceiling is still too low to reach the target, the camera may use a time longer than the configured minimum shutter speed would suggest. See [Metering Modes and Auto ISO](../metering-modes/).
+
+If the hand is still blurred, [compare the trails](../shutter-speed/#motion-lab). To check why two files look different, see [RAW and rendered files](../../image-quality/raw-jpeg-exif/). Then [choose one change for the next shot](../../field-practice/photo-review/).
 
 ## Sources
 
-- [Photography Life: What Is ISO in Photography?](https://photographylife.com/what-is-iso-in-photography)
+- [Exposure vs. Brightening — DPReview contributor gollywop](https://www.dpreview.com/articles/8148042898/exposure-vs-brightening/)
+- [Sources of camera noise part two: Electronic Noise — DPReview](https://www.dpreview.com/articles/0388507676/sources-of-noise-part-two-electronic-noise/)
+- [Noise, Dynamic Range and Bit Depth in Digital SLRs — Emil Martinec](https://homes.psd.uchicago.edu/~ejmartin/pix/20d/tests/noise/noise.html)
+- [Sensitivity — FUJIFILM X-T5 Owner’s Manual](https://fujifilm-dsc.com/en/manual/x-t5/taking_photo/iso/)

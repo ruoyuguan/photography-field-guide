@@ -1,33 +1,45 @@
 {
   "id": "image-noise",
-  "term": { "en": "Image noise", "zh-cn": "图像噪点" },
+  "term": {
+    "en": "Image noise",
+    "zh-cn": "图像噪点"
+  },
   "aliases": {
     "en": ["noise", "photon shot noise", "read noise"],
     "zh-cn": ["噪点", "光子散粒噪声", "读出噪声"]
   },
   "shortDefinition": {
-    "en": "Unwanted variation in the recorded or rendered image, influenced by light statistics, electronics, and processing.",
-    "zh-cn": "记录或呈现图像中的非预期变化，受光的统计特性、电子系统和处理影响。"
+    "en": "Small random variations in brightness or colour. They can come from the changing number of photons collected or from the camera reading out the signal.",
+    "zh-cn": "照片中明暗或颜色的随机起伏。每次收到的光子数会波动，相机读出信号时也会引入噪声。"
   },
   "misconceptions": {
     "en": [
-      "The ISO number alone is not a complete physical explanation of noise."
+      "A high ISO alone cannot tell you how noisy the photo will look. Check how much light was captured and how the photo was processed."
     ],
-    "zh-cn": ["ISO 数字本身不是噪点的完整物理原因。"]
+    "zh-cn": [
+      "只看 ISO 高低，很难判断照片会有多少噪点。还要看拍摄时收到多少光，以及照片是怎样处理的。"
+    ]
   },
   "example": {
-    "en": "A shorter exposure can reduce collected light and worsen signal-to-noise ratio even when ISO compensates brightness.",
-    "zh-cn": "较短曝光可能减少集光并降低信噪比，即使 ISO 补偿了亮度。"
+    "en": "In an ideal model, a pixel averaging 400 detected photons has a typical fluctuation of about 20, or 5%. At 100 it is about 10, or 10%. Less light gives a larger relative fluctuation.",
+    "zh-cn": "只考虑光子数的随机波动，一个像素平均检测到 400 个光子时，典型波动约 20 个，占 5%。平均 100 个时，波动约 10 个，占 10%。光越少，相对波动越大。"
   },
   "articleKey": "iso",
   "relatedTerms": ["iso", "exposure", "sensor"],
   "sources": [
     {
-      "url": "https://photographylife.com/what-is-iso-in-photography",
-      "title": "What Is ISO in Photography? — Photography Life",
-      "locator": "ISO, brightness, and noise discussion",
-      "accessedOn": "2026-10-28",
-      "supports": "Noise is not explained simply as ISO adding light or being its sole cause."
+      "url": "https://homes.psd.uchicago.edu/~ejmartin/pix/20d/tests/noise/noise.html",
+      "title": "Noise, Dynamic Range and Bit Depth in Digital SLRs — Emil Martinec",
+      "locator": "Photon shot noise and Sensor read noise",
+      "accessedOn": "2026-12-26",
+      "supports": "Under a Poisson model the standard deviation scales as the square root of the average count. Other noise sources matter in real cameras."
+    },
+    {
+      "url": "https://www.dpreview.com/articles/0388507676/sources-of-noise-part-two-electronic-noise/",
+      "title": "Sources of camera noise part two: Electronic Noise — DPReview",
+      "locator": "At low ISOs and At high ISOs",
+      "accessedOn": "2026-12-26",
+      "supports": "Read noise, gain, sensor-dependent behavior and the highlight trade-off."
     }
   ],
   "reviewStatus": "published"

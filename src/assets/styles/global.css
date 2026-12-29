@@ -47,7 +47,7 @@
   --color-neutral-200: oklch(0.922 0 0);
   --color-neutral-300: oklch(0.87 0 0);
   --color-neutral-400: oklch(0.708 0 0);
-  --color-neutral-500: oklch(0.556 0 0);
+  --color-neutral-500: oklch(0.504 0 0);
   --color-neutral-600: oklch(0.439 0 0);
   --color-neutral-700: oklch(0.371 0 0);
   --color-neutral-800: oklch(0.269 0 0);
@@ -61,7 +61,8 @@
   --color-amber-400: oklch(0.852 0.199 91.936);
   --color-amber-500: oklch(0.795 0.184 86.047);
   --color-amber-600: oklch(0.681 0.162 75.834);
-  --color-amber-700: oklch(0.554 0.135 66.442);
+  /* Keep small links readable on the grey page and on lighter cards. */
+  --color-amber-700: oklch(0.505 0.124 63);
   --color-amber-800: oklch(0.476 0.114 61.907);
   --color-amber-900: oklch(0.421 0.095 57.708);
   --color-amber-950: oklch(0.286 0.066 53.813);

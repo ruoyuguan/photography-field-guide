@@ -1,6 +1,6 @@
 ---
 title: How a Digital Camera Works
-description: Follow light from the lens to the sensor, signal processing, and a finished photograph.
+description: Follow light to the sensor and find out why a single exposure can produce two different pictures.
 translationKey: digital-camera-works
 category: getting-started
 difficulty: beginner
@@ -9,61 +9,100 @@ draft: false
 prerequisites: [what-is-photography]
 relatedConcepts: [sensor, exposure, raw, iso]
 relatedTools: []
-lastReviewed: '2026-10-28'
+lastReviewed: '2026-12-26'
 sources:
-  - url: 'https://www.cambridgeincolour.com/tutorials/camera-sensors.htm'
-    title: 'Digital Camera Sensors — Cambridge in Colour'
-    locator: 'Sensor operation; photons; color filters; demosaicing'
-    accessedOn: '2026-10-28'
-    supports: 'Sensors sample light at photosites, convert the signal, and use color-filter information during image reconstruction.'
+  - url: 'https://cdn.cambridgeincolour.com/tutorials/camera-sensors.htm'
+    title: 'Understanding Digital Camera Sensors — Cambridge in Colour'
+    locator: 'Photosites, color filter arrays and Bayer demosaicing'
+    accessedOn: '2026-12-26'
+    supports: 'A photosite provides a measurement. Demosaicing uses other readings to reconstruct color.'
+  - url: 'https://fujifilm-dsc.com/en/manual/x-t5/menu_shooting/image_quality_setting/'
+    title: 'Image Quality Setting — FUJIFILM X-T5 Owner’s Manual'
+    locator: 'IMAGE QUALITY, SELECT JPEG/HEIF and FILM SIMULATION'
+    accessedOn: '2026-12-26'
+    supports: 'Paired capture, JPEG or HEIF selection, and the ACROS and MONOCHROME options.'
+  - url: 'https://fujifilm-dsc.com/en/manual/x-t5/playback/menu_playback/'
+    title: 'The Playback Menu — FUJIFILM X-T5 Owner’s Manual'
+    locator: 'RAW CONVERSION and FILM SIMULATION'
+    accessedOn: '2026-12-26'
+    supports: 'In-camera RAW conversion can create another copy with a different film simulation.'
+  - url: 'https://www.dpreview.com/articles/0388507676/sources-of-noise-part-two-electronic-noise/'
+    title: 'Sources of camera noise part two: Electronic Noise — DPReview'
+    locator: 'At low ISOs and At high ISOs'
+    accessedOn: '2026-12-26'
+    supports: 'Read noise, gain, sensor-dependent behavior and the highlight trade-off.'
+  - url: 'https://docs.baslerweb.com/electronic-shutter-types'
+    title: 'Electronic Shutter Types — Basler'
+    locator: 'Rolling shutter, possible image distortion'
+    accessedOn: '2026-12-26'
+    supports: 'The time offset between sensor rows can distort moving shapes.'
+  - url: 'https://fujifilm-dsc.com/en/manual/x-t5/menu_shooting/shooting_setting/'
+    title: 'Shooting Setting (Still Photography) — FUJIFILM X-T5 Owner’s Manual'
+    locator: 'SHUTTER TYPE, electronic shutter cautions'
+    accessedOn: '2026-12-26'
+    supports: 'Motion distortion and banding under flickering lights when using the electronic shutter.'
 sidebar:
   order: 2
 ---
 
-When you press the shutter button, the camera does not simply “save what the lens sees.” It performs a chain of optical, mechanical, electronic, and computational steps.
+import RecordingPath from '@components/learn/RecordingPath.astro';
 
-**Short answer:** the lens projects light, the sensor samples it, electronics read and convert the signal, and processing produces RAW data or a rendered image.
+**Short answer.** Can one press give you both a color picture and a black-and-white version? Yes, on a camera that saves RAW alongside a processed photo. The lens forms one image, the sensor measures light and the camera can save two files. You can develop the RAW in color even if you chose a monochrome look for the JPEG.
 
-## The path of a photograph
+<RecordingPath locale="en" />
 
-```text
-scene light → lens aperture → shutter → sensor photosites
-            → readout and analog-to-digital conversion
-            → RAW data → demosaic and image processing → JPEG / HEIF / TIFF
-```
+## Follow the rim of the cup
 
-The sensor is covered by many light-sensitive locations, often called photosites. In a typical color camera, color-filter information is reconstructed into a color image during demosaicing. A photosite is not automatically identical to a finished image pixel in every processing context.
+First set the [focus point](../../image-quality/autofocus/#focus-test) on the rim. For one scene and lens, [aperture](../../exposure/aperture/) and [shutter time](../../exposure/shutter-speed/) control the amount of light collected per unit area. The [sensor format](../../sensor-lens/sensor-formats/) affects how much of the projected image fits in the frame.
 
-## What each stage controls
+Imagine F2.8, 1/250 s and ISO 800. If you change only ISO, keeping the lighting and framing steady, the light collected has not changed. The resulting picture can look brighter or darker. Depending on the camera, [ISO](../../exposure/iso/) can affect signal amplification or later processing.
 
-- **Aperture and shutter time** influence the exposure reaching the sensor while the shutter is open.
-- **Focus** determines which parts of the projected image are sharply resolved at the sensor plane.
-- **Sensor size** sets the recording area, affecting field of view with a given lens and camera position.
-- **Readout and conversion** turn the captured signal into digital data.
-- **ISO-related processing and output development** influence the rendered signal. ISO does not create more incoming light.
+<details data-clarity-note="demosaic">
+<summary>How does one measurement become a color pixel?</summary>
 
-## Example settings, followed through the camera
+Many color sensors use a mosaic of tiny filters. Each photosite samples part of the spectrum. To estimate the missing colors at a location, the processor also uses nearby samples. This is called demosaicing. A photosite is a measuring site. A pixel in the exported picture is a result of processing, which may include cropping or resizing.
 
-Consider **F2.8, 1/250 s, ISO 800**. The aperture and 1/250-second exposure act before or during light collection. ISO 800 belongs to the subsequent capture/output chain; its exact implementation varies by camera and mode. A RAW file and a JPEG can come from the same exposure but receive different processing. EXIF records information about the file and settings; it is not a second image or proof of every physical condition.
+This sketch leaves out multi-frame processing and sensors that use other methods to record color.
 
-## Mechanical and electronic shutters
+</details>
 
-A mechanical shutter uses moving parts to control when light reaches the sensor. An electronic shutter controls when the sensor collects light. With some electronic shutters, rows start and end exposure at different times, which can distort fast motion or show bands under pulsing lights. The [shutter timing diagrams](../../../cameras/shutter/#shutter-timing) show when each row is exposed.
+## Same exposure, different files
 
-## Common misconceptions
+If you select a monochrome look on a typical color camera, the camera JPEG may be black and white. A RAW file from that exposure can still contain the color measurements. A viewer may initially show a monochrome preview. Try a different profile in a compatible converter before concluding the color is gone.
 
-- **The sensor sees color exactly like a human eye.** It samples filtered signals; reconstruction and rendering are required.
-- **RAW is an unprocessed photograph ready for every use.** It preserves sensor-oriented data that usually requires development and is not a universal finished-image format.
-- **ISO makes the sensor collect more photons.** It does not change the light that arrived during the exposure.
+<details name="capture-choice" data-clarity-choice="file-capture">
+<summary>Did saving RAW + JPEG require two exposures?</summary>
 
-## Practice: separate capture from development
+For this single-frame example, no. The two files come from one capture. A difference in color or contrast alone does not mean the sensor received different light.
 
-Use a stationary subject and example settings that give a usable image. Save RAW plus JPEG if your camera supports it. Keep the same exposure and make one JPEG with a different in-camera picture style, if available. Compare the files: the scene and incoming light did not change, but output processing did.
+</details>
+
+<details name="capture-choice" data-clarity-choice="file-jpeg">
+<summary>What if I only saved a monochrome JPEG?</summary>
+
+You can still adjust tones in a copy. A genuinely monochrome file cannot tell you the original colors. A later colorization would be an interpretation.
+
+</details>
+
+## Why can a moving object look bent?
+
+A mechanical curtain can control when light reaches the sensor. An electronic shutter times the capture on the sensor itself. With a rolling shutter, rows can start at different times. A moving edge may lean even when each row has a short exposure. Flickering light may also produce bands. See the [row timing diagram](../../../cameras/shutter/#shutter-timing).
+
+## Compare two versions without taking a second shot
+
+1. Keep a color photo unchanged. On an X-T5 with a suitable RAW file, open **RAW CONVERSION** in playback. Save a color version, then start again from the same RAW and choose a monochrome film simulation. Keep the other settings fixed.
+2. With a phone or JPEG only, use a copy of a color photo instead. Compare the color copy with a black-and-white edit. This tests a change in appearance, with less freedom to revisit the original sensor data.
+3. Look at the same rim or edge in both versions. Did its position change? Did its contrast change? Keep both for [photo review](../../field-practice/photo-review/). There is no need to upload either version.
 
 ## Continue
 
-Learn why [sensor format](../../sensor-lens/sensor-formats/) changes the recording area, then investigate [aperture](../../exposure/aperture/), [shutter speed](../../exposure/shutter-speed/), and [ISO](../../exposure/iso/). Finish with [RAW, JPEG, and EXIF](../../image-quality/raw-jpeg-exif/).
+Compare [RAW, JPEG, HEIF and EXIF](../../image-quality/raw-jpeg-exif/) to see which data travel with a picture. Then explore the role of [sensor size](../../sensor-lens/sensor-formats/) in framing.
 
 ## Sources
 
-- [Cambridge in Colour: Digital Camera Sensors](https://www.cambridgeincolour.com/tutorials/camera-sensors.htm)
+- [Understanding Digital Camera Sensors — Cambridge in Colour](https://cdn.cambridgeincolour.com/tutorials/camera-sensors.htm)
+- [Image Quality Setting — FUJIFILM X-T5 Owner’s Manual](https://fujifilm-dsc.com/en/manual/x-t5/menu_shooting/image_quality_setting/)
+- [The Playback Menu — FUJIFILM X-T5 Owner’s Manual](https://fujifilm-dsc.com/en/manual/x-t5/playback/menu_playback/)
+- [Sources of camera noise part two: Electronic Noise — DPReview](https://www.dpreview.com/articles/0388507676/sources-of-noise-part-two-electronic-noise/)
+- [Electronic Shutter Types — Basler](https://docs.baslerweb.com/electronic-shutter-types)
+- [Shooting Setting (Still Photography) — FUJIFILM X-T5 Owner’s Manual](https://fujifilm-dsc.com/en/manual/x-t5/menu_shooting/shooting_setting/)

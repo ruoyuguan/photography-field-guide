@@ -30,6 +30,15 @@ const tx = taxonomyCopy[locale];
 const dimensions = await getCollection('taxonomyDimensions');
 const glossary = await getCollection('glossary');
 const articles = await getArticleLinks(locale);
+const galleryLinks = await getCollection('galleries', ({ data }) => {
+  const { scope } = data;
+  return (
+    data.reviewStatus === 'published' &&
+    (camera
+      ? 'cameraId' in scope && scope.cameraId === item.id
+      : 'lensId' in scope && scope.lensId === item.id)
+  );
+});
 const cameraFormat =
   camera?.data.classifications.find(row => row.dimensionId === 'format')?.value[
     locale
@@ -66,7 +75,18 @@ const specs = camera
                   ? common.yes
                   : common.no,
             ],
-            [t.formats, camera.data.specifications.fileFormats.join(' · ')],
+            [
+              t.formats,
+              camera.data.specifications.fileFormats
+                .map(format =>
+                  camera.data.specifications?.conversionOnlyFormats?.includes(
+                    format
+                  )
+                    ? `${format} (${t.converted})`
+                    : format
+                )
+                .join(' · '),
+            ],
           ]),
     ]
   : lens
@@ -247,6 +267,23 @@ const lessons = camera
             </a>
           </div>
         )}
+      </section>
+    )}
+    {galleryLinks.length > 0 && (
+      <section class="mt-12" data-gear-examples>
+        <h2 class="text-2xl font-bold">
+          {directoryCopy[locale].galleries.title}
+        </h2>
+        <div class="mt-4 flex flex-wrap gap-x-6 gap-y-2">
+          {galleryLinks.map(({ id, data }) => (
+            <a
+              class="py-2 font-semibold underline underline-offset-4"
+              href={localePath(locale, `/galleries/#${id}`)}
+            >
+              {directoryCopy[locale].galleries.questions[data.scope.type]}
+            </a>
+          ))}
+        </div>
       </section>
     )}
     <section class="mt-12">

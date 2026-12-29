@@ -26,19 +26,34 @@ export interface LightweightEditingProgress {
   reflectionCheckIds: string[];
 }
 
+// Derive guidance and completion from the same requirements. A radio edit
+// stays in the page until the reader checks it. It never enters the saved
+// record merely because the reader ticks an unrelated checkbox.
+export function nextEditingCheck(
+  progress: LightweightEditingProgress,
+  hasDraftChoice = false
+) {
+  if (
+    hasDraftChoice ||
+    progress.prediction.choiceId !==
+      lightweightEditingMission.copy.en.prediction.correctChoiceId
+  )
+    return { kind: 'prediction' } as const;
+  const step = LIGHTWEIGHT_EDITING_STEP_IDS.findIndex(
+    id => !progress.observationStepIds.includes(id)
+  );
+  if (step >= 0) return { kind: 'step', index: step } as const;
+  const check = LIGHTWEIGHT_EDITING_REFLECTION_IDS.findIndex(
+    id => !progress.reflectionCheckIds.includes(id)
+  );
+  if (check >= 0) return { kind: 'reflection', index: check } as const;
+  return null;
+}
+
 export function isLightweightEditingReady(
   progress: LightweightEditingProgress
 ): boolean {
-  const content = lightweightEditingMission.copy.en;
-  return (
-    progress.prediction.choiceId === content.prediction.correctChoiceId &&
-    content.steps.every(step =>
-      progress.observationStepIds.includes(step.id)
-    ) &&
-    content.reflection.checks.every(check =>
-      progress.reflectionCheckIds.includes(check.id)
-    )
-  );
+  return nextEditingCheck(progress) === null;
 }
 
 export function emptyLightweightEditingProgress(): LightweightEditingProgress {

@@ -10,32 +10,29 @@ const copy = {
   en: {
     environment: 'Environment',
     environmentText:
-      'The facade, pavement, and bicycle establish a small cafe corner.',
+      'The storefront, pavement and bicycle place us outside a corner café.',
     subject: 'Subject',
     subjectText:
-      'The bicycle becomes the particular subject; the cafe remains recognizable.',
+      'The bicycle draws the eye first. You can still recognize the café behind it.',
     detail: 'Detail',
     detailText:
-      'The worn bell and amber stripe offer a close clue connected to the same place.',
-    bicycle: 'Bicycle',
-    cafe: 'Cafe',
-    bell: 'Worn bell',
+      'The worn bell and the amber stripe connect this close-up to the bicycle.',
   },
   'zh-cn': {
     environment: '环境',
     environmentText: '门面、人行道与自行车交代一个小店街角。',
     subject: '主体',
-    subjectText: '自行车成为具体主体，小店仍然可以辨认。',
+    subjectText: '让自行车占据更大的画面，同时保留能辨认的小店门面。',
     detail: '细节',
-    detailText: '磨损的车铃与琥珀色条纹，为同一地点提供近距离线索。',
-    bicycle: '自行车',
-    cafe: '小店',
-    bell: '磨损车铃',
+    detailText: '靠近后，车铃上的磨痕和琥珀色条纹让人联想到刚才那辆车。',
   },
 }[locale];
 ---
 
-<div data-story-model class="mt-4 grid gap-4 md:grid-cols-3">
+<div
+  data-story-model
+  class="not-content mt-4 grid min-w-0 grid-cols-[repeat(auto-fit,minmax(min(100%,13rem),1fr))] gap-4"
+>
   <figure
     data-story-frame="environment"
     class="rounded-xl border border-neutral-300 bg-neutral-50 p-3 dark:border-neutral-600 dark:bg-neutral-950/60"
@@ -57,20 +54,14 @@ const copy = {
       <path d="M42 86h236l-13 16H55Z" fill="#fbbf24" />
       <rect x="52" y="105" width="80" height="67" fill="#44403c" />
       <rect x="149" y="105" width="111" height="67" fill="#f5f5f4" />
-      <text x="160" y="140" font-size="15" fill="#44403c">
-        {copy.cafe}
-      </text>
       <path d="M0 190h320" stroke="#78716c" stroke-width="3" />
       <g fill="none" stroke="#44403c" stroke-width="3">
         <circle cx="176" cy="181" r="22" />
         <circle cx="240" cy="181" r="22" />
         <path d="M176 181l24-38 20 38h-44l31-25 33 25m-40-38h-15m35 0-5-13h17" />
       </g>
-      <text x="28" y="215" font-size="12" fill="#44403c">
-        {locale === 'en' ? 'Cafe · street · bicycle' : '小店 · 街道 · 自行车'}
-      </text>
     </svg>
-    <p class="mt-2 text-xs leading-5 text-neutral-600 dark:text-neutral-400">
+    <p class="mt-2 text-sm leading-6 text-neutral-600 dark:text-neutral-400">
       {copy.environmentText}
     </p>
   </figure>
@@ -101,11 +92,8 @@ const copy = {
       </g>
       <circle cx="184" cy="54" r="9" fill="#a8a29e" stroke="#44403c" />
       <path d="m178 52 6 3 5-4" fill="none" stroke="#f5f5f4" stroke-width="2" />
-      <text x="22" y="217" font-size="13" fill="#44403c">
-        {copy.bicycle}
-      </text>
     </svg>
-    <p class="mt-2 text-xs leading-5 text-neutral-600 dark:text-neutral-400">
+    <p class="mt-2 text-sm leading-6 text-neutral-600 dark:text-neutral-400">
       {copy.subjectText}
     </p>
   </figure>
@@ -148,11 +136,8 @@ const copy = {
         stroke-width="3"
       />
       <circle cx="163" cy="99" r="10" fill="#78716c" />
-      <text x="22" y="216" font-size="13" fill="#292524">
-        {copy.bell}
-      </text>
     </svg>
-    <p class="mt-2 text-xs leading-5 text-neutral-600 dark:text-neutral-400">
+    <p class="mt-2 text-sm leading-6 text-neutral-600 dark:text-neutral-400">
       {copy.detailText}
     </p>
   </figure>

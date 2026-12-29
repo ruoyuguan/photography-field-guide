@@ -1,29 +1,33 @@
 {
   "id": "cambridge-shutter",
-  "title": { "en": "Camera Shutter Speed", "zh-cn": "相机快门速度教程" },
+  "title": {
+    "en": "Camera Shutter Speed",
+    "zh-cn": "相机快门速度教程"
+  },
   "provider": "Cambridge in Colour",
   "providerType": "independent",
   "category": "tutorial",
-  "url": "https://www.cambridgeincolour.com/tutorials/camera-shutter-speed.htm",
+  "url": "https://cdn.cambridgeincolour.com/tutorials/camera-shutter-speed.htm",
   "languages": ["en"],
   "audience": ["beginner", "intermediate"],
   "purpose": {
-    "en": "Understand exposure duration, subject movement, handholding, and panning.",
-    "zh-cn": "理解曝光时长、主体运动、手持与追随拍摄。"
+    "en": "Compare subject motion, camera shake and a deliberate pan.",
+    "zh-cn": "比较主体运动、相机晃动和主动追随拍摄的效果。"
   },
   "editorialNote": {
-    "en": "Example shutter speeds are starting points, not guarantees of sharpness for every subject.",
-    "zh-cn": "示例快门速度只是起点，不能保证所有主体都清晰。"
+    "en": "Try the same movement at two shutter speeds. The examples are starting points, since distance and movement across the frame matter.",
+    "zh-cn": "让同一个动作重复两次，换一个快门时间再比。距离和动作在画面中的速度都会影响结果。"
   },
   "tags": ["shutter-speed", "motion", "camera-shake", "panning"],
   "verification": {
     "availability": "accessible",
     "identity": "confirmed",
     "status": "verified",
-    "lastChecked": "2026-10-28",
-    "lastVerified": "2026-10-28",
-    "resolvedUrl": "https://www.cambridgeincolour.com/tutorials/camera-shutter-speed.htm",
-    "evidence": "The tutorial distinguishes exposure time, motion blur, camera shake, and panning."
+    "lastChecked": "2026-12-26",
+    "lastVerified": "2026-12-26",
+    "resolvedUrl": "https://cdn.cambridgeincolour.com/tutorials/camera-shutter-speed.htm",
+    "evidence": "Reviewed the shutter tutorial on motion trails, camera movement, handholding and panning."
   },
-  "reviewStatus": "published"
+  "reviewStatus": "published",
+  "articleKey": "shutter-speed"
 }

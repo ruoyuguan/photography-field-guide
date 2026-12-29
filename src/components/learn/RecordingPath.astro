@@ -1,0 +1,126 @@
+---
+import type { MarketingLocale } from '@utils/locale';
+interface Props {
+  locale: MarketingLocale;
+}
+const zh = Astro.props.locale === 'zh-cn';
+const steps = zh
+  ? [
+      ['1', '镜头与曝光', '对准杯沿。光圈和曝光时间决定这次能收集多少光。'],
+      ['2', '感光与读出', '感光单元把收到的光转为电信号，相机把读数转为数字。'],
+    ]
+  : [
+      [
+        '1',
+        'Lens and exposure',
+        'Focus on the rim. Aperture and time control how much light is collected.',
+      ],
+      [
+        '2',
+        'Sensing and readout',
+        'Photosites turn incoming light into electrical signals. The camera converts the readings to numbers.',
+      ],
+    ];
+const files = zh
+  ? [
+      ['RAW', '保留接近传感器读数的数据，之后还能选择怎样显影。'],
+      ['JPEG / HEIF', '用机内白平衡、色调等设置处理，得到可显示的照片。'],
+    ]
+  : [
+      [
+        'RAW',
+        'Keep data close to the sensor readings and make rendering choices later.',
+      ],
+      [
+        'JPEG / HEIF',
+        'The camera applies choices such as white balance and tone to make a picture for viewing.',
+      ],
+    ];
+---
+
+<figure class="not-content recording" data-recording-path>
+  <figcaption>
+    {zh ? '拍一次，存一份或两份' : 'One exposure, one or two files'}
+  </figcaption>
+  {steps.map(([n, title, body]) => (
+    <div class="step">
+      <span aria-hidden="true">{n}</span>
+      <p>
+        <strong>{title}</strong> {body}
+      </p>
+    </div>
+  ))}
+  <p class="split">
+    {zh
+      ? '3 · 相机支持哪些记录方式？'
+      : '3 · Which files can your camera save?'}
+  </p>
+  <div class="choices">
+    {files.map(([format, body]) => (
+      <div data-capture-file={format}>
+        <strong>{format}</strong>
+        <p>{body}</p>
+      </div>
+    ))}
+  </div>
+  <p class="note">
+    {zh
+      ? '单次曝光的简图。支持双格式的相机可以两份都存。只存 JPEG 也能完成机内处理。'
+      : 'Simplified single exposure. Some cameras save both. The camera can also make a JPEG without saving a RAW file.'}
+  </p>
+</figure>
+<style>
+  .recording {
+    line-height: 1.6;
+    margin-block: 1.2rem;
+    padding: 1rem;
+    border-radius: 0.8rem;
+    border: 1px solid var(--sl-color-gray-5);
+  }
+  figcaption {
+    font-weight: 650;
+    color: var(--sl-color-white);
+    font-size: 1.1rem;
+  }
+  p {
+    margin: 0;
+    font-size: 0.95rem;
+  }
+  .step {
+    display: flex;
+    align-items: baseline;
+    gap: 0.7rem;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--sl-color-gray-5);
+  }
+  .step span {
+    font-weight: 700;
+    color: var(--sl-color-text-accent);
+  }
+  strong {
+    font-weight: 650;
+    color: var(--sl-color-white);
+  }
+  .split {
+    margin: 0.75rem 0;
+    font-weight: 600;
+  }
+  .choices {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+    gap: 0.75rem;
+  }
+  .choices div {
+    background: var(--sl-color-gray-7, var(--sl-color-gray-6));
+    border-radius: 0.45rem;
+    padding: 0.75rem;
+  }
+  .choices strong {
+    color: var(--sl-color-text-accent);
+  }
+  .note {
+    margin-top: 0.65rem;
+    font-size: 0.875rem;
+    color: var(--sl-color-gray-2);
+  }
+</style>

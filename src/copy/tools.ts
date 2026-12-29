@@ -14,7 +14,7 @@ const en = {
       'Compare real sensor dimensions, calculate equivalent focal length, and see horizontal, vertical, and diagonal angles of view.',
     exposureTitle: 'Exposure stops comparison',
     exposureDescription:
-      'Compare two aperture, shutter, and ISO settings while keeping light exposure separate from nominal ISO output mapping.',
+      'Compare what changes the light reaching the sensor and what changes the output.',
     open: 'Open tool',
     formula: 'Model',
   },
@@ -119,10 +119,41 @@ const en = {
       'Compare two aperture, shutter-speed, and ISO settings. Separate sensor light exposure from simplified nominal ISO output mapping.',
     title: 'Exposure stops comparison',
     intro:
-      'Enter two sets of camera settings in the exposure stops calculator. Compare how aperture and shutter time change the light captured per unit area, then check the separate effect of ISO on nominal output.',
+      'Try a lesson example or enter your own settings. The exposure stops calculator compares light per unit area and a simple model of output brightness. Keep scene light and lens transmission fixed.',
     searchAliases: 'exposure stops calculator stop comparison',
     experiment:
-      'Keep the light and aperture steady. Try 1/125 s at ISO 400, then 1/250 s at ISO 800. The sensor receives half as much light per unit area, yet the model gives the same nominal output. Compare motion blur and highlight detail in the photos.',
+      'Try the motion example in steady light. Keep F4 fixed. Shoot at 1/125 s and ISO 400, then 1/500 s and ISO 1600. Compare a moving detail with a fixed edge. Check the shadows at the same size.',
+    tryExample: 'Try a comparison',
+    examples: {
+      iso: {
+        title: 'Change ISO only',
+        hint: 'Keep aperture and time fixed. Which number changes when ISO doubles?',
+      },
+      motion: {
+        title: 'Shorten a motion trail',
+        hint: 'Try 1/500 s instead of 1/125 s and raise ISO. Did you regain the lost light?',
+      },
+      aperture: {
+        title: 'Bring more into focus',
+        hint: 'Close from F4 to F8 and expose four times longer. What happens to a moving subject?',
+      },
+    },
+    manual:
+      'Your numbers stay on this page. Switching languages reloads the default example.',
+    restore: 'Reset to ISO example',
+    jumpResults: 'View results',
+    backToSettings: 'Edit settings',
+    keyboard:
+      'Enter seconds or a fraction such as 1/125. Arrow keys on a slider change one third of a stop, up to its limits.',
+    compareEqual:
+      'The model gives the same output with a different amount of light. Check for changes in motion and noise.',
+    lightEqual:
+      'Light per unit area stays the same. ISO changes the nominal output.',
+    bothEqual:
+      'Both totals match. Check shutter time and depth of field before assuming the photos will look alike.',
+    compareCustom:
+      'Check the light first. Then compare the output after allowing for ISO.',
+    stopsDetail: 'See how the settings add up',
     interactiveTitle: 'Compare two settings',
     before: 'Before',
     after: 'After',
@@ -135,26 +166,27 @@ const en = {
     results: 'Comparison results',
     sensorExposure: 'Light exposure per unit sensor area',
     sensorExposureNote:
-      'Calculated from aperture and shutter only. Positive stops mean more light exposure; negative stops mean less.',
-    nominalOutput: 'Simplified nominal output mapping',
+      'Only aperture and time count here. A positive change means more light.',
+    nominalOutput: 'Nominal output',
     nominalOutputNote:
-      'Light-exposure stops plus ISO-mapping stops. This is not a prediction of JPEG pixel brightness.',
+      'Light change in stops plus the ISO change in stops. JPEG processing can change the result.',
     isoMapping: 'Nominal ISO mapping change',
     apertureChange: 'Aperture contribution',
     shutterChange: 'Shutter contribution',
-    ratio: 'Relative ratio',
+    ratio: 'After ÷ before',
     stops: 'stops',
     isoTruth:
-      'Changing ISO alone does not change the light-exposure result and does not create more photons. Camera gain, read noise, highlight headroom, tone curves, saturation, and automatic processing require camera-specific analysis.',
+      'Raising ISO alone cannot recover light lost to a shorter exposure. Look at noise and highlight detail in a real photograph.',
     scale: 'Scale',
     scaleNote:
-      'Markers span −4 to +4 stops. A marker at an edge means the value is at or beyond that end; read the exact text result.',
+      'The scale ends at ±4 stops. For larger changes, read the number above each line.',
     sensorTrack: 'Light exposure',
     outputTrack: 'Nominal output',
     noScript:
-      'JavaScript is unavailable, so the controls are hidden. Static example: doubling only ISO leaves light exposure unchanged (0 stops) and adds +1 stop in the simplified output-mapping model.',
+      'Read the three comparisons below. For example, doubling only ISO leaves light exposure unchanged.',
     formulaTitle: 'Keep the two calculations separate',
     formulas: [
+      '1 = before, 2 = after. N = f-number, t = seconds, H = exposure per unit area.',
       'light exposure ratio H₂/H₁ = (t₂/t₁) × (N₁/N₂)²',
       'light exposure stops = log₂(H₂/H₁)',
       'nominal ISO mapping stops = log₂(ISO₂/ISO₁)',
@@ -185,7 +217,7 @@ const zhCN: ToolsCopy = {
       '比较真实传感器尺寸，计算等效焦距，并观察水平、垂直与对角线视角。',
     exposureTitle: '曝光档位比较',
     exposureDescription:
-      '比较前后两组光圈、快门与 ISO，同时分清光曝光和 ISO 标称输出映射。',
+      '对比两组光圈、快门和 ISO，看看收到的光和画面亮度分别怎么变。',
     open: '打开工具',
     formula: '模型',
   },
@@ -284,11 +316,38 @@ const zhCN: ToolsCopy = {
       '比较前后两组光圈、快门和 ISO 设置，分清传感器光曝光与简化的 ISO 标称输出映射。',
     title: '曝光档位比较',
     intro:
-      '把两组拍摄参数填入曝光档位计算器。先看光圈和快门让传感器单位面积收到的光量变了几档，再看 ISO 对标称输出的影响。',
+      '在曝光档位计算器里选择课文示例，或输入两组参数。固定场景亮度和镜头透光率，分别看传感器单位面积收到的光和模型中的输出亮度怎样变化。',
     searchAliases: '曝光 档位 档 位 比较 计算器 计算 器 光圈 快门 ISO',
     experiment:
-      '保持场景亮度和光圈不变。先用 1/125 秒、ISO 400 拍一张，再用 1/250 秒、ISO 800 拍一张。传感器单位面积收到的光量减半，模型中的标称输出却相同。对照照片，看看运动模糊和高光细节有何变化。',
+      '试拍“缩短拖影”这一组。光线稳定时固定 F4，先用 1/125 秒、ISO 400，再用 1/500 秒、ISO 1600。比较一处移动的细节和一处静止边缘，再按相同大小查看暗部。',
     interactiveTitle: '比较两组设置',
+    tryExample: '试一组参数',
+    examples: {
+      iso: {
+        title: '只改 ISO',
+        hint: '光圈和时间不变。ISO 翻倍，下面哪个结果会变？',
+      },
+      motion: {
+        title: '缩短拖影',
+        hint: '把 1/125 秒缩短到 1/500 秒，同时提高 ISO。少收的光补回来了吗？',
+      },
+      aperture: {
+        title: '扩大景深',
+        hint: '从 F4 收到 F8，曝光时间延长到四倍。移动的主体会怎样？',
+      },
+    },
+    manual: '自定义数值只留在这一页。切换语言会回到默认示例。',
+    restore: '恢复只改 ISO 的示例',
+    jumpResults: '查看结果',
+    backToSettings: '调整参数',
+    keyboard:
+      '快门可填秒数，也可以写成 1/125。滑块上按一次方向键调三分之一档，到达边界时停下。',
+    compareEqual:
+      '标称输出相同，收到的光量却不同。比较照片时，请留意拖影和噪点。',
+    lightEqual: '单位面积收到的光量相同。改变 ISO 会影响标称输出。',
+    bothEqual: '两个结果都相同。再看快门时间和景深，照片仍可能有区别。',
+    compareCustom: '先看收到的光量，再看计入 ISO 后的标称输出。',
+    stopsDetail: '展开每个参数的档位变化',
     before: '调整前',
     after: '调整后',
     aperture: '光圈系数（F 数值）',
@@ -300,26 +359,26 @@ const zhCN: ToolsCopy = {
     results: '比较结果',
     sensorExposure: '单位传感器面积的光曝光',
     sensorExposureNote:
-      '仅由光圈和快门计算。正档位表示光曝光增加，负档位表示减少。',
-    nominalOutput: '简化的标称输出映射',
+      '这里只计算光圈和快门的影响。正数表示多收了光，负数表示少收了光。',
+    nominalOutput: '标称输出',
     nominalOutputNote:
-      '光曝光档位加 ISO 映射档位，不用于预测真实 JPEG 像素亮度。',
+      '受光量的档位变化加上 ISO 的档位变化。实际 JPEG 亮度还受处理影响。',
     isoMapping: 'ISO 标称映射变化',
     apertureChange: '光圈贡献',
     shutterChange: '快门贡献',
-    ratio: '相对比例',
+    ratio: '调整后 ÷ 调整前',
     stops: '档',
     isoTruth:
-      '仅改变 ISO 不会改变光曝光结果，也不会产生更多光子。相机增益、读出噪声、高光余量、色调曲线、饱和与自动处理需要结合具体机型分析。',
+      '单独提高 ISO 补不回缩短曝光时间少收的光。噪点和高光细节还要看实际照片。',
     scale: '刻度',
-    scaleNote:
-      '标记覆盖 −4 至 +4 档。标记位于边缘时表示结果达到或超出该端，请读取准确的文字结果。',
-    sensorTrack: '光曝光',
+    scaleNote: '刻度显示到正负 4 档。变化更大时，请读每条线上方的数字。',
+    sensorTrack: '单位面积受光量',
     outputTrack: '标称输出',
     noScript:
-      '当前无法使用 JavaScript，因此交互控件已隐藏。静态示例：只将 ISO 加倍时，光曝光保持不变（0 档），简化输出映射增加 +1 档。',
+      '当前无法使用 JavaScript，仍可查看下面三组示例。只将 ISO 加倍时，光曝光保持不变。',
     formulaTitle: '把两项计算分开',
     formulas: [
+      '1 代表调整前，2 代表调整后。N 是光圈 F 值，t 是曝光秒数，H 是单位面积受光量。',
       '光曝光比例 H₂/H₁＝(t₂/t₁) × (N₁/N₂)²',
       '光曝光档位＝log₂(H₂/H₁)',
       'ISO 标称映射档位＝log₂(ISO₂/ISO₁)',

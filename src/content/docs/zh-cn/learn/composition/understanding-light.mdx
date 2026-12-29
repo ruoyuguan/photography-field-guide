@@ -9,12 +9,12 @@ draft: false
 prerequisites: [what-is-photography, digital-camera-works]
 relatedConcepts: [exposure, white-balance, depth-of-field]
 relatedTools: []
-lastReviewed: '2026-10-29'
+lastReviewed: '2026-12-26'
 sources:
-  - url: 'https://www.cambridgeincolour.com/tutorials/portrait-lighting.htm'
+  - url: 'https://cdn.cambridgeincolour.com/tutorials/portrait-lighting.htm'
     title: 'Introduction to Portrait Lighting — Cambridge in Colour'
     locator: 'Overview: One Light Source; Size: Hard vs. Soft Light; Distance & Apparent Light Size; Direction: Sense of Depth'
-    accessedOn: '2026-10-29'
+    accessedOn: '2026-12-26'
     supports: '方向改变受光与阴影的位置；表观光源大小影响阴影和高光过渡；移近光源会同时改变表观大小与照明。'
 sidebar:
   order: 1
@@ -24,6 +24,8 @@ head:
       data-pagefind-meta: search_aliases[content]
       content: 光线 方向 侧光 正面光 硬光 软光 反差
 ---
+
+import LessonDiagram from '@components/learn/LessonDiagram.astro';
 
 import LightDirectionDiagram from '@components/practice/LightDirectionDiagram.astro';
 
@@ -84,37 +86,7 @@ import LightDirectionDiagram from '@components/practice/LightDirectionDiagram.as
 
 表观较小的光源，往往让直射光与阴影之间的过渡更突然。表观较大的光源从更宽的角度范围照亮主体，过渡更平缓。摄影中通常把前者称为**硬光**，后者称为**柔光或软光**。
 
-<svg
-  viewBox="0 0 760 220"
-  role="img"
-  aria-label="突然阴影边缘与逐渐阴影边缘的概念比较"
-  style="max-width:100%;height:auto;background:#171717;border-radius:16px"
->
-  <defs>
-    <linearGradient id="soft-shadow" x1="0" x2="1">
-      <stop offset="0%" stop-color="#f4f1e9" />
-      <stop offset="100%" stop-color="#383838" />
-    </linearGradient>
-  </defs>
-  <text x="30" y="34" fill="#fbbf24" font-size="16" font-weight="700">
-    较硬的边缘
-  </text>
-  <rect x="30" y="56" width="300" height="80" fill="#f4f1e9" />
-  <rect x="180" y="56" width="150" height="80" fill="#383838" />
-  <text x="30" y="164" fill="#d4d4d4" font-size="14">
-    突然过渡
-  </text>
-  <text x="407" y="34" fill="#fbbf24" font-size="16" font-weight="700">
-    较软的边缘
-  </text>
-  <rect x="407" y="56" width="300" height="80" fill="url(#soft-shadow)" />
-  <text x="407" y="164" fill="#d4d4d4" font-size="14">
-    逐渐过渡
-  </text>
-  <text x="30" y="204" fill="#a3a3a3" font-size="13">
-    仅为边缘示意，不是照片或实测亮度曲线。
-  </text>
-</svg>
+<LessonDiagram locale="zh-cn" kind="shadow" />
 
 关键是光源**相对主体的表观大小**，而不是灯具的物理尺寸或亮度本身。太阳实际上非常大，但从地球看去张角很小，所以直射阳光常产生硬阴影。把同一盏灯移近会增大其表观大小，却也会改变照明强度和衰减。因此，不能移近台灯后宣称只有软硬改变了。
 
@@ -133,14 +105,14 @@ import LightDirectionDiagram from '@components/practice/LightDirectionDiagram.as
 
 ## 控制变量的两张照片实验
 
-使用马克杯或其他安全的小物体，在较暗房间里准备一盏可移动的台灯。这是建议的实验，不是本站提供的实拍样片。
+在素色桌面上放一只马克杯，挑一个能看清投影的位置。用一盏可移动的台灯，理好电线，留出挪灯的空间。
 
-1. 固定物体、机位、变焦、对焦和构图。设置安全且可重复的曝光；两张之间不要改变光圈、快门时间、ISO 或曝光补偿。
-2. 把台灯放在相机轴线附近，可行时略高于物体。拍摄第一张。
-3. 只把台灯以近似距离移到画面左侧，用相同设置拍摄第二张。
+1. 把相机或手机支稳，对准杯子。能锁定对焦和曝光就锁定。用手动模式时，保持光圈、快门和 ISO 不变。
+2. 把灯放在相机旁，略高于杯子。拍一张，找找杯子背面的影子，看看有没有被杯子挡住。
+3. 只把台灯移到相机左侧。让灯仍然照向杯子，亮度设置、高度和灯到杯子的距离尽量不变。拍下第二张。
 4. 比较可见表面与投影方向，再检查环境光、灯距、曝光或构图是否在不经意间发生了变化。
 
-使用手机时，如果支持，可锁定曝光与对焦。如果设备自动改变了曝光，就记录这个限制，不要宣称完成了完美控制。可重复的曝光模式在这里很有帮助；更高 ISO、不同白平衡或更浅景深都不能解释方向效应。
+**只能自动曝光？** 看杯子哪一面受光、影子指向哪边。手机可能把整张照片调亮，单凭这点无法判断杯子收到了多少光。看不清影子时，减弱其他灯光，重新拍两张。
 
 ## 常见误区
 
@@ -155,7 +127,7 @@ import LightDirectionDiagram from '@components/practice/LightDirectionDiagram.as
 
 ## 开始任务
 
-打开<strong>[光线侦探](../../../practice/light-direction/)</strong>。先预测，再比较方向模型，拍摄两张控制变量的照片，并标记自己的观察。任务不会保存照片或文字反思。
+打开<strong>[光线侦探](../../../practice/light-direction/)</strong>。先猜影子的位置，再看图、挪灯、拍两张。照片和笔记留在你手里。
 
 ## 继续学习
 
@@ -163,4 +135,4 @@ import LightDirectionDiagram from '@components/practice/LightDirectionDiagram.as
 
 ## 资料来源
 
-- [Cambridge in Colour：人像用光入门（英文）](https://www.cambridgeincolour.com/tutorials/portrait-lighting.htm)，章节“Overview: One Light Source”“Size: Hard vs. Soft Light”“Distance & Apparent Light Size”“Direction: Sense of Depth”。访问日期：2026-10-29。
+- [Cambridge in Colour：人像用光入门（英文）](https://cdn.cambridgeincolour.com/tutorials/portrait-lighting.htm)，章节“Overview: One Light Source”“Size: Hard vs. Soft Light”“Distance & Apparent Light Size”“Direction: Sense of Depth”。访问日期：2026-12-26。

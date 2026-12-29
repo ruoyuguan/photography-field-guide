@@ -27,7 +27,7 @@ const captionId = `histogram-examples-${locale}`;
         <div class="plot">
           <span class="vertical-label">{copy.verticalAxis}</span>
           <svg
-            viewBox="0 0 280 150"
+            viewBox="0 0 280 128"
             role="img"
             aria-label={`${example.title}: ${copy.shadows} → ${copy.highlights}`}
           >
@@ -43,16 +43,12 @@ const captionId = `histogram-examples-${locale}`;
                 class="bar"
               />
             ))}
-            <text x="18" y="143" text-anchor="middle">
-              {copy.shadows}
-            </text>
-            <text x="144" y="143" text-anchor="middle">
-              {copy.midtones}
-            </text>
-            <text x="270" y="143" text-anchor="end">
-              {copy.highlights}
-            </text>
           </svg>
+          <div class="bins">
+            <span>{copy.shadows}</span>
+            <span>{copy.midtones}</span>
+            <span>{copy.highlights}</span>
+          </div>
         </div>
         <p>{example.description}</p>
       </section>
@@ -102,7 +98,7 @@ const captionId = `histogram-examples-${locale}`;
 
   .histogram-grid {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
     gap: 1rem;
     margin-top: 1.25rem;
   }
@@ -122,20 +118,18 @@ const captionId = `histogram-examples-${locale}`;
   }
 
   .plot {
-    display: grid;
-    grid-template-columns: 1.25rem minmax(0, 1fr);
-    align-items: center;
+    color: var(--histogram-muted);
+    font-size: 0.875rem;
+    line-height: 1.4;
     margin-top: 0.75rem;
   }
-
-  .vertical-label {
-    color: var(--histogram-muted);
-    font-size: 0.75rem;
-    line-height: 1.35;
-    writing-mode: vertical-rl;
-    transform: rotate(180deg);
+  .bins {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.25rem;
+    font-size: 0.8125rem;
   }
-
   svg {
     display: block;
     width: 100%;
@@ -152,25 +146,10 @@ const captionId = `histogram-examples-${locale}`;
     fill: var(--histogram-bar);
   }
 
-  svg text {
-    fill: var(--histogram-muted);
-    font-size: 12px;
-  }
-
   .histogram-grid section > p {
     margin: 0.75rem 0 0;
     color: var(--histogram-muted);
     font-size: 0.9375rem;
     line-height: 1.6;
-  }
-
-  @media (min-width: 64rem) {
-    .histogram-grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-    .histogram-grid section {
-      padding: 0.75rem;
-    }
   }
 </style>

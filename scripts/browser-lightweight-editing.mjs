@@ -7,9 +7,10 @@ import { resolve } from 'node:path';
 
 /** Isolated Chrome checks for the new article. Build the root site first. */
 const ROOT = resolve(new URL('../', import.meta.url).pathname);
+// Keep previous review evidence intact when running the standalone check.
 const OUTPUT = process.env.PFG_EVIDENCE_DIR
   ? resolve(process.env.PFG_EVIDENCE_DIR, 'tutorial')
-  : resolve(ROOT, 'docs/audit-evidence/2026-10-29-lightweight-editing');
+  : await mkdtemp(resolve(tmpdir(), 'pfg-editing-tutorial-evidence-'));
 const CHROME =
   process.env.CHROME_BIN ??
   '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
@@ -115,6 +116,7 @@ process.on('SIGTERM', onTerminate);
 
 try {
   await mkdir(OUTPUT, { recursive: true });
+  console.log('Evidence directory:', OUTPUT);
   const port = await freePort();
   const origin = `http://127.0.0.1:${port}`;
   profileCreation = mkdtemp(resolve(tmpdir(), 'pfg-editing-check-'));

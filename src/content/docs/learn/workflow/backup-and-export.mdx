@@ -9,68 +9,63 @@ draft: false
 prerequisites: [raw-jpeg-exif, photo-review]
 relatedConcepts: [raw, jpeg, exif]
 relatedTools: []
-lastReviewed: '2026-10-29'
+lastReviewed: '2026-12-26'
 sources:
   - url: 'https://www.cyber.gc.ca/en/guidance/tips-backing-your-information-itsap40002'
     title: 'Tips for backing up your information — Canadian Centre for Cyber Security'
     locator: 'Where to store your backups; What else to consider'
-    accessedOn: '2026-10-29'
+    accessedOn: '2026-12-26'
     supports: 'Separate and offline storage, 3-2-1 as a backup strategy, and testing recovery; the exercise is an original small-scale application.'
   - url: 'https://support.apple.com/en-us/108922'
     title: 'Manage your iCloud storage on your Apple device — Apple Support'
     locator: 'Delete photos in iCloud Photos'
-    accessedOn: '2026-10-29'
+    accessedOn: '2026-12-26'
     supports: 'Deleting an iCloud Photos image on one device propagates to other devices signed in to the same account.'
   - url: 'https://helpx.adobe.com/lightroom-classic/desktop/manage-catalogs-and-files/back-catalog.html'
     title: 'Back up a catalog — Adobe Lightroom Classic'
     locator: 'Plan your backup strategy'
-    accessedOn: '2026-10-29'
+    accessedOn: '2026-12-26'
     supports: 'Catalog backups include the catalog file, while photograph files and exports need independent backup.'
   - url: 'https://helpx.adobe.com/lightroom-classic/desktop/export-photos/export-files-disk-or-cd.html'
     title: 'Export files to disk or CD — Adobe Lightroom Classic'
     locator: 'File settings; Image sizing; Metadata'
-    accessedOn: '2026-10-29'
+    accessedOn: '2026-12-26'
     supports: 'Export format, compression, pixel sizing, and metadata are distinct choices; GPS removal has format-specific limits.'
   - url: 'https://helpx.adobe.com/lightroom-classic/desktop/technical-support/technical-issues/miscellaneous-issues/color-faq.html'
     title: 'FAQ: Color in Lightroom Classic — Adobe'
     locator: 'While exporting or printing photos, can I specify a color space for the target device?'
-    accessedOn: '2026-10-29'
+    accessedOn: '2026-12-26'
     supports: 'sRGB is an example for online sharing; print profiles depend on the target workflow.'
   - url: 'https://fujifilm-dsc.com/en/manual/x-t5/first_step/insert_card/'
     title: 'Inserting Memory Cards — FUJIFILM X-T5 Owner’s Manual'
     locator: 'Removing Memory Cards; Compatible Memory Cards'
-    accessedOn: '2026-10-29'
+    accessedOn: '2026-12-26'
     supports: 'Do not interrupt card writes; copy files before editing or renaming the copies rather than the on-card originals.'
   - url: 'https://fujifilm-dsc.com/en/manual/x-t5/menu_setup/user_setting/'
     title: 'User Setting — FUJIFILM X-T5 Owner’s Manual'
     locator: 'FORMAT'
-    accessedOn: '2026-10-29'
+    accessedOn: '2026-12-26'
     supports: 'Formatting removes all card data, including protected pictures; important files must first be copied elsewhere.'
+  - url: 'https://helpx.adobe.com/photoshop/desktop/crop-resize-transform/resize-adjust-resolution/image-size-resolution-and-resampling.html'
+    title: 'Image size, resolution, and resampling in Photoshop — Adobe'
+    locator: 'Resizing without resampling, Upsampling, In print and Working with the Image Size dialog'
+    accessedOn: '2026-12-26'
+    supports: 'With resampling disabled, changing PPI changes the implied print size while keeping the same pixels. Upsampling cannot recover missing detail.'
 sidebar:
   order: 1
 head:
   - tag: meta
     attrs:
       data-pagefind-meta: search_aliases[content]
-      content: photo backup export originals sync recovery metadata privacy pixel dimensions PPI
+      content: photo backup export originals sync recovery metadata privacy pixel dimensions print size PPI resampling
 ---
 
+import ExportSizeCheck from '@components/learn/ExportSizeCheck.astro';
 import BackupExportModel from '@components/practice/BackupExportModel.astro';
 
-You selected three photographs. What should you protect, and what should you send?
+**You picked three of twelve photos. How many should you back up?** Keep the originals for all twelve and make a separate backup you can restore from. Prepare just the three selected copies for your audience. Try the same steps with a small set of your own.
 
-<strong>Short answer:</strong> Keep the complete original shoot, check a backup
-that can survive loss of your working storage, and export selected copies for
-one stated use. Reopen the actual export and inspect both the image and its
-identifying information locally. Selecting, backing up, and exporting answer
-different questions.
-
-<strong>Start here:</strong> Take the small shoot from [Photo Selection and
-Review](../../field-practice/photo-review/), or another shoot. Keep its source
-intact. Choose one photograph for a local web-preview export; this exercise
-needs no public post. Open [Keep originals, export a
-copy](../../../practice/backup-and-export/) for the three actions and your own
-completion record.
+Choose one picture from [Photo Selection and Review](../../field-practice/photo-review/) for a web preview. Leave the files on the card intact. You can follow [Keep originals, export a copy](../../../practice/backup-and-export/) as you read. Everything stays local.
 
 <BackupExportModel locale="en" prefix="backup-export-lesson-en" />
 
@@ -105,7 +100,9 @@ Write the purpose on paper or in your own local notes: “ordinary web preview,�
 
 For an ordinary SDR web preview, **JPEG with sRGB** is one practical example when supported. Choose pixel dimensions and compression for the recipient’s requirements; there is no universal long-edge size or quality percentage. For print or another workflow, follow that destination’s specifications instead.
 
-**Pixel dimensions** say how many pixels the exported image contains. **PPI** relates those pixels to a physical print size. Changing a PPI label alone does not create detail or determine a web image’s pixel dimensions; check whether a resize operation also resamples the image.
+Open the export’s file information. Find the width and height in pixels. If you see a PPI setting, check whether resampling is on before changing it. With resampling enabled, adjusting print size or resolution can also change the pixel count.
+
+<ExportSizeCheck locale="en" />
 
 ## Inspect the exported file itself
 
@@ -113,7 +110,7 @@ Reopen the actual exported file in a local viewer. Check orientation, crop, nece
 
 Use a trusted local metadata tool to inspect location and identifying fields. Check the filename and visible image too: a street sign, face, name badge, or home interior can disclose information even without GPS. Choose what the audience needs, then inspect the result after any metadata change. Removing GPS is not a promise of anonymity; unresolved fields remain unknown.
 
-Adobe’s example export controls can remove GPS for some formats, but that option is unavailable for DNG. Other software and formats behave differently. Preserve your private originals, inspect the delivery copy, and decide separately whether to share. This website neither reads EXIF nor verifies privacy.
+Lightroom Classic’s Remove Location Info option strips GPS metadata from supported exports. It is unavailable for DNG. Other software and formats behave differently. Preserve your private originals, inspect the delivery copy, and decide separately whether to share. This website neither reads EXIF nor verifies privacy.
 
 ## Try a reversible edit next
 
@@ -125,9 +122,10 @@ Complete [Keep originals, export a copy](../../../practice/backup-and-export/), 
 
 ## Sources
 
-All pages below were opened on 2026-10-29. Software examples explain the underlying choices; no particular editor is required.
+All pages below were opened on 2026-12-26. Software examples explain the underlying choices; no particular editor is required.
 
 - [Canadian Centre for Cyber Security: backup storage and recovery testing](https://www.cyber.gc.ca/en/guidance/tips-backing-your-information-itsap40002).
 - [Apple: deletion across iCloud Photos devices](https://support.apple.com/en-us/108922).
 - [Adobe: catalog backups](https://helpx.adobe.com/lightroom-classic/desktop/manage-catalogs-and-files/back-catalog.html), [export settings and metadata](https://helpx.adobe.com/lightroom-classic/desktop/export-photos/export-files-disk-or-cd.html), and [output color-space examples](https://helpx.adobe.com/lightroom-classic/desktop/technical-support/technical-issues/miscellaneous-issues/color-faq.html).
 - [Fujifilm X-T5: handling memory cards](https://fujifilm-dsc.com/en/manual/x-t5/first_step/insert_card/) and [formatting](https://fujifilm-dsc.com/en/manual/x-t5/menu_setup/user_setting/).
+- [Adobe on print size, pixels and resampling](https://helpx.adobe.com/photoshop/desktop/crop-resize-transform/resize-adjust-resolution/image-size-resolution-and-resampling.html).

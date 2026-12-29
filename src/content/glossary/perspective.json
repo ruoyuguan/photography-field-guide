@@ -1,6 +1,9 @@
 {
   "id": "perspective",
-  "term": { "en": "Perspective", "zh-cn": "透视" },
+  "term": {
+    "en": "Perspective",
+    "zh-cn": "透视"
+  },
   "aliases": {
     "en": ["viewpoint", "spatial rendering"],
     "zh-cn": ["视点", "空间透视关系"]
@@ -23,11 +26,11 @@
   "relatedTerms": ["field-of-view", "focal-length"],
   "sources": [
     {
-      "url": "https://www.cambridgeincolour.com/tutorials/depth-of-field.htm",
-      "title": "Depth of Field — Cambridge in Colour",
-      "locator": "Camera distance and framing",
-      "accessedOn": "2026-10-28",
-      "supports": "The role of camera distance and framing in controlled photographic comparisons."
+      "url": "https://cdn.cambridgeincolour.com/tutorials/camera-lenses.htm",
+      "title": "Understanding Camera Lenses — Cambridge in Colour",
+      "locator": "Influence of Lens Focal Length",
+      "accessedOn": "2026-12-26",
+      "supports": "Moving to change framing changes perspective. Focal length alone does not move the viewpoint."
     }
   ],
   "reviewStatus": "published"

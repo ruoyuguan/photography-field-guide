@@ -1,4 +1,5 @@
 ---
+import PhotoQuestions from './PhotoQuestions.astro';
 import { learningStartsCopy } from '@copy/learning-starts';
 import { localePath, type MarketingLocale } from '@utils/locale';
 
@@ -12,6 +13,7 @@ const copy = learningStartsCopy[locale];
 const headingId = `learning-starts-${context}-${locale}`;
 ---
 
+{context === 'learn' && <PhotoQuestions locale={locale} />}
 <section
   class="learning-starts not-content"
   data-learning-starts

@@ -9,16 +9,18 @@ draft: false
 prerequisites: [what-is-photography, digital-camera-works]
 relatedConcepts: [exposure, white-balance, depth-of-field]
 relatedTools: []
-lastReviewed: '2026-10-29'
+lastReviewed: '2026-12-26'
 sources:
-  - url: 'https://www.cambridgeincolour.com/tutorials/portrait-lighting.htm'
+  - url: 'https://cdn.cambridgeincolour.com/tutorials/portrait-lighting.htm'
     title: 'Introduction to Portrait Lighting — Cambridge in Colour'
     locator: 'Overview: One Light Source; Size: Hard vs. Soft Light; Distance & Apparent Light Size; Direction: Sense of Depth'
-    accessedOn: '2026-10-29'
+    accessedOn: '2026-12-26'
     supports: 'Direction changes the locations of light and shadow; apparent source size shapes shadow and highlight transitions; moving a source closer changes both its apparent size and illumination.'
 sidebar:
   order: 1
 ---
+
+import LessonDiagram from '@components/learn/LessonDiagram.astro';
 
 import LightDirectionDiagram from '@components/practice/LightDirectionDiagram.astro';
 
@@ -81,37 +83,7 @@ With one dominant light and a fixed camera:
 
 A small apparent source tends to produce a more abrupt transition between direct light and shadow. A larger apparent source illuminates the subject from a broader range of angles, producing a more gradual transition. This is why photographers call the first kind **hard** and the second **soft**.
 
-<svg
-  viewBox="0 0 760 220"
-  role="img"
-  aria-label="Conceptual comparison of an abrupt shadow edge and a gradual shadow edge"
-  style="max-width:100%;height:auto;background:#171717;border-radius:16px"
->
-  <defs>
-    <linearGradient id="soft-shadow" x1="0" x2="1">
-      <stop offset="0%" stop-color="#f4f1e9" />
-      <stop offset="100%" stop-color="#383838" />
-    </linearGradient>
-  </defs>
-  <text x="30" y="34" fill="#fbbf24" font-size="16" font-weight="700">
-    harder edge
-  </text>
-  <rect x="30" y="56" width="300" height="80" fill="#f4f1e9" />
-  <rect x="180" y="56" width="150" height="80" fill="#383838" />
-  <text x="30" y="164" fill="#d4d4d4" font-size="14">
-    abrupt transition
-  </text>
-  <text x="407" y="34" fill="#fbbf24" font-size="16" font-weight="700">
-    softer edge
-  </text>
-  <rect x="407" y="56" width="300" height="80" fill="url(#soft-shadow)" />
-  <text x="407" y="164" fill="#d4d4d4" font-size="14">
-    gradual transition
-  </text>
-  <text x="30" y="204" fill="#a3a3a3" font-size="13">
-    Schematic edge profiles, not photographs or measured luminance curves.
-  </text>
-</svg>
+<LessonDiagram locale="en" kind="shadow" />
 
 The key is **apparent size relative to the subject**, not the lamp's physical dimensions or brightness alone. The sun is physically enormous but appears small from Earth, so direct sunlight commonly produces hard shadows. Moving the same lamp closer makes it appear larger, but it also changes illumination and falloff. Do not move a lamp closer and then claim that only hardness changed.
 
@@ -130,14 +102,14 @@ A histogram or brightness adjustment cannot tell you the lamp's direction by its
 
 ## A controlled two-frame experiment
 
-Use a mug or another safe, small object and one movable lamp in a dim room. This is a proposed experiment, not supplied sample photography.
+Choose a dim room and a movable lamp. Leave space for the lamp and keep the cable out of the way.
 
-1. Fix the object, camera position, zoom, focus, and composition. Set a safe exposure that you can repeat; avoid changing aperture, shutter time, ISO, or exposure compensation between frames.
-2. Put the lamp near the camera axis, slightly above the object if practical. Make the first photograph.
-3. Move only the lamp to camera-left at a similar distance. Make the second photograph with the same settings.
+1. Set a mug on a plain surface where its shadow will show. Steady the phone or camera. Lock focus and exposure if possible. In manual mode, keep aperture, shutter time and ISO fixed.
+2. Place the lamp near the camera, a little higher than the mug. Take a photo. Can you see the shadow behind the mug, or does the mug hide it?
+3. Move only the lamp to camera-left. Aim it at the mug and keep the power, height and lamp-to-mug distance about the same. Take the second photo.
 4. Compare visible surfaces and cast-shadow direction. Then check whether ambient light, lamp distance, exposure, or framing changed without your noticing.
 
-On a phone, use exposure and focus lock if available. If the device changes exposure automatically, record that limitation instead of claiming a perfectly controlled comparison. A repeatable exposure mode is useful here; higher ISO, a different white balance, or a shallower depth of field does not explain the direction effect.
+**Using auto exposure?** Compare which side catches direct light and where the shadow points. The phone may brighten the whole photo. That alone cannot tell you how much light reached the mug. If the shadow is hard to see, dim other lights and repeat both shots.
 
 ## Common misconceptions
 
@@ -149,7 +121,7 @@ On a phone, use exposure and focus lock if available. If the device changes expo
 
 ## Put it into practice
 
-Open **[Light detective](../../../practice/light-direction/)**. Make a prediction, compare the direction model, take the two controlled photographs, and mark your own observations. The mission saves no photos or written reflections.
+Open **[Light detective](../../../practice/light-direction/)**. Predict where the shadow will fall. Check the diagram, move the lamp and take two photos. Your pictures and notes stay with you.
 
 ## Continue
 
@@ -157,4 +129,4 @@ Continue with [Subject and Background](../subject-and-background/) to organize t
 
 ## Sources
 
-- [Cambridge in Colour: Introduction to Portrait Lighting](https://www.cambridgeincolour.com/tutorials/portrait-lighting.htm), sections “Overview: One Light Source,” “Size: Hard vs. Soft Light,” “Distance & Apparent Light Size,” and “Direction: Sense of Depth.” Accessed 2026-10-29.
+- [Cambridge in Colour: Introduction to Portrait Lighting](https://cdn.cambridgeincolour.com/tutorials/portrait-lighting.htm), sections “Overview: One Light Source,” “Size: Hard vs. Soft Light,” “Distance & Apparent Light Size,” and “Direction: Sense of Depth.” Accessed 2026-12-26.

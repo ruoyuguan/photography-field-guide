@@ -8,7 +8,7 @@ const ZH_PATH = `/zh-cn${EN_PATH}`;
 const MODES = ['multi', 'center-weighted', 'spot', 'average'];
 const CHECKS = ['focus-link', 'minimum-shutter'];
 const SOURCES = [
-  'https://www.cambridgeincolour.com/tutorials/camera-metering.htm',
+  'https://cdn.cambridgeincolour.com/tutorials/camera-metering.htm',
   'https://fujifilm-dsc.com/en/manual/x-t5/taking_photo/photometry/',
   'https://fujifilm-dsc.com/en/manual/x-t5/menu_shooting/af_mf_setting/',
   'https://fujifilm-dsc.com/en/manual/x-t5/taking_photo/iso/',

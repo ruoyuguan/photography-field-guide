@@ -11,20 +11,20 @@ export const subjectBackgroundMission: PracticeMission = {
     en: {
       metaTitle: 'Frame cleanup: subject and background',
       metaDescription:
-        'Predict a subject–background alignment change, compare two concept frames, make two controlled photographs, and review distractions and retained context.',
+        'Predict what a small step will change. Make two photos, then check the edges, overlaps and background details.',
       title: 'Frame cleanup',
       lessonTitle: 'Subject and Background',
       intro:
         'Change your viewpoint, inspect the edges, and decide what deserves to remain in the frame.',
       duration: 'About 20 minutes',
-      goal: 'Make two photographs with unchanged focal length and approximately consistent subject size. Explain what distraction you removed or separated, and why you kept another element.',
+      goal: 'Take two photos without zooming. Keep the subject about the same size. Find one overlap that changed or stayed put. Which part of the background would you keep?',
       equipment: [
-        'Any camera or phone that lets you keep the focal length and exposure settings fixed',
+        'A camera or phone set to one lens and zoom setting',
         'A stationary subject with a visible background, in a safe place where you can take a small sideways step',
         'One background distraction to compare and one contextual element you may want to keep',
       ],
       prerequisites:
-        'A repeatable focal length and basic exposure are enough. This task is about viewpoint and framing, not achieving a particular amount of background blur.',
+        'Auto mode works. Use the same lens for both shots and turn off simulated background blur so you can see the edges.',
       prediction: {
         title: 'Before you change your viewpoint',
         question:
@@ -79,13 +79,15 @@ export const subjectBackgroundMission: PracticeMission = {
             id: 'make-initial-photo',
             title: 'Make the initial photograph',
             detail:
-              'Choose a stationary subject and scan all four edges. Keep the focal length, focus choice, aperture, shutter time, and ISO fixed. Identify one distraction and one potentially useful context element.',
+              'Focus on a stationary subject. Scan all four edges for a distraction and look for a detail that helps show the place. If possible, fix aperture, shutter speed and ISO. Take the first photo.',
           },
           {
             id: 'make-shifted-photo',
             title: 'Shift safely and make the second photograph',
             detail:
-              'Take a small sideways step, aim back at the subject, and reframe to approximately the same subject size. Keep the lens and exposure settings unchanged. Do not enter an unsafe or restricted position.',
+              'Check that you have room. Take a small step sideways and aim back at the subject. Keep its size about the same without zooming. Focus on the same point on the subject and take another photo.',
+            autoTip:
+              'Compare where the outlines overlap, even if the brightness changed. If your phone switched lenses or the subject grew much larger, step back and repeat the pair with one lens.',
           },
         ],
         checklist: [
@@ -95,7 +97,7 @@ export const subjectBackgroundMission: PracticeMission = {
         ],
       },
       reflection: {
-        title: 'Explain your choices rather than score the photograph',
+        title: 'What would you keep?',
         intro:
           'There is no ideal rule-of-thirds placement or background-blur target. Choose only observations you can support in your own pair.',
         checks: [
@@ -121,19 +123,19 @@ export const subjectBackgroundMission: PracticeMission = {
     'zh-cn': {
       metaTitle: '整理画面：主体与背景',
       metaDescription:
-        '预测主体与背景对齐关系的变化，比较两幅概念图，拍摄两张控制变量的照片，并复盘干扰与保留的环境。',
+        '向旁边移一步，背景会怎样变？先猜一猜，再拍两张，对照边缘和重叠，决定想留下什么。',
       title: '整理画面',
       lessonTitle: '主体与背景',
       intro: '改变视点、检查边缘，再决定哪些元素值得留在画面中。',
       duration: '约 20 分钟',
-      goal: '在焦距不变、主体大小近似一致的条件下拍摄两张照片。说明你移除或分离了什么干扰，以及为何保留另一个元素。',
+      goal: '不变焦，让主体大小大致相同。拍两张，看看重叠的东西有没有错开。背景里有什么值得留下？',
       equipment: [
-        '任意能保持焦距和曝光设置不变的相机或手机',
+        '相机或手机，选定一支镜头和一个变焦倍率',
         '一个带可见背景的静止主体，以及可以安全小幅侧移的拍摄位置',
         '一个用于对照的背景干扰，以及一个可能希望保留的环境元素',
       ],
       prerequisites:
-        '能保持焦距和基本曝光一致即可。本任务关注视点与取景，不要求获得特定程度的背景虚化。',
+        '可以用自动模式。两张都用同一支镜头，先关掉模拟背景虚化，方便比较轮廓。',
       prediction: {
         title: '改变视点之前',
         question:
@@ -185,13 +187,15 @@ export const subjectBackgroundMission: PracticeMission = {
             id: 'make-initial-photo',
             title: '拍摄初始画面',
             detail:
-              '选择静止主体并检查四条边。固定焦距、对焦选择、光圈、快门时间和 ISO。找出一个干扰和一个可能有用的环境元素。',
+              '对准静止的主体合焦，沿四边找一个干扰，再找一处能交代地点的细节。如能手动设置，固定光圈、快门和 ISO。拍第一张。',
           },
           {
             id: 'make-shifted-photo',
             title: '安全侧移，拍摄第二张',
             detail:
-              '小幅侧移，重新对准主体，让主体大小近似一致。保持镜头和曝光设置不变，不要进入危险或禁止进入的位置。',
+              '先看脚下，确认可以安全移动。向旁边挪一小步，不变焦，重新对准主体，让它看起来差不多大。对焦在同一处，拍第二张。',
+            autoTip:
+              '即使亮度变了，仍可以比较轮廓在哪里重叠。如果手机自动换了镜头，或主体明显变大，退远一点，用同一支镜头重拍两张。',
           },
         ],
         checklist: [
@@ -201,7 +205,7 @@ export const subjectBackgroundMission: PracticeMission = {
         ],
       },
       reflection: {
-        title: '解释自己的选择，不给照片打分',
+        title: '你想留下什么？',
         intro:
           '这里没有理想的三分法位置或背景虚化目标。只勾选能在自己的两张照片中找到依据的观察。',
         checks: [

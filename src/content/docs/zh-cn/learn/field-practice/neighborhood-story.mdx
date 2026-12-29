@@ -17,9 +17,9 @@ sources:
     accessedOn: '2026-10-29'
     supports: '环境画面可以交代故事发生在哪里，细节能补充大画面遗漏的信息；这些视觉概念用于帮助观察，而非必须遵守的规则。'
   - url: 'https://www.iphotography.com/blog/photo-stories/'
-    title: 'Photo Stories: How to Shoot a Sequence — iPhotography'
-    locator: 'How to Collage Photos Together; Photo Stories FAQs'
-    accessedOn: '2026-10-29'
+    title: 'How to Tell a Story With Your Camera — iPhotography'
+    locator: 'How to Collage Photos Together; Frequently Asked Questions'
+    accessedOn: '2026-12-26'
     supports: '小组序列可以围绕共同主题改变景别，并通过筛选与排序组织开头、中段和结尾。'
   - url: 'https://digital-photography-school.com/shoot-sequence-photos-capture-story/'
     title: 'How to Shoot Sequence Photos to Capture a Story — Digital Photography School'
@@ -35,6 +35,8 @@ head:
       content: 城市散步 三张照片 一个地方 照片故事 环境 主体 细节 排序 组照
 ---
 
+import NeighborhoodStoryModel from '@components/practice/NeighborhoodStoryModel.astro';
+
 散步回来拍了许多照片，却说不清这个地方究竟特别在哪里。缺少的可能不是更大的存储卡，而是每张照片加入这一组的理由。
 
 <strong>简短回答：</strong>
@@ -43,44 +45,9 @@ head:
 呈现具体对象、活动或关系，<strong>细节</strong>
 揭示大画面容易遗漏的内容。拍完再比较排序。这些角色是观察提示，不是必须购买的镜头组合、固定拍摄顺序或“好照片”的公式。
 
-<svg viewBox="0 0 900 330" role="img" aria-label="原创三格概念插图：小店环境、作为主体的自行车，以及与它关联的磨损车铃细节" style="max-width:100%;height:auto;background:#171717;border-radius:16px">
-  <g font-size="15">
-    <text x="30" y="32" fill="#fbbf24" font-weight="700">A · 环境：这是哪里？</text>
-    <rect x="30" y="52" width="260" height="208" rx="5" fill="#e7e5e4" />
-    <rect x="49" y="77" width="222" height="115" fill="#d6d3d1" />
-    <rect x="49" y="101" width="222" height="23" fill="#d97706" />
-    <path d="M49 124h222l-12 16H61Z" fill="#fbbf24" />
-    <rect x="62" y="143" width="65" height="49" fill="#44403c" />
-    <rect x="143" y="143" width="108" height="49" fill="#f5f5f4" />
-    <g fill="none" stroke="#44403c" stroke-width="2.5">
-      <circle cx="154" cy="213" r="19" /><circle cx="211" cy="213" r="19" />
-      <path d="M154 213l21-33 18 33h-39l27-22 30 22m-36-33h-13m31 0-5-12h16" />
-    </g>
-    <text x="47" y="245" fill="#44403c">周围环境帮助观者定位</text>
+<NeighborhoodStoryModel locale="zh-cn" prefix="lesson-zh-cn" />
 
-    <text x="320" y="32" fill="#fbbf24" font-weight="700">B · 主体：这里有什么？</text>
-    <rect x="320" y="52" width="260" height="208" rx="5" fill="#e7e5e4" />
-    <rect x="336" y="77" width="228" height="24" fill="#d97706" />
-    <path d="M336 101h228l-12 16H348Z" fill="#fbbf24" />
-    <g fill="none" stroke="#44403c" stroke-width="3.5">
-      <circle cx="392" cy="177" r="41" /><circle cx="511" cy="177" r="41" />
-      <path d="M392 177l43-70 38 70h-81l58-47 61 47m-76-70h-27m65 0-10-25h32" />
-    </g>
-    <text x="337" y="245" fill="#44403c">具体自行车，仍保留环境</text>
-
-    <text x="610" y="32" fill="#fbbf24" font-weight="700">C · 细节：容易漏掉什么？</text>
-    <rect x="610" y="52" width="260" height="208" rx="5" fill="#d6d3d1" />
-    <path d="M608 231 874 133" stroke="#d97706" stroke-width="28" />
-    <path d="M608 220 874 122" stroke="#fbbf24" stroke-width="5" />
-    <circle cx="740" cy="133" r="50" fill="#a8a29e" stroke="#44403c" stroke-width="4" />
-    <path d="M701 124a44 44 0 0 1 76-19" fill="none" stroke="#e7e5e4" stroke-width="5" />
-    <path d="m714 113 17 8m-8 14 20 7m-5 13 11 4m21-57-7 16m23-4-8 12" stroke="#57534e" stroke-width="3" />
-    <circle cx="740" cy="133" r="9" fill="#78716c" />
-    <text x="627" y="245" fill="#44403c">磨损提供近距离线索</text>
-    <text x="30" y="301" fill="#d4d4d4">原创概念插图 · 不是实拍样片、精确透视或规定的镜头顺序。</text>
-
-  </g>
-</svg>
+三幅图用来说明照片各自传递什么信息。它们是示意图，不是实拍样片。图中没有精确模拟透视，也不要求按固定顺序更换镜头。
 
 ## 从一个小问题开始
 
@@ -166,7 +133,7 @@ head:
 ## 资料来源
 
 - [Digital Photography School：旅行摄影中如何更好地视觉叙事（英文）](https://digital-photography-school.com/how-to-tell-better-visual-stories-with-travel-photography/)，重点章节“Establishing shot”“The detail shot”“Putting it all together”。访问日期：2026-10-29。
-- [iPhotography：照片故事（英文）](https://www.iphotography.com/blog/photo-stories/)，重点章节“How to Collage Photos Together”及照片故事常见问题。访问日期：2026-10-29。
+- [iPhotography：如何用相机讲故事（英文）](https://www.iphotography.com/blog/photo-stories/)，重点章节“How to Collage Photos Together”及照片故事常见问题。访问日期：2026-12-26。
 - [Digital Photography School：如何用序列照片捕捉故事（英文）](https://digital-photography-school.com/shoot-sequence-photos-capture-story/)，参考场景、主体与细节在序列中的互补思路。访问日期：2026-10-29。
 
 这些资料用于教学框架与排序讨论。本站的图解和练习说明为原创，没有转载或热链第三方照片。

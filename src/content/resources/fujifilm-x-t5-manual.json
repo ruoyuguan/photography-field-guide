@@ -11,22 +11,23 @@
   "languages": ["en", "zh-cn"],
   "audience": ["beginner", "intermediate"],
   "purpose": {
-    "en": "Check camera controls, shutter modes, stabilization, file options, and model-specific limitations.",
-    "zh-cn": "查询相机控制、快门模式、防抖、文件选项和机型限制。"
+    "en": "Look up X-T5 controls, shutter types, focus settings and stabilization.",
+    "zh-cn": "查询 X-T5 的控制方式、快门类型、对焦设置与防抖。"
   },
   "editorialNote": {
-    "en": "The online manual offers language selection, including Simplified Chinese. Menu options can vary by firmware and configuration.",
-    "zh-cn": "在线说明书提供包括简体中文在内的语言选择；菜单可能因固件和配置而不同。"
+    "en": "Choose English or 中文簡 in the manual. Check camera settings and firmware if an option is missing.",
+    "zh-cn": "可以在说明书里切换 English 或中文簡。找不到选项时，先核对相机设置与固件版本。"
   },
   "tags": ["camera", "manual", "fujifilm-x-t5"],
   "verification": {
     "availability": "accessible",
     "identity": "confirmed",
     "status": "verified",
-    "lastChecked": "2026-10-28",
-    "lastVerified": "2026-10-28",
+    "lastChecked": "2026-12-26",
+    "lastVerified": "2026-12-26",
     "resolvedUrl": "https://fujifilm-dsc.com/en/manual/x-t5/",
-    "evidence": "The manufacturer's online X-T5 manual was opened and its language menu includes Simplified Chinese."
+    "evidence": "The X-T5 manual index provides language choices including Simplified Chinese, photography modes and shooting and AF menus."
   },
-  "reviewStatus": "published"
+  "reviewStatus": "published",
+  "articleKey": "pasm-modes"
 }

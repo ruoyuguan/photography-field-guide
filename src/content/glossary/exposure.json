@@ -1,33 +1,45 @@
 {
   "id": "exposure",
-  "term": { "en": "Exposure", "zh-cn": "曝光" },
+  "term": {
+    "en": "Exposure",
+    "zh-cn": "曝光"
+  },
   "aliases": {
     "en": ["sensor exposure", "light exposure"],
     "zh-cn": ["传感器曝光", "曝光量"]
   },
   "shortDefinition": {
-    "en": "The light delivered to a recording area over the exposure duration; displayed brightness also depends on output processing.",
-    "zh-cn": "曝光持续时间内传递到记录区域的光；显示亮度还取决于输出处理。"
+    "en": "The light received per unit area of the sensor while it records a picture.",
+    "zh-cn": "拍一张照片时，传感器每单位面积累计收到的光量。"
   },
   "misconceptions": {
     "en": [
-      "Exposure and final JPEG brightness are related but not interchangeable."
+      "Two photos can look equally bright even if one received less light. Check the aperture and exposure time as well as the ISO."
     ],
-    "zh-cn": ["曝光与最终 JPEG 亮度相关，但不能混为一谈。"]
+    "zh-cn": [
+      "两张照片看起来一样亮，拍摄时的受光量也可能不同。除了 ISO，还要比较光圈和曝光时间。"
+    ]
   },
   "example": {
-    "en": "Aperture and shutter duration shape exposure before ISO-related output mapping is applied.",
-    "zh-cn": "光圈与快门时间先塑造曝光，之后才是 ISO 相关输出映射。"
+    "en": "With the light and lens fixed at f/4, changing 1/125 s to 1/500 s leaves a quarter of the exposure. Raising ISO from 400 to 1600 can make the results look similarly bright.",
+    "zh-cn": "光线不变，同一镜头保持 f/4，从 1/125 秒改为 1/500 秒，受光量剩下四分之一。再把 ISO 400 提到 1600，两张照片看起来可能一样亮。"
   },
   "articleKey": "exposure-stops",
   "relatedTerms": ["aperture", "shutter-speed", "iso"],
   "sources": [
     {
-      "url": "https://www.cambridgeincolour.com/tutorials/camera-exposure.htm",
+      "url": "https://www.dpreview.com/articles/8148042898/exposure-vs-brightening/",
+      "title": "Exposure vs. Brightening — DPReview contributor gollywop",
+      "locator": "Background and definitions",
+      "accessedOn": "2026-12-26",
+      "supports": "Physical exposure per unit area, gain and processing, and the distinction between sensor saturation and rendered clipping."
+    },
+    {
+      "url": "https://cdn.cambridgeincolour.com/tutorials/camera-exposure.htm",
       "title": "Camera Exposure — Cambridge in Colour",
-      "locator": "Aperture and shutter speed",
-      "accessedOn": "2026-10-28",
-      "supports": "The physical contributions of aperture and exposure duration."
+      "locator": "Shutter Speed and Aperture Setting, By the Numbers",
+      "accessedOn": "2026-12-26",
+      "supports": "Doubling time doubles exposure for fixed light and aperture. F-number and light vary by an inverse square. The gain model is separate."
     }
   ],
   "reviewStatus": "published"

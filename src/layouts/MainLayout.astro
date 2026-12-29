@@ -1,4 +1,5 @@
 ---
+import ThemePreference from '@components/ThemePreference.astro';
 import Meta from '@components/Meta.astro';
 import Navbar from '@components/sections/navbar&footer/Navbar.astro';
 import FooterSection from '@components/sections/navbar&footer/FooterSection.astro';
@@ -59,28 +60,12 @@ const metadata = buildPageMetadata({
 >
   <head>
     <Meta metadata={metadata} />
-    <script is:inline>
-      let storedTheme;
-      try {
-        storedTheme = localStorage.getItem('hs_theme');
-      } catch {
-        /* Storage is optional. */
-      }
-      if (
-        storedTheme === 'dark' ||
-        ((!storedTheme || storedTheme === 'auto') &&
-          window.matchMedia('(prefers-color-scheme: dark)').matches)
-      ) {
-        document.documentElement.classList.add('dark');
-      } else {
-        document.documentElement.classList.remove('dark');
-      }
-    </script>
+    <ThemePreference />
     <script>
       import '@scripts/lenisSmoothScroll.js';
     </script>
   </head>
-  <body class="flex min-h-screen flex-col bg-neutral-200 selection:bg-yellow-400 selection:text-neutral-700 dark:bg-neutral-800">
+  <body class="flex min-h-screen flex-col bg-neutral-200 text-neutral-900 dark:text-neutral-100 selection:bg-yellow-400 selection:text-neutral-700 dark:bg-neutral-800">
     <a
       href="#main-content"
       class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-100 focus:rounded-lg focus:bg-yellow-400 focus:px-4 focus:py-2 focus:text-neutral-800"

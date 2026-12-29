@@ -8,7 +8,14 @@ function initialize(root: HTMLElement): void {
   const items = [...root.querySelectorAll<HTMLElement>('[data-filter-item]')];
   const results = root.querySelector<HTMLElement>('[data-filter-results]');
   const empty = root.querySelector<HTMLElement>('[data-filter-empty]');
+  const extra = root.querySelector<HTMLElement>('[data-extra-count]');
   const apply = () => {
+    if (extra) {
+      const count = selects.filter(
+        select => select.closest('[data-filter-more]') && select.value
+      ).length;
+      extra.textContent = count ? ` (${count})` : '';
+    }
     const needle = query.value.trim().toLocaleLowerCase();
     let shown = 0;
     for (const item of items) {
@@ -40,10 +47,22 @@ function initialize(root: HTMLElement): void {
   form.addEventListener('reset', () => window.setTimeout(apply, 0));
   apply();
 
-  // A glossary link must reach its target even when the current query hides it.
+  // Carry only known bilingual item IDs. Never send the reader's search text.
+  const updateAlternates = (id: string) => {
+    document
+      .querySelectorAll<HTMLAnchorElement>('.language-picker a[hreflang]')
+      .forEach(link => {
+        const href = new URL(link.href);
+        href.hash = id;
+        link.setAttribute('href', href.pathname + href.search + href.hash);
+      });
+  };
   if (!items.some(item => item.id)) return;
   const revealAnchor = () => {
-    const target = items.find(item => '#' + item.id === window.location.hash);
+    const target = items.find(
+      item => item.id && '#' + item.id === window.location.hash
+    );
+    updateAlternates(target?.id ?? '');
     if (!target) return;
     if (target.hidden) {
       form.reset();

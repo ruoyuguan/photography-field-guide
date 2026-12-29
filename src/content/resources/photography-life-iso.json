@@ -20,13 +20,13 @@
   },
   "tags": ["iso", "noise", "exposure"],
   "verification": {
-    "availability": "accessible",
-    "identity": "confirmed",
-    "status": "verified",
-    "lastChecked": "2026-10-28",
+    "availability": "blocked",
+    "identity": "unchecked",
+    "status": "needs-review",
+    "lastChecked": "2026-12-26",
     "lastVerified": "2026-10-28",
     "resolvedUrl": "https://photographylife.com/what-is-iso-in-photography",
-    "evidence": "The Common ISO Myths section distinguishes output mapping from increased photon collection."
+    "evidence": "HTTP 403 on 2026-12-26. The current text could not be confirmed. The 2026-10-28 review covered the Common ISO Myths section at the recorded URL."
   },
-  "reviewStatus": "published"
+  "reviewStatus": "in-review"
 }

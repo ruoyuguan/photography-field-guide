@@ -1,0 +1,170 @@
+---
+import type { MarketingLocale } from '@utils/locale';
+
+interface Props {
+  locale: MarketingLocale;
+}
+const { locale } = Astro.props;
+const t =
+  locale === 'en'
+    ? {
+        title: 'Try two targets without moving the camera',
+        prompt:
+          'Which distance do you want the camera to use? Choose a target.',
+        near: 'Near cup',
+        far: 'Far card',
+        cup: 'Aim at the star on the cup. After focusing, check the edges of the star.',
+        card: 'Aim at the striped card behind the cup. Check the stripes after focusing.',
+        note: 'The brackets show the selected area. The drawing shows where to aim, not the sharpness you will get.',
+      }
+    : {
+        title: '固定机位，试试两个对焦点',
+        prompt: '你想让相机对在哪个距离？选一个目标。',
+        near: '近处的杯子',
+        far: '远处的卡片',
+        cup: '把对焦框移到杯子上的星形图案。合焦后，检查星形的边缘。',
+        card: '把对焦框移到杯子后面的条纹卡片。合焦后，检查条纹的边缘。',
+        note: '方框标出所选区域。图示只说明对焦框放在哪，实际清晰度要看拍摄结果。',
+      };
+---
+
+<section class="target-test not-content" aria-labelledby="focus-test">
+  <h2 id="focus-test" tabindex="-1" data-learn-target>
+    {t.title}
+  </h2>
+  <fieldset aria-describedby="aim-note">
+    <legend>{t.prompt}</legend>
+    <input
+      id="aim-cup"
+      type="radio"
+      name="focus-target"
+      value="cup"
+      checked
+      aria-describedby="cup-tip"
+    />
+    <label for="aim-cup">{t.near}</label>
+    <input
+      id="aim-card"
+      type="radio"
+      name="focus-target"
+      value="card"
+      aria-describedby="card-tip"
+    />
+    <label for="aim-card">{t.far}</label>
+    <div class="scene">
+      <svg
+        viewBox="0 0 400 184"
+        aria-hidden="true"
+        fill="none"
+        stroke="currentColor"
+        stroke-linejoin="round"
+        stroke-width="2.5"
+      >
+        <path class="table-top" d="M0 67H400M140 67L40 184M260 67L360 184" />
+        <g>
+          <path class="surface" d="M236 101l14-76h93l-13 76z" />
+          <path d="M343 25l14 76h-27" />
+          <path d="M265 48h60m-62 9h60m-62 9h60m-62 9h60" stroke-width="4" />
+        </g>
+        <g>
+          <path d="M151 100q44-10 38 17t-47 24m7-31q34-9 29 7t-33 14" />
+          <path class="surface" d="M51 85l10 62c1 19 79 19 80 0l10-62z" />
+          <ellipse cx="101" cy="85" rx="50" ry="11" class="surface" />
+          <path
+            d="m101 105 5 12 14 1-11 10 4 13-12-7-12 7 4-13-11-10 14-1z"
+            fill="currentColor"
+          />
+        </g>
+        <g class="brackets" stroke-width="4" stroke-linecap="square">
+          <path
+            data-aim="cup"
+            d="M69 109v-11h12m40 0h12v11m0 30v11h-12m-40 0H69v-11"
+          />
+          <path
+            data-aim="card"
+            d="M253 49v-12h13m53 0h13v12m0 25v12h-13m-53 0h-13V74"
+          />
+        </g>
+      </svg>
+      <p id="cup-tip">{t.cup}</p>
+      <p id="card-tip">{t.card}</p>
+    </div>
+  </fieldset>
+  <p id="aim-note">{t.note}</p>
+</section>
+<style>
+  .target-test {
+    margin: 1.35rem 0;
+    padding: clamp(0.85rem, 3vw, 1.3rem);
+    border-radius: 1rem;
+    border: 1px solid var(--sl-color-gray-5);
+  }
+  h2 {
+    font-weight: 700;
+    color: var(--sl-color-white);
+    font-size: 1.32rem;
+    line-height: 1.35;
+  }
+  fieldset {
+    margin: 0.65rem 0 0;
+    border: 0;
+    padding: 0;
+    min-inline-size: 0;
+  }
+  legend,
+  p {
+    line-height: 1.55;
+  }
+  input {
+    appearance: auto;
+    margin: 0 0.35rem 0 0.15rem;
+    vertical-align: middle;
+    height: 1rem;
+    width: 1rem;
+    accent-color: var(--sl-color-text-accent);
+  }
+  label {
+    display: inline-flex;
+    align-items: center;
+    margin-inline-end: 0.8rem;
+    min-height: 2.75rem;
+    vertical-align: middle;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  input:focus-visible + label {
+    outline: 2px solid var(--sl-color-text-accent);
+    outline-offset: 2px;
+  }
+  input:checked + label,
+  .brackets {
+    color: var(--sl-color-text-accent);
+  }
+  .table-top {
+    stroke: var(--sl-color-gray-5);
+    stroke-width: 1.5;
+  }
+  .surface {
+    fill: var(--sl-color-bg);
+  }
+  svg {
+    display: block;
+    margin: 0 auto;
+    width: 100%;
+    max-width: 27rem;
+    color: var(--sl-color-white);
+  }
+  .scene p {
+    margin-top: 0.55rem;
+    font-weight: 600;
+  }
+  #aim-note {
+    margin-top: 0.6rem;
+    font-size: 0.925rem;
+    color: var(--sl-color-gray-2);
+  }
+  #aim-cup:checked ~ .scene :is([data-aim='card'], #card-tip),
+  #aim-card:checked ~ .scene :is([data-aim='cup'], #cup-tip) {
+    display: none;
+  }
+</style>

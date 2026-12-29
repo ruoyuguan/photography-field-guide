@@ -1,6 +1,6 @@
 ---
 title: 轻量后期：明暗、白平衡与裁切
-description: 在受保护的原片上完成三个小幅、可撤销的对照，并按实际观看尺寸判断结果。
+description: 保留原片，在副本上分别比较明暗、白平衡和裁切，再按实际观看尺寸检查结果。
 translationKey: lightweight-editing
 category: workflow
 difficulty: beginner
@@ -9,30 +9,35 @@ draft: false
 prerequisites: [raw-jpeg-exif, backup-and-export]
 relatedConcepts: [raw, jpeg, exposure-compensation, white-balance]
 relatedTools: []
-lastReviewed: '2026-12-24'
+lastReviewed: '2026-12-26'
 sources:
   - url: 'https://helpx.adobe.com/lightroom-classic/desktop/help/applying-adjustments-develop-module-basic.html'
     title: 'Edit photos in the Develop module — Adobe Lightroom Classic'
     locator: 'The Develop module; Before/After and History'
-    accessedOn: '2026-12-24'
+    accessedOn: '2026-12-26'
     supports: 'Lightroom Classic 将编辑保存为指令，而不改动原文件；前后对照与历史记录支持可撤销检查。其他软件需要单独核实。'
   - url: 'https://helpx.adobe.com/lightroom-classic/desktop/process-and-develop-photos/image-tone-color.html'
     title: 'Work with image tone and color — Adobe Lightroom Classic'
-    locator: 'Set the white balance; Adjust overall image tonal scale; Preview highlight and shadow clipping'
-    accessedOn: '2026-12-24'
-    supports: '曝光控制改变整体呈现亮度；白平衡选择与高光／阴影溢出检查是不同决定；显示溢出的区域可能缺少细节。'
+    locator: 'Set the white balance, Specify a neutral area, Temp and Tint controls, tonal scale and clipping'
+    accessedOn: '2026-12-26'
+    supports: '白平衡中性取样、RAW 和 JPEG 的不同色温刻度、明暗调整与截断预览。'
   - url: 'https://helpx.adobe.com/lightroom-classic/desktop/help/crop-rotate-straighten.html'
     title: 'Crop and straighten photos — Adobe Lightroom Classic'
     locator: 'Crop a photo'
-    accessedOn: '2026-12-24'
+    accessedOn: '2026-12-26'
     supports: '裁切边界重新选择画面；锁定长宽比和旋转是独立控制，不能代替判断照片应该强调什么。'
+  - url: 'https://helpx.adobe.com/photoshop/desktop/crop-resize-transform/resize-adjust-resolution/image-size-resolution-and-resampling.html'
+    title: 'Image size, resolution, and resampling in Photoshop — Adobe'
+    locator: 'Resampling, Upsampling and Screen versus print size'
+    accessedOn: '2026-12-26'
+    supports: '不重采样时，改变每英寸像素数会改变相应的打印尺寸，像素数保持不变。插值无法恢复丢失的原始细节。'
 sidebar:
   order: 2
 head:
   - tag: meta
     attrs:
       data-pagefind-meta: search_aliases[content]
-      content: 轻量后期 轻 量 后期 明暗 白平衡 裁切 保留原片 可撤销 照片编辑
+      content: 轻量后期 轻 量 后期 明暗 白平衡 裁切 保留原片 可撤销 照片编辑 剪裁 裁剪 剪 裁 切
 ---
 
 import LightweightEditingModel from '@components/learn/LightweightEditingModel.astro';
@@ -55,29 +60,31 @@ import LightweightEditingModel from '@components/learn/LightweightEditingModel.a
 
 编辑可以改变已捕获信息的呈现方式，却不能把相机移回更好的视点、在快门闭幕后冻结主体，也不能保证缺失细节重新出现。拖动滑块之前，先说清希望观者注意什么，以及当前什么因素妨碍了它。
 
-“轻量”不表示“变化越小就一定越好”，而是用少量控制对照理解决定。强烈的呈现也可以是有意的选择；它的价值取决于用途，不取决于滑块移动了多少。
+这里的“轻量”指一次只做一个决定。想突出轮廓时，你也可以有意把人脸留在阴影里。先说清想保留什么，再决定要调多少。
 
 ## 1 · 为具体需要调整明暗
 
-先看重要主体，再看需要保留的亮部与暗部。小幅调整曝光或影调，可能让偏暗的主体更容易阅读；也可能让亮部更显眼，或暴露之前不明显的噪声。
+先看重要主体，再看需要保留的亮部与暗部。小幅调整曝光或影调，可能让偏暗的主体更容易看清；也可能让亮部更显眼，或暴露之前不明显的噪声。
 
-曝光调整可以改变已捕获数据的显影方式，也可以改变已有图像的明暗；具体作用在哪一步，取决于文件和软件。它不会倒回去给拍摄增加光子，也不会改变已经记录的运动或景深。拍摄时的亮度决定可回看[曝光补偿](../../exposure/exposure-compensation/)。
+在软件里调“曝光”，改变的是照片现在看起来有多亮。它不能增加拍摄时记录的光子，也不能改变那次拍摄的运动轨迹或景深。想在拍摄时调整自动曝光目标，可以回看[曝光补偿](../../exposure/exposure-compensation/)。
 
-如果正在编辑的文件中，一块高光已经完全空白，可能已经没有形状可以恢复。RAW 与已渲染 JPEG 的显影余地不同，但两者都不保证无限恢复。应检查实际文件，不要假设“高光”滑块能重建每扇窗户或每片天空。
+窗外在预览里一片白？在副本上单独压低高光，看看有没有层次回来。如果有 RAW 和机内 JPEG，可以分别试。预览里看不到的细节可能还在文件里，拍摄时就没有记录的细节则无法靠这个操作找回。参照[直方图和通道截断](../../exposure/dynamic-range-histograms/)，再看实际画面。
 
 <strong>试一组对照：</strong>
 只把副本调亮或调暗到足以回答当前需要。在同一显示大小下切换前后画面，问什么变得更清楚、是否有重要内容变得更难看。此时不要同时加入对比度、饱和度与锐化。
 
 ## 2 · 选择色彩解释
 
-白平衡改变色彩呈现，不能代替明暗调整。你可能希望白杯显得中性，保留咖啡馆的温暖感，或刻意留下某种颜色氛围。不同目标可以导向不同而合理的选择。
+<div id="edit-balance" data-learn-target tabIndex="-1">
+  <strong>你想留住咖啡馆的暖意，还是想让白杯看起来洁白？</strong>{' '}
+  先选一个目的，再动白平衡。
+</div>
 
-只调整一次白平衡，保持其他调整控件不变。比较主体及其周围颜色，不要只盯着一个白色色块。全局调整也不能让不同灯光照亮的区域，拥有完全相同的光。[白平衡与色温](../../image-quality/white-balance/)进一步解释光源颜色、补偿和混合光。
+在副本上保持曝光、反差和照片风格不变，只试一次偏暖或偏冷的调整。对照杯子和周围的桌面。如果杯子合适了，靠窗的一面仍偏蓝，看看两处是不是受到了不同的光。
 
-RAW 通常能在显影时提供更大的白平衡重调自由；JPEG 仍然可以编辑，但已有呈现与较有限的调整余地需要考虑。“JPEG 不能调整”和“RAW 让任何色彩决定都能无限制撤销”都有误导性。
+在 Lightroom Classic 里，JPEG 的 **Temp（色温）** 用相对刻度（−100 到 +100），RAW 的色温可以用 K 值。用吸管时，找一处本来应当中性、仍有层次的浅灰色，避开已经截断的反光点。可以回看[两排灰卡](../../image-quality/white-balance/#kelvin-pair)，或[分清风格和白平衡的变化](../../image-quality/film-simulations/#style-pair)。
 
-<strong>试一组对照：</strong>
-选择服务当前意图的色彩呈现，再回到来源。如果说不清哪里改善了，暂时保留较简单的版本。不是每个偏暖或偏冷的场景都必须被中性化。
+**试一组对照。** 撤销后再看一眼，在两个版本间来回切换。保留更符合用途的那个，原样保留也可以。
 
 ## 3 · 为明确重点裁切，不为套用模板
 
@@ -85,7 +92,7 @@ RAW 通常能在显影时提供更大的白平衡重调自由；JPEG 仍然可�
 
 检查保留的环境是否仍提供有用信息。如果本来希望表现一个地方，把主体周围全部去掉，可能只剩一个干净却失去环境的符号。固定长宽比可以服务交付要求，却不是通用的构图法则。
 
-裁切还会改变导出衍生副本可用的像素尺寸，不能在保留区域里创造新细节。校正水平与透视属于额外操作，各有边缘与几何取舍，不是普通裁切自动修复的事情。
+从一张 2400 × 1600 像素的照片里裁出中央 1200 × 800 像素的区域，宽和高各剩一半，留下的像素只有原来的四分之一。导出时可以把它放大回原尺寸，但插值找不回丢掉的原始细节。可以用[网页预览和冲印的例子](../backup-and-export/#export-size)检查剩下的像素够不够。校正水平或透视还会改变边界，要另外查看。
 
 <strong>试一组对照：</strong>
 针对观察到的一个干扰画出保留边界，与完整画面比较，再按预期显示或打印尺寸检查必要细节。保留未裁切来源，让这个决定可以撤销。
@@ -97,15 +104,13 @@ RAW 通常能在显影时提供更大的白平衡重调自由；JPEG 仍然可�
 1. <strong>准备并写下用途。</strong>
    保留原片及其备份，制作工作副本或虚拟副本。在纸上或自己的本地笔记中完成：“对于这张照片，我希望观者注意……”。先选择一个明暗、色彩或取景问题来研究。
 2. <strong>分别进行前后对照。</strong>
-   尝试相关调整，检查并撤销，再测试下一个独立变量。上面三组是诊断时的备选对照，不是必须叠加的滤镜。以后组合多个决定时，也要保留逐项重审的能力。
+   日常修图可以只试需要的一项。做完整练习时，分别比较明暗、白平衡和裁切。每次看完效果就撤销，从同一张未改的照片开始下一组。最后可以不保留任何调整。
 3. <strong>按接收场景的尺寸复盘。</strong>
    选择最符合既定用途的版本——如果来源已经合适，也可以不作修改。导出独立副本并重新打开，检查实际结果，而不是只看“导出完成”消息。
 
-本站不保存这些笔记、选择、照片或元数据。完成只是个人复盘，不是审美评分，也不证明技术恢复已经成功。
+在[轻量后期练习](../../../practice/lightweight-editing/)里，先猜窗外会怎样，再逐项核对自己的副本。你可以保留原来的样子。
 
-<strong>准备进行引导复盘？</strong>
-继续[轻量后期练习](../../../practice/lightweight-editing/)，完成预测、本地清单和自主复盘。存储可用时，浏览器只保存勾选项与答案
-ID；照片和笔记始终留在本地。
+存储可用时，浏览器会记录提交的选项、正误、是否展开过答案、勾选项和完成状态。练习不读取你的照片、笔记或元数据，也不给照片打分。
 
 | 测试的变化 | 比较的证据                                 | 合理的下一决定                                     |
 | ---------- | ------------------------------------------ | -------------------------------------------------- |
@@ -141,8 +146,9 @@ Lightroom Classic 是一个具体例子：其说明文档将 Develop 编辑描�
 
 ## 资料来源
 
-以下页面均于 2026-12-24 实际打开。它们用于说明软件行为示例；原创对照插图与三步练习并非 Adobe 教程或样片的复制。
+以下页面均于 2026-12-26 实际打开。它们用于说明软件行为示例；原创对照插图与三步练习并非 Adobe 教程或样片的复制。
 
 - [Adobe：在 Develop 模块中编辑照片（英文）](https://helpx.adobe.com/lightroom-classic/desktop/help/applying-adjustments-develop-module-basic.html)，尤其是非破坏性指令与前后对照。
 - [Adobe：处理图像影调与颜色（英文）](https://helpx.adobe.com/lightroom-classic/desktop/process-and-develop-photos/image-tone-color.html)，尤其是曝光、白平衡与高光／阴影溢出预览。
 - [Adobe：裁切与校正照片（英文）](https://helpx.adobe.com/lightroom-classic/desktop/help/crop-rotate-straighten.html)，尤其是裁切边界，以及独立的长宽比与旋转控制。
+- [Adobe：打印尺寸、像素与重采样（英文）](https://helpx.adobe.com/photoshop/desktop/crop-resize-transform/resize-adjust-resolution/image-size-resolution-and-resampling.html)。

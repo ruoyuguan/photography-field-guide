@@ -149,7 +149,13 @@ export async function checkLearningPaths({
   await viewport(1366, 768);
   await navigate('/practice/');
   await until(`!!document.querySelector('${INDEX_READY}')`);
-  const retainedKeys = [SHARED_KEY, EDITING_KEY, PREFERENCE_KEY, 'hs_theme'];
+  const retainedKeys = [
+    SHARED_KEY,
+    EDITING_KEY,
+    PREFERENCE_KEY,
+    'hs_theme',
+    'photography-field-guide:theme:v1',
+  ];
   const original = await evaluate(`Object.fromEntries(
     ${JSON.stringify(retainedKeys)}.map(key => [key, localStorage.getItem(key)])
   )`);
@@ -447,7 +453,7 @@ export async function checkLearningPaths({
     if (
       !(await evaluate(`document.documentElement.classList.contains('dark')`))
     )
-      await click('[data-hs-theme-click-value="dark"]');
+      await click('[data-pfg-theme="dark"]');
     await until(`document.documentElement.classList.contains('dark')`);
     if (await evaluate(`document.querySelector('[data-main-menu]').open`))
       await click('[data-main-menu] > summary');

@@ -1,5 +1,9 @@
 @import 'tailwindcss';
 
+/* Lesson diagrams also use Tailwind utilities. Follow the chosen page theme,
+   including when the operating system is set to the opposite theme. */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
 @layer base {
   button:not(:disabled),
   [role='button']:not(:disabled) {
@@ -10,7 +14,6 @@
 /* Dark mode colors. */
 :root {
   --border: hsla(var(--border-neutral), 0.4);
-  --backdrop-color: #272727cc;
   --sl-color-accent: #ff801f;
   --sl-color-accent-high: #ffa057;
   --sl-color-accent-low: #562800;
@@ -29,7 +32,6 @@
 /* Light mode colors. */
 :root[data-theme='light'] {
   --border: hsla(var(--border-yellow), 0.4);
-  --backdrop-color: #f6f6f699;
   --sl-color-accent: #b73d00;
   --sl-color-accent-high: #562800;
   --sl-color-accent-low: #ffa057;
@@ -42,57 +44,95 @@
   --sl-color-gray-6: #eee;
   --sl-color-gray-7: #f6f6f6;
   --sl-color-white: #181818;
-  --list-marker-color: #fb923c;
+  --list-marker-color: #b45309;
   --border-yellow: 54.9, 96.7%, 88%;
 }
 
-header {
-  border: none !important;
-  padding: 0 !important;
+/* The frame, sidebar, contents bar, and document scroll padding all read
+   Starlight's height variables. Keep the pill and its inset inside that height. */
+:root {
+  --sl-nav-height: 6rem;
+  --pfg-bar-pad: 0.75rem;
+  --pfg-page-pad: clamp(1rem, 2.3vw, 2rem);
 }
 
 header.header {
-  background-color: transparent !important;
-  height: 4.5rem !important;
-  margin-inline: auto !important;
-  padding-block: 0 !important;
-  padding-inline: 2rem !important;
+  background: var(--sl-color-bg);
+  border: 0;
+  padding: var(--pfg-bar-pad) var(--pfg-page-pad);
 }
-
-header > div:first-of-type {
-  backdrop-filter: blur(12px) !important;
-  background-color: var(--backdrop-color) !important;
-  border: 1px var(--border) solid;
-  border-radius: 36px;
-  height: 100% !important;
-  margin-inline: auto !important;
-  margin-top: 1rem !important;
-  max-width: 1536px;
-  padding-inline: 2rem !important;
-  width: auto !important;
+header.header > .header {
+  background: var(--sl-color-bg-nav);
+  border: 1px solid var(--border);
+  border-radius: 3rem;
+  max-width: 96rem;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 2.3vw, 2rem);
 }
 
 #starlight__sidebar {
   border-radius: 1rem;
-  margin-top: 2rem !important;
 }
-
-.content-panel:first-of-type {
-  margin-top: 2rem !important;
-}
-
-.right-sidebar {
-  top: 2rem !important;
-}
-
-#starlight__on-this-page--mobile {
-  border: none !important;
-}
-
 mobile-starlight-toc > nav {
-  border: none !important;
-  border-radius: 1rem;
-  margin-top: 2rem !important;
+  top: var(--sl-nav-height);
+  border: none;
+}
+
+mobile-starlight-toc .dropdown a {
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+@media (width < 50rem) {
+  :root {
+    --sl-nav-height: 4.5rem;
+    --sl-nav-gap: 0.35rem;
+    --sl-menu-button-size: 2.75rem;
+    --pfg-bar-pad: 0.375rem;
+    --pfg-page-pad: 0.5rem;
+  }
+  header.header > .header {
+    padding-inline: 1rem 0.4rem;
+  }
+  [data-has-sidebar] header.header > .header {
+    padding-inline-end: calc(var(--sl-menu-button-size) + 0.75rem);
+  }
+  button.sl-menu-button {
+    inset-inline-end: calc(var(--pfg-page-pad) + 0.5rem);
+    background: var(--sl-color-gray-6);
+    color: var(--sl-color-white);
+    box-shadow: none;
+    justify-content: center;
+    align-items: center;
+  }
+  site-search button[data-open-modal] {
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    justify-content: center;
+  }
+}
+
+/* Without scripting the native disclosure can't close itself after following
+   a link. Let the list scroll away with the article instead of covering it. */
+@media (scripting: none) {
+  site-search,
+  [data-language-picker] {
+    display: none;
+  }
+  @media (width < 72rem) {
+    :root[data-has-toc] {
+      --sl-mobile-toc-height: 0rem;
+    }
+    mobile-starlight-toc > nav {
+      position: static;
+    }
+    #starlight__on-this-page--mobile {
+      height: auto;
+    }
+    mobile-starlight-toc .dropdown {
+      max-height: none;
+    }
+  }
 }
 
 select {
@@ -142,6 +182,15 @@ article.card {
   color: #bbf3fef7;
 }
 
+.sl-markdown-content
+  ol:not(:where(.not-content, .not-content *, .list-none, .path-labels)) {
+  list-style: decimal outside;
+  padding-inline-start: 1.75rem;
+}
+.sl-markdown-content ol > li::marker {
+  font-weight: 600;
+  color: var(--sl-color-text-accent);
+}
 .sl-markdown-content ul:not(:where(.not-content *)) {
   list-style-type: none;
   padding-left: 0;
@@ -168,36 +217,104 @@ article.card {
   width: 0.875rem;
 }
 
-@media screen and (max-width: 800px) {
-  mobile-starlight-toc > nav {
-    border-radius: 1rem;
-    margin-top: 3rem !important;
-  }
-
-  header > div:first-of-type {
-    padding-inline-end: 5rem !important;
-  }
-
-  starlight-menu-button > button {
-    right: 3rem !important;
-    top: 2.2rem !important;
-  }
-}
-
-@media screen and (max-width: 1280px) {
-  header.header {
-    padding-inline: 1.5rem !important;
-  }
-}
-
-.sl-markdown-content [data-optics-check] > summary {
+.sl-markdown-content
+  :is([data-optics-check], [data-clarity-choice], [data-clarity-note])
+  > summary {
   min-height: 2.75rem;
   padding-block: 0.625rem;
   cursor: pointer;
   font-weight: 600;
 }
 
-.sl-markdown-content [data-optics-check] > summary:focus-visible {
+.sl-markdown-content
+  :is([data-optics-check], [data-clarity-choice], [data-clarity-note])
+  > summary:focus-visible {
   outline: 2px solid var(--sl-color-text-accent);
   outline-offset: 3px;
+}
+
+.sl-markdown-content
+  :is([data-learn-target], h2[id], h3[id], h4[id]):focus-visible {
+  outline: 2px solid var(--sl-color-text-accent);
+  outline-offset: 4px;
+}
+
+/* Saved section links should also land at the heading without JavaScript. */
+.sl-markdown-content [data-section-alias] {
+  position: absolute;
+  display: block;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: 0;
+  pointer-events: none;
+}
+
+.sl-markdown-content [data-clarity-choice] {
+  padding-inline: 0.85rem;
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: 0.6rem;
+}
+
+.sl-markdown-content [data-clarity-choice][open] {
+  padding-bottom: 0.8rem;
+  border-color: var(--sl-color-text-accent);
+}
+
+.sl-markdown-content [data-clarity-choice][open] > summary + p {
+  margin-top: 0;
+}
+
+/* The reading column may be narrow even when the window includes two sidebars. */
+.sl-markdown-content {
+  container: article / inline-size;
+}
+.sl-markdown-content table[data-lesson-table] .column-label {
+  display: none;
+}
+@container article (max-width: 34rem) {
+  .sl-markdown-content table[data-lesson-table] {
+    display: block;
+    position: relative;
+    overflow-wrap: anywhere;
+    overflow: visible;
+  }
+  .sl-markdown-content table[data-lesson-table] thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .sl-markdown-content table[data-lesson-table] tbody {
+    display: grid;
+    gap: 1rem;
+  }
+  .sl-markdown-content table[data-lesson-table] tbody tr {
+    display: grid;
+    gap: 0.6rem;
+    padding: 0.85rem;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.65rem;
+  }
+  .sl-markdown-content table[data-lesson-table] tbody td {
+    display: block;
+    border: 0;
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+    font-size: 0.96rem;
+    line-height: 1.6;
+  }
+  .sl-markdown-content table[data-lesson-table] td:first-child {
+    font-weight: 600;
+    color: var(--sl-color-white);
+  }
+  .sl-markdown-content table[data-lesson-table] .column-label {
+    display: block;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--sl-color-text-accent);
+    margin-bottom: 0.1rem;
+  }
 }

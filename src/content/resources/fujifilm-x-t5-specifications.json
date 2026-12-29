@@ -7,26 +7,27 @@
   "provider": "FUJIFILM",
   "providerType": "official",
   "category": "specification",
-  "url": "https://fujifilm-x.com/global/products/cameras/x-t5/specifications/",
+  "url": "https://www.fujifilm-x.com/global/products/cameras/x-t5/specifications/",
   "languages": ["en"],
   "audience": ["beginner", "intermediate"],
   "purpose": {
-    "en": "Check model-specific sensor dimensions and camera specifications.",
-    "zh-cn": "查询该机型的传感器尺寸及相机规格。"
+    "en": "Check the X-T5 sensor dimensions, mount, still formats and stabilization.",
+    "zh-cn": "核对 X-T5 的传感器尺寸、卡口、照片文件格式和防抖规格。"
   },
   "editorialNote": {
-    "en": "Model-specific facts are not a specification for all APS-C cameras.",
-    "zh-cn": "具体机型的参数不代表所有 APS-C 相机的统一规格。"
+    "en": "Read the stabilization footnote with the headline number. It names the lens and the movements used for the test.",
+    "zh-cn": "读防抖档数时也看脚注，里面写明了测试使用的镜头和运动方向。"
   },
   "tags": ["camera", "sensor", "fujifilm-x-t5"],
   "verification": {
     "availability": "accessible",
     "identity": "confirmed",
     "status": "verified",
-    "lastChecked": "2026-10-28",
-    "lastVerified": "2026-10-28",
-    "resolvedUrl": "https://fujifilm-x.com/global/products/cameras/x-t5/specifications/",
-    "evidence": "The manufacturer page identifies the X-T5 and lists its sensor, mount, stabilization, and still-image formats."
+    "lastChecked": "2026-12-26",
+    "lastVerified": "2026-12-26",
+    "resolvedUrl": "https://www.fujifilm-x.com/global/products/cameras/x-t5/specifications/",
+    "evidence": "Image Sensor lists 23.5 × 15.7 mm. Read the still formats, sensor-shift mechanism, CIPA directions and XF35mmF1.4 R condition."
   },
-  "reviewStatus": "published"
+  "reviewStatus": "published",
+  "articleKey": "sensor-formats"
 }

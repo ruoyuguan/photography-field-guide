@@ -1,25 +1,28 @@
 {
   "id": "white-balance",
-  "term": { "en": "White Balance", "zh-cn": "白平衡" },
+  "term": {
+    "en": "White Balance",
+    "zh-cn": "白平衡"
+  },
   "aliases": {
     "en": ["WB", "auto white balance", "AWB"],
     "zh-cn": ["WB", "AWB", "自动白平衡"]
   },
   "shortDefinition": {
-    "en": "A color-rendering adjustment that compensates for illumination to support a chosen neutral or creative appearance.",
-    "zh-cn": "补偿照明颜色、服务于预期中性或创意外观的色彩呈现调整。"
+    "en": "A color adjustment that changes how the picture renders the light falling on your subject.",
+    "zh-cn": "调节画面中各颜色通道的相对强度，让照片保留或减轻光源带来的偏色。"
   },
   "misconceptions": {
     "en": [
-      "White balance does not change the light that reached the sensor, and one global setting cannot neutralize every mixed-light region."
+      "One global setting may leave a cast on the side of a face lit by a different lamp."
     ],
     "zh-cn": [
-      "白平衡不改变到达传感器的光，一个全局设置也不能让所有混合光区域都中性。"
+      "一张脸的两侧受到不同光源照明时，同一个全局设置可能让其中一侧仍有偏色。"
     ]
   },
   "example": {
-    "en": "AWB can be a starting point; a custom measurement can use a white reference under the actual illumination.",
-    "zh-cn": "可从 AWB 开始，也可用实际照明下的白色参考物测量自定义白平衡。"
+    "en": "If a white cup looks blue, keep the light steady and try a higher manual Kelvin setting. Compare the cup and its surroundings.",
+    "zh-cn": "白杯偏蓝时，保持灯光不变，试着调高相机白平衡 K 值。对照杯子和周围的颜色。"
   },
   "articleKey": "white-balance",
   "relatedTerms": [
@@ -32,10 +35,24 @@
   "sources": [
     {
       "url": "https://fujifilm-dsc.com/en/manual/x-t5/menu_shooting/image_quality_setting/",
-      "title": "IMAGE QUALITY SETTING (Still Photography) — FUJIFILM X-T5 Owner’s Manual",
-      "locator": "WHITE BALANCE; Custom White Balance",
-      "accessedOn": "2026-10-28",
-      "supports": "Automatic, source-specific, and custom white-balance rendering choices."
+      "title": "White Balance — FUJIFILM X-T5 Owner’s Manual",
+      "locator": "White Balance, Fine-Tuning, Custom White Balance and Color Temperature",
+      "accessedOn": "2026-12-26",
+      "supports": "X-T5 white-balance choices, custom measurement, 2500–10000 K range, fine steps and source color."
+    },
+    {
+      "url": "https://onlinemanual.nikonimglib.com/z7_z6/en-nsg/05_basic_settings_02.html",
+      "title": "White Balance — Nikon Z 7 / Z 6 Reference Manual",
+      "locator": "Choosing a Color Temperature",
+      "accessedOn": "2026-12-26",
+      "supports": "At fixed lighting, raising manual WB temperature usually warms the picture and lowering it cools the picture."
+    },
+    {
+      "url": "https://cdn.cambridgeincolour.com/tutorials/white-balance.htm",
+      "title": "Understanding White Balance — Cambridge in Colour",
+      "locator": "Background: Color Temperature, neutral references and In Mixed Lighting",
+      "accessedOn": "2026-12-26",
+      "supports": "Correlated color temperature, green–magenta adjustment, reference surfaces and the limits of one global balance under mixed light."
     }
   ],
   "reviewStatus": "published"

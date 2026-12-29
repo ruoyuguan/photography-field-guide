@@ -1,86 +1,126 @@
 ---
 title: Shutter Speed, Motion, and Camera Shake
-description: Choose an exposure time for subject motion while separating camera shake, focus errors, and rolling-shutter artifacts.
+description: Why is my photo blurry? Check a stationary edge, compare shutter times and try one change to separate subject motion, camera shake and missed focus.
 translationKey: shutter-speed
 category: exposure
 difficulty: beginner
 reviewStatus: published
 draft: false
 prerequisites: [digital-camera-works]
-relatedConcepts: [shutter-speed, exposure, camera-shake, ibis]
+relatedConcepts: [shutter-speed, exposure, camera-shake, ibis, autofocus]
 relatedTools: [exposure-stops]
-lastReviewed: '2026-10-28'
+lastReviewed: '2026-12-26'
 sources:
-  - url: 'https://www.cambridgeincolour.com/tutorials/camera-shutter-speed.htm'
-    title: 'Camera Shutter Speed — Cambridge in Colour'
-    locator: 'Motion blur; camera shake; panning'
-    accessedOn: '2026-10-28'
-    supports: 'Exposure duration affects motion rendering and camera-shake visibility; panning is a distinct technique.'
+  - url: 'https://cdn.cambridgeincolour.com/tutorials/camera-shutter-speed.htm'
+    title: 'Using Camera Shutter Speed Creatively — Cambridge in Colour'
+    locator: 'Conveying Motion and Moving with the Subject & Panning'
+    accessedOn: '2026-12-26'
+    supports: 'The direction, image magnification, exposure time and camera motion affect the appearance of motion.'
+  - url: 'https://cdn.cambridgeincolour.com/tutorials/camera-shake.htm'
+    title: 'Reducing Camera Shake with Hand-Held Photos — Cambridge in Colour'
+    locator: 'Overview and Improve Your Hand-Held Technique'
+    accessedOn: '2026-12-26'
+    supports: 'Support reduces camera movement. Subject movement needs a separate response.'
+  - url: 'https://www.nikon.com/company/technology/technology_fields/software_and_systems/image_stabilization/'
+    title: 'Image Stabilization — Nikon'
+    locator: 'Principle of optical image stabilization'
+    accessedOn: '2026-12-26'
+    supports: 'Stabilization can move lens elements or the image sensor to compensate for camera movement.'
+  - url: 'https://www.fujifilm-x.com/global/products/cameras/x-t5/specifications/'
+    title: 'X-T5 Specifications — FUJIFILM'
+    locator: 'Image Stabilizer, mechanism and compensation effect notes'
+    accessedOn: '2026-12-26'
+    supports: 'The X-T5 has sensor-shift stabilization. The reported seven stops use the XF35mmF1.4 R and CIPA pitch/yaw conditions.'
+  - url: 'https://fujifilm-dsc.com/en/manual/x-t5/menu_shooting/shooting_setting/'
+    title: 'X-T5 Still Photography — FUJIFILM'
+    locator: 'SHUTTER TYPE, FLICKER REDUCTION and IS MODE'
+    accessedOn: '2026-12-26'
+    supports: 'Electronic shutter distortion and banding cautions, and the lens stabilization switch priority on this model.'
 sidebar:
   order: 2
+head:
+  - tag: meta
+    attrs:
+      data-pagefind-meta: search_aliases[content]
+      content: why is my photo blurry blurry photos blur motion blur image stabilization camera shake IBIS OIS hand held slow shutter freeze motion
 ---
 
-Shutter speed usually means exposure duration: 1/250 s is a shorter time than 1/60 s. It controls how movement is spread across the frame while light is collected.
+import BlurCheck from '@components/learn/BlurCheck.astro';
+import ShutterComparison from '@components/learn/ShutterComparison.astro';
 
-**Short answer:** choose the time for the motion you want, then solve the remaining exposure trade-offs. There is no single shutter speed that guarantees every moving subject will be sharp.
+**A faster shutter gives motion less time to leave a trail.** Going from 1/125 s to 1/500 s cuts that time to a quarter. Before you change it, look at something that stood still.
 
-## Four kinds of “blurry photo”
+<BlurCheck locale="en" />
 
-| Cause                      | Clue                                                        | Useful response                                           |
-| -------------------------- | ----------------------------------------------------------- | --------------------------------------------------------- |
-| Subject motion             | Moving areas trail; stationary areas may be sharp           | Shorter time, timing, or intentional panning              |
-| Camera shake               | Much of the frame shows a directional smear                 | Support, stabilization, shorter time, steadier technique  |
-| Missed focus               | A different plane is sharper, or nothing is sharply focused | Focus mode, point placement, aperture and distance review |
-| Rolling-shutter distortion | Straight moving objects skew, or light bands appear         | Appropriate shutter mode and model-specific settings      |
+[Go to the comparison step in the photo review exercise](../../../practice/photo-review/#review-sharpness)
 
-Image stabilization can compensate for some **camera motion**. It does not freeze a running child or a bird's wings.
+## Try a shorter exposure
 
-## Motion is relative to the frame
+A cyclist passing across your frame can cover more of the image than one riding straight toward you. A tighter view can make the same movement cover more pixels. What matters here is how fast the image of a detail travels **across the frame**.
 
-A person walking across the frame can blur differently from one walking toward you. A subject at the edge of a wide view crosses fewer pixels per second than the same subject in a tight view. Camera panning can keep a moving subject relatively steady while streaking the background, but requires practice.
+<ShutterComparison locale="en" />
 
-<svg
-  viewBox="0 0 720 160"
-  role="img"
-  aria-label="Shorter and longer exposure time comparison"
-  style="max-width:100%;height:auto;background:#171717;border-radius:16px"
->
-  <rect x="40" y="45" width="160" height="55" fill="#fbbf24" />
-  <text x="230" y="80" fill="white" font-size="22">
-    1/500 s — shorter sampling time
-  </text>
-  <rect x="40" y="110" width="500" height="20" fill="#38bdf8" />
-  <text x="565" y="128" fill="white" font-size="20">
-    1/30 s
-  </text>
-</svg>
+At 1/125 s the point travels 12 pixels. At 1/500 s it travels 3. In steady light a fixed patch also gets just a quarter as much light, a loss of **two stops**. That is the trade-off behind the shorter trail.
 
-The diagram compares duration, not guaranteed sharpness or a universal brightness rule.
+### Which would you change first?
 
-## Worked example settings
+A sign looks crisp. You want to see the lettering on a van passing in front of it. The letters leave long trails even with the camera on a firm support. Choose one change, then try the other to compare.
 
-At **1/30 s**, a deliberate pan might render a cyclist sharply against a blurred background. At **1/500 s**, both rider and background may look much more frozen. These are example settings, not assurances; speed, direction, framing, focus, and technique all matter.
+<details name="motion-choice" data-clarity-choice="stabilize">
+<summary>Keep the exposure time and turn on stabilization</summary>
 
-Changing 1/125 s to 1/250 s halves exposure time: a one-stop reduction. If you compensate with ISO, the incoming light has not increased; you changed the output side of the chain. If you compensate with aperture, depth of field may change.
+The sign is already sharp. Stabilization can help when the camera moves, but the van will still travel across the frame. Try shortening the exposure on the next pass.
 
-## Mechanical versus electronic shutter
+</details>
 
-Some electronic shutters start and end exposure at different times for different rows. A short exposure can reduce trails while moving objects still look bent or tilted. Some artificial lights can also produce bands. The [shutter timing diagrams](../../../cameras/shutter/#shutter-timing) compare rolling and global exposure. See [how mechanical curtains affect flash sync](../../../cameras/shutter/#flash-sync), then check your camera manual for flash and flicker settings.
+<details name="motion-choice" data-clarity-choice="shorten">
+<summary>Shorten the exposure and check the lettering again</summary>
 
-## Common misconceptions
+That targets the trail. Keep the viewpoint and focus fixed. If the trail gets shorter but the letters are dim, check how much light you lost before you change another setting.
 
-- **The reciprocal-of-focal-length rule guarantees sharp handholding.** It is only a rough historical heuristic, not a guarantee across resolutions, stabilization, and subject motion.
-- **More stabilization stops means every subject is sharp.** Stabilization addresses certain camera movements, not focus or subject motion.
-- **A blurred background proves a shallow depth of field.** Background streaks from motion can look superficially similar but have a different cause.
+</details>
 
-## Practice: one moving subject, three times
+### Try it on a table
 
-In a safe location, photograph a predictable moving subject with example times 1/30, 1/125, and 1/500 s. Keep framing and focus method consistent. Compare subject sharpness and motion trails; then try a gentle pan at the slower time. Record the actual result rather than treating the numbers as pass/fail thresholds.
+1. Prop up the camera in bright, steady light. Lay a printed page flat and slide a marked pencil across it. Keep both marks close to the same distance from the lens. Focus once on the page and hold that focus.
+2. In manual exposure with Auto ISO off, keep the aperture and ISO fixed. Photograph similar passes at **1/125 s** and **1/500 s**. Repeat a few times because your hand speed will vary.
+3. Compare at the same size. Did the pencil leave a shorter trail? Did the printed edge stay sharp? If both frames look alike, try a longer time. If the darker frame is hard to read, add light and repeat **both** exposures.
 
-## Continue
+No shutter control? Compare the pencil at rest and in motion. This checks the pattern only. Automatic settings may change between pictures.
 
-Balance time with [aperture](../aperture/) and [ISO](../iso/), and calculate changes with the [exposure-stops tool](../../../tools/exposure-stops/). Use [Resolution and Real Image Quality](../../image-quality/resolution-and-image-quality/) to compare motion blur with focus, lens, sampling, and output limits. The [X-T5 guide](../../../gear/fujifilm-x-t5/) explains the difference between sensor-shift IBIS and subject motion.
+**A separate brightness test.** In the [exposure stops calculator](../../../tools/exposure-stops/?example=motion), compare F4, 1/125 s, ISO 400 with F4, 1/500 s, ISO 1600. The nominal brightness matches. Raising [ISO](../iso/) leaves the lost light unrecovered. Opening the [aperture](../aperture/) can admit more light and change depth of field.
+
+## When the camera moves
+
+<div id="steady-camera" tabIndex="-1" data-learn-target>
+  <strong>Check a fixed edge across several shots.</strong> Brace your elbows or
+  support the camera. Repeat at the same shutter time. If the sign looks clearer
+  more often, camera movement was probably contributing.
+</div>
+
+In-body image stabilization (IBIS) moves the sensor. Optical stabilization in a lens (OIS) moves lens elements. Both can compensate for some camera movement. Neither can keep a runner still or bring a distant focus point back onto the runner.
+
+<details data-clarity-note="stabilization">
+<summary>Does a seven-stop rating tell me how slowly I can shoot?</summary>
+
+On the [FUJIFILM X-T5](../../../gear/fujifilm-x-t5/), the seven-stop figure for five-axis sensor shift comes from a CIPA test of pitch and yaw with the XF35mmF1.4 R. Your grip, lens and viewing size matter. On this body a lens stabilization switch, if present, takes priority over the **IS MODE** menu.
+
+Even the familiar starting estimate of one over the focal length in seconds needs checking. Make several pictures at each time and judge the fixed detail at your intended output size. Test subject motion separately.
+
+</details>
+
+**If you want a streaked background**, follow a passing cyclist smoothly as you expose. Try 1/30 s as an experiment. The rider may move less relative to the frame while the background streaks. Judge the result by the detail you wanted to keep.
+
+## What if straight lines lean or bands appear?
+
+A short exposure for each row can still leave a moving pole tilted when different rows record different moments. Flickering light can leave bands. Check the [shutter timing diagrams](../../../cameras/shutter/#shutter-timing) and your manual before trying another shutter mode. Flash brings a separate [synchronization limit](../../../cameras/shutter/#flash-sync).
+
+## Choose your next shot
+
+If a different distance looks sharper, try [moving the focus point](../../image-quality/autofocus/#focus-test). If Auto ISO chose an unexpected time, check [the minimum shutter setting](../metering-modes/). Then [review the photos](../../field-practice/photo-review/) and pick one thing to change. Keep an intentional trail if it helps show the movement.
 
 ## Sources
 
-- [Cambridge in Colour: Camera Shutter Speed](https://www.cambridgeincolour.com/tutorials/camera-shutter-speed.htm)
+- [Cambridge in Colour · Shutter speed and panning](https://cdn.cambridgeincolour.com/tutorials/camera-shutter-speed.htm) and [reducing camera shake](https://cdn.cambridgeincolour.com/tutorials/camera-shake.htm)
+- [Nikon · Lens and sensor stabilization](https://www.nikon.com/company/technology/technology_fields/software_and_systems/image_stabilization/)
+- FUJIFILM X-T5 · [Test conditions for stabilization](https://www.fujifilm-x.com/global/products/cameras/x-t5/specifications/) and [shutter type, flicker and IS settings](https://fujifilm-dsc.com/en/manual/x-t5/menu_shooting/shooting_setting/)

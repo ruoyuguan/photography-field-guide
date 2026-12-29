@@ -1,29 +1,51 @@
 ---
 import Icon from '@components/ui/icons/Icon.astro';
 
+interface Props {
+  location?: 'main' | 'desktop' | 'mobile';
+}
+const { location = 'main' } = Astro.props;
 const { copy: t } = Astro.locals;
+const suffix = location === 'mobile' ? '-mobile' : '';
 ---
 
-{/* Navbar owns these controls; skip Preline duplicate, storage-bound initialization. */}
-{/* Dark Theme Toggle Button */}
-{/* This button is shown when the light theme is active, and when clicked, it switches the theme to dark */}
-<button
-  type="button"
-  aria-label={t.layout.darkTheme}
-  title={t.layout.toggleTheme}
-  class="hs-dark-mode --prevent-on-load-init group hs-dark-mode-active:hidden flex h-8 w-8 items-center justify-center rounded-full font-medium text-neutral-600 ring-zinc-500 outline-hidden transition duration-300 hover:bg-neutral-200 hover:text-orange-400 dark:text-neutral-400 dark:ring-zinc-200 dark:hover:text-orange-300 dark:focus:outline-hidden"
-  data-hs-theme-click-value="dark"
->
-  <Icon name="moon" class="size-4 shrink-0" />
-</button>
-{/* Light Theme Toggle Button */}
-{/* This button is hidden by default and only appears when the dark theme is active, when clicked, it switches to the light theme */}
-<button
-  type="button"
-  aria-label={t.layout.lightTheme}
-  title={t.layout.toggleTheme}
-  class="hs-dark-mode --prevent-on-load-init group hs-dark-mode-active:flex hidden h-8 w-8 items-center justify-center rounded-full font-medium text-neutral-600 ring-zinc-500 outline-hidden transition duration-300 hover:text-orange-400 dark:text-neutral-400 dark:ring-zinc-200 dark:hover:bg-neutral-700 dark:hover:text-orange-300 dark:focus:outline-hidden"
-  data-hs-theme-click-value="default"
->
-  <Icon name="sun" class="size-4.5 shrink-0" />
-</button>
+{(['dark', 'light'] as const).map(theme => {
+  const name = theme === 'dark' ? t.layout.darkTheme : t.layout.lightTheme;
+  return (
+    <button
+      hidden
+      type="button"
+      id={location === 'main' ? undefined : theme + '-theme-toggle' + suffix}
+      data-pfg-theme={theme}
+      aria-label={name}
+      title={name}
+      class="theme-button hidden"
+    >
+      <Icon name={theme === 'dark' ? 'moon' : 'sun'} class="size-5 shrink-0" />
+    </button>
+  );
+})}
+
+<style>
+  .theme-button:not([hidden]) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    flex: none;
+    color: var(--sl-color-gray-2, #404040);
+    border-radius: 50%;
+    cursor: pointer;
+  }
+  :global([data-theme='dark']) .theme-button:not([hidden]) {
+    color: var(--sl-color-gray-2, #e5e5e5);
+  }
+  .theme-button:hover {
+    background: color-mix(in srgb, currentColor 10%, transparent);
+  }
+  .theme-button:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+</style>

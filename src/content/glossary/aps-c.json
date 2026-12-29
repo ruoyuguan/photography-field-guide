@@ -1,6 +1,9 @@
 {
   "id": "aps-c",
-  "term": { "en": "APS-C", "zh-cn": "APS-C 画幅" },
+  "term": {
+    "en": "APS-C",
+    "zh-cn": "APS-C 画幅"
+  },
   "aliases": {
     "en": ["crop sensor", "DX"],
     "zh-cn": ["半画幅", "残幅", "截幅"]
@@ -25,10 +28,10 @@
   "relatedTerms": ["full-frame", "crop-factor", "sensor"],
   "sources": [
     {
-      "url": "https://fujifilm-x.com/global/products/cameras/x-t5/specifications/",
+      "url": "https://www.fujifilm-x.com/global/products/cameras/x-t5/specifications/",
       "title": "FUJIFILM X-T5 Specifications",
       "locator": "Image Sensor",
-      "accessedOn": "2026-10-28",
+      "accessedOn": "2026-12-26",
       "supports": "The dimensions of one specific APS-C sensor, not every APS-C camera."
     },
     {

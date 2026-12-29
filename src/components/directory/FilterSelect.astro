@@ -1,0 +1,22 @@
+---
+interface Props {
+  key: string;
+  label: string;
+  options: { value: string; label: string }[];
+  allLabel: string;
+}
+const { key, label, options, allLabel } = Astro.props;
+---
+
+<label class="min-w-0 text-sm font-semibold text-neutral-800 dark:text-neutral-200">
+  {label}
+  <select
+    data-filter-key={key}
+    class="mt-2 w-full truncate rounded-lg border-neutral-300 bg-white px-3 py-2.5 text-sm font-normal dark:border-neutral-600 dark:bg-neutral-950 dark:text-neutral-100"
+  >
+    <option value="">{allLabel}</option>
+    {options.map(option => (
+      <option value={option.value}>{option.label}</option>
+    ))}
+  </select>
+</label>

@@ -1,3 +1,8 @@
+import {
+  galleryClaimIssues,
+  linkCheckIssues,
+  type LinkCheck,
+} from '@utils/source-verification';
 import { getCollection } from 'astro:content';
 import { publicToolIds } from '@data/tool-registry';
 import { missions } from '@data/practice';
@@ -48,6 +53,16 @@ async function runContentValidation(): Promise<void> {
     if (articleLocales.has(pairKey)) fail(where, `Duplicate ${pairKey}.`);
     articleLocales.add(pairKey);
     articleKeys.add(data.translationKey);
+    const previousRequirements = prerequisites.get(data.translationKey);
+    if (
+      previousRequirements &&
+      (previousRequirements.length !== data.prerequisites.length ||
+        previousRequirements.some(
+          parent => !data.prerequisites.includes(parent)
+        ))
+    ) {
+      fail(where, 'Translated lessons disagree on their prerequisites.');
+    }
     prerequisites.set(data.translationKey, data.prerequisites);
     if (
       entry.id !== 'learn' &&
@@ -67,7 +82,7 @@ async function runContentValidation(): Promise<void> {
       where,
       data.sources,
       data.reviewStatus === 'published',
-      data.category !== 'getting-started'
+      entry.id !== 'learn' && entry.id !== 'zh-cn/learn'
     );
     for (const concept of data.relatedConcepts)
       if (!glossary.some(term => term.id === concept))
@@ -276,41 +291,41 @@ async function runContentValidation(): Promise<void> {
 
   const checkVerification = (
     where: string,
-    verification: {
-      status: string;
-      lastChecked?: string;
-      lastVerified?: string;
-      resolvedUrl?: string;
-      evidence?: string;
-    },
+    verification: LinkCheck,
     published: boolean
   ) => {
     checkDate(where, 'lastChecked', verification.lastChecked);
     checkDate(where, 'lastVerified', verification.lastVerified);
-    if (
-      verification.status !== 'unreviewed' &&
-      (!verification.lastChecked || !verification.evidence)
-    )
-      fail(where, 'Reviewed links need lastChecked and concrete evidence.');
-    if (verification.status === 'verified') {
-      if (!verification.lastVerified || !verification.resolvedUrl)
-        fail(where, 'Verified links need lastVerified and resolvedUrl.');
-      if (verification.lastVerified !== verification.lastChecked)
-        fail(where, 'Verify the current target when updating lastChecked.');
-    } else if (verification.lastVerified)
-      fail(where, 'Only verified links may have lastVerified.');
-    if (published && verification.status !== 'verified')
-      fail(where, 'Public resource links must be verified.');
+    for (const issue of linkCheckIssues(verification, published))
+      fail(where, issue);
   };
   for (const resource of resources) {
     const where = `resources/${resource.id}`;
     if (resource.id !== resource.data.id)
       fail(where, 'Filename ID and data.id must match.');
+    if (
+      resource.data.reviewStatus === 'published' &&
+      resource.data.articleKey &&
+      !publishedArticleKeys.has(resource.data.articleKey)
+    )
+      fail(where, 'Unknown or unpublished lesson: ' + resource.data.articleKey);
     checkVerification(
       where,
       resource.data.verification,
       resource.data.reviewStatus === 'published'
     );
+  }
+  for (const camera of cameras) {
+    const specs = camera.data.specifications;
+    if (
+      specs?.conversionOnlyFormats?.some(
+        format => !specs.fileFormats.includes(format)
+      )
+    )
+      fail(
+        `cameras/${camera.id}`,
+        'Conversion-only formats must be included in the supported formats.'
+      );
   }
   for (const gallery of galleries) {
     const where = `galleries/${gallery.id}`;
@@ -320,6 +335,11 @@ async function runContentValidation(): Promise<void> {
       item => item.id === gallery.data.resourceId
     );
     if (!resource) fail(where, `Unknown resource: ${gallery.data.resourceId}.`);
+    else if (
+      gallery.data.reviewStatus === 'published' &&
+      resource.data.reviewStatus !== 'published'
+    )
+      fail(where, 'A published gallery needs a published resource.');
     else if (resource.data.url !== gallery.data.verification.resolvedUrl)
       fail(where, 'Gallery verification must refer to the resource URL.');
     checkVerification(
@@ -328,6 +348,24 @@ async function runContentValidation(): Promise<void> {
       gallery.data.reviewStatus === 'published'
     );
     const { scope } = gallery.data;
+    if (gallery.data.reviewStatus === 'published') {
+      if (
+        'cameraId' in scope &&
+        !cameras.some(
+          row =>
+            row.id === scope.cameraId && row.data.reviewStatus === 'published'
+        )
+      )
+        fail(where, 'Published gallery references an unavailable camera.');
+      if (
+        'lensId' in scope &&
+        !lenses.some(
+          row =>
+            row.id === scope.lensId && row.data.reviewStatus === 'published'
+        )
+      )
+        fail(where, 'Published gallery references an unavailable lens.');
+    }
     if (scope.type === 'camera' || scope.type === 'combination') {
       const camera = cameras.find(item => item.id === scope.cameraId);
       if (!camera) fail(where, `Unknown camera: ${scope.cameraId}.`);
@@ -347,13 +385,8 @@ async function runContentValidation(): Promise<void> {
     }
     if (scope.type === 'lens' && !lenses.some(item => item.id === scope.lensId))
       fail(where, `Unknown lens: ${scope.lensId}.`);
-    if (
-      (gallery.data.hasExif === 'yes' ||
-        gallery.data.hasOriginalFiles === 'yes') &&
-      (!gallery.data.verification.scopeEvidence ||
-        gallery.data.verification.status !== 'verified')
-    )
-      fail(where, 'EXIF/original-file claims require verified scope evidence.');
+    if (gallery.data.reviewStatus === 'published')
+      for (const issue of galleryClaimIssues(gallery.data)) fail(where, issue);
   }
 
   if (errors.length)

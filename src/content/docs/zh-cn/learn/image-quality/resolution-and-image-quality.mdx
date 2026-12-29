@@ -11,20 +11,20 @@ relatedConcepts: [sensor, aperture, shutter-speed, autofocus, image-noise, raw]
 relatedTools: []
 lastReviewed: '2026-12-24'
 sources:
-  - url: 'https://fujifilm-x.com/global/products/cameras/x-t5/specifications/'
+  - url: 'https://www.fujifilm-x.com/global/products/cameras/x-t5/specifications/'
     title: 'FUJIFILM X-T5 官方规格'
     locator: '图像传感器；有效像素数；记录像素数'
-    accessedOn: '2026-12-24'
+    accessedOn: '2026-12-26'
     supports: 'X-T5 官方规格列出 23.5 × 15.7 mm 传感器、4020 万有效像素，以及 3:2 比例 L 尺寸的 7728 × 5152 记录像素。'
-  - url: 'https://www.cambridgeincolour.com/tutorials/lens-quality-mtf-resolution.htm'
+  - url: 'https://cdn.cambridgeincolour.com/tutorials/lens-quality-mtf-resolution.htm'
     title: '镜头质量：MTF、分辨率与反差——Cambridge in Colour'
     locator: '分辨率与反差；MTF；不同相机与品牌的比较；MTF 图的局限'
-    accessedOn: '2026-12-24'
+    accessedOn: '2026-12-26'
     supports: '分辨能力与反差不同；镜头、传感器、对焦、相机运动和处理共同影响结果，MTF 比较需要一致的方法与条件。'
-  - url: 'https://www.cambridgeincolour.com/tutorials/diffraction-photography.htm'
+  - url: 'https://cdn.cambridgeincolour.com/tutorials/diffraction-photography.htm'
     title: '镜头衍射与摄影——Cambridge in Colour'
     locator: '背景；衍射限制的计算；实拍使用说明'
-    accessedOn: '2026-12-24'
+    accessedOn: '2026-12-26'
     supports: '衍射影响是渐进的，并与采样和观看条件相互作用；景深、运动、曝光和镜头表现可以支持不同的光圈选择。'
   - url: 'https://www.edmundoptics.com/knowledge-center/application-notes/imaging/modulation-transfer-function-mtf-and-mtf-curves/'
     title: '调制传递函数（MTF）——Edmund Optics'
@@ -42,7 +42,7 @@ head:
   - tag: meta
     attrs:
       data-pagefind-meta: search_aliases[content]
-      content: 分辨率 真实画质 高像素 像素数量 像素间距 解析力 解像力 锐度 清晰度 衍射 MTF 画质
+      content: 分辨率 真实画质 高像素 像素数量 像素间距 解析力 解像力 锐度 清晰度 衍射 MTF 画质 高 像 素 像素 间 距 间距 数量
 ---
 
 import ImageQualityChain from '@components/learn/ImageQualityChain.astro';
@@ -93,7 +93,9 @@ import ImageQualityChain from '@components/learn/ImageQualityChain.astro';
 
 ## 先诊断，再修正
 
-把观察到的模式当成线索，而不是自动确诊。多个原因可以同时存在。
+<div id="detail-check" tabIndex="-1" data-learn-target>
+  按相同大小查看原片和分享版。只有分享版发糊，先查导出尺寸和压缩设置，再决定是否重拍。两张都缺细节，就从下面的线索里选一个排查。几种原因可能同时存在。
+</div>
 
 | 在可比较的观看尺寸下观察到       | 需要检查的条件                         | 有用的下一次比较                       |
 | -------------------------------- | -------------------------------------- | -------------------------------------- |
@@ -104,7 +106,7 @@ import ImageQualityChain from '@components/learn/ImageQualityChain.astro';
 | 控制好的静止场景中，细微反差仍低 | 光圈与衍射、镜头像差、对焦、降噪与压缩 | 每次只改变一项拍摄或处理条件           |
 | 细微纹理颗粒明显或被涂抹         | 捕获的光、ISO 相关处理、噪声与降噪     | 比较相同输出尺寸，并保留已知的呈现基线 |
 
-[快门速度](../../exposure/shutter-speed/)区分主体运动与相机抖动。[自动对焦、对焦模式与对焦区域](../autofocus/)解释为什么合焦确认不保证整张照片都清晰。
+可以[检查运动与抖动](../../exposure/shutter-speed/#blur-check)、[试试移动对焦点](../autofocus/#focus-test)，或[回到复盘练习比较照片](../../../practice/photo-review/#review-sharpness)。
 
 ## 锐化不是恢复细节
 
@@ -160,9 +162,9 @@ import ImageQualityChain from '@components/learn/ImageQualityChain.astro';
 
 ## 资料来源
 
-- [富士 X-T5：官方规格（英文）](https://fujifilm-x.com/global/products/cameras/x-t5/specifications/)，图像传感器、有效像素数与记录像素数。访问日期：2026-12-24。
-- [Cambridge in Colour：镜头质量——MTF、分辨率与反差（英文）](https://www.cambridgeincolour.com/tutorials/lens-quality-mtf-resolution.htm)，包括比较条件与 MTF 局限。访问日期：2026-12-24。
-- [Cambridge in Colour：镜头衍射与摄影（英文）](https://www.cambridgeincolour.com/tutorials/diffraction-photography.htm)，重点是渐进影响与实拍取舍。访问日期：2026-12-24。
+- [富士 X-T5：官方规格（英文）](https://www.fujifilm-x.com/global/products/cameras/x-t5/specifications/)，图像传感器、有效像素数与记录像素数。访问日期：2026-12-26。
+- [Cambridge in Colour：镜头质量——MTF、分辨率与反差（英文）](https://cdn.cambridgeincolour.com/tutorials/lens-quality-mtf-resolution.htm)，包括比较条件与 MTF 局限。访问日期：2026-12-26。
+- [Cambridge in Colour：镜头衍射与摄影（英文）](https://cdn.cambridgeincolour.com/tutorials/diffraction-photography.htm)，重点是渐进影响与实拍取舍。访问日期：2026-12-26。
 - [Edmund Optics：调制传递函数（英文）](https://www.edmundoptics.com/knowledge-center/application-notes/imaging/modulation-transfer-function-mtf-and-mtf-curves/)，第 2.5 节。访问日期：2026-12-24。
 - [Adobe Lightroom：为照片锐化](https://helpx.adobe.com/ph_fil/lightroom-cc/how-to/sharpen-photos.html)，重点是边缘反差、丢失细节与噪声。本次读取的是该入口提供的英文正文，保留实际访问的 URL 区域段。访问日期：2026-12-24。
 

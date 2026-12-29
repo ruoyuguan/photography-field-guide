@@ -15,7 +15,7 @@ export const backupAndExportMission: PracticeMission = {
       title: 'Keep originals, export a copy',
       lessonTitle: 'Safe Backup and Export',
       intro:
-        'Carry a selection from the review task into a local delivery copy, while keeping the complete original shoot available.',
+        'Pick one of the photos you kept for review. Make a copy for someone to see and keep the originals for the whole shoot.',
       duration: 'About 25 minutes, plus copying time',
       goal: 'Distinguish the complete original set, an independent backup, and a selected export; check recovery and inspect the exported file before sharing.',
       equipment: [
@@ -74,19 +74,24 @@ export const backupAndExportMission: PracticeMission = {
             id: 'retain-and-check-backup',
             title: 'Retain the complete shoot and check recovery',
             detail:
-              'Copy rather than move the originals, keeping the card or source intact. Include all captured formats, not only the shortlist. Make a backup on separate physical storage, check coverage, and recover a representative sample into a separate folder without overwriting working files. Open that recovered sample in compatible software. Sample checks do not prove every file is intact; do not delete or format anything for this task.',
+              'Copy every file, including unselected frames and both RAW and JPEG if you shot both. Leave the card intact. Back up the set on a separate device. Check what is there. Restore a sample of each format to a new folder and open it in compatible software. If a file is missing or will not open, stop here and leave this step unchecked. Samples only test part of the backup. Do not delete or format anything.',
           },
           {
             id: 'export-for-purpose',
             title: 'Export a selected copy for one purpose',
             detail:
-              'Choose one to three reviewed photographs and state a use such as an ordinary web preview. Export into a separate destination. JPEG with sRGB is one web example when supported; choose pixel dimensions and compression for the actual destination. PPI alone does not set on-screen pixel dimensions. Keep the originals and their backup unchanged.',
+              'Choose one to three pictures and one use. For a web preview you might export a JPEG in sRGB. Write down the requested width and height in pixels and any file size limit. Export to a different folder. Keep the originals and backup untouched.',
+            followUp: {
+              anchor: 'backup-export-step',
+              path: '/learn/workflow/backup-and-export/#export-size',
+              label: 'Compare pixel sizes for web and print',
+            },
           },
           {
             id: 'inspect-export-locally',
             title: 'Inspect the actual exported file locally',
             detail:
-              'Open the exported file, rather than only the editor preview. Check orientation, crop, readable detail, pixel dimensions, and rendering. Inspect metadata with a trusted local tool and review location, names, contact details, and visible identifiers in the image or filename. If the tool cannot verify a field, leave it unknown and investigate before sharing. No upload is required.',
+              'Reopen the exported file. Check its orientation, crop, pixel dimensions and important detail. Use a trusted local viewer to check metadata for names, contact details and location. Check the filename and the picture too. If you cannot verify a field, leave it unknown and pause before sharing. No upload is required.',
           },
         ],
         checklist: [
@@ -125,8 +130,7 @@ export const backupAndExportMission: PracticeMission = {
         '保留完整拍摄原片，检查独立备份，再在本地检查符合用途的导出文件；无需上传或删除照片。',
       title: '保留原片，导出副本',
       lessonTitle: '安全备份与导出',
-      intro:
-        '把复盘任务中的候选照片变成符合用途的本地交付副本，同时保留完整拍摄原片。',
+      intro: '从选好的照片里挑一张，做一份适合分享的副本。整组原片都要留下。',
       duration: '约 25 分钟，另加复制时间',
       goal: '区分完整原片、独立备份与入选照片的导出副本；检查恢复，并在分享前检查实际导出文件。',
       equipment: [
@@ -150,7 +154,7 @@ export const backupAndExportMission: PracticeMission = {
           },
           {
             id: 'export-replaces-originals',
-            label: '只备份 精选照片的导出 JPEG，其他原文件仍只放在工作盘上。',
+            label: '只备份入选照片导出的 JPEG，其余原片只留在工作盘上。',
             explanation:
               '这个选项保护的是精选交付文件，而非完整拍摄集。其余原片仍只有工作盘上的一份；导出还可能遗漏拍摄数据，尤其是从 RAW 生成时。应备份保留的原片，再把精选 JPEG 作为单独的交付副本。',
           },
@@ -173,7 +177,7 @@ export const backupAndExportMission: PracticeMission = {
       },
       observation: {
         heading: '2 · 检查本地工作流',
-        title: '先保护完整拍摄，再准备入选副本',
+        title: '先保护整组原片，再导出选中的照片',
         intro:
           '在自己信任的本地软件中操作。图示解释文件的职责，不会复制、检查、上传或删除任何文件。',
         modelTitle: '一套原片，两种不同用途',
@@ -184,19 +188,24 @@ export const backupAndExportMission: PracticeMission = {
             id: 'retain-and-check-backup',
             title: '保留完整拍摄，并检查恢复',
             detail:
-              '复制而非移动原片，保留卡或来源不变。包含全部实际拍摄格式，而非只保存 候选。在分开的物理存储设备上建立备份，检查覆盖范围，再把代表性样本恢复到另一个文件夹，不覆盖工作文件。用兼容软件打开恢复的样本。抽样不证明所有文件都完整；不要为完成本任务删除或格式化任何内容。',
+              '复制整组文件，未入选的也保留。如果同时拍了 RAW 和 JPEG，两种都要复制。保留卡上的原文件，在另一台存储设备上备份整组照片。核对文件后，每种格式各选一个样本，从备份恢复到新文件夹，用兼容软件打开。缺文件或打不开就先停下，这一步先别勾。抽样只能检查一部分。不要删除文件或格式化存储卡。',
           },
           {
             id: 'export-for-purpose',
             title: '为一种用途导出入选副本',
             detail:
-              '选择复盘后的一至三张照片，说明一种用途，例如普通网页预览。导出到单独的位置。软件支持时，JPEG 配合 sRGB 是一种网页示例；像素尺寸与压缩应符合实际接收要求。PPI 数字本身不决定屏幕上的像素尺寸。保留原片与其备份不变。',
+              '选一到三张照片，想好给谁看。做网页预览可以试试 sRGB 的 JPEG。记下对方要求的像素宽高和文件大小上限，另选文件夹导出。保留原片和备份不动。',
+            followUp: {
+              anchor: 'backup-export-step',
+              path: '/learn/workflow/backup-and-export/#export-size',
+              label: '比较网页和冲印需要的像素',
+            },
           },
           {
             id: 'inspect-export-locally',
             title: '在本地检查实际导出文件',
             detail:
-              '打开实际导出文件，不只看编辑器预览。检查方向、裁切、必要细节、像素尺寸与呈现。用可信的本地工具查看元数据，检查位置、姓名、联系方式，以及画面和文件名中的可识别信息。工具不能核实的字段保留未知，分享前继续检查；无需上传。',
+              '重新打开导出的文件，检查方向、裁切、像素尺寸和重要细节。在本地用可信的工具查看元数据里有没有姓名、联系方式和位置。再看文件名和画面本身。查不到的字段先保留为未知，弄清楚前暂缓分享。全程无需上传。',
           },
         ],
         checklist: [

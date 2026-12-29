@@ -1,6 +1,6 @@
 ---
 title: Exposure Stops and Practical Trade-Offs
-description: Use stops to compare aperture, shutter time, and nominal ISO mappings without confusing different physical effects.
+description: Count stops by doubling and halving. Compare a faster shutter with two ways of getting back to a similar brightness.
 translationKey: exposure-stops
 category: exposure
 difficulty: beginner
@@ -9,66 +9,91 @@ draft: false
 prerequisites: [aperture, shutter-speed, iso]
 relatedConcepts: [exposure, exposure-stop, aperture, shutter-speed, iso]
 relatedTools: [exposure-stops]
-lastReviewed: '2026-10-28'
+lastReviewed: '2026-12-26'
 sources:
-  - url: 'https://www.cambridgeincolour.com/tutorials/camera-exposure.htm'
+  - url: 'https://cdn.cambridgeincolour.com/tutorials/camera-exposure.htm'
     title: 'Camera Exposure — Cambridge in Colour'
-    locator: 'Aperture and shutter speed; exposure stops'
-    accessedOn: '2026-10-28'
-    supports: 'Exposure changes can be compared as doublings or halvings through aperture and exposure time.'
+    locator: 'Shutter Speed and Aperture Setting, By the Numbers'
+    accessedOn: '2026-12-26'
+    supports: 'Doubling time doubles exposure for fixed light and aperture. F-number and light vary by an inverse square. The gain model is separate.'
+  - url: 'https://www.dpreview.com/articles/8148042898/exposure-vs-brightening/'
+    title: 'Exposure vs. Brightening — DPReview contributor gollywop'
+    locator: 'Background and definitions'
+    accessedOn: '2026-12-26'
+    supports: 'Physical exposure per unit area, gain and processing, and the distinction between sensor saturation and rendered clipping.'
+  - url: 'https://cdn.cambridgeincolour.com/tutorials/camera-metering.htm'
+    title: 'Camera Metering and Exposure — Cambridge in Colour'
+    locator: 'Reflected light, subject reflectance and Exposure Compensation'
+    accessedOn: '2026-12-26'
+    supports: 'Subject reflectance can influence the reading. Compensation offsets an automatic target.'
 sidebar:
   order: 4
+head:
+  - tag: meta
+    attrs:
+      data-pagefind-meta: search_aliases[content]
+      content: how much is one stop exposure stops two stops doubling stops aperture shutter ISO
 ---
 
-A **stop** is a factor-of-two comparison. One stop more means twice the quantity under discussion; one stop less means half. Three stops more means \(2^3 = 8\) times, not three times.
+import ExposurePair from '@components/learn/ExposurePair.astro';
 
-**Short answer:** stops make settings easy to compensate arithmetically, but matching brightness does not make two photographs identical in motion, focus range, noise, or rendering.
+**One stop means doubling or halving a quantity.** Ask which one. A change from 1/125 s to 1/250 s halves the time. Going to 1/500 s halves it again. Two stops down leaves a quarter of the original time.
 
-## One formula, three contexts
+## A shorter trail at the same brightness?
 
-**Stops = log₂(new value ÷ reference value)**
+Keep the aperture fixed. Cut the time by two stops and raise ISO by two. Predict how much light reaches the sensor before looking at the comparison.
 
-For shutter time, use the duration directly: 1/60 to 1/250 is about two stops less time. For aperture area, two nominal f-number steps such as F2 to F4 represent about two stops less light per unit area. For ISO, compare the standardized nominal output mapping, not an assertion that photons doubled.
+<ExposurePair locale="en" example="motion" />
 
-| Reference | Changed setting | Approximate change        | What else changes?                           |
-| --------- | --------------- | ------------------------- | -------------------------------------------- |
-| F4        | F2.8            | +1 stop exposure per area | Depth of field, lens rendering               |
-| 1/125 s   | 1/500 s         | −2 stops time             | Motion blur and camera-shake visibility      |
-| ISO 400   | ISO 1600        | +2 nominal mapping stops  | Output and noise behavior, not extra photons |
+At the same aperture, **one quarter of the light** and **four times the ISO** give the same nominal output. A moving pencil can leave a shorter trail and shadow texture can change. Return to the [pencil experiment](../shutter-speed/#motion-lab) to test it.
 
-The table uses rounded photographic values. The calculator uses exact formulas on the numbers you enter rather than pretending the nominal scale is a physical constant.
+### Can the lens recover some of the light?
 
-## Worked example settings
+Keep 1/500 s. The lens can open to F2.8. Which change brings back about one stop of **light**?
 
-Start with **F4, 1/125 s, ISO 400**. If the moving subject needs **1/500 s**, you lose two stops of time. Opening to **F2.8** returns about one stop per unit area; moving to **ISO 800** supplies the other nominal output stop.
+<details name="stops-choice" data-clarity-choice="stops-iso">
+<summary>Raise ISO from 1600 to 3200</summary>
 
-The result may have similar brightness, but the subject is more frozen and depth of field differs from the reference. Noise may differ because the exposure at the sensor differs. This is a **compensation**, not equivalence of every outcome.
+That adds one stop to the nominal output. Time and aperture stay fixed. Try changing the opening if you need more light on the sensor.
 
-## Metering and exposure compensation
+</details>
 
-A reflected-light meter estimates exposure from light reflected by the scene. A bright white subject or dark black subject can lead automatic exposure toward a middling result. Exposure compensation asks for a brighter or darker automatic outcome; it does not override physical limits or tell you which parameter the camera will change.
+<details name="stops-choice" data-clarity-choice="stops-aperture">
+<summary>Open from F4 to F2.8</summary>
 
-Check important highlights, shadows, motion, and the intended interpretation. A histogram is a tool, not an instruction to make every scene average gray. Continue with [P, A, S, and M modes](../pasm-modes/) and [Exposure Compensation](../exposure-compensation/) to see how automation applies these decisions.
+Yes. The larger opening admits about twice as much light. To stay near the original output, try **F2.8, 1/500 s, ISO 800**. Check the depth of field too.
 
-## Crop factor is not part of this compensation
+</details>
 
-Changing from full frame to APS-C does not require multiplying F-number, shutter time, or ISO by crop factor for ordinary exposure settings. Format equivalence discussions about total light or depth of field use different assumptions and should not be imported into this calculator.
+## Count stops without a calculator
 
-## Common misconceptions
+- **Time** goes straight into the comparison. Doubling time adds one stop. Three doublings give **2 × 2 × 2 = 8** times the light at fixed aperture and steady illumination.
+- **Aperture** uses the area of the opening. From F2 to F4, the diameter halves at the same focal length. The area drops to a quarter. Count two stops down.
+- **ISO** changes the output side of this model. ISO 400 to 1600 counts as two stops up. It cannot undo a two-stop loss of light.
 
-- **One stop means adding one to the setting.** It means doubling or halving the relevant quantity.
-- **A brighter ISO setting means two extra stops of light reached the sensor.** It refers to nominal output mapping.
-- **Balanced settings produce identical photographs.** Motion, depth of field, and noise remain separate outcomes.
+<details data-clarity-note="formula">
+<summary>Why does the calculator say +1.03 for F4 to F2.8?</summary>
 
-## Practice: two routes to the same brightness
+Each stop doubles a quantity, so the stop change is **log₂(after ÷ before)**. The ratio for light at fixed time is the square of the **before** f-number divided by the **after** f-number squared. For F4 to F2.8, (4 ÷ 2.8)² ≈ 2.041. That gives +1.03 stops with the entered numbers. Camera markings are rounded.
 
-Choose a safe static scene and example reference settings. Make one frame, then reduce shutter exposure by one stop and compensate with one nominal ISO stop. Repeat using aperture instead if your lens allows. Compare not only brightness but detail, noise, and acceptable focus. Record the actual settings, including any camera rounding.
+For time, use the duration in seconds. From 1/60 s to 1/250 s the ratio is 60 ÷ 250, giving about −2.06 stops. Adding the ISO change to the light change gives nominal output stops. Lens transmission, scene brightness and focus stay fixed.
 
-## Try the calculator
+</details>
 
-Open the [exposure-stops comparison](../../../tools/exposure-stops/). Enable JavaScript for interactive results; the worked formula and assumptions remain available without it. Then review [aperture](../aperture/), [shutter speed](../shutter-speed/), and [ISO](../iso/) for the effects the arithmetic cannot capture.
+## Check the result in your camera
+
+**No manual settings?** Try [the shutter and ISO example](../../../tools/exposure-stops/?example=motion), then [photograph a still pencil and a sliding one](../shutter-speed/#motion-lab). Compare the trails. An automatic pair cannot establish an exact two-stop difference on its own.
+
+Use manual exposure with Auto ISO off. Support the camera, keep light and focus fixed and photograph some printed text with an object behind it. Try the reference, the shorter exposure at ISO 1600 and the wider aperture at ISO 800 if your lens allows it. Compare background detail, noise and highlights at the same size. If you lack F2.8, use two available apertures one stop apart and adapt the starting settings.
+
+In an [automatic mode](../pasm-modes/), a large white or black area can influence the reflected-light reading. Setting [exposure compensation](../exposure-compensation/) changes the target. Check whether aperture, time or ISO actually changed. Use the [histogram](../dynamic-range-histograms/) to inspect important tones.
+
+## Continue
+
+Review [aperture](../aperture/), [shutter](../shutter-speed/) and [ISO](../iso/). The calculation is per unit sensor area. No crop factor goes into it. For total light and framing, see [the exposure triangle](../exposure-triangle/).
 
 ## Sources
 
-- [Cambridge in Colour: Camera Exposure](https://www.cambridgeincolour.com/tutorials/camera-exposure.htm)
-- [Cambridge in Colour: Camera Metering](https://www.cambridgeincolour.com/tutorials/camera-metering.htm)
+- [Camera Exposure — Cambridge in Colour](https://cdn.cambridgeincolour.com/tutorials/camera-exposure.htm)
+- [Exposure vs. Brightening — DPReview contributor gollywop](https://www.dpreview.com/articles/8148042898/exposure-vs-brightening/)
+- [Camera Metering and Exposure — Cambridge in Colour](https://cdn.cambridgeincolour.com/tutorials/camera-metering.htm)

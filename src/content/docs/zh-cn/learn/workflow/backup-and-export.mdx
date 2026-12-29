@@ -9,61 +9,63 @@ draft: false
 prerequisites: [raw-jpeg-exif, photo-review]
 relatedConcepts: [raw, jpeg, exif]
 relatedTools: []
-lastReviewed: '2026-10-29'
+lastReviewed: '2026-12-26'
 sources:
   - url: 'https://www.cyber.gc.ca/en/guidance/tips-backing-your-information-itsap40002'
     title: 'Tips for backing up your information — Canadian Centre for Cyber Security'
     locator: 'Where to store your backups; What else to consider'
-    accessedOn: '2026-10-29'
+    accessedOn: '2026-12-26'
     supports: '独立与离线存储、3-2-1 备份策略及恢复测试；本练习是原创的小规模应用。'
   - url: 'https://support.apple.com/en-us/108922'
     title: 'Manage your iCloud storage on your Apple device — Apple Support'
     locator: 'Delete photos in iCloud Photos'
-    accessedOn: '2026-10-29'
+    accessedOn: '2026-12-26'
     supports: '在一台设备删除 iCloud 照片，会传播到登录相同账号的其他设备。'
   - url: 'https://helpx.adobe.com/lightroom-classic/desktop/manage-catalogs-and-files/back-catalog.html'
     title: 'Back up a catalog — Adobe Lightroom Classic'
     locator: 'Plan your backup strategy'
-    accessedOn: '2026-10-29'
+    accessedOn: '2026-12-26'
     supports: '目录备份只包含目录文件，照片文件与导出文件需要独立备份。'
   - url: 'https://helpx.adobe.com/lightroom-classic/desktop/export-photos/export-files-disk-or-cd.html'
     title: 'Export files to disk or CD — Adobe Lightroom Classic'
     locator: 'File settings; Image sizing; Metadata'
-    accessedOn: '2026-10-29'
+    accessedOn: '2026-12-26'
     supports: '格式、压缩、像素尺寸与元数据是不同的导出选择；移除 GPS 的选项有格式限制。'
   - url: 'https://helpx.adobe.com/lightroom-classic/desktop/technical-support/technical-issues/miscellaneous-issues/color-faq.html'
     title: 'FAQ: Color in Lightroom Classic — Adobe'
     locator: 'While exporting or printing photos, can I specify a color space for the target device?'
-    accessedOn: '2026-10-29'
+    accessedOn: '2026-12-26'
     supports: 'sRGB 可作为网上分享的示例；打印配置文件取决于目标工作流。'
   - url: 'https://fujifilm-dsc.com/en/manual/x-t5/first_step/insert_card/'
     title: 'Inserting Memory Cards — FUJIFILM X-T5 Owner’s Manual'
     locator: 'Removing Memory Cards; Compatible Memory Cards'
-    accessedOn: '2026-10-29'
+    accessedOn: '2026-12-26'
     supports: '不要中断存储卡写入；先复制文件，再编辑或重命名副本，而非卡上的原文件。'
   - url: 'https://fujifilm-dsc.com/en/manual/x-t5/menu_setup/user_setting/'
     title: 'User Setting — FUJIFILM X-T5 Owner’s Manual'
     locator: 'FORMAT'
-    accessedOn: '2026-10-29'
+    accessedOn: '2026-12-26'
     supports: '格式化删除全部存储卡数据，包括受保护照片；应先把重要文件复制到其他位置。'
+  - url: 'https://helpx.adobe.com/photoshop/desktop/crop-resize-transform/resize-adjust-resolution/image-size-resolution-and-resampling.html'
+    title: 'Image size, resolution, and resampling in Photoshop — Adobe'
+    locator: 'Resizing without resampling, Upsampling, In print and Working with the Image Size dialog'
+    accessedOn: '2026-12-26'
+    supports: '不重采样时，改变每英寸像素数会改变相应的打印尺寸，像素数保持不变。插值无法恢复丢失的原始细节。'
 sidebar:
   order: 1
 head:
   - tag: meta
     attrs:
       data-pagefind-meta: search_aliases[content]
-      content: 照片备份 安全导出 保留原片 同步 恢复 元数据 隐私 像素尺寸 PPI
+      content: 照片备份 安全导出 保留原片 同步 恢复 元数据 隐私 像素尺寸 像素 尺寸 冲印 打印 英寸 PPI 分辨率 重采样 像 素 照片冲印 怎么 冲印 照 片 打印尺寸
 ---
 
+import ExportSizeCheck from '@components/learn/ExportSizeCheck.astro';
 import BackupExportModel from '@components/practice/BackupExportModel.astro';
 
-选出了三张照片之后，哪些文件需要保护，又应该把哪些发出去？
+**选出三张照片，要备份几张？** 假设这次拍了十二张。先把十二张的原片都保留下来，另存一份能独立恢复的备份。只有给别人看的副本才按三张来准备。换一组照片也可以照这个顺序做。
 
-<strong>简短回答：</strong>
-保留完整拍摄原片，检查一份能在工作存储丢失后用于恢复的备份，再为一种明确用途导出入选副本。重新打开实际导出文件，在本地检查画面与可识别信息。筛选、备份与导出回答的是不同问题。
-
-<strong>从这里开始：</strong>
-取出[照片筛选与复盘](../../field-practice/photo-review/)中的一小组照片，或其他一次拍摄，保留原文件不变。先选一张制作本地网页预览副本，无需公开发布。打开[保留原片，导出副本](../../../practice/backup-and-export/)，按三个步骤操作，并记录自己的完成情况。
+从[照片筛选与复盘](../../field-practice/photo-review/)里挑一张，试着为网页导出一份预览图。先保留存储卡上的文件。全程在本地操作，不必分享。可以边读边做[保留原片，导出副本](../../../practice/backup-and-export/)。
 
 <BackupExportModel locale="zh-cn" prefix="backup-export-lesson-zh-cn" />
 
@@ -75,7 +77,7 @@ import BackupExportModel from '@components/practice/BackupExportModel.astro';
 
 ## 先复制，再检查恢复
 
-用可信的本地软件<strong>复制而非移动</strong>整次小规模拍摄，保留存储卡或其他来源不变。检查工作位置实际收到了哪些格式和文件；看见缩略图不等于完整传输已经验证。
+用自己信任的软件复制这次拍摄的全部文件。存储卡或其他来源上的文件留在原处。检查工作位置实际收到了哪些格式和文件；看见缩略图不等于完整传输已经验证。
 
 在分开的物理存储设备上建立备份。同一硬盘上的另一文件夹或分区共享硬盘故障风险。检查覆盖范围，再从备份中把代表性样本恢复到另一个文件夹，不替换工作文件。实际拍了 RAW 与 JPEG 时，用兼容软件分别打开相关恢复样本。核对预期文件数量与大小是有用检查，却不能证明每个字节都正确。
 
@@ -98,9 +100,9 @@ Lightroom Classic 的目录备份只包含目录，不包含照片文件。实�
 
 普通 SDR 网页预览中，软件支持时，<strong>JPEG 配合 sRGB</strong>是一种可行选择。像素尺寸与压缩依据接收者要求选择，没有通用的长边尺寸或质量百分比。打印或其他工作流则应遵循对应接收要求。
 
-<strong>像素尺寸</strong>说明导出图片包含多少像素；<strong>PPI</strong>
-把这些像素联系到实际打印尺寸。只改 PPI
-标签不会创造细节，也不决定网页图片的像素尺寸；应检查尺寸操作是否同时重新采样。
+打开导出副本的文件信息，先找宽和高分别有多少像素。如果软件还显示 PPI，改这个数字前先看一眼“重新采样”是否开启。开启时，改变打印尺寸或分辨率可能同时改变像素数。
+
+<ExportSizeCheck locale="zh-cn" />
 
 ## 检查实际导出文件
 
@@ -108,7 +110,7 @@ Lightroom Classic 的目录备份只包含目录，不包含照片文件。实�
 
 用可信的本地元数据工具检查位置与可识别字段，也要检查文件名与画面：即使没有 GPS，路牌、人脸、姓名牌或住宅室内仍可能透露信息。按接收者需要决定保留哪些，再检查修改元数据后的结果。移除 GPS 不保证匿名；未核实的字段仍应视为未知。
 
-Adobe 示例中的导出控制可以为部分格式移除 GPS，但这一选项不适用于 DNG。其他软件与格式的行为也会不同。保留私有原片，检查交付副本，再单独决定是否分享。本站不读取 EXIF，也不验证隐私。
+在 Lightroom Classic 中，导出时可用“移除位置信息”（Remove Location Info）去掉 GPS 元数据。导出为 DNG 时没有这个选项。其他软件与格式的行为也会不同。保留私有原片，检查交付副本，再单独决定是否分享。本站不读取 EXIF，也不验证隐私。
 
 ## 下一步：尝试可撤销的调整
 
@@ -120,9 +122,10 @@ Adobe 示例中的导出控制可以为部分格式移除 GPS，但这一选项�
 
 ## 资料来源
 
-以下页面均于 2026-10-29 实际打开。软件示例用于解释选择，不要求使用特定编辑器。
+以下页面均于 2026-12-26 实际打开。软件示例用于解释选择，不要求使用特定编辑器。
 
 - [加拿大网络安全中心：备份存储与恢复检查（英文）](https://www.cyber.gc.ca/en/guidance/tips-backing-your-information-itsap40002)。
 - [Apple：iCloud 照片跨设备删除行为（英文）](https://support.apple.com/en-us/108922)。
 - Adobe：[目录备份（英文）](https://helpx.adobe.com/lightroom-classic/desktop/manage-catalogs-and-files/back-catalog.html)、[导出设置与元数据（英文）](https://helpx.adobe.com/lightroom-classic/desktop/export-photos/export-files-disk-or-cd.html)，以及[输出色彩空间示例（英文）](https://helpx.adobe.com/lightroom-classic/desktop/technical-support/technical-issues/miscellaneous-issues/color-faq.html)。
 - Fujifilm X-T5：[存储卡操作（英文）](https://fujifilm-dsc.com/en/manual/x-t5/first_step/insert_card/)与[格式化（英文）](https://fujifilm-dsc.com/en/manual/x-t5/menu_setup/user_setting/)。
+- [Adobe：打印尺寸、像素与重采样（英文）](https://helpx.adobe.com/photoshop/desktop/crop-resize-transform/resize-adjust-resolution/image-size-resolution-and-resampling.html)。

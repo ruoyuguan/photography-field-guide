@@ -40,6 +40,8 @@ sidebar:
   order: 1
 ---
 
+import LessonDiagram from '@components/learn/LessonDiagram.astro';
+
 **Aperture controls how wide a beam of light passes through the lens.** At a fixed focal length, a lower f-number means a wider opening.
 
 **Why can I select F8 on a zoom marked F2.8–4.8?** On the Fujifilm XF16–50, those numbers tell you how wide the lens opens at each end of the zoom. Selecting F8 stops the lens down.
@@ -61,23 +63,7 @@ Viewed through the front lens elements, the opening that limits the light beam f
 
 For a distant subject the f-number is **N = f ÷ D**. Focal length f and entrance-pupil diameter D both use millimeters, so N has no units. Take a 50 mm lens that opens to F2. The pupil measures 25 mm at F2 and 12.5 mm at F4. Halving its diameter leaves a quarter of the area.
 
-<svg
-  viewBox="0 0 640 195"
-  role="img"
-  aria-label="A larger aperture opening at F2 compared with F4"
-  style="max-width:100%;height:auto;background:#171717;border-radius:16px"
->
-  <circle cx="160" cy="90" r="65" fill="#404040" />
-  <circle cx="160" cy="90" r="48" fill="#fbbf24" />
-  <circle cx="480" cy="90" r="65" fill="#404040" />
-  <circle cx="480" cy="90" r="24" fill="#fbbf24" />
-  <text x="160" y="179" text-anchor="middle" fill="white" font-size="28">
-    F2
-  </text>
-  <text x="480" y="179" text-anchor="middle" fill="white" font-size="28">
-    F4
-  </text>
-</svg>
+<LessonDiagram locale="en" kind="pupil" />
 
 The circles compare pupil areas at one focal length. With scene brightness, transmission and shutter time fixed, F4 gives **two stops** less light per unit area than F2 in this ideal model. Markings such as F2.8 are rounded. High-magnification work also calls for a working f-number correction.
 
@@ -113,11 +99,13 @@ Support the camera and photograph a still life. Switch to manual mode (M) and tu
 
 At F8 the sensor receives about a quarter as much light per unit area as at F4 for the same shutter time. Four times the exposure time compensates for those two stops. Adapt both shutter times to your light while keeping that ratio.
 
+**Fixed aperture?** Check the light calculation with [these aperture and shutter settings](../../../tools/exposure-stops/?example=aperture). Then try [the cup and card, frames A and B](../../sensor-lens/depth-of-field/#try-three-frames). Those two frames test background distance. They cannot tell you what stopping down would do.
+
 ## Continue
 
 Next, see how [shutter speed](../shutter-speed/) changes the way motion looks.
 
-Read [Depth of Field and Background Blur](../../sensor-lens/depth-of-field/) and [Resolution and Real Image Quality](../../image-quality/resolution-and-image-quality/) to separate depth of field, diffraction, focus, and output detail. Then compare trade-offs in the [exposure-stops tool](../../../tools/exposure-stops/). The [XF16–50 equipment guide](../../../gear/fujifilm-xf16-50/) shows how to read a real lens name.
+Read [Depth of Field and Background Blur](../../sensor-lens/depth-of-field/) and [Resolution and Real Image Quality](../../image-quality/resolution-and-image-quality/) to separate depth of field, diffraction, focus, and output detail. Then compare trade-offs in the [exposure-stops tool](../../../tools/exposure-stops/?example=aperture). The [XF16–50 equipment guide](../../../gear/fujifilm-xf16-50/) shows how to read a real lens name.
 
 ## Sources
 

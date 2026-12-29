@@ -1,23 +1,28 @@
 {
   "id": "raw",
-  "term": { "en": "RAW", "zh-cn": "RAW 原始数据" },
+  "term": {
+    "en": "RAW",
+    "zh-cn": "RAW 原始数据"
+  },
   "aliases": {
     "en": ["raw file", "camera raw"],
     "zh-cn": ["原始文件", "相机 RAW", "RAW 格式"]
   },
   "shortDefinition": {
-    "en": "A family of camera-specific, sensor-oriented file formats used as input for later image development.",
-    "zh-cn": "一组相机特定、面向传感器数据的文件格式，用于后续图像显影。"
+    "en": "A family of files that keeps camera data for later processing. Compatible software turns that data into a viewable picture.",
+    "zh-cn": "一类保留相机拍摄数据、供后续显影使用的文件。兼容的软件会把数据处理成可观看的照片。"
   },
   "misconceptions": {
     "en": [
-      "RAW is not a single universal format or a finished image ready for every use."
+      "RAW does not guarantee uncompressed data. The X-T5 offers uncompressed, losslessly compressed and lossy RAW recording."
     ],
-    "zh-cn": ["RAW 不是单一通用格式，也不是可直接用于所有用途的成品图像。"]
+    "zh-cn": [
+      "RAW 也可以压缩。例如，X-T5 可以记录不压缩、无损压缩或有损压缩的 RAW。"
+    ]
   },
   "example": {
-    "en": "A RAW file and an in-camera JPEG can come from the same exposure but receive different processing.",
-    "zh-cn": "RAW 与机内 JPEG 可以来自同一曝光，但接受不同处理。"
+    "en": "Save RAW and JPEG together. The camera has already chosen a look for the JPEG. You can try a different white balance when you develop the RAW file.",
+    "zh-cn": "同时保存 RAW 和 JPEG。机内 JPEG 已有一套色彩处理，显影 RAW 时可以再试一种白平衡。"
   },
   "articleKey": "raw-jpeg-exif",
   "relatedTerms": ["jpeg", "exif", "sensor"],
@@ -25,9 +30,23 @@
     {
       "url": "https://www.adobe.com/creativecloud/file-types/image/comparison/jpeg-vs-raw.html",
       "title": "JPEG vs. RAW — Adobe",
-      "locator": "RAW files and editing",
-      "accessedOn": "2026-10-28",
-      "supports": "Sensor-oriented data and development trade-offs in a RAW workflow."
+      "locator": "Editing, file size and sharing",
+      "accessedOn": "2026-12-26",
+      "supports": "JPEG and RAW differ in editing options, storage and compatibility. For camera-specific RAW compression options, see the X-T5 manual."
+    },
+    {
+      "url": "https://fujifilm-dsc.com/en/manual/x-t5/menu_shooting/image_quality_setting/",
+      "title": "Image Quality Setting (Still Photography) — FUJIFILM X-T5 Owner’s Manual",
+      "locator": "IMAGE QUALITY, RAW RECORDING, SELECT JPEG/HEIF",
+      "accessedOn": "2026-12-26",
+      "supports": "Paired RAW and rendered capture, JPEG and HEIF options, and uncompressed, lossless and lossy RAW modes on this model."
+    },
+    {
+      "url": "https://fujifilm-dsc.com/en/manual/x-t5/playback/menu_playback/",
+      "title": "The Playback Menu — FUJIFILM X-T5 Owner’s Manual",
+      "locator": "RAW CONVERSION, HEIF TO JPEG/TIFF CONVERSION",
+      "accessedOn": "2026-12-26",
+      "supports": "Playback can produce a new copy from RAW. The separate HEIF conversion menu also offers 8-bit and 16-bit TIFF."
     }
   ],
   "reviewStatus": "published"

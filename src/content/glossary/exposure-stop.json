@@ -1,33 +1,45 @@
 {
   "id": "exposure-stop",
-  "term": { "en": "Stop", "zh-cn": "档" },
+  "term": {
+    "en": "Stop",
+    "zh-cn": "档"
+  },
   "aliases": {
     "en": ["exposure stop", "EV step", "f-stop change"],
     "zh-cn": ["曝光档", "曝光档位", "档位"]
   },
   "shortDefinition": {
-    "en": "A factor-of-two comparison: one stop more doubles the specified quantity and one stop less halves it.",
-    "zh-cn": "以二倍为基准的比较：多一档使指定量翻倍，少一档使其减半。"
+    "en": "One stop up doubles the quantity you are comparing. One stop down halves it.",
+    "zh-cn": "先说清楚在比较什么量。增加一档是变成两倍，减少一档是减半。"
   },
   "misconceptions": {
     "en": [
-      "Equal brightness compensation does not make motion, depth of field, and noise identical."
+      "Doubling ISO adds one stop to the ISO setting. At fixed light, aperture and shutter time, the sensor receives the same light."
     ],
-    "zh-cn": ["相同的亮度补偿不会让运动、景深与噪点完全相同。"]
+    "zh-cn": [
+      "把 ISO 翻倍，增加的是一档 ISO。固定光线、光圈和快门时间，受光量不变。"
+    ]
   },
   "example": {
-    "en": "Two stops less exposure time means one quarter of the original duration.",
-    "zh-cn": "少两档曝光时间表示时长变为原来的四分之一。"
+    "en": "In steady light at ISO 400, changing f/4 to f/8 costs about two stops of light. Changing 1/500 s to 1/125 s gives them back on the same lens.",
+    "zh-cn": "光线稳定，用同一镜头、ISO 400，从 f/4 收到 f/8，受光量约少两档。再把 1/500 秒改成 1/125 秒，就补回了这两档。"
   },
   "articleKey": "exposure-stops",
   "relatedTerms": ["exposure", "aperture", "shutter-speed", "iso"],
   "sources": [
     {
-      "url": "https://www.cambridgeincolour.com/tutorials/camera-exposure.htm",
+      "url": "https://cdn.cambridgeincolour.com/tutorials/camera-exposure.htm",
       "title": "Camera Exposure — Cambridge in Colour",
-      "locator": "Exposure stops",
-      "accessedOn": "2026-10-28",
-      "supports": "Doubling and halving as the basis of exposure-stop comparisons."
+      "locator": "Shutter Speed and Aperture Setting, By the Numbers",
+      "accessedOn": "2026-12-26",
+      "supports": "Doubling time doubles exposure for fixed light and aperture. F-number and light vary by an inverse square. The gain model is separate."
+    },
+    {
+      "url": "https://www.dpreview.com/articles/8148042898/exposure-vs-brightening/",
+      "title": "Exposure vs. Brightening — DPReview contributor gollywop",
+      "locator": "Background and definitions",
+      "accessedOn": "2026-12-26",
+      "supports": "Physical exposure per unit area, gain and processing, and the distinction between sensor saturation and rendered clipping."
     }
   ],
   "reviewStatus": "published"

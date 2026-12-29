@@ -1,0 +1,193 @@
+---
+import type { MarketingLocale } from '@utils/locale';
+import { localePath } from '@utils/locale';
+import {
+  exposureExample,
+  exampleResult,
+  type ExposureExample,
+} from '@utils/photography/exposure-examples';
+import { formatShutter } from '@components/tools/tool-dom';
+interface Props {
+  locale: MarketingLocale;
+  example: ExposureExample['id'];
+}
+const { locale, example } = Astro.props;
+const chosen = exposureExample(example);
+const result = exampleResult(chosen);
+const en = locale === 'en';
+const t = en
+  ? {
+      before: 'Before',
+      after: 'After',
+      unit: 's',
+      label: 'Compare the same steady scene',
+      light: 'Light per unit area',
+      output: 'Nominal output',
+      key: 'The center mark is the starting value (1×). Both rows run from 0 to 2×. Same lens and light. Output uses a linear ISO model, before tone adjustments.',
+      action: 'Open these settings in the calculator',
+    }
+  : {
+      before: '调整前',
+      after: '调整后',
+      unit: '秒',
+      label: '同一场景，两组设置',
+      light: '单位面积受光量',
+      output: '标称输出',
+      key: '中线是调整前的数值（1 倍），两行都从 0 到 2 倍。固定镜头和光线。标称输出按 ISO 线性计算，未计入影调处理。',
+      action: '在计算器中打开这两组参数',
+    };
+const rows = [
+  { id: 'sensor', label: t.light, ratio: result.sensorExposureRatio },
+  { id: 'output', label: t.output, ratio: result.nominalOutputRatio },
+];
+const url =
+  localePath(locale, '/tools/exposure-stops/') +
+  (example === 'iso' ? '' : '?example=' + example);
+---
+
+<figure class="exposure-pair not-content" data-setting-pair={example}>
+  <figcaption>{t.label}</figcaption>
+  <dl>
+    {(['before', 'after'] as const).map(group => {
+      const sample = chosen[group];
+      return (
+        <div>
+          <dt>{t[group]}</dt>
+          <dd>
+            <span>F{sample.fNumber}</span>
+            <span>
+              {formatShutter(sample.shutterSeconds)} {t.unit}
+            </span>
+            <span>ISO {sample.iso}</span>
+          </dd>
+        </div>
+      );
+    })}
+  </dl>
+  {rows.map(({ id, label, ratio }) => (
+    <div class="metric" data-exposure-row={id}>
+      <p>
+        {label}
+        <strong>{ratio}×</strong>
+      </p>
+      <div class="axis" aria-hidden="true">
+        <div class="fill" style={{ width: 50 * ratio + '%' }}></div>
+      </div>
+    </div>
+  ))}
+  <p class="key">{t.key}</p>
+  <a href={url}>
+    {t.action} <span aria-hidden="true">→</span>
+  </a>
+</figure>
+<style>
+  .exposure-pair {
+    margin: 1.4rem 0;
+    padding: clamp(0.8rem, 3vw, 1.25rem) clamp(0.8rem, 3vw, 1.25rem) 0.55rem;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 1rem;
+    background: var(--sl-color-bg);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.5;
+  }
+  figcaption {
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--sl-color-white);
+  }
+  dl {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.35rem 0.85rem;
+    margin-block: 0.75rem 1rem;
+  }
+  dl > div {
+    display: contents;
+  }
+  dt {
+    color: var(--sl-color-gray-2);
+  }
+  dd {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.15rem 0.9rem;
+    font-weight: 600;
+    color: var(--sl-color-white);
+  }
+  dd span {
+    white-space: nowrap;
+  }
+  p {
+    margin: 0;
+  }
+  .metric {
+    margin-top: 0.85rem;
+  }
+  .metric p {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  strong {
+    color: var(--sl-color-white);
+  }
+  .axis {
+    position: relative;
+    height: 0.7rem;
+    margin: 0.4rem 0;
+    background: var(--sl-color-gray-6);
+  }
+  .axis::after {
+    content: '';
+    position: absolute;
+    top: -0.2rem;
+    bottom: -0.2rem;
+    left: 50%;
+    border-left: 2px solid var(--sl-color-white);
+  }
+  .fill {
+    background: var(--sl-color-text-accent);
+    height: 100%;
+  }
+  .key {
+    font-size: 0.93rem;
+    margin-top: 1.15rem;
+    color: var(--sl-color-gray-2);
+  }
+  a {
+    display: inline-block;
+    min-height: 2.75rem;
+    line-height: 1.5;
+    padding-block: 0.65rem;
+    color: var(--sl-color-text-accent);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.22em;
+  }
+  a:focus-visible {
+    outline: 2px solid var(--sl-color-text-accent);
+    outline-offset: 2px;
+  }
+  @media (max-width: 24rem) {
+    dl {
+      font-size: 0.9rem;
+      column-gap: 0.45rem;
+    }
+    dd {
+      column-gap: 0.45rem;
+    }
+  }
+  @media (forced-colors: active) {
+    .axis {
+      outline: 1px solid CanvasText;
+    }
+    .fill {
+      background: CanvasText;
+      forced-color-adjust: none;
+    }
+    .axis::after {
+      border-color: Highlight;
+    }
+  }
+</style>

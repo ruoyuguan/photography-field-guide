@@ -63,6 +63,7 @@ function initializeMission(root: HTMLElement): void {
   let draftChoiceId = current().prediction.choiceId;
   let hasDraftChoice = false;
   const markActivity = (progress: MissionProgress) => {
+    completionFeedback = null;
     if (progress.status !== 'completed') progress.status = 'in-progress';
   };
   const setQuizFeedback = (message: string | null) => {
@@ -140,9 +141,9 @@ function initializeMission(root: HTMLElement): void {
     }
     const retry = root.querySelector<HTMLButtonElement>('[data-retry-answer]');
     if (retry)
-      retry.hidden = !(
-        progress.prediction.choiceId && !progress.prediction.solved
-      );
+      retry.hidden =
+        hasDraftChoice ||
+        !(progress.prediction.choiceId && !progress.prediction.solved);
     const complete = root.querySelector<HTMLButtonElement>(
       '[data-complete-mission]'
     );
@@ -191,12 +192,10 @@ function initializeMission(root: HTMLElement): void {
     .forEach(input =>
       input.addEventListener('change', () => {
         draftChoiceId = input.value;
-        hasDraftChoice = true;
-        setQuizFeedback('');
-        const feedback = root.querySelector<HTMLElement>(
-          '[data-quiz-feedback]'
-        );
-        if (feedback) feedback.hidden = true;
+        hasDraftChoice = draftChoiceId !== current().prediction.choiceId;
+        setQuizFeedback(hasDraftChoice ? '' : null);
+        completionFeedback = null;
+        render();
       })
     );
   root.querySelector('[data-retry-answer]')?.addEventListener('click', () => {

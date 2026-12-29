@@ -1,6 +1,8 @@
 import { cameraGearRoutes, taxonomyRoutes } from './taxonomy-routes.mjs';
 import { readdir, readFile } from 'node:fs/promises';
 import { resolve, sep } from 'node:path';
+import { parseFrontmatter } from 'astro/markdown';
+import bookmarks from '../src/data_files/lesson-bookmarks.json' with { type: 'json' };
 
 const DIST = resolve(new URL('../dist/', import.meta.url).pathname);
 const ORIGIN = (
@@ -153,6 +155,28 @@ for (const route of [
 
 // Compare the rendered reading list with the links a reader actually follows.
 // Count every Learn route once, including further reading. Ignore intent cards.
+// Read the same frontmatter that Astro consumes, then compare it to the
+// *rendered* lesson. A URL in a comment or metadata alone is not a usable link.
+const lessonRoot = new URL('../src/content/docs/', import.meta.url);
+const sourceLinks = new Set();
+let citations = 0;
+async function lessonMetadata(prefix, slug) {
+  const path = (prefix + '/learn/').slice(1) + slug;
+  const stem = !slug ? path + 'index' : path.slice(0, -1);
+  for (const extension of ['.mdx', '.md', '/index.mdx', '/index.md']) {
+    try {
+      const content = await readFile(
+        new URL(stem + extension, lessonRoot),
+        'utf8'
+      );
+      return parseFrontmatter(content).frontmatter;
+    } catch (error) {
+      if (error.code !== 'ENOENT' && error.code !== 'ENOTDIR') throw error;
+    }
+  }
+  throw new Error('Missing lesson file for ' + path);
+}
+
 let englishOrder;
 for (const prefix of ['', '/zh-cn']) {
   const start = publicPath(`${prefix}/learn/`);
@@ -176,10 +200,34 @@ for (const prefix of ['', '/zh-cn']) {
   if (!prefix) englishOrder = slugs;
   else if (slugs.join('|') !== englishOrder.join('|'))
     fail('The English and Chinese reading lists disagree.');
+  const earlier = new Set();
   for (const [i, path] of order.entries()) {
     const file = localFileForUrl(path);
     if (!file) continue;
     const html = await readFile(file, 'utf8');
+    const metadata = await lessonMetadata(prefix, slugs[i]);
+    for (const requirement of metadata.prerequisites ?? []) {
+      if (!earlier.has(requirement))
+        fail(
+          `${path}: prerequisite ${requirement} is missing or comes later in the reading list.`
+        );
+    }
+    earlier.add(metadata.translationKey);
+    const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1] ?? '';
+    const linksToRead = new Set(
+      [...main.matchAll(/<a\s([^>]+)>([\s\S]*?)<\/a>/gi)]
+        .filter(
+          ([, tag, text]) =>
+            visibleText(text).trim() && !/(?:^|\s)hidden(?:\s|=|$)/.test(tag)
+        )
+        .map(([, tag]) => decodeAttribute(attributes(tag, 'href')[0] ?? ''))
+    );
+    for (const source of metadata.sources ?? []) {
+      citations++;
+      sourceLinks.add(source.url);
+      if (!linksToRead.has(source.url))
+        fail(`${path}: missing reader link for ${source.url}`);
+    }
     for (const [rel, target] of [
       ['prev', order[i - 1]],
       ['next', order[i + 1]],
@@ -196,6 +244,9 @@ for (const prefix of ['', '/zh-cn']) {
   }
 }
 
+console.log(
+  `Checked reading order, prerequisites and ${citations} rendered citations (${sourceLinks.size} distinct URLs, offline check).`
+);
 const targetIds = new Map();
 async function idsIn(target) {
   if (!targetIds.has(target)) {
@@ -221,10 +272,248 @@ function decodeAttribute(value) {
     );
 }
 
+// Verify the rendered pair, including both mobile and desktop controls. Anchor
+// maps use generated Unicode slugs. Merely counting pages misses stale links.
+let mappedSections = 0;
+let savedSections = 0;
+const pendingBookmarks = new Set(Object.keys(bookmarks));
+const lessonRoutes = LOCALIZED_ROUTES.filter(route =>
+  route.startsWith('/learn/')
+);
+async function sectionInfo(route, alternate) {
+  const path = publicPath(route);
+  const file = localFileForUrl(path);
+  const html = await readFile(file, 'utf8');
+  const ids = await idsIn(file);
+  const pairs = JSON.parse(
+    decodeAttribute(
+      html.match(/<meta name="pfg-sections" content="([^"]+)"/)?.[1] ?? '[]'
+    )
+  );
+  const mapping = new Map(pairs);
+  const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1] ?? '';
+  const key = route.slice(1, -1);
+  const saved = bookmarks[key] ?? {};
+  pendingBookmarks.delete(key);
+  for (const [target, aliases] of Object.entries(saved)) {
+    const heading = [
+      ...main.matchAll(/<h[2-6]\s([^>]+)>([\s\S]*?)<\/h[2-6]>/gi),
+    ].find(([, tag]) => attributes(tag, 'id')[0] === target);
+    if (!heading) fail(`${path}: bookmark target ${target} was removed.`);
+    for (const alias of aliases) {
+      const nodes = [
+        ...(heading?.[2] ?? '').matchAll(/<span\b([^>]+)>/g),
+      ].filter(
+        ([, tag]) =>
+          attributes(tag, 'id')[0] === alias &&
+          tag.includes('data-section-alias') &&
+          tag.includes('aria-hidden="true"')
+      );
+      if (
+        nodes.length !== 1 ||
+        attributes(html, 'id').filter(id => id === alias).length !== 1
+      )
+        fail(`${path}: missing or ambiguous bookmark ${alias}.`);
+      savedSections++;
+    }
+  }
+  const sections = [...main.matchAll(/<h[2-6]\s[^>]*\bid="([^"]+)"[^>]*>/gi)]
+    .filter(
+      ([tag, id]) =>
+        !tag.includes('data-learn-target') && !id.startsWith('learning-starts-')
+    )
+    .map(([, id]) => decodeAttribute(id));
+  if (
+    !sections.length ||
+    mapping.size !== pairs.length ||
+    JSON.stringify([...mapping.keys()]) !== JSON.stringify(sections)
+  )
+    fail(`${path}: each lesson heading needs exactly one ordered translation.`);
+  const anchors = [...main.matchAll(/<[^>]+\bdata-learn-target\b[^>]*>/gi)].map(
+    ([tag]) => {
+      const [id] = attributes(tag, 'id');
+      if (!id || !tag.includes('tabindex="-1"'))
+        fail(`${path}: unfocusable learning activity ${tag}`);
+      return id;
+    }
+  );
+  const controls = [
+    ...html.matchAll(
+      /<starlight-lang-select\b[^>]*data-lesson-language[^>]*>([\s\S]*?)<\/starlight-lang-select>/gi
+    ),
+  ];
+  if (controls.length !== 2)
+    fail(`${path}: expected mobile and desktop language controls.`);
+  for (const [, inner] of controls) {
+    const fallback = inner.match(/<a\s[^>]+>/)?.[0] ?? '';
+    const options = [...inner.matchAll(/<option\s[^>]+>/g)].map(([tag]) => tag);
+    if (
+      attributes(fallback, 'href')[0] !== publicPath(alternate) ||
+      attributes(fallback, 'hreflang')[0] !==
+        (alternate.startsWith('/zh-cn/') ? 'zh-CN' : 'en') ||
+      !options.some(
+        tag => attributes(tag, 'value')[0] === path && tag.includes('selected')
+      ) ||
+      !options.some(
+        tag =>
+          attributes(tag, 'value')[0] === publicPath(alternate) &&
+          !tag.includes('selected')
+      )
+    )
+      fail(
+        `${path}: check the translated fallback and language picker options.`
+      );
+  }
+  for (const [, tag] of main.matchAll(/<a\s([^>]+)>/g)) {
+    const [href] = attributes(tag, 'href');
+    if (!href || href.startsWith('#')) continue;
+    const target = new URL(decodeAttribute(href), ORIGIN + path);
+    if (target.origin !== ORIGIN) continue;
+    if (
+      target.pathname.startsWith(
+        publicPath(alternate.startsWith('/zh-cn/') ? '/zh-cn/' : '/learn/')
+      )
+    )
+      fail(`${path}: unintended language change in the lesson: ${href}`);
+  }
+  if (route.startsWith('/zh-cn/') && main.includes('Section titled “'))
+    fail(`${path}: untranslated section link.`);
+  return { mapping, ids, anchors };
+}
+for (const route of lessonRoutes) {
+  const partner = '/zh-cn' + route;
+  const en = await sectionInfo(route, partner);
+  const zh = await sectionInfo(partner, route);
+  if (zh.mapping.size !== en.mapping.size)
+    fail(`${route}: language maps have unequal lengths.`);
+  for (const [id, other] of en.mapping) {
+    if (zh.mapping.get(other) !== id || !en.ids.has(id) || !zh.ids.has(other))
+      fail(`${route}: broken heading translation ${id} → ${other}.`);
+    mappedSections++;
+  }
+  if (JSON.stringify(en.anchors) !== JSON.stringify(zh.anchors))
+    fail(`${route}: mismatched bilingual learning activity targets.`);
+}
+if (pendingBookmarks.size)
+  fail('Check removed lesson paths: ' + [...pendingBookmarks].join(', '));
+console.log(
+  `OK ${savedSections} published section bookmarks, ${mappedSections} heading pairs and ${lessonRoutes.length} bilingual lesson routes, keyboard targets and language controls.`
+);
+
+for (const prefix of ['', '/zh-cn']) {
+  const path = route => publicPath(prefix + route);
+  const page = route => readFile(localFileForUrl(path(route)), 'utf8');
+  const tool = await page('/tools/exposure-stops/');
+  const examples = new Set(attributes(tool, 'data-exposure-example'));
+  const fallbacks = new Set(attributes(tool, 'data-example-fallback'));
+  for (const [route, example] of [
+    ['iso', 'iso'],
+    ['shutter-speed', 'motion'],
+    ['exposure-stops', 'motion'],
+    ['exposure-triangle', 'aperture'],
+    ['aperture', 'aperture'],
+  ]) {
+    const link = path('/learn/exposure/' + route + '/');
+    const html = await page('/learn/exposure/' + route + '/');
+    if (
+      !examples.has(example) ||
+      !fallbacks.has(example) ||
+      !attributes(html, 'href').some(href => {
+        const target = new URL(decodeAttribute(href), ORIGIN + link);
+        return (
+          target.origin === ORIGIN &&
+          target.pathname === path('/tools/exposure-stops/') &&
+          target.search === (example === 'iso' ? '' : '?example=' + example)
+        );
+      })
+    )
+      fail(`${link}: missing matching calculator example ${example}.`);
+  }
+  const resources = await page('/resources/');
+  const articles =
+    resources.match(
+      /<article\b[^>]*\bdata-filter-item\b[\s\S]+?<\/article>/g
+    ) ?? [];
+  if (
+    !articles.length ||
+    resources.includes('photographylife.com/what-is-iso-in-photography')
+  )
+    fail(prefix + '/resources/: directory empty or blocked reference exposed.');
+  for (const card of articles) {
+    if (
+      !card.includes('data-resource-lesson') ||
+      !attributes(card, 'href').some(href => href.startsWith(path('/learn/')))
+    )
+      fail(
+        prefix + '/resources/: missing lesson for ' + attributes(card, 'id')[0]
+      );
+  }
+  const equipment = await page('/gear/fujifilm-x-t5/');
+  if (
+    !equipment.includes(
+      prefix ? 'TIFF (机内转换生成)' : 'TIFF (in-camera conversion)'
+    )
+  )
+    fail(prefix + '/gear/fujifilm-x-t5/: missing TIFF condition.');
+  const gallery = await page('/galleries/');
+  for (const id of [
+    'fujifilm-x-t5-official-caption',
+    'fujifilm-xf16-50-official',
+    'fujifilm-x-t5-xf16-50-official',
+  ]) {
+    const tag =
+      gallery.match(new RegExp(`<article [^>]*id="${id}"[^>]*>`))?.[0] ?? '';
+    if (
+      !tag.includes('data-caption="yes"') ||
+      !tag.includes('data-exif="unknown"') ||
+      !tag.includes('data-originals="unknown"')
+    )
+      fail(
+        `${prefix}/galleries/: check caption versus file evidence for ${id}.`
+      );
+  }
+}
+
 for (const file of htmlFiles) {
   const html = await text(file);
   const route = routeForFile(file);
   const where = `HTML ${route}`;
+  // A Markdown paragraph inside SVG text ends the SVG early in the HTML parser.
+  // Test the generated markup before that parser can hide the cause.
+  for (const [svg] of html.matchAll(/<svg\b[^>]*>[\s\S]*?<\/svg>/gi)) {
+    if (/<(?:p|div|ul|ol)\b/i.test(svg))
+      fail(`${where}: unexpected HTML inside an SVG illustration.`);
+  }
+  // MDX may wrap multiline text in another paragraph and leave a zero-height
+  // anchor behind. Existence alone would let keyboard focus land on empty space.
+  if (/<(\w+)\b[^>]*\bdata-learn-target\b[^>]*>\s*<\/\1>/i.test(html))
+    fail(`${where}: empty lesson anchor.`);
+  if (/^\/(?:zh-cn\/)?learn\//.test(route)) {
+    for (const [table] of html.matchAll(/<table\b[^>]*>[\s\S]*?<\/table>/gi)) {
+      // Only single-header Markdown tables are transformed by lesson-tables.
+      if (
+        !table.includes('data-lesson-table') &&
+        (/\b(?:row|col)span\s*=/i.test(table) ||
+          (table.match(/<th\b/gi) ?? []).length < 2 ||
+          (
+            table
+              .match(/<thead\b[^>]*>([\s\S]*?)<\/thead>/i)?.[1]
+              ?.match(/<tr\b/gi) ?? []
+          ).length !== 1)
+      )
+        continue;
+      const cells = table.match(/<td\b/gi) ?? [];
+      const labels =
+        table.match(
+          /<span\b[^>]*class="column-label"[^>]*aria-hidden="true"[^>]*data-pagefind-ignore[^>]*>/gi
+        ) ?? [];
+      if (
+        cells.length &&
+        (!table.includes('data-lesson-table') || labels.length !== cells.length)
+      )
+        fail(`${where}: each comparison cell needs its own mobile label.`);
+    }
+  }
   if (visibleText(html).includes('**'))
     fail(`${where}: visible Markdown emphasis delimiters.`);
   if (/<li>(?:<p>)?\*\*“/.test(html))

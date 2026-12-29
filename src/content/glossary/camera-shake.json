@@ -1,6 +1,9 @@
 {
   "id": "camera-shake",
-  "term": { "en": "Camera shake", "zh-cn": "相机抖动" },
+  "term": {
+    "en": "Camera shake",
+    "zh-cn": "相机抖动"
+  },
   "aliases": {
     "en": ["hand shake", "camera motion blur"],
     "zh-cn": ["手抖", "机震", "相机运动模糊"]
@@ -14,17 +17,17 @@
     "zh-cn": ["图像防抖不能凝固运动主体。"]
   },
   "example": {
-    "en": "A stationary background can show directional smear while the subject is also affected by the camera's motion.",
-    "zh-cn": "相机运动可能让静止背景出现方向性涂抹，主体也会受到影响。"
+    "en": "Compare the same sign in several hand-held and braced shots at one shutter time. A clearer sign with support suggests camera movement was contributing.",
+    "zh-cn": "快门时间不变，手持拍几张，再支稳双肘拍几张。如果支稳后同一块招牌更常拍清，就可能有相机抖动的影响。"
   },
   "articleKey": "shutter-speed",
   "relatedTerms": ["shutter-speed", "ibis", "depth-of-field"],
   "sources": [
     {
-      "url": "https://www.cambridgeincolour.com/tutorials/camera-shutter-speed.htm",
-      "title": "Camera Shutter Speed — Cambridge in Colour",
-      "locator": "Camera shake",
-      "accessedOn": "2026-10-28",
+      "url": "https://cdn.cambridgeincolour.com/tutorials/camera-shake.htm",
+      "title": "Reducing Camera Shake with Hand-Held Photos — Cambridge in Colour",
+      "locator": "Overview and Improve Your Hand-Held Technique",
+      "accessedOn": "2026-12-26",
       "supports": "Camera-shake visibility is distinct from subject motion."
     }
   ],

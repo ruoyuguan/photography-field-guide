@@ -1,33 +1,52 @@
 {
   "id": "iso",
-  "term": { "en": "ISO", "zh-cn": "ISO" },
+  "term": {
+    "en": "ISO",
+    "zh-cn": "ISO"
+  },
   "aliases": {
     "en": ["ISO setting", "nominal sensitivity"],
     "zh-cn": ["ISO 感光度", "感光度设置", "标称感光度"]
   },
   "shortDefinition": {
-    "en": "A standardized setting in the capture-to-output mapping, not a mechanism that adds incoming photons.",
-    "zh-cn": "从捕获到输出映射中的标准化设置，不是增加入射光子的机制。"
+    "en": "A camera setting that affects how bright the recorded signal looks in a picture. Higher ISO usually gives a brighter result at the same exposure.",
+    "zh-cn": "决定相机怎样把记录到的信号呈现为画面亮度的设置之一。受光量相同时，ISO 越高，照片通常越亮。"
   },
   "misconceptions": {
     "en": [
-      "Raising ISO at fixed aperture and shutter time does not increase the light that reached the sensor."
+      "Higher ISO does not bring in extra light. In an automatic mode, watch whether the camera also changes the aperture or shutter time."
     ],
-    "zh-cn": ["固定光圈和快门时提高 ISO，不会增加已到达传感器的光。"]
+    "zh-cn": [
+      "提高 ISO 不会让传感器多收到光。使用自动模式时，留意相机是否同时改变了光圈或快门时间。"
+    ]
   },
   "example": {
-    "en": "ISO 800 is one nominal output-mapping stop above ISO 400.",
-    "zh-cn": "ISO 800 比 ISO 400 高一档标称输出映射。"
+    "en": "Keep the scene, light, lens, f/2.8 and 1/125 s fixed. ISO 400 to 800 is one stop up. The JPEG will usually look brighter, with the same light reaching the sensor.",
+    "zh-cn": "保持场景、光线和镜头不变，用 f/2.8、1/125 秒，把 ISO 从 400 提到 800。ISO 高了一档，JPEG 通常会变亮，受光量相同。"
   },
   "articleKey": "iso",
   "relatedTerms": ["exposure", "image-noise", "raw"],
   "sources": [
     {
-      "url": "https://photographylife.com/what-is-iso-in-photography",
-      "title": "What Is ISO in Photography? — Photography Life",
-      "locator": "Common ISO myths",
-      "accessedOn": "2026-10-28",
-      "supports": "The distinction between output brightness mapping and photon collection."
+      "url": "https://www.dpreview.com/articles/8148042898/exposure-vs-brightening/",
+      "title": "Exposure vs. Brightening — DPReview contributor gollywop",
+      "locator": "Background and definitions",
+      "accessedOn": "2026-12-26",
+      "supports": "Physical exposure per unit area, gain and processing, and the distinction between sensor saturation and rendered clipping."
+    },
+    {
+      "url": "https://www.dpreview.com/articles/0388507676/sources-of-noise-part-two-electronic-noise/",
+      "title": "Sources of camera noise part two: Electronic Noise — DPReview",
+      "locator": "At low ISOs and At high ISOs",
+      "accessedOn": "2026-12-26",
+      "supports": "Read noise, gain, sensor-dependent behavior and the highlight trade-off."
+    },
+    {
+      "url": "https://fujifilm-dsc.com/en/manual/x-t5/taking_photo/iso/",
+      "title": "Sensitivity — FUJIFILM X-T5 Owner’s Manual",
+      "locator": "AUTO and MIN. SHUTTER SPEED",
+      "accessedOn": "2026-12-26",
+      "supports": "On this camera Auto ISO may allow a slower shutter after reaching the selected ISO limit."
     }
   ],
   "reviewStatus": "published"

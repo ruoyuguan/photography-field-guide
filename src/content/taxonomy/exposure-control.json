@@ -72,10 +72,10 @@
       "supports": "Mechanical and electronic shutter choices, image-stabilization behavior and lens-switch priority, and configurable Auto ISO limits."
     },
     {
-      "url": "https://fujifilm-x.com/global/products/cameras/x-t5/specifications/",
+      "url": "https://www.fujifilm-x.com/global/products/cameras/x-t5/specifications/",
       "title": "Fujifilm X-T5 — Specifications",
       "locator": "Image Stabilizer",
-      "accessedOn": "2026-11-30",
+      "accessedOn": "2026-12-26",
       "supports": "The five-axis sensor-shift stabilization mechanism in this specific camera."
     },
     {
@@ -86,17 +86,17 @@
       "supports": "Which bracketing modes take multiple shots and which process additional copies from one shot, including dynamic-range restrictions."
     },
     {
-      "url": "https://www.cambridgeincolour.com/tutorials/camera-metering.htm",
+      "url": "https://cdn.cambridgeincolour.com/tutorials/camera-metering.htm",
       "title": "Cambridge in Colour — Camera Metering & Exposure",
       "locator": "Incident vs. reflected light; metering options; exposure compensation",
-      "accessedOn": "2026-11-30",
+      "accessedOn": "2026-12-26",
       "supports": "Reflected-light metering, scene-region weighting and compensation as an offset to an automatic exposure target."
     },
     {
-      "url": "https://www.cambridgeincolour.com/tutorials/digital-exposure-techniques.htm",
+      "url": "https://cdn.cambridgeincolour.com/tutorials/digital-exposure-techniques.htm",
       "title": "Cambridge in Colour — Digital Exposure Techniques",
       "locator": "Camera histograms; highlight clipping; auto exposure bracketing",
-      "accessedOn": "2026-11-30",
+      "accessedOn": "2026-12-26",
       "supports": "The purpose and limits of reviewing highlights and using exposure-bracketed frames."
     },
     {

@@ -1,3 +1,11 @@
+import { checkProjectPath } from './browser-project-checks.mjs';
+import { normalizeBase } from '../src/utils/deployment.ts';
+import { checkTitles } from './browser-title-checks.mjs';
+import { checkDelivery } from './browser-delivery-checks.mjs';
+import { checkHome } from './browser-home-checks.mjs';
+import { checkIllustrations } from './browser-illustration-checks.mjs';
+import { checkTextContrast } from './browser-text-contrast.mjs';
+import { checkReading } from './browser-reading-checks.mjs';
 import { checkTaxonomy } from './browser-taxonomy-checks.mjs';
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
@@ -19,6 +27,8 @@ import { checkLearningPaths } from './browser-learning-path-checks.mjs';
 import { checkImageQuality } from './browser-image-quality-checks.mjs';
 import { checkDynamicRange } from './browser-dynamic-range-checks.mjs';
 import { checkMeteringModes } from './browser-metering-checks.mjs';
+import { checkExposureLesson } from './browser-exposure-checks.mjs';
+import { checkClarity } from './browser-clarity-checks.mjs';
 import { checkOptics } from './browser-optics-checks.mjs';
 
 /**
@@ -28,6 +38,12 @@ import { checkOptics } from './browser-optics-checks.mjs';
  * Temporary resources are cleaned up on completion, errors, SIGINT, and
  * SIGTERM; the user's existing browser and preview processes are untouched.
  */
+const projectChecks = process.env.PFG_BROWSER_SCOPE === 'project';
+const previewBase = projectChecks ? normalizeBase(process.env.SITE_BASE) : '/';
+if (projectChecks && previewBase === '/')
+  throw new Error(
+    'Use the same non-root SITE_BASE as the production build for the project browser check.'
+  );
 const ROOT = resolve(new URL('../', import.meta.url).pathname);
 const CHROME =
   process.env.CHROME_BIN ??
@@ -155,6 +171,12 @@ function cleanup() {
       failures.push(error);
     }
     const stopped = await Promise.allSettled([stop(chrome), stop(astro)]);
+    // A renderer can inherit the logging pipe. Once our two child processes
+    // have stopped, their streams should not keep a completed run alive.
+    for (const child of [chrome, astro]) {
+      child?.stdout?.destroy();
+      child?.stderr?.destroy();
+    }
     for (const result of stopped) {
       if (result.status === 'rejected') failures.push(result.reason);
     }
@@ -217,7 +239,7 @@ try {
       cwd: ROOT,
       env: {
         ...process.env,
-        SITE_BASE: '/',
+        SITE_BASE: previewBase,
         SITE_ORIGIN: 'https://ruoyuguan.github.io',
       },
       stdio: ['ignore', 'pipe', 'pipe'],
@@ -234,7 +256,10 @@ try {
     serverLog += error.stack;
   });
   try {
-    await waitForServer(`${origin}/`, astro);
+    await waitForServer(
+      `${origin}${previewBase === '/' ? '' : previewBase}/`,
+      astro
+    );
   } catch (error) {
     throw new Error(`${error.message}\n${serverLog}`);
   }
@@ -350,9 +375,10 @@ try {
     );
   }
   async function navigate(path) {
-    await call('Page.navigate', { url: `${origin}${path}` });
+    const url = new URL(path, origin);
+    await call('Page.navigate', { url: url.href });
     await until(
-      `location.pathname === ${JSON.stringify(path)} && document.readyState === 'complete'`
+      `location.pathname === ${JSON.stringify(url.pathname)} && location.hash === ${JSON.stringify(url.hash)} && document.readyState === 'complete'`
     );
   }
   async function viewport(width, height) {
@@ -472,18 +498,57 @@ try {
     console.log(`OK search ${JSON.stringify(query)} → ${expectedPath}`);
   }
 
-  const opticsChecks = () =>
-    checkOptics({
-      call,
-      click,
-      evaluate,
-      navigate,
-      noOverflow,
-      search,
-      until,
-      viewport,
-    });
-  if (process.env.PFG_BROWSER_SCOPE === 'optics') {
+  const lessonBrowser = {
+    call,
+    click,
+    evaluate,
+    navigate,
+    noOverflow,
+    search,
+    until,
+    viewport,
+  };
+  const opticsChecks = () => checkOptics(lessonBrowser);
+  if (projectChecks) {
+    await checkProjectPath(lessonBrowser, previewBase);
+    await checkTitles(lessonBrowser, previewBase);
+    assert.deepEqual(errors, [], 'Browser exceptions: ' + errors.join('\n'));
+  } else if (process.env.PFG_BROWSER_SCOPE === 'titles') {
+    await checkTitles(lessonBrowser);
+    assert.deepEqual(errors, [], 'Browser exceptions: ' + errors.join('\n'));
+  } else if (process.env.PFG_BROWSER_SCOPE === 'delivery') {
+    await checkDelivery(lessonBrowser);
+    assert.deepEqual(errors, [], 'Browser exceptions: ' + errors.join('\n'));
+  } else if (process.env.PFG_BROWSER_SCOPE === 'home') {
+    await checkHome(lessonBrowser);
+    assert.deepEqual(errors, [], 'Browser exceptions: ' + errors.join('\n'));
+  } else if (process.env.PFG_BROWSER_SCOPE === 'illustrations') {
+    await checkIllustrations(lessonBrowser, true);
+    assert.deepEqual(errors, [], 'Browser exceptions: ' + errors.join('\n'));
+  } else if (process.env.PFG_BROWSER_SCOPE === 'contrast') {
+    await checkTextContrast(lessonBrowser, true);
+    assert.deepEqual(errors, [], 'Browser exceptions: ' + errors.join('\n'));
+  } else if (process.env.PFG_BROWSER_SCOPE === 'directories') {
+    await checkDirectories(lessonBrowser);
+    assert.deepEqual(errors, [], 'Browser exceptions: ' + errors.join('\n'));
+    console.log(
+      'OK bilingual directory and cross-link checks without page exceptions.'
+    );
+  } else if (process.env.PFG_BROWSER_SCOPE === 'reading') {
+    await checkReading(lessonBrowser);
+    assert.deepEqual(errors, [], 'Browser exceptions: ' + errors.join('\n'));
+    console.log(
+      'OK focused bilingual reading and navigation checks without page exceptions.'
+    );
+  } else if (process.env.PFG_BROWSER_SCOPE === 'exposure') {
+    await checkExposureLesson(lessonBrowser);
+    assert.deepEqual(errors, [], 'Browser exceptions: ' + errors.join('\n'));
+    console.log('OK focused exposure lesson checks without page exceptions.');
+  } else if (process.env.PFG_BROWSER_SCOPE === 'clarity') {
+    await checkClarity(lessonBrowser);
+    assert.deepEqual(errors, [], 'Browser exceptions: ' + errors.join('\n'));
+    console.log('OK focused clarity checks without page exceptions.');
+  } else if (process.env.PFG_BROWSER_SCOPE === 'optics') {
     await checkTools({
       call,
       click,
@@ -600,10 +665,13 @@ try {
       )
     );
     assert.ok(chineseNavigation.some(text => text.includes('曝光三角')));
-    assert.equal(
-      await evaluate(`!!document.querySelector('a[href="/learn/"]')`),
-      false,
-      'Chinese docs contain an English Learn destination'
+    assert.deepEqual(
+      await evaluate(`[...document.querySelectorAll('a[href^="/learn/"]')].map(a=>({
+        menu: !!a.closest('[data-lesson-language]'), lang:a.hreflang,
+        href:a.getAttribute('href'),hidden:a.hidden
+      }))`),
+      Array(2).fill({ menu: true, lang: 'en', href: '/learn/', hidden: true }),
+      'Only the two translated fallback links may leave the Chinese learning path'
     );
     await search(
       '/zh-cn/learn/',
@@ -697,15 +765,7 @@ try {
       until,
       viewport,
     });
-    await checkDirectories({
-      call,
-      click,
-      evaluate,
-      navigate,
-      noOverflow,
-      until,
-      viewport,
-    });
+    await checkDirectories(lessonBrowser);
     await checkTools({
       call,
       click,
@@ -814,6 +874,14 @@ try {
     });
 
     await opticsChecks();
+    await checkClarity(lessonBrowser);
+    await checkExposureLesson(lessonBrowser);
+    await checkReading(lessonBrowser);
+    await checkIllustrations(lessonBrowser);
+    await checkTextContrast(lessonBrowser);
+    await checkHome(lessonBrowser);
+    await checkDelivery(lessonBrowser);
+    await checkTitles(lessonBrowser);
     await viewport(390, 844);
     for (const path of [
       '/',

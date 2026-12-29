@@ -1,6 +1,6 @@
 ---
 title: Film Simulations, Recipes, and RAW Development
-description: Distinguish Fujifilm film simulations, community recipes, RAW development, LUTs, and software presets before choosing a rendering workflow.
+description: Compare three versions of one RAW to tell a Film Simulation change from a white-balance change. Check recipe compatibility, software presets and LUTs.
 translationKey: film-simulations
 category: image-quality
 difficulty: beginner
@@ -10,160 +10,123 @@ prerequisites: [raw-jpeg-exif, white-balance]
 relatedConcepts:
   [film-simulation, film-simulation-recipe, raw, jpeg, white-balance, lut]
 relatedTools: []
-lastReviewed: '2026-10-28'
+lastReviewed: '2026-12-26'
 sources:
   - url: 'https://fujifilm-dsc.com/en/manual/x-t5/menu_shooting/image_quality_setting/'
-    title: 'IMAGE QUALITY SETTING (Still Photography) — FUJIFILM X-T5 Owner’s Manual'
-    locator: 'FILM SIMULATION; GRAIN EFFECT; WHITE BALANCE; TONE CURVE; COLOR; SHARPNESS'
-    accessedOn: '2026-10-28'
-    supports: 'Fujifilm’s camera-side film-simulation choices and their coexistence with separate tone, color, sharpness, grain, and white-balance settings.'
+    title: 'Film Simulation — FUJIFILM X-T5 Owner’s Manual'
+    locator: 'Film Simulation, Grain Effect, White Balance, Tone Curve, Color and Sharpness'
+    accessedOn: '2026-12-26'
+    supports: 'Built-in PROVIA/STANDARD and ASTIA/SOFT options and separate image-quality settings.'
   - url: 'https://fujifilm-dsc.com/en/manual/x-t5/playback/menu_playback/'
-    title: 'The Playback Menu — FUJIFILM X-T5 Owner’s Manual'
-    locator: 'RAW CONVERSION; Saving RAW Pictures in Another Format'
-    accessedOn: '2026-10-28'
-    supports: 'X-T5 RAW conversion and its adjustable film simulation, white-balance, tone, color, and output settings.'
+    title: 'RAW Conversion — FUJIFILM X-T5 Owner’s Manual'
+    locator: 'The Playback Menu, Saving RAW Pictures in Another Format'
+    accessedOn: '2026-12-26'
+    supports: 'Previewing and saving a new copy with chosen Film Simulation, white balance, WB shift and tone settings.'
   - url: 'https://fujixweekly.com/fujifilm-x-trans-v-recipes/'
     title: 'Fujifilm X-Trans V Recipes — Fuji X Weekly'
-    locator: 'Compatibility statement and community recipe directory'
-    accessedOn: '2026-10-28'
-    supports: 'A third-party collection organized for stated camera generations, including X-T5; suggested adaptation of selected earlier-generation recipes rather than universal compatibility.'
+    locator: 'Camera list and exceptions in the introduction'
+    accessedOn: '2026-12-26'
+    supports: 'Third-party scope for this directory, including the X-T5 and adjustments for some earlier recipes.'
   - url: 'https://helpx.adobe.com/photoshop/desktop/save-and-export/export-files-to-different-formats/export-color-lookup-tables.html'
-    title: 'Export color lookup tables in Photoshop — Adobe'
-    locator: 'Color lookup tables; application and color-mode requirements'
-    accessedOn: '2026-10-28'
-    supports: 'LUTs as a way to save and apply color grades in compatible applications, with format and color-mode dependencies.'
+    title: 'Export color lookup tables — Adobe Photoshop'
+    locator: 'Color Lookup Tables and export formats by document color mode'
+    accessedOn: '2026-12-26'
+    supports: 'LUTs for reusing a grade, supported applications, and format limitations by document color mode.'
+  - url: 'https://helpx.adobe.com/lightroom-classic/desktop/process-and-develop-photos/apply-presets.html'
+    title: 'Apply Presets in Lightroom Classic — Adobe'
+    locator: 'Applying and creating presets'
+    accessedOn: '2026-12-26'
+    supports: 'Presets apply saved adjustments in Lightroom Classic.'
 sidebar:
   order: 4
+head:
+  - tag: meta
+    attrs:
+      data-pagefind-meta: search_aliases[content]
+      content: Fujifilm recipe film simulation PROVIA ASTIA WB shift RAW conversion camera picture styles LUT preset
 ---
 
-Why can two JPEGs with the same aperture, shutter speed, and ISO look completely different? The exposure settings describe only part of the result. Color, tone, sharpness, and grain may have received different rendering decisions.
+import StylePair from '@components/learn/StylePair.astro';
 
-**Short answer:** a Fujifilm **Film Simulation** is a named in-camera rendering option. A third-party **Film Simulation Recipe** is a proposed collection of camera settings built around those options. RAW development produces a new rendering later, while LUTs and software presets are other software-side tools—not interchangeable names for the camera menu.
+**A Film Simulation is a built-in camera look. A recipe tells you which settings to combine with it.** If a picture looks warmer, check whether white balance changed too. Try it with the three versions below.
+
+<StylePair locale="en" />
+
+<details name="style-check" data-clarity-choice="style-ac">
+<summary>A and C</summary>
+
+Two settings changed. Even if C looks warmer, you cannot tell how much of the change came from the Film Simulation. Try finding two copies with matching white balance.
+
+</details>
+
+<details name="style-check" data-clarity-choice="style-ab">
+<summary>A and B</summary>
+
+Both use 4500 K. Only the choice between PROVIA and ASTIA changes. Look at the intensity of a red object or the difference between the light and dark sides of a cup. Which version suits you depends on its purpose.
+
+</details>
+
+<details name="style-check" data-clarity-choice="style-bc">
+<summary>B and C</summary>
+
+Both use ASTIA. The only change is white balance, from 4500 K to 5500 K. This pair helps you judge warmth. To compare the two Film Simulations, look for copies with the same white balance.
+
+</details>
 
 ## Start with five different things
 
-| Term                             | Where does it act?                                                              | What should you verify?                                                    |
-| -------------------------------- | ------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
-| **Fujifilm Film Simulation**     | A named option in a compatible Fujifilm camera's image-rendering pipeline       | The camera model, selected option, and related image-quality settings      |
-| **Film Simulation Recipe**       | A third-party set of suggested camera settings                                  | Intended generation/model, every menu item, assumptions, and your own test |
-| **RAW development / conversion** | Processing sensor-oriented data into a rendered image, in-camera or in software | Converter, available controls, input data, and output color management     |
-| **LUT (lookup table)**           | A color-value mapping used by compatible software or devices                    | Input/output expectations, color space, application, and intended purpose  |
-| **Software preset**              | Saved instructions or adjustments within an editing application                 | Supported application/version, available controls, and underlying image    |
-
-A “look” is therefore not one universal file format. Copying a number from a recipe into unrelated software, or applying a LUT as if it were a Fujifilm menu setting, skips the system that gives the instruction meaning.
+| Term                     | What you do                                          | What to check first                                        |
+| ------------------------ | ---------------------------------------------------- | ---------------------------------------------------------- |
+| Fujifilm Film Simulation | Choose a built-in look on the camera                 | Camera model, available looks and other image settings     |
+| Film Simulation Recipe   | Follow someone's suggested combination of settings   | Intended model, each menu item and shooting conditions     |
+| RAW development          | Create a picture from raw data in a camera or editor | File support, processing controls and output format        |
+| LUT (lookup table)       | Map color values using a table                       | Input and output color spaces, application and file format |
+| Software preset          | Apply a saved group of adjustments                   | Which edits it includes and what pictures it is meant for  |
 
 ## What the built-in option actually does
 
-The X-T5 manual lists Film Simulation choices including **PROVIA/STANDARD**, **Velvia/VIVID**, **ASTIA/SOFT**, **CLASSIC CHROME**, **REALA ACE**, black-and-white options, and others. It describes their rendering characters—for example, more vibrant or softer color and contrast—and says to choose a palette according to subject and creative intent.
+On the X-T5, the **FILM SIMULATION** menu includes PROVIA/STANDARD, ASTIA/SOFT and Velvia/VIVID. Fujifilm describes ASTIA as giving softer color and contrast. Try the same scene and look at the particular color or difference in tone that matters to you.
 
-Those descriptions are the manufacturer's rendering guidance, not a promise of identical output on every display or objective proof that one is best for a genre. Film Simulation can be combined with separate tone and sharpness settings. White balance, grain, Color Chrome options, and other image-quality controls can further change the delivered image.
-
-<svg
-  viewBox="0 0 760 330"
-  role="img"
-  aria-label="Four separate rendering paths: a built-in camera simulation, a collection of recipe settings, later RAW development, and a LUT in compatible software"
-  style="max-width:100%;height:auto;background:#171717;border-radius:16px"
->
-  <g font-size="17">
-    <text x="26" y="34" fill="#fbbf24">
-      Built-in Film Simulation
-    </text>
-    <text x="26" y="61" fill="#d4d4d4">
-      One named camera rendering option
-    </text>
-    <path d="M 260 52 H 298" stroke="#fbbf24" stroke-width="2" />
-    <text x="314" y="59" fill="#ffffff">
-      camera JPEG / HEIF
-    </text>
-    <text x="26" y="109" fill="#fbbf24">
-      Third-party recipe
-    </text>
-    <text x="26" y="136" fill="#d4d4d4">
-      Simulation + WB + tone + other settings
-    </text>
-    <path d="M 418 127 H 456" stroke="#fbbf24" stroke-width="2" />
-    <text x="472" y="134" fill="#ffffff">
-      a complete setup to test
-    </text>
-    <text x="26" y="184" fill="#fbbf24">
-      RAW development
-    </text>
-    <text x="26" y="211" fill="#d4d4d4">
-      Sensor-oriented data processed after capture
-    </text>
-    <path d="M 386 202 H 424" stroke="#fbbf24" stroke-width="2" />
-    <text x="440" y="209" fill="#ffffff">
-      a newly rendered copy
-    </text>
-    <text x="26" y="259" fill="#fbbf24">
-      LUT in compatible software
-    </text>
-    <text x="26" y="286" fill="#d4d4d4">
-      Defined input colors → mapped output colors
-    </text>
-    <text x="448" y="276" fill="#a3a3a3">
-      Different paths; not equivalent files.
-    </text>
-    <text x="26" y="316" fill="#a3a3a3">
-      Workflow concept only — not a color or film-match simulation.
-    </text>
-  </g>
-</svg>
-
-The diagram does not imply that these routes must be mutually exclusive. For example, a camera-generated image can later be edited, and a RAW conversion can offer a film-simulation control. It shows why the **name of the look does not describe the entire processing path**.
+You can also adjust grain, tone curve, sharpness, white balance and WB shift separately. Different settings can leave two JPEGs looking different even if they use the same Film Simulation.
 
 ## A recipe is a hypothesis to test
 
-Fuji X Weekly organizes one recipe directory for fifth-generation Fujifilm cameras and explicitly lists the X-T5. That is a **third-party compatibility statement for that collection**, not proof that every recipe works on every Fujifilm camera or renders identically across sensors and firmware.
+Go to the author's own page. For example, the Fuji X Weekly X-Trans V directory lists the X-T5 and describes adjustments for some earlier recipes. That tells you the author's intended scope. Compare each setting with the options on your camera.
 
-Before trying a recipe, record:
-
-1. The author and exact recipe URL, rather than relying on a reposted screenshot.
-2. The intended camera generation and model, plus any stated exceptions or substitutions.
-3. Every required setting: Film Simulation, white balance and WB shift, tone curve, color, grain, and other named options.
-4. Capture assumptions such as lighting, exposure approach, ISO-related restrictions, and whether the examples show JPEGs or later edits.
-5. Which options your own camera actually provides. Do not silently replace an unavailable setting and still call the result the same recipe.
-
-A recipe name may evoke a real film stock, but the name alone is not evidence of a measured match to film. Sensor data, illumination, processing, output medium, and viewing conditions remain different.
+- Check the model, firmware and any exceptions the author lists. If an option is missing, label your substitution as a variation.
+- Record the Film Simulation, white balance, WB shift, tone, color, grain and any other settings the author names.
+- Check the lighting, exposure and ISO assumptions. Look for whether the examples are camera JPEGs or later edits. Naming a recipe after a film cannot guarantee a match.
 
 ## Example: isolate one rendering choice
 
-This is a **proposed comparison**, not a sample photograph or a recommended look. On an X-T5, photograph a stationary scene with skin-tone-colored, green, and neutral objects under steady light. Keep aperture, exposure time, ISO, focus, framing, and white balance fixed.
+On an X-T5, display a RAW picture in playback and choose **RAW CONVERSION**. Start from that same RAW file twice, following [versions A and B above](#style-pair). Keep file type, color, tone curve, sharpness, grain, white balance and WB shift fixed. Press **Q** to preview and **MENU/OK** to save a copy. Compare at the same size on the same screen.
 
-First choose **PROVIA/STANDARD** as a documented baseline. Save a JPEG, then change only Film Simulation to **ASTIA/SOFT**, leaving tone curve, color, sharpness, grain, and white balance unchanged. Compare the two outputs and describe the actual differences you can observe. Do not infer that all landscapes or portraits must use either option.
-
-Next, if you saved RAW, open the playback menu's **RAW CONVERSION** on the X-T5. The manual lists Film Simulation, White Balance, WB Shift, Tone Curve, Color, Sharpness, and other controls for creating a converted copy. Change one variable at a time, save separately labeled copies, and retain the original capture for further work.
-
-The availability and behavior of these controls are camera-specific. Other manufacturers may call their camera-side looks Picture Styles, Creative Looks, or something else; a shared marketing word does not establish matching processing.
+No RAW file? Use a stationary subject in steady light. Fix camera position, aperture, shutter time, ISO and white balance. Change just the camera's picture style for the second frame. On a phone, compare two built-in styles on copies of one photo. Check whether the app adjusts brightness automatically too.
 
 ## Where LUTs and software presets fit
 
-A LUT maps color values according to a defined table. Some LUTs serve technical transforms; others store a creative color grade. Adobe's documentation notes application, format, and color-mode considerations for exported LUTs. The same file is not automatically a valid camera recipe or a meaningful correction for every input image.
+A lookup table maps input colors to output colors. Adobe Photoshop can export a grade as a LUT. The format choices depend on the document's color mode. Check the input the author expects. A finished photograph and video awaiting conversion may need quite different treatment.
 
-A software preset may instead save sliders, curves, profiles, or other application-specific adjustments. Some preset systems use LUTs internally, but the terms are not synonymous. Before applying either, identify the expected input, output color space, software, and whether it was designed for a JPEG, a log video, or a particular RAW conversion workflow.
+A Lightroom Classic preset can apply several adjustments together, including exposure and color. Even if two presets have similar names, inspect what each changes. The settings in a camera recipe may have no direct counterpart in software.
 
 ## Common misconceptions
 
-- **“Film Simulation changes the physical light reaching the sensor.”** It is a rendering choice. Aperture, exposure time, illumination, and ISO need their own analysis.
-- **“A recipe is just the Film Simulation name.”** Recipes commonly depend on several settings, including white-balance shift and tone controls.
-- **“A recipe with a film name proves a film-identical result.”** A creative name is not a measurement of equivalence.
-- **“All recipes are compatible across every Fujifilm generation.”** Menu options and stated compatibility differ; check each source and camera.
-- **“A LUT, a preset, and a Film Simulation are the same thing in different apps.”** They belong to different processing systems and input assumptions.
-- **“Saving RAW makes the in-camera look meaningless.”** An immediate JPEG can be useful, while RAW preserves a separate development route. The choice depends on the workflow you need.
+- Changing Film Simulation will not add light to the sensor during capture. Test [exposure changes](../../exposure/exposure-stops/) separately.
+- You may want to keep a camera JPEG you like alongside the RAW. Another editor can offer a different starting point and controls.
+- A recipe can save time. To explain a change in your picture, try its settings separately.
 
 ## Practice: compare before you collect looks
 
-Use the fixed scene above and create two outputs that differ in **one** rendering choice. Note the complete settings and the viewing conditions. Write one sentence about color, one about highlight/shadow contrast, and one about whether the result fits your purpose. Avoid adding grain or changing white balance until you can describe the first comparison.
-
-If you want to test a community recipe, choose one that explicitly addresses your camera generation. Follow its attribution link, check every setting, and compare it with your baseline under the same illumination. If a control is missing, stop and record the incompatibility instead of guessing. There is no need to download an app or pay for a collection to learn the distinction.
+First compare A with B, then B with C. Pick one visible difference. Say which setting changed, where you see it and why you would keep or undo the change. Finding no clear difference is a useful observation too. Without a camera, use the choices above to practice matching pairs.
 
 ## Continue
 
-Review [White Balance and Color Temperature](../white-balance/) to isolate a major color variable and [RAW, JPEG, HEIF, and EXIF](../raw-jpeg-exif/) to distinguish data from rendered files. For the brightness side of the capture, use [Exposure Stops](../../exposure/exposure-stops/). The [X-T5 equipment guide](../../../gear/fujifilm-x-t5/) provides the official documentation entry point.
+Return to [two white-balance comparisons](../white-balance/#kelvin-pair) or [try one warmer or cooler edit](../../workflow/lightweight-editing/#edit-balance). Check [file formats](../raw-jpeg-exif/) before saving your originals and copies. The [X-T5 guide](../../../gear/fujifilm-x-t5/) links to the camera manual.
 
 ## Sources
 
-- [FUJIFILM X-T5 Owner’s Manual: IMAGE QUALITY SETTING — FILM SIMULATION](https://fujifilm-dsc.com/en/manual/x-t5/menu_shooting/image_quality_setting/)
-- [FUJIFILM X-T5 Owner’s Manual: Playback Menu — RAW CONVERSION](https://fujifilm-dsc.com/en/manual/x-t5/playback/menu_playback/)
-- [Fuji X Weekly: Fujifilm X-Trans V Recipes](https://fujixweekly.com/fujifilm-x-trans-v-recipes/) — third-party recipe directory and its own compatibility statement
-- [Adobe: Export color lookup tables in Photoshop](https://helpx.adobe.com/photoshop/desktop/save-and-export/export-files-to-different-formats/export-color-lookup-tables.html)
+- [Film Simulation — FUJIFILM X-T5 Owner’s Manual](https://fujifilm-dsc.com/en/manual/x-t5/menu_shooting/image_quality_setting/)
+- [RAW Conversion — FUJIFILM X-T5 Owner’s Manual](https://fujifilm-dsc.com/en/manual/x-t5/playback/menu_playback/)
+- [Fujifilm X-Trans V Recipes — Fuji X Weekly](https://fujixweekly.com/fujifilm-x-trans-v-recipes/)
+- [Export color lookup tables — Adobe Photoshop](https://helpx.adobe.com/photoshop/desktop/save-and-export/export-files-to-different-formats/export-color-lookup-tables.html)
+- [Apply Presets in Lightroom Classic — Adobe](https://helpx.adobe.com/lightroom-classic/desktop/process-and-develop-photos/apply-presets.html)

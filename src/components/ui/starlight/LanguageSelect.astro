@@ -1,0 +1,99 @@
+---
+import Select from '@astrojs/starlight/components/Select.astro';
+import {
+  alternatePaths,
+  LOCALE_INFO,
+  MARKETING_LOCALES,
+  splitLocale,
+} from '@utils/locale';
+
+const { locale } = splitLocale(Astro.url.pathname);
+const paths = alternatePaths(Astro.url.pathname);
+const other = locale === 'en' ? 'zh-cn' : 'en';
+---
+
+<!-- The router replaces this element, but keeps the surrounding header.
+     Keep the fallback and its translated options in the same replacement. -->
+<starlight-lang-select data-lesson-language>
+  <a
+    href={paths[other]}
+    lang={LOCALE_INFO[other].lang}
+    hreflang={LOCALE_INFO[other].lang}
+  >
+    {LOCALE_INFO[other].label}
+  </a>
+  <span data-language-picker hidden>
+    <Select
+      icon="translate"
+      label={Astro.locals.t('languageSelect.accessibleLabel')}
+      options={MARKETING_LOCALES.map(code => ({
+        value: paths[code],
+        selected: code === locale,
+        label: LOCALE_INFO[code].label,
+      }))}
+      width="7em"
+    />
+  </span>
+</starlight-lang-select>
+
+<style>
+  a:not([hidden]) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: var(--sl-color-text-accent);
+  }
+</style>
+
+<script>
+  function prepareLanguageMenu() {
+    for (const box of document.querySelectorAll<HTMLElement>(
+      '[data-lesson-language]'
+    )) {
+      const link = box.querySelector('a');
+      const picker = box.querySelector<HTMLElement>('[data-language-picker]');
+      const select = picker?.querySelector('select');
+      if (!link || !picker || !select) continue;
+      // Back/forward cache can restore the value chosen on the last visit.
+      const defaultValue =
+        select.querySelector<HTMLOptionElement>('option[selected]')?.value;
+      if (defaultValue) select.value = defaultValue;
+      if (!picker.hidden) continue;
+      select.addEventListener('change', () => {
+        if (select.value !== link.pathname) return;
+        const url = new URL(link.href);
+        if (location.hash) {
+          const source = document.querySelector<HTMLMetaElement>(
+            'meta[name="pfg-sections"]'
+          );
+          const pairs = new Map<string, string>(
+            JSON.parse(source?.content || '[]')
+          );
+          try {
+            const hash = decodeURIComponent(location.hash.slice(1));
+            const linked = document.getElementById(hash);
+            const id = linked?.hasAttribute('data-section-alias')
+              ? (linked.parentElement?.id ?? hash)
+              : hash;
+            // Shared activity IDs stay stable. Translated headings keep their
+            // own URLs. An unknown fragment should not leave a broken link.
+            const translated = pairs.get(id);
+            if (translated) url.hash = translated;
+            else if (
+              document.getElementById(id)?.hasAttribute('data-learn-target')
+            )
+              url.hash = id;
+          } catch {
+            // A malformed incoming fragment should never prevent translation.
+          }
+        }
+        location.assign(url);
+      });
+      link.hidden = true;
+      picker.hidden = false;
+    }
+  }
+  prepareLanguageMenu();
+  document.addEventListener('astro:page-load', prepareLanguageMenu);
+  window.addEventListener('pageshow', prepareLanguageMenu);
+</script>

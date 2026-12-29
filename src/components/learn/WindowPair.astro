@@ -1,0 +1,146 @@
+---
+import type { MarketingLocale } from '@utils/locale';
+interface Props {
+  locale: MarketingLocale;
+}
+const zh = Astro.props.locale === 'zh-cn';
+const titles = zh
+  ? ['书边碰到杯沿', '两条边分开了']
+  : ['Edges touching', 'A gap between the edges'];
+const label = zh
+  ? '比较书的右边和杯口左侧'
+  : 'Compare the right edge of the book with the left edge of the cup';
+---
+
+<figure class="window-pair not-content" data-window-pair>
+  <figcaption>{label}</figcaption>
+  <div class="frames">
+    {[0, -42].map((shift, index) => (
+      <div class="frame" data-position={index === 0 ? 'original' : 'shifted'}>
+        <svg viewBox="0 0 320 201" role="img" aria-label={titles[index]}>
+          <defs>
+            <linearGradient id={`wall-${index}`} x1="0" x2="1" y1="0" y2=".35">
+              <stop stop-color="#fff4d8" />
+              <stop offset="1" stop-color="#a3b7ac" />
+            </linearGradient>
+            <linearGradient id={`glaze-${index}`}>
+              <stop stop-color="#fbf4dd" />
+              <stop offset=".17" stop-color="#fffdf2" />
+              <stop offset=".72" stop-color="#e6e0d3" />
+              <stop offset="1" stop-color="#c3c7bb" />
+            </linearGradient>
+          </defs>
+          <rect width="320" height="201" fill={`url(#wall-${index})`} />
+          <path d="M0 100H320V201H0Z" fill="#c2976c" />
+          <path d="M0 101H320V148L0 117Z" fill="#655132" opacity=".15" />
+          <g transform={`translate(${shift + 38} 0)`} data-book>
+            <path
+              d="M19 118L107 124L198 116L103 107Z"
+              fill="#654d32"
+              opacity=".5"
+            />
+            <path
+              data-book-edge
+              d="M19 27L28 22L107 30V124L19 118Z"
+              fill="#195756"
+            />
+            <path d="M20 27L29 23L107 30L97 34Z" fill="#fde8b8" />
+            <path d="M19 27L97 34V124L19 118Z" fill="#1d6865" />
+            <path d="M25 30V118" stroke="#114041" stroke-width="3" />
+            <path
+              d="M35 55L83 59M35 61L66 64"
+              stroke="#f6d492"
+              stroke-width="2"
+            />
+            <circle cx="59" cy="84" r="9" fill="#e0b96a" />
+          </g>
+          <ellipse
+            cx="226"
+            cy="163"
+            rx="80"
+            ry="12"
+            fill="#705134"
+            opacity=".48"
+          />
+          <g data-cup transform="translate(38 0)">
+            <path
+              d="M205 103C256 82 251 145 202 146"
+              fill="none"
+              stroke="#d5d7c8"
+              stroke-width="12"
+            />
+            <path
+              d="M205 100C254 82 249 139 204 144"
+              fill="none"
+              stroke="#fff8e1"
+              stroke-width="4"
+            />
+            <path
+              d="M107 86Q109 157 128 163Q159 171 192 163Q211 157 213 86Z"
+              fill={`url(#glaze-${index})`}
+            />
+            <ellipse cx="160" cy="86" rx="53" ry="10.5" fill="#fffcec" />
+            <ellipse cx="160" cy="86" rx="49" ry="8" fill="#cbcbc1" />
+            <ellipse cx="160" cy="88" rx="45" ry="5.7" fill="#63371f" />
+            <path
+              d="M125 88Q153 82 185 86"
+              fill="none"
+              stroke="#d6944d"
+              stroke-width="1.8"
+              stroke-linecap="round"
+            />
+            <path
+              d="M115 132Q159 146 205 132"
+              fill="none"
+              stroke="#a45526"
+              stroke-width="3"
+            />
+          </g>
+        </svg>
+        <p>
+          <b>{index === 0 ? 'A' : 'B'}</b> {titles[index]}
+        </p>
+      </div>
+    ))}
+  </div>
+  <p class="caption">
+    {zh
+      ? '构图示意。两图中的杯子一样大，只比较书边与杯沿的位置。'
+      : 'Framing sketch. The cup stays the same size so you can compare the two edges.'}
+  </p>
+</figure>
+<style>
+  .window-pair {
+    margin-block: 1.15rem;
+    line-height: 1.55;
+  }
+  figcaption {
+    font-weight: 650;
+    color: var(--sl-color-white);
+  }
+  .frames {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: 0.8rem;
+    margin-top: 0.65rem;
+  }
+  svg {
+    display: block;
+    border-radius: 0.6rem;
+    width: 100%;
+    height: auto;
+  }
+  p {
+    font-size: 0.94rem;
+    margin: 0.45rem 0 0;
+  }
+  b {
+    color: var(--sl-color-text-accent);
+    margin-right: 0.35rem;
+  }
+  .caption {
+    margin-top: 0.65rem;
+    font-size: 0.875rem;
+    color: var(--sl-color-gray-2);
+  }
+</style>

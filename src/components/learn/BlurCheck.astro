@@ -1,0 +1,193 @@
+---
+import bookmarks from '@data/lesson-bookmarks.json';
+import { blurCopy, blurRoutes } from '@copy/blur-check';
+import { localePath, type MarketingLocale } from '@utils/locale';
+
+interface Props {
+  locale: MarketingLocale;
+}
+const { locale } = Astro.props;
+const t = blurCopy[locale];
+const route =
+  locale === 'en'
+    ? 'learn/exposure/shutter-speed'
+    : 'zh-cn/learn/exposure/shutter-speed';
+const ids = Object.keys(blurRoutes) as (keyof typeof blurRoutes)[];
+---
+
+<section class="blur-check not-content" aria-labelledby="blur-check">
+  <h2 id="blur-check" tabindex="-1" data-learn-target>
+    {bookmarks[route]['blur-check'].map(id => (
+      <span id={id} aria-hidden="true" data-section-alias></span>
+    ))}
+    {t.title}
+  </h2>
+  <p>{t.intro}</p>
+  <div class="choices">
+    {ids.map(id => {
+      const item = t.clues[id];
+      return (
+        <details data-blur-clue={id}>
+          <summary>
+            <svg
+              width="60"
+              height="38"
+              viewBox="0 0 60 38"
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-width="2"
+            >
+              {id === 'motion' || id === 'shake' ? (
+                <>
+                  <path d="M14 32V19 M5 18V6H23V18Z M10 12H18" />
+                  <g class="accent">
+                    <circle cx="47" cy="26" r="8" />
+                    <path d="M47 23v6 M44 26h6 M28 21h9 M24 26h11 M31 31h6" />
+                  </g>
+                  {id === 'shake' && (
+                    <path
+                      d="M1 7h18v12H1z M10 20v12 M36 19a8 8 0 1 0 0 14"
+                      opacity=".55"
+                    />
+                  )}
+                </>
+              ) : id === 'focus' ? (
+                <>
+                  <path
+                    d="M5 18h18l-2 13H7Z M23 21q10-2 3 7l-4 1"
+                    opacity=".55"
+                    stroke-dasharray="2 4"
+                  />
+                  <path
+                    class="accent"
+                    d="M35 11v-6h6 M49 5h6v6 M35 19v6h6 M49 25h6v-6 M40 12h10 M40 17h6"
+                  />
+                </>
+              ) : (
+                <>
+                  <rect x="5" y="5" width="33" height="26" rx="2" />
+                  <path d="M8 26l9-10 6 5 5-6 6 6" />
+                  <rect
+                    class="accent"
+                    x="42"
+                    y="19"
+                    width="14"
+                    height="12"
+                    rx="2"
+                  />
+                </>
+              )}
+            </svg>
+            <span>{item.observation}</span>
+          </summary>
+          <div class="response">
+            <p>{item.possible}</p>
+            <p>
+              <strong>{t.tryLabel}</strong> {item.change}
+            </p>
+            <p>
+              <strong>{t.compareLabel}</strong> {item.inspect}
+            </p>
+            <a href={localePath(locale, blurRoutes[id])}>
+              {item.link}
+              <span aria-hidden="true"> →</span>
+            </a>
+          </div>
+        </details>
+      );
+    })}
+  </div>
+</section>
+<style>
+  .blur-check {
+    margin: 1.4rem 0 1.8rem;
+  }
+  h2 {
+    font-weight: 700;
+    color: var(--sl-color-white);
+    font-size: 1.35rem;
+    line-height: 1.3;
+  }
+  p {
+    margin: 0.45rem 0 0;
+    line-height: 1.6;
+  }
+  .choices {
+    margin-top: 0.85rem;
+  }
+  details {
+    border-top: 1px solid var(--sl-color-gray-5);
+  }
+  details:last-child {
+    border-bottom: 1px solid var(--sl-color-gray-5);
+  }
+  summary {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 3.5rem;
+    padding: 0.45rem 0.25rem;
+    cursor: pointer;
+    font-weight: 600;
+    line-height: 1.45;
+    color: var(--sl-color-white);
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary::after {
+    margin-inline: 0.25rem 0.35rem;
+    content: '';
+    border-inline-end: 2px solid;
+    border-bottom: 2px solid;
+    width: 0.55rem;
+    height: 0.55rem;
+    transform: rotate(45deg);
+    flex-shrink: 0;
+  }
+  details[open] summary::after {
+    transform: rotate(225deg);
+  }
+  summary:hover,
+  details[open] summary,
+  .accent {
+    color: var(--sl-color-text-accent);
+  }
+  summary span {
+    flex: 1;
+  }
+  svg {
+    flex: none;
+    color: var(--sl-color-gray-2);
+  }
+  .response {
+    padding: 0 0.8rem 0.45rem 1rem;
+    border-left: 3px solid var(--sl-color-text-accent);
+  }
+  strong {
+    margin-inline-end: 0.35rem;
+    color: var(--sl-color-white);
+  }
+  a {
+    display: inline-block;
+    padding: 0.65rem 0;
+    line-height: 1.5;
+    text-decoration: underline;
+    text-underline-offset: 0.22em;
+    color: var(--sl-color-text-accent);
+  }
+  :is(summary, a):focus-visible {
+    outline: 2px solid var(--sl-color-text-accent);
+    outline-offset: 2px;
+  }
+  @media (max-width: 28rem) {
+    svg {
+      width: 44px;
+    }
+    summary {
+      gap: 0.55rem;
+    }
+  }
+</style>

@@ -1,0 +1,111 @@
+---
+import { getCopy } from '@/copy';
+import { localePath, type MarketingLocale } from '@utils/locale';
+
+interface Props {
+  locale: MarketingLocale;
+}
+
+const { locale } = Astro.props;
+const copy = getCopy(locale).home.questions;
+const topics = [
+  ['blur', '/learn/exposure/shutter-speed/#blur-check'],
+  ['brightness', '/learn/exposure/exposure-compensation/'],
+  ['colour', '/learn/image-quality/white-balance/#kelvin-pair'],
+  ['background', '/learn/sensor-lens/depth-of-field/'],
+] as const;
+---
+
+<nav
+  class="photo-questions not-content"
+  data-photo-questions
+  aria-label={copy.heading}
+>
+  <p>{copy.heading}</p>
+  <ul>
+    {topics.map(([topic, path]) => (
+      <li>
+        <a href={localePath(locale, path)} data-question={topic}>
+          {copy[topic]}
+          <span aria-hidden="true">→</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>
+
+<style>
+  .photo-questions {
+    --question-ink: #404040;
+    --question-link: #854309;
+    --question-rule: #d4d4d4;
+    border-top: 1px solid var(--question-rule);
+    margin-block-start: 1.375rem;
+    padding-block-start: 1rem;
+    min-width: 0;
+    container-type: inline-size;
+  }
+  :global(html.dark) .photo-questions,
+  :global(html[data-theme='dark']) .photo-questions {
+    --question-ink: #e5e5e5;
+    --question-link: #fcd34d;
+    --question-rule: #525252;
+  }
+  p {
+    color: var(--question-ink);
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.5;
+    margin: 0;
+  }
+  ul {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    margin: 0.25rem 0 0;
+    list-style: none;
+    padding: 0;
+    gap: 0 1rem;
+  }
+  @container (min-width: 17.5rem) {
+    :global(html[lang='zh-CN']) ul {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @container (min-width: 24rem) {
+    ul {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  li {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+  }
+  a {
+    display: inline-flex;
+    gap: 0.35rem;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0.25rem 0;
+    color: var(--question-link);
+    font-size: 0.975rem;
+    line-height: 1.45;
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 0.075em;
+    text-underline-offset: 0.18em;
+  }
+  a:hover {
+    text-decoration-thickness: 0.14em;
+  }
+  a:focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+    border-radius: 0.25rem;
+  }
+  span {
+    display: inline-block;
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+</style>

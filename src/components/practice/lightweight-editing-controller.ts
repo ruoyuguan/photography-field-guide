@@ -3,6 +3,7 @@ import type { MarketingLocale } from '@utils/locale';
 import {
   createLightweightEditingStore,
   isLightweightEditingReady,
+  nextEditingCheck,
   LIGHTWEIGHT_EDITING_STORAGE_KEY,
   type LightweightEditingProgress,
 } from '@utils/practice/lightweight-editing-progress';
@@ -12,8 +13,9 @@ export const lightweightEditingUi = {
     notStarted: 'Not started',
     inProgress: 'In progress',
     completed: 'Review completed',
+    saved: 'Previous review complete · new prediction pending',
     storagePersistent:
-      'Only your checked items and answer ID are stored in this browser. Photos, file names, dimensions, notes, and metadata never enter this page.',
+      'This browser saves your submitted choice, result, whether you opened the answer, checks and progress. Photos, filenames, dimensions, notes and metadata stay out of the exercise.',
     storageRecovered:
       'Invalid or outdated saved items were reset safely. Review the checklist before continuing; no photo information was read.',
     storageMemory:
@@ -25,10 +27,16 @@ export const lightweightEditingUi = {
       'This practice was reset. Other task progress and preferences were preserved.',
     resetMemory:
       'This page was reset, but browser storage is unavailable. An older saved copy may remain; no other task or preference was changed.',
-    requirements:
-      'To mark the review complete: solve the prediction, finish all three local steps, and check all three self-review statements.',
+    pending:
+      'Check your prediction before finishing. This choice is still unsubmitted.',
+    prediction:
+      'Check your prediction first. Use the hint or answer if needed, then try again.',
+    step: (n: number) => `Try step ${n} on your copy, then check it off.`,
+    reflection: (n: number) =>
+      `Review item ${n}. Tick it only if you checked it yourself.`,
+    jump: 'Go to this item',
     ready:
-      'The process checklist is ready. Mark it complete only after your local review; this is not an aesthetic score.',
+      'You have checked all three steps and reviewed the results. You can finish now.',
     completion:
       'Review marked complete. Keep the source and backup so you can revisit every decision.',
   },
@@ -36,8 +44,9 @@ export const lightweightEditingUi = {
     notStarted: '未开始',
     inProgress: '进行中',
     completed: '复盘已完成',
+    saved: '上次复盘已完成，新选择待检查',
     storagePersistent:
-      '此浏览器只保存勾选项与答案 ID。照片、文件名、尺寸、笔记和元数据都不会进入本页。',
+      '此浏览器记录你提交的选项、正误、是否展开过答案、勾选项和完成状态。练习不读取照片、文件名、尺寸、笔记或元数据。',
     storageRecovered:
       '无效或过期的保存项已安全重置。继续前请复核清单；本站没有读取任何照片信息。',
     storageMemory:
@@ -48,9 +57,12 @@ export const lightweightEditingUi = {
     resetDone: '本练习已重置，其他任务进度与偏好设置均已保留。',
     resetMemory:
       '本页已重置，但浏览器存储不可用，旧的保存副本可能仍在；其他任务与偏好设置未改变。',
-    requirements:
-      '标记复盘完成前，请答对预测题、完成三项本地操作，并勾选三项自主复盘。',
-    ready: '流程清单已齐全。完成本地复盘后再标记；这不是审美评分。',
+    pending: '请点“检查预测”。刚选的答案还没有提交。',
+    prediction: '先检查预测。答错了可以看提示或解释，再选一次。',
+    step: (n: number) => `在副本上试试第 ${n} 步，做完再勾选。`,
+    reflection: (n: number) => `回看第 ${n} 项复盘，亲自核对过再勾选。`,
+    jump: '回到这一项',
+    ready: '三个步骤和三项复盘都已核对，可以完成练习了。',
     completion: '复盘已标记完成。保留原片和备份，以后仍可重审每个决定。',
   },
 } as const;
@@ -75,17 +87,26 @@ function initialize(root: HTMLElement): void {
   let completionFeedback: string | null = null;
   let draftChoiceId = store.getState().prediction.choiceId;
   let hasDraftChoice = false;
+  const jump = root.querySelector<HTMLButtonElement>('[data-next-check]');
+  let pendingTarget: HTMLElement | null = null;
+  jump?.addEventListener('click', () => {
+    pendingTarget?.focus({ preventScroll: true });
+    pendingTarget?.scrollIntoView({ block: 'center', behavior: 'instant' });
+  });
 
   const render = () => {
     const progress = store.getState();
+    const next = nextEditingCheck(progress, hasDraftChoice);
     const status = root.querySelector('[data-mission-status]');
     if (status)
       status.textContent =
-        progress.status === 'completed'
-          ? ui.completed
-          : progress.status === 'in-progress'
-            ? ui.inProgress
-            : ui.notStarted;
+        hasDraftChoice && progress.status === 'completed'
+          ? ui.saved
+          : progress.status === 'completed'
+            ? ui.completed
+            : progress.status === 'in-progress'
+              ? ui.inProgress
+              : ui.notStarted;
 
     const notice = root.querySelector<HTMLElement>('[data-storage-notice]');
     if (notice) {
@@ -137,35 +158,45 @@ function initialize(root: HTMLElement): void {
     }
     const retry = root.querySelector<HTMLButtonElement>('[data-retry-answer]');
     if (retry)
-      retry.hidden = !(
-        progress.prediction.choiceId && !progress.prediction.solved
-      );
+      retry.hidden =
+        hasDraftChoice ||
+        !(progress.prediction.choiceId && !progress.prediction.solved);
 
     const complete = root.querySelector<HTMLButtonElement>(
       '[data-complete-mission]'
     );
     if (complete) {
-      complete.disabled = !isLightweightEditingReady(progress);
+      complete.disabled = next !== null;
       complete.textContent =
-        progress.status === 'completed'
+        !hasDraftChoice && progress.status === 'completed'
           ? ui.completed
           : (complete.dataset.label ?? '');
       complete.setAttribute(
         'aria-pressed',
-        String(progress.status === 'completed')
+        String(!hasDraftChoice && progress.status === 'completed')
       );
     }
     const completion = root.querySelector<HTMLElement>(
       '[data-completion-feedback]'
     );
-    if (completion)
-      completion.textContent =
-        completionFeedback ??
-        (progress.status === 'completed'
-          ? ui.completion
-          : isLightweightEditingReady(progress)
-            ? ui.ready
-            : ui.requirements);
+    let message: string =
+      progress.status === 'completed' ? ui.completion : ui.ready;
+    pendingTarget = null;
+    if (next?.kind === 'prediction') {
+      message = hasDraftChoice ? ui.pending : ui.prediction;
+      pendingTarget = root.querySelector<HTMLElement>(
+        hasDraftChoice ? '[data-check-answer]' : '[data-prediction-heading]'
+      );
+    } else if (next) {
+      const step = next.kind === 'step';
+      message = step ? ui.step(next.index + 1) : ui.reflection(next.index + 1);
+      pendingTarget =
+        root.querySelectorAll<HTMLInputElement>(
+          step ? '[data-observation-step]' : '[data-reflection-check]'
+        )[next.index] ?? null;
+    }
+    if (jump) jump.hidden = !pendingTarget || completionFeedback !== null;
+    if (completion) completion.textContent = completionFeedback ?? message;
   };
 
   form.addEventListener('submit', event => {
@@ -193,8 +224,9 @@ function initialize(root: HTMLElement): void {
     .forEach(input =>
       input.addEventListener('change', () => {
         draftChoiceId = input.value;
-        hasDraftChoice = true;
-        quizFeedback = '';
+        hasDraftChoice = draftChoiceId !== store.getState().prediction.choiceId;
+        quizFeedback = hasDraftChoice ? '' : null;
+        completionFeedback = null;
         render();
       })
     );
@@ -215,6 +247,7 @@ function initialize(root: HTMLElement): void {
       progress.prediction.revealed = true;
       activate(progress);
     });
+    completionFeedback = null;
     answer.open = true;
     render();
     answer.querySelector('summary')?.focus();
@@ -222,6 +255,7 @@ function initialize(root: HTMLElement): void {
   answer.open = store.getState().prediction.revealed;
   answer.addEventListener('toggle', () => {
     if (!answer.open || store.getState().prediction.revealed) return;
+    completionFeedback = null;
     store.update(progress => {
       progress.prediction.revealed = true;
       activate(progress);
@@ -265,15 +299,13 @@ function initialize(root: HTMLElement): void {
   root
     .querySelector('[data-complete-mission]')
     ?.addEventListener('click', () => {
-      if (!isLightweightEditingReady(store.getState())) {
-        completionFeedback = ui.requirements;
-        render();
-        return;
+      if (!nextEditingCheck(store.getState(), hasDraftChoice)) {
+        store.update(progress => {
+          if (isLightweightEditingReady(progress))
+            progress.status = 'completed';
+        });
       }
-      store.update(progress => {
-        progress.status = 'completed';
-      });
-      completionFeedback = ui.completion;
+      completionFeedback = null;
       render();
     });
   root.querySelector('[data-reset-mission]')?.addEventListener('click', () => {

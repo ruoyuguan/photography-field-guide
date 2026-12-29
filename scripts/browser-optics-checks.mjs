@@ -1,6 +1,5 @@
 import assert from 'node:assert/strict';
-import { mkdir, writeFile } from 'node:fs/promises';
-import { resolve } from 'node:path';
+import { lessonActions } from './browser-lesson-helpers.mjs';
 import { tap } from './browser-touch.mjs';
 
 const sensor = '/learn/sensor-lens/sensor-formats/';
@@ -23,56 +22,12 @@ export async function checkOptics({
   until,
   viewport,
 }) {
-  async function capture(selector, name) {
-    const directory = process.env.PFG_SCREENSHOT_DIR;
-    if (!directory) return;
-    await call('Page.bringToFront', {});
-    await until("document.fonts.status === 'loaded'");
-    await evaluate(`(async () => {
-      const node = document.querySelector('${selector}');
-      await Promise.allSettled(document.getAnimations().filter(a => a.playState === 'running' && a.effect?.getTiming().iterations === 1).map(a => a.finished));
-      node.scrollIntoView({ behavior: 'instant', block: 'center' });
-      await new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)));
-    })()`);
-    await mkdir(directory, { recursive: true });
-    const { data } = await call('Page.captureScreenshot', {
-      format: 'png',
-      captureBeyondViewport: false,
-    });
-    await writeFile(
-      resolve(directory, name + '.png'),
-      Buffer.from(data, 'base64')
-    );
-  }
-
-  async function key(selector, action = 'Enter') {
-    const [key, code, number] =
-      action === 'Space' ? [' ', 'Space', 32] : ['Enter', 'Enter', 13];
-    await evaluate(`(() => {
-      const node = document.querySelector('${selector}');
-      node.scrollIntoView({behavior: 'instant', block: 'center'});
-      node.focus({preventScroll: true});
-    })()`);
-    for (const type of ['keyDown', 'keyUp'])
-      await call('Input.dispatchKeyEvent', {
-        type,
-        key,
-        code,
-        windowsVirtualKeyCode: number,
-        nativeVirtualKeyCode: number,
-      });
-  }
-
-  async function arrived(path) {
-    await until(`location.pathname === '${path}' &&
-      document.documentElement?.lang === '${path.startsWith('/zh-cn/') ? 'zh-CN' : 'en'}' &&
-      document.readyState === 'complete' && !document.documentElement.hasAttribute('data-astro-transition')`);
-  }
-
-  async function follow(selector, path) {
-    await click(selector);
-    await arrived(path);
-  }
+  const { capture, key, arrived, follow } = lessonActions({
+    call,
+    click,
+    evaluate,
+    until,
+  });
 
   async function checkTool(prefix, slug, query, lessons) {
     const path = prefix + '/tools/' + slug + '/';

@@ -6,8 +6,8 @@
     "cameraId": "fujifilm-x-t5",
     "lensId": "fujifilm-xf16-50"
   },
-  "subjectTags": ["official-samples"],
-  "hasExif": "yes",
+  "subjectTags": ["official-samples", "combination"],
+  "hasExif": "unknown",
   "hasOriginalFiles": "unknown",
   "imageRightsNote": {
     "en": "Link only. Photographs remain on the manufacturer's website; no reuse or redistribution rights are claimed.",
@@ -16,16 +16,21 @@
   "verification": {
     "availability": "accessible",
     "identity": "confirmed",
-    "scopeEvidence": "The official lens page includes a sample explicitly captioned FUJIFILM X-T5 with the XF16-50mmF2.8-4.8 R LM WR, including focal length, aperture, shutter speed, and ISO.",
+    "scopeEvidence": "Shiho Kawahara's caption lists FUJIFILM X-T5 and XF16-50mmF2.8-4.8 R LM WR at 50 mm, F4.8, 1/125 s and ISO 400.",
     "rights": {
       "use": "link-only",
       "evidence": "No image is copied into this project."
     },
     "status": "verified",
-    "lastChecked": "2026-10-28",
-    "lastVerified": "2026-10-28",
+    "lastChecked": "2026-12-26",
+    "lastVerified": "2026-12-26",
     "resolvedUrl": "https://www.fujifilm-x.com/global/products/lenses/xf16-50mmf28-48-r-lm-wr/",
-    "evidence": "The camera/lens combination and displayed exposure metadata were checked on the manufacturer page; original downloadable files were not established."
+    "evidence": "Read the captions on the lens product page. No file was downloaded or inspected. Neither embedded metadata nor original-file availability is established."
   },
-  "reviewStatus": "published"
+  "reviewStatus": "published",
+  "scopeNote": {
+    "en": "Look for Shiho Kawahara’s photograph. One caption pairs the X-T5 with the XF16-50mmF2.8-4.8 R LM WR at 50 mm, f/4.8, 1/125 s and ISO 400.",
+    "zh-cn": "找到 Shiho Kawahara 的照片。同一条图注明确列出 X-T5 和 XF16-50mmF2.8-4.8 R LM WR，使用 50 mm、f/4.8、1/125 秒、ISO 400。"
+  },
+  "exposureCaption": "yes"
 }

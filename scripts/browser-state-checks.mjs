@@ -248,15 +248,11 @@ export async function checkState({
     const initialDark = await evaluate(
       `document.documentElement.classList.contains('dark')`
     );
-    await click(
-      `[data-hs-theme-click-value="${initialDark ? 'default' : 'dark'}"]`
-    );
+    await click(`[data-pfg-theme="${initialDark ? 'light' : 'dark'}"]`);
     await until(
       `document.documentElement.classList.contains('dark') === ${!initialDark}`
     );
-    await click(
-      `[data-hs-theme-click-value="${initialDark ? 'dark' : 'default'}"]`
-    );
+    await click(`[data-pfg-theme="${initialDark ? 'dark' : 'light'}"]`);
     await until(
       `document.documentElement.classList.contains('dark') === ${initialDark}`
     );

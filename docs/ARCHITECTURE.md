@@ -41,6 +41,10 @@ Learn 按 `getting-started → sensor-lens → exposure → image-quality → co
 
 ## 3. 内容存储、唯一身份与翻译存在性
 
+2026-12-26 实施补记。当前专题需要成对发布。译文共享 `translationKey`、先修课和相对路径。原生标题使用各自语言的锚点，构建时用实际渲染的标题、层级和顺序生成对应关系。编辑时将同一语义的小节放在同一位置，两边同时调整，检查具体段落能否往返。自动检查只判断结构、目标和焦点，不能判断翻译质量。实践区域用共同的 `data-learn-target` 与稳定 ID。目录、搜索和任务链接须兼容根路径与项目子路径。
+
+工具示例的 `example` 只接受约定名称。语言切换保留所选示例，不将任意手动数值写入网址。主题仅在主动切换后写入 `photography-field-guide:theme:v1`，不改其他网站在同一域名上的旧设置。
+
 建议新增目录仅在对应内容投入使用时创建：
 
 ```text
@@ -218,6 +222,8 @@ interface Verification {
   availability?: 'unchecked' | 'accessible' | 'blocked' | 'broken';
   identity?: 'unchecked' | 'confirmed' | 'mismatch';
   scopeEvidence?: string;
+  exifEvidence?: string;
+  originalFileEvidence?: string;
   rights?: { use: 'link-only' | 'licensed' | 'unknown'; evidence?: string };
   status: 'unreviewed' | 'verified' | 'unavailable' | 'needs-review';
   lastChecked?: string;
@@ -228,6 +234,7 @@ interface Verification {
 
 interface ExternalResource {
   id: string;
+  articleKey?: string;
   title: Localized<string>;
   provider: string;
   providerType: 'official' | 'independent' | 'community';
@@ -259,6 +266,8 @@ interface GalleryLink {
   resourceId: string; // 复用 URL、提供者、来源类型与语言
   scope: GalleryScope;
   subjectTags: string[];
+  scopeNote: Localized<string>;
+  exposureCaption: Availability;
   hasExif: Availability;
   hasOriginalFiles: Availability;
   imageRightsNote: Localized<string>;

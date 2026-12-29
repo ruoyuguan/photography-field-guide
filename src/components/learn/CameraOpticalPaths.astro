@@ -192,7 +192,7 @@ const points = {
     )}
     {points.map(([x, y], index) => (
       <g class="number" transform={`translate(${x} ${y})`}>
-        <circle r="12" />
+        <circle r="14" />
         <text text-anchor="middle" dominant-baseline="central">
           {index + 1}
         </text>
@@ -302,7 +302,7 @@ const points = {
   .number text {
     fill: #171717;
     font:
-      700 15px system-ui,
+      700 21px system-ui,
       sans-serif;
   }
   .path-key {

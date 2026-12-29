@@ -1,6 +1,9 @@
 {
   "id": "sensor",
-  "term": { "en": "Image sensor", "zh-cn": "图像传感器" },
+  "term": {
+    "en": "Image sensor",
+    "zh-cn": "图像传感器"
+  },
   "aliases": {
     "en": ["sensor", "digital sensor"],
     "zh-cn": ["传感器", "感光元件"]
@@ -23,10 +26,10 @@
   "relatedTerms": ["full-frame", "aps-c", "raw"],
   "sources": [
     {
-      "url": "https://www.cambridgeincolour.com/tutorials/camera-sensors.htm",
+      "url": "https://cdn.cambridgeincolour.com/tutorials/camera-sensors.htm",
       "title": "Digital Camera Sensors — Cambridge in Colour",
       "locator": "Photosites and digital conversion",
-      "accessedOn": "2026-10-28",
+      "accessedOn": "2026-12-26",
       "supports": "Photosite light sampling and conversion into digital information."
     }
   ],

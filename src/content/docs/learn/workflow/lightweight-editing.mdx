@@ -1,6 +1,6 @@
 ---
 title: 'Lightweight Editing: Exposure, White Balance, and Crop'
-description: Make three small, reversible comparisons on a protected original, then judge the result at its intended viewing size.
+description: Keep the original. Compare brightness, white balance and crop on a working copy, then inspect the result at its intended viewing size.
 translationKey: lightweight-editing
 category: workflow
 difficulty: beginner
@@ -9,23 +9,28 @@ draft: false
 prerequisites: [raw-jpeg-exif, backup-and-export]
 relatedConcepts: [raw, jpeg, exposure-compensation, white-balance]
 relatedTools: []
-lastReviewed: '2026-12-24'
+lastReviewed: '2026-12-26'
 sources:
   - url: 'https://helpx.adobe.com/lightroom-classic/desktop/help/applying-adjustments-develop-module-basic.html'
     title: 'Edit photos in the Develop module — Adobe Lightroom Classic'
     locator: 'The Develop module; Before/After and History'
-    accessedOn: '2026-12-24'
+    accessedOn: '2026-12-26'
     supports: 'In Lightroom Classic, edits are stored as instructions rather than altering the original file; before/after comparison and history support reversible inspection. Other software requires its own check.'
   - url: 'https://helpx.adobe.com/lightroom-classic/desktop/process-and-develop-photos/image-tone-color.html'
     title: 'Work with image tone and color — Adobe Lightroom Classic'
-    locator: 'Set the white balance; Adjust overall image tonal scale; Preview highlight and shadow clipping'
-    accessedOn: '2026-12-24'
-    supports: 'Exposure changes overall rendered brightness; white-balance choices and clipping inspection are distinct decisions; clipped displayed areas can lack detail.'
+    locator: 'Set the white balance, Specify a neutral area, Temp and Tint controls, tonal scale and clipping'
+    accessedOn: '2026-12-26'
+    supports: 'Neutral sampling, different RAW and JPEG temperature scales, overall brightness and clipping previews.'
   - url: 'https://helpx.adobe.com/lightroom-classic/desktop/help/crop-rotate-straighten.html'
     title: 'Crop and straighten photos — Adobe Lightroom Classic'
     locator: 'Crop a photo'
-    accessedOn: '2026-12-24'
+    accessedOn: '2026-12-26'
     supports: 'Crop boundaries reframe an image; aspect-ratio locking and rotation are separate controls from choosing what the photograph should emphasize.'
+  - url: 'https://helpx.adobe.com/photoshop/desktop/crop-resize-transform/resize-adjust-resolution/image-size-resolution-and-resampling.html'
+    title: 'Image size, resolution, and resampling in Photoshop — Adobe'
+    locator: 'Resampling, Upsampling and Screen versus print size'
+    accessedOn: '2026-12-26'
+    supports: 'With resampling disabled, changing PPI changes the implied print size while keeping the same pixels. Upsampling cannot recover missing detail.'
 sidebar:
   order: 2
 head:
@@ -57,7 +62,7 @@ open, upload, or modify your photograph.
 
 An edit can change how captured information is presented. It cannot move the camera back to a better viewpoint, freeze a subject after the shutter has closed, or guarantee that missing detail will return. Before adjusting a slider, name what you want the viewer to notice and what currently gets in the way.
 
-“Lightweight” does not mean “small changes are always better.” It means learning a few decisions through controlled comparisons. A dramatic interpretation can be intentional too; its value depends on your purpose, not on the distance a slider moved.
+Here, lightweight means making one decision at a time. If you want a silhouette, you may choose to leave the face in shadow. Decide what to keep before moving a slider.
 
 ## 1 · Adjust brightness for a specific need
 
@@ -65,19 +70,24 @@ Look at the important subject, then the brightest and darkest areas that matter.
 
 An exposure adjustment can change how captured data is developed, or the brightness of an image that has already been rendered. Where it acts depends on the file and software. It cannot retroactively add photons to the capture or change the motion and depth of field already recorded. For the camera-side decision, review [Exposure Compensation](../../exposure/exposure-compensation/).
 
-If a highlight is completely blank in the file you are editing, there may be no shape left to recover. RAW can offer different development latitude from an already rendered JPEG, but neither promises unlimited recovery. Inspect the actual file rather than assuming that a “Highlights” slider can reconstruct every window or sky.
+Does the window look white in the preview? Lower the highlights on a separate copy and look for texture. If you have a RAW file and a camera JPEG, try both. A preview can hide detail still in the file. This adjustment cannot recover detail the camera never recorded. Check [histograms and channel clipping](../../exposure/dynamic-range-histograms/), then look at the picture itself.
 
 **Try one comparison:** brighten or darken the copy just enough to answer your stated need. Toggle before/after at the same display size. Ask what became clearer, and whether anything important became harder to see. Do not add contrast, saturation, and sharpening at the same time.
 
 ## 2 · Choose a color interpretation
 
-White balance changes color rendering; it is not a substitute for a brightness adjustment. You might want a white cup to look neutral, preserve the warmth of a cafe, or deliberately retain a colored atmosphere. Those goals can lead to different defensible choices.
+<div id="edit-balance" data-learn-target tabIndex="-1">
+  <strong>
+    Would you keep the warmth of a café or show a neutral white cup?
+  </strong>{' '}
+  Choose your aim before you move the white-balance control.
+</div>
 
-Make one white-balance adjustment while keeping the other adjustment controls fixed. Compare the subject and its surrounding colors, not only a white patch. A global adjustment also cannot make regions illuminated by different lamps share exactly the same light. [White Balance and Color Temperature](../../image-quality/white-balance/) explains source color, compensation, and mixed lighting in more detail.
+Work on a copy. Keep exposure, contrast and picture style fixed. Try one warmer or cooler version. Compare the cup and the table around it. If the cup looks right and the window side still looks blue, the two areas may be under different lights.
 
-RAW often provides more freedom to revisit white balance during development. A JPEG can still be edited, but its existing rendering and more limited latitude matter. “JPEG cannot be adjusted” and “RAW makes every color choice reversible without limits” are both misleading.
+In Lightroom Classic, the **Temp** slider for a JPEG uses a relative scale (−100 to +100). For a RAW file you can use kelvin. If you use the eyedropper, try a light grey patch you expect to be neutral. Avoid a clipped reflection. Explore the [two grey-card comparisons](../../image-quality/white-balance/#kelvin-pair) or [check which style settings changed](../../image-quality/film-simulations/#style-pair).
 
-**Try one comparison:** choose a rendering that serves your stated intention, then return to the source. If you cannot explain what improved, keep the simpler version for now. There is no requirement to neutralize every warm or cool scene.
+**Try one comparison.** Undo the change and toggle between versions. Keep the one that serves your purpose. An unchanged copy is a valid choice.
 
 ## 3 · Crop to clarify, not to follow a template
 
@@ -85,7 +95,7 @@ A crop selects which part of the image to retain. It can exclude a distracting e
 
 Ask whether the retained environment still contributes useful information. Removing everything around a subject may make a clean icon when you actually wanted a sense of place. A fixed aspect ratio can serve a delivery requirement, but it is not a universal composition rule.
 
-Cropping also changes the pixel dimensions available in an exported derivative. It cannot create new detail in the retained area. Straightening and perspective correction are additional operations with their own edge and geometry trade-offs, not things a basic crop automatically fixes.
+Crop a 2400 × 1600 pixel image to the central 1200 × 800. Half the width times half the height leaves a quarter of the pixels. An editor can enlarge the result, but interpolation cannot restore lost detail. Use the [web preview and print example](../backup-and-export/#export-size) to see if you have enough pixels. Straightening or correcting perspective may change the edges again, so check them separately.
 
 **Try one comparison:** draw a boundary that addresses one observed distraction. Compare it with the full frame, then inspect the necessary detail at the intended display or print size. Keep the uncropped source so this remains a reversible decision.
 
@@ -94,12 +104,12 @@ Cropping also changes the pixel dimensions available in an exported derivative. 
 Allow about **10–15 minutes**. Use a protected original and an editor that lets you undo, work on a copy, or save editing instructions separately. No particular application is required.
 
 1. **Prepare and state the purpose.** Keep the original and its backup intact. Make a working or virtual copy. On paper or in your own local notes, finish: “For this photograph, I want the viewer to notice …”. Choose one brightness, color, or framing issue to investigate first.
-2. **Run separate before/after tests.** Try the relevant adjustment, inspect it, and undo before testing the next independent variable. The three pairs above are alternatives for diagnosis, not filters you must stack. If you later combine decisions, retain the ability to revisit each one.
+2. **Run separate before/after tests.** For your own edit, test just what you need. For the full practice, compare brightness, white balance and crop separately. Undo each change so the next test starts from the same picture. You can finish without keeping any adjustment.
 3. **Review at the destination size.** Choose the version that best serves your stated purpose—including the unchanged source if that is your conclusion. Export a separate copy, reopen it, and inspect the actual result rather than relying on an “export complete” message.
 
-This website stores none of those notes, choices, photographs, or metadata. Your completion is a personal review, not an aesthetic score or proof of technical recovery.
+In [Lightweight Editing Practice](../../../practice/lightweight-editing/), predict what happens to the window. Then check your own copy. You can keep the original look.
 
-**Ready for a guided review?** Continue to [Lightweight Editing Practice](../../../practice/lightweight-editing/) for a prediction, local checklists, and self-review. Only checked items and an answer ID are stored in your browser when storage is available; photographs and notes remain local.
+When storage is available, this browser records your submitted choice, result, whether you opened the answer, checklist items and completion status. The exercise never reads your photos, notes or metadata or scores your work.
 
 | The change you tested | Evidence to compare                                                | A reasonable next decision                                                |
 | --------------------- | ------------------------------------------------------------------ | ------------------------------------------------------------------------- |
@@ -130,8 +140,9 @@ Use [Safe Backup and Export](../backup-and-export/) to preserve the original and
 
 ## Sources
 
-The following pages were opened on 2026-12-24. They document software behavior used as examples; the original comparison illustrations and the three-step exercise are not reproductions of Adobe tutorials or sample photographs.
+The following pages were opened on 2026-12-26. They document software behavior used as examples; the original comparison illustrations and the three-step exercise are not reproductions of Adobe tutorials or sample photographs.
 
 - [Adobe: Edit photos in the Develop module](https://helpx.adobe.com/lightroom-classic/desktop/help/applying-adjustments-develop-module-basic.html), especially non-destructive instructions and before/after review.
 - [Adobe: Work with image tone and color](https://helpx.adobe.com/lightroom-classic/desktop/process-and-develop-photos/image-tone-color.html), especially exposure, white balance, and clipping inspection.
 - [Adobe: Crop and straighten photos](https://helpx.adobe.com/lightroom-classic/desktop/help/crop-rotate-straighten.html), especially crop boundaries and separate aspect-ratio and rotation controls.
+- [Adobe on print size, pixels and resampling](https://helpx.adobe.com/photoshop/desktop/crop-resize-transform/resize-adjust-resolution/image-size-resolution-and-resampling.html).

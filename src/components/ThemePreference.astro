@@ -1,0 +1,73 @@
+{/* Run in both heads before paint. Reading a page must never save a preference. */}
+<script is:inline>
+  (() => {
+    if (window.pfgRefreshTheme) {
+      window.pfgRefreshTheme();
+      return;
+    }
+    const key = 'photography-field-guide:theme:v1';
+    const media = matchMedia('(prefers-color-scheme: dark)');
+    let temporary;
+    function read() {
+      if (temporary) return temporary;
+      try {
+        const saved = localStorage.getItem(key);
+        if (saved === 'dark' || saved === 'light') return saved;
+        // The two old layouts wrote separate keys even on first load.
+        // Read them as fallbacks only. Never write outside our namespace.
+        const site = localStorage.getItem('hs_theme');
+        if (site === 'dark' || site === 'light') return site;
+        const guide = localStorage.getItem('starlight-theme');
+        if (guide === 'dark' || guide === 'light') return guide;
+        if (site === 'default') return 'light';
+      } catch {
+        // Some browsers deny even a storage read.
+      }
+      return media.matches ? 'dark' : 'light';
+    }
+
+    function refresh() {
+      const theme = read();
+      const root = document.documentElement;
+      root.dataset.theme = theme;
+      root.classList.toggle('dark', theme === 'dark');
+      for (const button of document.querySelectorAll(
+        'button[data-pfg-theme]'
+      )) {
+        const hide = button.dataset.pfgTheme === theme;
+        button.hidden = hide;
+        button.classList.toggle('hidden', hide);
+      }
+    }
+    window.pfgRefreshTheme = refresh;
+    refresh();
+    document.addEventListener('DOMContentLoaded', refresh, { once: true });
+    document.addEventListener('astro:page-load', refresh);
+    window.addEventListener('pageshow', refresh);
+    media.addEventListener('change', refresh);
+    window.addEventListener('storage', event => {
+      if (event.key === key || event.key === null) {
+        temporary = undefined;
+        refresh();
+      }
+    });
+    document.addEventListener('click', event => {
+      const button = event.target.closest?.('button[data-pfg-theme]');
+      if (!button) return;
+      const choice = button.dataset.pfgTheme;
+      if (choice !== 'dark' && choice !== 'light') return;
+      const hadFocus = document.activeElement === button;
+      try {
+        localStorage.setItem(key, choice);
+        temporary = undefined;
+      } catch {
+        temporary = choice;
+      }
+      refresh();
+      if (hadFocus)
+        button.parentElement
+          .querySelector('button[data-pfg-theme]:not([hidden])')
+          ?.focus({ preventScroll: true });
+    });
+  })();
+</script>

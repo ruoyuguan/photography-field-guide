@@ -1,148 +1,121 @@
 ---
 title: Autofocus, Focus Modes, and Focus Areas
-description: Choose when and where the camera should focus while keeping focus, depth of field, and motion blur distinct.
+description: Learn where to place the focus point, when to use AF-S or AF-C, and how to test why the background looks sharper than your subject.
 translationKey: autofocus
 category: image-quality
 difficulty: beginner
 reviewStatus: published
 draft: false
-prerequisites: [digital-camera-works, depth-of-field]
+prerequisites: [digital-camera-works, depth-of-field, shutter-speed]
 relatedConcepts:
   [autofocus, af-s, af-c, manual-focus, focus-area, depth-of-field]
 relatedTools: []
-lastReviewed: '2026-10-28'
+lastReviewed: '2026-12-26'
 sources:
   - url: 'https://fujifilm-dsc.com/en/manual/x-t5/taking_photo/autofocus/'
     title: 'Autofocus — FUJIFILM X-T5 Owner’s Manual'
-    locator: 'Focus Mode; Autofocus Options (AF Mode); Focus-Point Selection'
-    accessedOn: '2026-10-28'
-    supports: 'AF-S, AF-C and manual-focus behavior; single-point, zone, wide and tracking areas; focus-point controls and difficult subjects.'
+    locator: 'Focus Mode, Autofocus Options, Focus-Point Selection and Focus Zoom'
+    accessedOn: '2026-12-26'
+    supports: 'Single and continuous AF, Wide and Tracking, detection limits, difficult subjects and focus zoom restrictions on the X-T5.'
+  - url: 'https://fujifilm-dsc.com/en/manual/x-t5/menu_shooting/af_mf_setting/'
+    title: 'AF/MF Setting — FUJIFILM X-T5 Owner’s Manual'
+    locator: 'PRE-AF, FACE/EYE DETECTION SETTING, MF ASSIST and RELEASE/FOCUS PRIORITY'
+    accessedOn: '2026-12-26'
+    supports: 'Pre-AF behavior, face priority, peaking, and the AF+MF exception to focus priority.'
+  - url: 'https://fujifilm-dsc.com/en/manual/x-t5/taking_photo/manual-focus/'
+    title: 'Manual Focus — FUJIFILM X-T5 Owner’s Manual'
+    locator: 'Checking Focus, Focus Zoom and MF Assist'
+    accessedOn: '2026-12-26'
+    supports: 'The focus ring, magnified inspection and high-contrast edge highlighting in manual focus mode.'
+  - url: 'https://cdn.cambridgeincolour.com/tutorials/camera-autofocus.htm'
+    title: 'Understanding Camera Autofocus — Cambridge in Colour'
+    locator: 'Factors Affecting Autofocus Performance'
+    accessedOn: '2026-12-26'
+    supports: 'Contrast, light, motion and the choice of target can affect autofocus performance.'
 sidebar:
   order: 2
+head:
+  - tag: meta
+    attrs:
+      data-pagefind-meta: search_aliases[content]
+      content: missed focus background sharp subject blurry autofocus focus mode focus point AF-S AF-C focus peaking manual focus
 ---
 
-Why is the background sharp when the person is not, even though the focus box turned green? A focus confirmation is not a promise that the whole picture will be sharp—or that the camera chose the subject you intended.
+import FocusTarget from '@components/learn/FocusTarget.astro';
 
-**Short answer:** autofocus adjusts the lens for a subject distance. Focus modes determine **how focusing behaves over time**, while focus areas determine **where the camera looks**. Accurate focus, sufficient depth of field, and freedom from motion blur are separate requirements.
+**The background is sharp and the cup is soft. What did the camera focus on?** First check where the focus box was. A focus area tells the camera where to look. The focus mode tells it when to hold or update the distance. Even a focus confirmation can refer to the wrong subject.
 
-## Three different questions
+<FocusTarget locale="en" />
 
-1. **When should the camera adjust or hold focus?** This is the focus-mode decision: AF-S, AF-C, or manual focus on an X-T5.
-2. **Which part of the frame should it use?** This is the focus-area decision: a point, zone, or wider tracking area.
-3. **What will look acceptably sharp in the final image?** This also depends on depth of field, subject and camera motion, lens performance, and viewing size.
+## Try it with a cup and a card
 
-Do not use a larger aperture number as a substitute for choosing the right subject. More depth of field can increase the acceptable-focus range, but it cannot repair every focus error.
+1. Put a patterned cup near the camera and a striped card farther back, both in view and within focusing range. Support the camera. Keep framing, aperture and light steady. Use **single autofocus (AF-S)** and a single point. Turn off subject detection for this test.
+2. Focus on a clear edge on the cup and take a photo. Release the shutter button. Move only the point to the card, refocus and take a second photo. On a phone with tap-to-focus, tap each target in turn. Brightness may change too.
+3. Compare both at the same size. Did the sharpest edges follow the point? If both targets look sharp, the [depth of field](../../sensor-lens/depth-of-field/) may cover both. Increase their separation and repeat the pair. If both streak, [check for motion](../../exposure/shutter-speed/#blur-check).
 
-Compare [fixed focus, distance presets, and autofocus](../../../cameras/focusing/#focus-distance), then try a few decisions with familiar cameras.
+[Return to the comparison step in photo review](../../../practice/photo-review/#review-sharpness)
 
-## Focus behavior over time
+### The camera keeps choosing the card. What would you try?
 
-| X-T5 focus mode | Normal half-press behavior                                               | A useful starting situation                          |
-| --------------- | ------------------------------------------------------------------------ | ---------------------------------------------------- |
-| **S (AF-S)**    | Single AF locks focus while the shutter is held halfway                  | Stationary or nearly stationary subjects             |
-| **C (AF-C)**    | Continuous AF adjusts for changes in subject distance while held halfway | Subjects moving toward or away from the camera       |
-| **M (Manual)**  | You focus using the lens focus ring                                      | Deliberate manual control or difficult AF conditions |
+Both objects are still. The selected point sits on the stripes. You want the star on the cup to be sharp.
 
-Names and controls vary by manufacturer. Button customization, lens switches, and options such as Pre-AF can alter the detailed behavior, so read the camera display and manual rather than relying only on the letter.
+<details name="focus-choice" data-clarity-choice="point">
+<summary>Move the point to the star and refocus</summary>
 
-## Focus area: where the camera should look
+Good first test. You changed where the camera looks. Check the star at the same magnification in both photos. If it still looks soft, check the closest focusing distance and look for glare on the cup.
 
-- **Single point:** you select a small area for precise placement. It is useful when the intended subject is specific, but a point placed on the background can focus the background.
-- **Zone:** a group of points gives the subject more room within a selected region. It can help with predictable motion, but another high-contrast object inside the zone may compete.
-- **Wide or tracking:** the available behavior depends on whether AF-S or AF-C is active. On the X-T5, AF-S offers Wide and AF-C offers Tracking; these are not interchangeable labels for one universal algorithm.
-- **Face, eye, or subject detection:** a separate assistance option on supported cameras. Detection and focus-area configuration still need inspection; a detected subject is not guaranteed to remain sharply focused.
+</details>
 
-<svg
-  viewBox="0 0 720 210"
-  role="img"
-  aria-label="AF-S is a starting point for stationary subjects while AF-C continually adjusts for changing subject distance"
-  style="max-width:100%;height:auto;background:#171717;border-radius:16px"
->
-  <g font-size="17">
-    <text x="28" y="38" fill="#fbbf24">
-      AF-S · stationary subject
-    </text>
-    <rect
-      x="46"
-      y="58"
-      width="48"
-      height="48"
-      rx="5"
-      fill="none"
-      stroke="#fbbf24"
-      stroke-width="3"
-    />
-    <circle cx="70" cy="82" r="10" fill="white" />
-    <text x="124" y="88" fill="#d4d4d4">
-      focus, hold, then verify before recomposing
-    </text>
-    <text x="28" y="145" fill="#fbbf24">
-      AF-C · changing distance
-    </text>
-    <rect
-      x="46"
-      y="155"
-      width="48"
-      height="48"
-      rx="5"
-      fill="none"
-      stroke="#fbbf24"
-      stroke-width="3"
-    />
-    <circle cx="70" cy="179" r="10" fill="white" />
-    <circle cx="136" cy="179" r="10" fill="#737373" />
-    <circle cx="202" cy="179" r="10" fill="#404040" />
-    <path
-      d="M 104 179 H 122 M 170 179 H 188"
-      stroke="#d4d4d4"
-      stroke-width="2"
-    />
-    <text x="240" y="185" fill="#d4d4d4">
-      focus adjusts; keep the subject in the active area
-    </text>
-  </g>
-</svg>
+<details name="focus-choice" data-clarity-choice="continuous">
+<summary>Switch to continuous autofocus and leave the point on the stripes</summary>
 
-This is a conceptual behavior diagram, not a tracking simulation. The manual describes how the selected mode and area work on an actual camera.
+Continuous AF can update the distance, but the card is still the target. Place the point on the star first. Try continuous focus when the cup starts moving toward you.
 
-## Worked examples
+</details>
 
-**Static architecture:** AF-S with a carefully placed single point is a clear starting choice. Check that the point covers the intended surface rather than a distant object behind glass.
+## When the subject comes closer
 
-**A person walking toward you:** AF-C with an appropriate zone or tracking area gives the camera an opportunity to update focus. You still need a shutter speed that controls subject motion and an active area that keeps the person included.
+**AF-S** is useful when the distance stays put. **Continuous autofocus (AF-C)** can update the distance as someone approaches. A person crossing the frame at almost the same distance still needs to stay in the active area. A short enough [shutter time](../../exposure/shutter-speed/) also matters if you want to avoid trails.
 
-**Low contrast or obstructions:** the X-T5 manual lists low-contrast subjects, shiny surfaces, subjects behind reflective material, and competing high-contrast objects as difficult cases. Change the area or viewpoint, find a more usable target at the same distance, or use manual focus with magnification when appropriate.
+Try this on your own. Prop up the camera. Set the lens level with the star and slide the cup straight toward it, stopping on a mark within focusing range. Keep the star under the point. Hold the shutter halfway from the start and take the picture once the cup stops. Repeat the same path with the other mode. Compare **AF-S and AF-C** at that final mark. Stopping before the picture helps isolate focus from motion blur.
 
-## A sharpness diagnosis is not just an AF diagnosis
+## When the target is hard to hold
 
-- **Intended subject soft, another distance sharp:** inspect focus placement and depth of field.
-- **Everything streaked in one direction:** consider camera movement or subject motion, not just missed focus.
-- **Near and far details both soft:** inspect focus, motion, lens settings, and output viewing conditions.
-- **Focus hunts or switches to another object:** reconsider contrast, focus-area size, obstructions, and the selected focus behavior.
+- **A distracting background.** Use a single point small enough to avoid the background. If the camera hunts on a plain surface, try a contrasting edge at the same distance.
+- **A moving subject.** A zone gives you more room to keep the subject inside. If another object competes, narrow the zone. If using face or eye detection, check which person the camera chose.
+- **Reflections or low contrast.** Change the viewing angle or try manual focus (MF). Magnify the intended detail if available. Look for an edge rather than a bright reflection.
 
-Autofocus cannot freeze a moving person, and a fast shutter cannot move the focus distance onto the person.
+Compare [fixed focus, distance presets and autofocus](../../../cameras/focusing/#focus-distance). A focus mode marked **M** and [manual exposure](../../exposure/pasm-modes/) control different things.
 
-## X-T5 control sequence
+## On a FUJIFILM X-T5
 
-1. Set the focus-mode selector to **S**, **C**, or **M**.
-2. For autofocus, choose **AF/MF SETTING → AF MODE**.
-3. Select the focus area with the focus stick and adjust its size as described in the manual.
-4. Half-press while watching the selected area and focus indicator, then review important frames at useful magnification.
+With normal shutter-button focusing, **S** locks focus while you hold the button halfway. **C** updates the distance during that hold. In **M**, use the lens focus ring. A lens set to manual focus overrides the selector. Other cameras and customized buttons can behave differently.
 
-The official manual notes that enabling **Pre-AF** makes the camera adjust focus continuously in S and C even without a shutter half-press. That is why a generic “AF-S always waits” rule is incomplete.
+<details data-clarity-note="area">
+<summary>Where can I move the point, and why is the camera already focusing?</summary>
 
-## Practice: isolate time and area
+Under **AF/MF SETTING → AF MODE**, use **SINGLE POINT** for the cup. Use the focus stick to move the point and the rear dial to adjust its size. In S with **WIDE**, the camera chooses and you cannot place a point manually. In C with **TRACKING**, first place the frame on your subject.
 
-First, use a stationary high-contrast object with fixed exposure and framing. Compare AF-S and AF-C using the same single point; record whether the results differ in this controlled situation.
+With **PRE-AF** on, the camera can focus in S and C before you half-press. Face detection can give faces priority. Check those settings if your test behaves differently.
 
-Next, ask a person to walk toward you at a safe, repeatable pace. Use AF-C, keep the active area on the person, and make a short sequence. Inspect the intended face rather than judging only the thumbnail. Repeat with an unsuitable point aimed at the background to demonstrate why area selection matters.
+</details>
 
-Finally, try a low-contrast stationary object. If autofocus struggles, change the target or use manual-focus assistance. Record the limitation instead of treating every missed frame as user failure.
+<details data-clarity-note="inspection">
+<summary>How do I check focus before taking the picture?</summary>
 
-## Continue
+For autofocus zoom use **S** with **SINGLE POINT**, turn **PRE-AF** off and press the center of the rear dial with its usual assignment. This zoom is unavailable in C or with PRE-AF on.
 
-Review [Depth of Field and Background Blur](../../sensor-lens/depth-of-field/) for acceptable focus range, [Shutter Speed](../../exposure/shutter-speed/) for motion, and [P, A, S, and M modes](../../exposure/pasm-modes/) for the separate exposure decision. Continue with [Resolution and Real Image Quality](../resolution-and-image-quality/) for the full capture-to-output detail chain. The [X-T5 equipment guide](../../../gear/fujifilm-x-t5/) links to the manufacturer’s documentation.
+In manual focus, **FOCUS CHECK** can magnify the area as you turn the focus ring. **MF ASSIST → FOCUS PEAK HIGHLIGHT** marks high-contrast edges. Check the actual detail too.
+
+Under **RELEASE/FOCUS PRIORITY**, the release option allows a shot without focus. Even with focus priority, the manual warns that a picture can still be taken out of focus when **AF+MF** is on.
+
+</details>
+
+## Look at the result
+
+If only the shared copy looks soft, [compare the original and output](../resolution-and-image-quality/#detail-check). If the wrong distance is sharp, [compare the two photos in review](../../field-practice/photo-review/) and choose the next target more deliberately. The [X-T5 guide](../../../gear/fujifilm-x-t5/) links to the camera documentation.
 
 ## Sources
 
-- [FUJIFILM X-T5 Owner’s Manual: Autofocus](https://fujifilm-dsc.com/en/manual/x-t5/taking_photo/autofocus/)
+- FUJIFILM X-T5 · [Autofocus](https://fujifilm-dsc.com/en/manual/x-t5/taking_photo/autofocus/), [AF/MF settings](https://fujifilm-dsc.com/en/manual/x-t5/menu_shooting/af_mf_setting/) and [manual focus](https://fujifilm-dsc.com/en/manual/x-t5/taking_photo/manual-focus/)
+- [Cambridge in Colour · Light, contrast and autofocus performance](https://cdn.cambridgeincolour.com/tutorials/camera-autofocus.htm)

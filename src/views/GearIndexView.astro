@@ -21,6 +21,14 @@ const lenses = await getCollection(
 );
 const pairCamera = cameras.find(item => item.id === 'fujifilm-x-t5');
 const pairLens = lenses.find(item => item.id === 'fujifilm-xf16-50');
+const [pairGallery] = await getCollection(
+  'galleries',
+  ({ data }) =>
+    data.reviewStatus === 'published' &&
+    data.scope.type === 'combination' &&
+    data.scope.cameraId === pairCamera?.id &&
+    data.scope.lensId === pairLens?.id
+);
 const items = [
   ...cameras.map(item => ({
     id: item.id,
@@ -93,12 +101,15 @@ const items = [
             {pairLens.data.model}: {t.pairLens}
           </p>
         </div>
-        <a
-          href={localePath(locale, '/galleries/')}
-          class="mt-6 inline-block font-bold text-amber-700 hover:underline dark:text-amber-300"
-        >
-          {t.pairSamples} →
-        </a>
+        {pairGallery && (
+          <a
+            data-pair-example
+            href={localePath(locale, `/galleries/#${pairGallery.id}`)}
+            class="mt-6 inline-block font-bold text-amber-700 hover:underline dark:text-amber-300"
+          >
+            {t.pairSamples} →
+          </a>
+        )}
       </section>
     )}
   </div>

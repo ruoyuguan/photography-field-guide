@@ -1,0 +1,259 @@
+{
+  "learn/composition/subject-and-background": {
+    "which-parts-of-the-background-help": [
+      "start-with-a-relationship-not-an-isolated-subject"
+    ]
+  },
+  "learn/exposure/aperture": {
+    "why-does-a-smaller-number-mean-a-wider-opening": [
+      "why-the-numbers-feel-backwards"
+    ]
+  },
+  "learn/exposure/exposure-compensation": {
+    "what-does-1-ev-ask-the-camera-to-do": [
+      "compensation-changes-a-target-not-one-fixed-dial"
+    ],
+    "which-detail-matters-most": ["use-it-for-a-reason"],
+    "check-what-your-camera-supports": ["x-t5-example-and-preview-limits"],
+    "did-the-sensor-collect-more-light": ["common-misconceptions"],
+    "make-three-frames-and-reset": ["practice-make-a-three-frame-comparison"]
+  },
+  "learn/exposure/exposure-stops": {
+    "count-stops-without-a-calculator": ["one-formula-three-contexts"],
+    "a-shorter-trail-at-the-same-brightness": [
+      "worked-example-settings",
+      "try-the-calculator"
+    ],
+    "check-the-result-in-your-camera": [
+      "metering-and-exposure-compensation",
+      "practice-two-routes-to-the-same-brightness"
+    ],
+    "continue": ["crop-factor-is-not-part-of-this-compensation"],
+    "can-the-lens-recover-some-of-the-light": ["common-misconceptions"]
+  },
+  "learn/exposure/exposure-triangle": {
+    "what-each-control-changes": ["aperture", "shutter-speed", "iso"],
+    "what-about-a-different-sensor-size": [
+      "a-warning-about-equivalent-aperture"
+    ]
+  },
+  "learn/exposure/iso": {
+    "try-changing-only-iso": [
+      "exposure-is-not-the-same-as-image-brightness",
+      "worked-example-settings"
+    ],
+    "where-does-the-noise-come-from": ["why-higher-iso-often-looks-noisier"],
+    "check-what-auto-iso-actually-chose": [
+      "auto-iso-is-still-a-decision",
+      "continue"
+    ],
+    "would-you-always-choose-the-lowest-iso": ["common-misconceptions"],
+    "take-two-frames-then-a-third": ["practice-separate-light-from-iso"]
+  },
+  "learn/exposure/pasm-modes": {
+    "which-setting-must-stay-put": ["start-with-the-decision-not-the-letter"],
+    "when-m-still-leaves-something-automatic": [
+      "iso-is-a-separate-automation-decision"
+    ],
+    "pick-a-starting-point": ["worked-shooting-decisions"],
+    "find-these-modes-on-an-x-t5": [
+      "x-t5-example-modes-come-from-control-positions"
+    ],
+    "predict-what-happens-in-shade": ["common-misconceptions"],
+    "compare-three-frames-at-home": ["practice-observe-the-delegated-variable"]
+  },
+  "learn/exposure/shutter-speed": {
+    "blur-check": ["four-kinds-of-blurry-photo"],
+    "try-a-shorter-exposure": [
+      "motion-is-relative-to-the-frame",
+      "worked-example-settings"
+    ],
+    "what-if-straight-lines-lean-or-bands-appear": [
+      "mechanical-versus-electronic-shutter"
+    ],
+    "which-would-you-change-first": ["common-misconceptions"],
+    "try-it-on-a-table": ["practice-one-moving-subject-three-times"],
+    "choose-your-next-shot": ["continue"]
+  },
+  "learn/getting-started/digital-camera-works": {
+    "follow-the-rim-of-the-cup": [
+      "the-path-of-a-photograph",
+      "what-each-stage-controls"
+    ],
+    "same-exposure-different-files": [
+      "example-settings-followed-through-the-camera",
+      "common-misconceptions"
+    ],
+    "why-can-a-moving-object-look-bent": ["mechanical-and-electronic-shutters"],
+    "compare-two-versions-without-taking-a-second-shot": [
+      "practice-separate-capture-from-development"
+    ]
+  },
+  "learn/getting-started/what-is-photography": {
+    "try-two-frames-by-a-window": [
+      "a-frame-has-four-basic-decisions",
+      "practice-the-same-scene-three-intentions"
+    ],
+    "a-moving-subject-changes-the-question": [
+      "worked-example-a-person-walking-in-shade"
+    ],
+    "what-did-you-change": ["the-most-useful-habit-change-one-thing"],
+    "which-photo-would-you-keep": ["common-misconceptions"]
+  },
+  "learn/image-quality/autofocus": {
+    "try-it-with-a-cup-and-a-card": [
+      "three-different-questions",
+      "focus-area-where-the-camera-should-look",
+      "practice-isolate-time-and-area"
+    ],
+    "when-the-subject-comes-closer": ["focus-behavior-over-time"],
+    "when-the-target-is-hard-to-hold": ["worked-examples"],
+    "look-at-the-result": [
+      "a-sharpness-diagnosis-is-not-just-an-af-diagnosis",
+      "continue"
+    ],
+    "on-a-fujifilm-x-t5": ["x-t5-control-sequence"]
+  },
+  "learn/image-quality/raw-jpeg-exif": {
+    "what-did-the-camera-save": [
+      "four-different-questions",
+      "one-exposure-different-kinds-of-information"
+    ],
+    "when-is-raw-worth-keeping": ["why-keep-raw"],
+    "what-does-the-caption-prove": [
+      "exif-learning-and-privacy",
+      "common-misconceptions"
+    ],
+    "check-the-copy-you-plan-to-send": [
+      "practice-compare-the-workflow-not-just-the-file-size"
+    ],
+    "keep-exploring": ["continue"]
+  },
+  "learn/sensor-lens/depth-of-field": {
+    "how-sharp-is-sharp-enough": [
+      "acceptably-sharpnot-perfectly-sharp",
+      "common-misconceptions"
+    ],
+    "try-three-frames": [
+      "what-changes-under-matched-conditions",
+      "depth-of-field-is-not-background-blur",
+      "worked-example-settings",
+      "practice-change-aperture-and-distance-separately"
+    ],
+    "how-can-i-compare-depth-of-field-across-formats": [
+      "what-does-equivalent-blur-mean"
+    ],
+    "put-the-result-to-work": ["continue"]
+  },
+  "learn/sensor-lens/equivalent-focal-length": {
+    "why-do-75-76-and-7655-mm-all-show-up": ["worked-example-settings"],
+    "practice-with-one-camera-and-two-views": [
+      "practice-compare-without-moving",
+      "try-the-interactive-comparison"
+    ]
+  },
+  "zh-cn/learn/composition/subject-and-background": {
+    "背景里哪些东西值得留下": ["从关系出发而不是孤立地看主体"]
+  },
+  "zh-cn/learn/exposure/aperture": {
+    "为什么-f-值越小开孔反而越大": ["为什么数字看起来是反的"]
+  },
+  "zh-cn/learn/exposure/exposure-compensation": {
+    "调到-1-ev究竟要求相机做什么": ["补偿的是目标不是固定拨盘"],
+    "你最想保留哪一处细节": ["有理由地使用补偿"],
+    "看清机型和设置的限制": ["x-t5-示例与预览限制"],
+    "传感器多收到了光吗": ["常见误区"],
+    "拍三张对照再把补偿归零": ["练习拍一组三张对比"]
+  },
+  "zh-cn/learn/exposure/exposure-stops": {
+    "不用计算器也能数档位": ["一个公式三种语境"],
+    "拖影短了亮度能一样吗": ["示例设置", "使用计算器"],
+    "用相机复核": ["测光与曝光补偿", "练习两条路径获得相近亮度"],
+    "接着试": ["画幅系数不参与这种补偿"],
+    "能用镜头补回一些光吗": ["常见误区"],
+    "参考资料": ["资料来源"]
+  },
+  "zh-cn/learn/exposure/exposure-triangle": {
+    "曝光三角的三个参数各管什么": ["光圈", "快门速度", "iso"],
+    "换个画幅怎么办": ["关于等效光圈的重要提醒"],
+    "参考资料": ["参考来源"]
+  },
+  "zh-cn/learn/exposure/iso": {
+    "先只改-iso": ["曝光不等于画面亮度", "示例设置"],
+    "噪点从哪里来": ["为什么高-iso-常显得噪点更多"],
+    "自动-iso-到底选了什么": ["自动-iso-仍然需要你做决定", "继续学习"],
+    "总选最低-iso-吗": ["常见误区"],
+    "先拍两张再加一张": ["练习把光线与-iso-分开"],
+    "参考资料": ["资料来源"]
+  },
+  "zh-cn/learn/exposure/pasm-modes": {
+    "这张照片最想固定什么": ["先决定控制权再看字母"],
+    "m-模式下什么还能自动变化": ["iso-是另一项自动化决定"],
+    "从拍摄目的选模式": ["示例拍摄决策"],
+    "在-x-t5-上找到这些模式": ["x-t5-示例模式由控件位置共同决定"],
+    "猜一猜跑进阴影后会怎样": ["常见误区"],
+    "在家拍三张对照": ["练习观察被交出去的变量"]
+  },
+  "zh-cn/learn/exposure/shutter-speed": {
+    "blur-check": ["照片模糊的四种原因"],
+    "试着缩短曝光时间": ["运动要相对于画面判断", "示例设置"],
+    "直线倾斜或出现条带怎么办": ["机械快门与电子快门"],
+    "你先改哪一项": ["常见误区"],
+    "在桌上试一次": ["练习一个运动主体三次拍摄"],
+    "下一张怎么拍": ["继续学习"],
+    "参考资料": ["资料来源"]
+  },
+  "zh-cn/learn/getting-started/digital-camera-works": {
+    "顺着杯口看一遍": ["一张照片的路径", "每一步控制什么"],
+    "同一次曝光为什么颜色不同": ["跟着一组示例设置走一遍", "常见误区"],
+    "移动的物体为什么会变斜": ["机械快门与电子快门"],
+    "不用再拍比较两个版本": ["练习分开拍摄与显影"]
+  },
+  "zh-cn/learn/getting-started/what-is-photography": {
+    "到窗边拍两张": ["一帧画面的四个基本决定", "练习同一场景三个意图"],
+    "换成走动的人先看什么": ["示例阴影中行走的人"],
+    "你刚才改了什么": ["最有用的习惯一次只改一件事"],
+    "你会留下哪一张": ["常见误区"]
+  },
+  "zh-cn/learn/image-quality/autofocus": {
+    "拿杯子和卡片试一次": [
+      "三个不同的问题",
+      "对焦区域相机应当看哪里",
+      "练习分离时间与区域"
+    ],
+    "主体向你靠近时": ["随时间变化的对焦行为"],
+    "对焦点很难放准时": ["示例场景"],
+    "再看拍到的照片": ["清晰度诊断不只是-af-诊断", "继续学习"],
+    "在富士-x-t5-上怎么操作": ["x-t5-操作顺序"],
+    "参考资料": ["资料来源"]
+  },
+  "zh-cn/learn/image-quality/raw-jpeg-exif": {
+    "按一次快门存下了什么": ["四个不同的问题", "一次拍摄不同种类的信息"],
+    "什么时候值得保留-raw": ["为什么保留-raw"],
+    "图注能证明什么": ["exif学习与隐私", "常见误区"],
+    "检查真正要发出去的副本": ["练习比较工作流程不只是文件大小"]
+  },
+  "zh-cn/learn/sensor-lens/depth-of-field": {
+    "清晰到什么程度才够": ["可接受清晰不是绝对清晰", "常见误区"],
+    "用三张照片分开验证": [
+      "在相同条件下什么会改变",
+      "景深不是背景虚化",
+      "示例设置",
+      "练习分别改变光圈和距离"
+    ],
+    "跨画幅怎样比较景深": ["等效虚化是什么意思"],
+    "把结果用到下一张照片": ["继续学习"]
+  },
+  "zh-cn/learn/sensor-lens/equivalent-focal-length": {
+    "同一支镜头为什么会看到-7576-和-7655-mm": ["示例设置"],
+    "练习一台相机两种取景": ["练习不移动的比较", "使用互动比较"]
+  },
+  "learn/exposure/metering-modes": {
+    "can-the-shutter-slow-down-at-the-auto-iso-limit": [
+      "auto-iso-still-needs-limits-and-a-fallback-decision"
+    ]
+  },
+  "zh-cn/learn/exposure/metering-modes": {
+    "自动-iso-到上限后快门会变慢吗": ["自动-iso-仍需要限制和耗尽后的决定"]
+  }
+}

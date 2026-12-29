@@ -24,7 +24,7 @@ export const neighborhoodStoryMission: PracticeMission = {
         'A small notebook or mental note for one sentence about what makes the place distinctive',
       ],
       prerequisites:
-        'Basic exposure and focus control are enough. You do not need a wide, normal, and macro lens, and you do not need to photograph strangers.',
+        'Auto mode works. Try all three with one lens. For the detail, move closer only if it is safe and the camera can still focus. You can tell the story without photographing strangers.',
       prediction: {
         title: 'Before you begin the walk',
         question:
@@ -134,7 +134,7 @@ export const neighborhoodStoryMission: PracticeMission = {
         '用笔记或心里记下的一句话：这个地方为什么值得被看见',
       ],
       prerequisites:
-        '会控制基本曝光与对焦即可。不需要广角、中焦和微距镜头各一支，也不需要拍摄陌生人。',
+        '可以用自动模式，一支镜头就够。拍细节时，先看能否安全靠近，再检查是否对得上焦。不拍陌生人也可以讲清楚这个地方。',
       prediction: {
         title: '开始散步之前',
         question:

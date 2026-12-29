@@ -1,90 +1,132 @@
 ---
 title: 快门、运动与相机抖动
-description: 根据主体运动选择曝光时间，同时分清抖动、对焦错误和滚动快门变形。
+description: 照片为什么拍糊了？先看静止边缘，再比较快门时间。用一次复拍分清主体运动、相机抖动和对焦偏差。
 translationKey: shutter-speed
 category: exposure
 difficulty: beginner
 reviewStatus: published
 draft: false
 prerequisites: [digital-camera-works]
-relatedConcepts: [shutter-speed, exposure, camera-shake, ibis]
+relatedConcepts: [shutter-speed, exposure, camera-shake, ibis, autofocus]
 relatedTools: [exposure-stops]
-lastReviewed: '2026-10-28'
+lastReviewed: '2026-12-26'
 sources:
-  - url: 'https://www.cambridgeincolour.com/tutorials/camera-shutter-speed.htm'
-    title: 'Camera Shutter Speed — Cambridge in Colour'
-    locator: 'Motion blur; camera shake; panning'
-    accessedOn: '2026-10-28'
-    supports: 'Exposure duration affects motion rendering and camera-shake visibility; panning is a distinct technique.'
+  - url: 'https://cdn.cambridgeincolour.com/tutorials/camera-shutter-speed.htm'
+    title: 'Using Camera Shutter Speed Creatively — Cambridge in Colour'
+    locator: 'Conveying Motion and Moving with the Subject & Panning'
+    accessedOn: '2026-12-26'
+    supports: '运动方向、成像大小、曝光时间与追随拍摄共同影响运动的呈现。'
+  - url: 'https://cdn.cambridgeincolour.com/tutorials/camera-shake.htm'
+    title: 'Reducing Camera Shake with Hand-Held Photos — Cambridge in Colour'
+    locator: 'Overview and Improve Your Hand-Held Technique'
+    accessedOn: '2026-12-26'
+    supports: '支撑能减少相机移动，主体运动需要另行处理。'
+  - url: 'https://www.nikon.com/company/technology/technology_fields/software_and_systems/image_stabilization/'
+    title: 'Image Stabilization — Nikon'
+    locator: 'Principle of optical image stabilization'
+    accessedOn: '2026-12-26'
+    supports: '光学防抖可通过移动镜片或传感器补偿相机运动。'
+  - url: 'https://www.fujifilm-x.com/global/products/cameras/x-t5/specifications/'
+    title: 'X-T5 Specifications — FUJIFILM'
+    locator: 'Image Stabilizer, mechanism and compensation effect notes'
+    accessedOn: '2026-12-26'
+    supports: 'X-T5 采用传感器位移防抖。七档标称值对应 XF35mmF1.4 R 镜头与 CIPA 俯仰和偏航测试条件。'
+  - url: 'https://fujifilm-dsc.com/en/manual/x-t5/menu_shooting/shooting_setting/'
+    title: 'X-T5 Still Photography — FUJIFILM'
+    locator: 'SHUTTER TYPE, FLICKER REDUCTION and IS MODE'
+    accessedOn: '2026-12-26'
+    supports: '此机型的电子快门畸变和条带限制，以及镜头防抖开关优先的条件。'
 sidebar:
   order: 2
+head:
+  - tag: meta
+    attrs:
+      data-pagefind-meta: search_aliases[content]
+      content: 照片 为什么 拍 糊 了 怎么办 照片拍糊了 照片 模糊 手抖 抖动 拖影 运动 模糊 防抖 防 抖 机身防抖 镜头防抖 安全 快门 速度 IBIS OIS
 ---
 
-快门速度通常指曝光持续时间：1/250 秒比 1/60 秒短。它决定收集光线期间，运动如何在画面中铺开。
+import BlurCheck from '@components/learn/BlurCheck.astro';
+import ShutterComparison from '@components/learn/ShutterComparison.astro';
 
-<strong>简短回答：</strong>
-先根据想要的运动效果选择时间，再处理其他曝光取舍。没有一个快门速度能保证所有运动主体都清晰。
+<strong>快门越快，运动留下拖影的时间越短。</strong>从 1/125 秒改到 1/500
+秒，曝光时间只剩四分之一。先别急着调参数，看看照片里本来就不动的东西。
 
-## “照片模糊”的四种原因
+<BlurCheck locale="zh-cn" />
 
-| 原因         | 画面线索                             | 可尝试的方法                     |
-| ------------ | ------------------------------------ | -------------------------------- |
-| 主体运动     | 移动区域拖影，静止区域可能清晰       | 缩短时间、把握时机或有意追随拍摄 |
-| 相机抖动     | 画面大部出现方向性涂抹               | 支撑、防抖、缩短时间、改善握持   |
-| 对焦错误     | 其他平面更清晰，或全画面没有准确合焦 | 检查对焦模式、对焦点、光圈和距离 |
-| 滚动快门变形 | 直线运动物体倾斜，或出现灯光条带     | 选择合适快门模式与机型设置       |
+[回到照片复盘练习的比较步骤](../../../practice/photo-review/#review-sharpness)
 
-图像防抖能补偿某些**相机运动**，不能凝固奔跑的儿童或鸟翅膀。
+## 试着缩短曝光时间
 
-## 运动要相对于画面判断
+骑车人从眼前横穿而过，通常比迎面骑来更容易在画面中拖出长影。同样的动作，取景越紧，也可能跨过越多像素。这里要看的是<strong>某个细节在画面里移动得有多快</strong>。
 
-横穿画面的人与朝你走来的人，模糊方式可能不同。同一主体在宽广画面中每秒跨过的像素，通常少于紧凑取景。追随拍摄能让运动主体相对稳定、背景形成拖影，但需要练习。
+<ShutterComparison locale="zh-cn" />
 
-<svg
-  viewBox="0 0 720 160"
-  role="img"
-  aria-label="较短与较长曝光时间的比较"
-  style="max-width:100%;height:auto;background:#171717;border-radius:16px"
->
-  <rect x="40" y="45" width="160" height="55" fill="#fbbf24" />
-  <text x="230" y="80" fill="white" font-size="22">
-    1/500 秒——较短采样时间
-  </text>
-  <rect x="40" y="110" width="500" height="20" fill="#38bdf8" />
-  <text x="565" y="128" fill="white" font-size="20">
-    1/30 秒
-  </text>
-</svg>
+图里的点在 1/125 秒内移动 12 像素，在 1/500 秒内只移动 3 像素。光线稳定、光圈不变时，同一块静止区域收到的光也只剩四分之一，<strong>少了两档</strong>。这就是缩短拖影的代价。
 
-图示只比较时间长短，不保证清晰度，也不是通用亮度规则。
+### 你先改哪一项？
 
-## 示例设置
+相机已经支稳，招牌很清楚。你想拍清从招牌前经过的货车上的字，字却拖出长影。先选一个办法，再试另一个，看看它们分别能解决什么问题。
 
-使用 **1/30 秒**有意追随拍摄，可能让骑车人相对清晰、背景模糊。**1/500 秒**可能让骑手和背景都更接近凝固。这些只是示例设置，不是保证；速度、方向、取景、对焦与技术都影响结果。
+<details name="motion-choice" data-clarity-choice="stabilize">
+<summary>保持快门时间，打开防抖</summary>
 
-从 1/125 秒改为 1/250 秒，曝光时间减半，即减少一档。若用 ISO 补偿，入射光并未增加，改变的是输出链路；若用光圈补偿，景深也可能改变。
+招牌已经清楚了。防抖能帮你减轻相机晃动的影响，车身上的字仍会在画面里移动。下次车经过时，试着缩短曝光时间。
 
-## 机械快门与电子快门
+</details>
 
-某些电子快门让不同行错开开始和结束曝光。缩短曝光能减少拖影，运动物体仍可能倾斜或变形。部分人工光源也可能造成条带。用[快门时序图](../../../cameras/shutter/#shutter-timing)对照滚动曝光和全局曝光，也可以看[机械帘幕怎样影响闪光同步](../../../cameras/shutter/#flash-sync)。具体的闪光和频闪设置请查相机说明书。
+<details name="motion-choice" data-clarity-choice="shorten">
+<summary>缩短曝光时间，再检查车身上的字</summary>
 
-## 常见误区
+这个办法直接针对拖影。保持机位和焦点不变。如果拖影变短，字却太暗，先算算少收了多少光，再决定下一步改什么。
 
-- <strong>焦距倒数法则保证手持清晰。</strong>
-  它只是粗略历史经验，无法跨分辨率、防抖和主体运动给出保证。
-- <strong>防抖档位越多，任何主体都清晰。</strong>
-  防抖处理某些相机运动，不处理对焦和主体运动。
-- <strong>背景模糊就证明景深浅。</strong>
-  运动造成的背景拖影看似相似，原因却不同。
+</details>
 
-## 练习：一个运动主体，三次拍摄
+### 在桌上试一次
 
-在安全位置拍摄运动规律可预测的主体，使用 1/30、1/125、1/500 秒示例时间，保持取景和对焦方法一致。比较主体清晰度与运动拖影，再在较慢时间尝试平稳追随。记录真实结果，不要把数值当作及格线。
+1. 在明亮、稳定的光线下支稳相机。把一张印有文字的纸平放在桌上，让一支带标记的铅笔贴着纸面滑过。让标记与纸上的字离镜头差不多远。对准文字合焦后，固定焦点。
+2. 用手动曝光，关闭自动 ISO。固定光圈和 ISO，分别用 **1/125 秒**和 **1/500 秒**拍铅笔滑过的瞬间。尽量匀速，多试几次，手的速度很难完全一样。
+3. 按相同大小查看。铅笔的拖影变短了吗？纸上的字还清楚吗？如果两张没什么区别，试试更长的曝光时间。如果暗的那张看不清，就增加照明，<strong>两张都重拍</strong>。
 
-## 继续学习
+没法手动设快门时，可以比较铅笔静止和滑动的照片。自动参数可能变化，这时只观察模糊的形状。
 
-用[光圈](../aperture/)与 [ISO](../iso/) 平衡时间，再用[曝光档位工具](../../../tools/exposure-stops/)计算变化。通过[分辨率与真实画质](../../image-quality/resolution-and-image-quality/)比较运动模糊与对焦、镜头、采样和输出限制。[X-T5 指南](../../../gear/fujifilm-x-t5/)说明传感器位移防抖与主体运动的区别。
+<strong>再单独算一次亮度。</strong>
+打开[曝光档位计算器](../../../tools/exposure-stops/?example=motion)，对比
+F4、1/125 秒、ISO 400 与 F4、1/500 秒、ISO 1600。两组的标称亮度相同。提高
+[ISO](../iso/)
+补不回少收的光。开大[光圈](../aperture/)能让更多光进来，也会影响景深。
 
-## 资料来源
+## 相机晃动时怎么办？
 
-- [Cambridge in Colour：相机快门速度（英文）](https://www.cambridgeincolour.com/tutorials/camera-shutter-speed.htm)
+<div id="steady-camera" tabIndex="-1" data-learn-target>
+  <strong>连拍几张，比较同一处固定边缘。</strong>
+  把双肘支稳，或给相机找个支撑，保持快门时间不变再拍几张。如果这次招牌清楚的次数变多，相机晃动很可能是原因之一。
+</div>
+
+机身防抖（IBIS）移动传感器，镜头光学防抖（OIS）移动镜片。两者都能补偿部分相机运动。它们无法让跑步的人停住，也不能把落在远处的焦点移回人身上。
+
+<details data-clarity-note="stabilization">
+<summary>标称七档防抖，就能把快门放慢七档吗？</summary>
+
+以[富士 X-T5](../../../gear/fujifilm-x-t5/) 为例，五轴传感器位移防抖的七档标称值来自搭配 XF35mmF1.4 R 镜头、按 CIPA 条件测量俯仰与偏航的结果。实际表现还与握持、镜头和观看大小有关。在这台机身上，如果镜头带防抖开关，它的设置优先于菜单中的 **IS MODE**。
+
+常听到的“焦距倒数秒”也只能当起点。每个快门时间各拍几张，按最终使用的大小比较静止细节。主体运动要另测。
+
+</details>
+
+<strong>想让背景拉出线条时，</strong>
+可以在曝光期间平稳地跟着骑车人转动相机，试拍一张 1/30
+秒。骑车人相对画面的移动可能减小，背景反而拖出线条。用你想保留的细节来判断这张照片。
+
+## 直线倾斜或出现条带怎么办？
+
+如果各行记录画面的时刻不同，即使每行曝光很短，移动的直杆也可能被拍斜。闪烁的灯光还可能留下条带。先看[快门时序图](../../../cameras/shutter/#shutter-timing)，再查说明书，试试其他快门模式。使用闪光灯还要留意[闪光同步限制](../../../cameras/shutter/#flash-sync)。
+
+## 下一张怎么拍？
+
+另一个距离更清楚，就试试[移动对焦点](../../image-quality/autofocus/#focus-test)。自动 ISO 选的快门比预想慢，就检查[最低快门设置](../metering-modes/)。最后[回看这一组照片](../../field-practice/photo-review/)，选一项要改的条件。如果拖影正好表现了运动，也可以留下它。
+
+## 参考资料
+
+- Cambridge in Colour · [快门与追随拍摄](https://cdn.cambridgeincolour.com/tutorials/camera-shutter-speed.htm)、[减少相机抖动](https://cdn.cambridgeincolour.com/tutorials/camera-shake.htm)
+- [尼康 · 镜头与机身防抖原理](https://www.nikon.com/company/technology/technology_fields/software_and_systems/image_stabilization/)
+- 富士 X-T5 · [防抖测试条件](https://www.fujifilm-x.com/global/products/cameras/x-t5/specifications/)、[快门类型、闪烁与防抖设置](https://fujifilm-dsc.com/en/manual/x-t5/menu_shooting/shooting_setting/)

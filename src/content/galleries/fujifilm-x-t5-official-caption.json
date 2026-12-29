@@ -1,9 +1,12 @@
 {
   "id": "fujifilm-x-t5-official-caption",
   "resourceId": "fujifilm-xf16-50-samples",
-  "scope": { "type": "camera", "cameraId": "fujifilm-x-t5" },
+  "scope": {
+    "type": "camera",
+    "cameraId": "fujifilm-x-t5"
+  },
   "subjectTags": ["official-samples", "specific-caption"],
-  "hasExif": "yes",
+  "hasExif": "unknown",
   "hasOriginalFiles": "unknown",
   "imageRightsNote": {
     "en": "Link only. This entry refers to a specifically captioned X-T5 sample, not every image on the lens page. No reuse rights are claimed.",
@@ -12,16 +15,21 @@
   "verification": {
     "availability": "accessible",
     "identity": "confirmed",
-    "scopeEvidence": "Nikola Krstic's caption on the official lens page identifies FUJIFILM X-T5, 16 mm, F4.5, 1/1250 s, ISO 400, and XF16-50mmF2.8-4.8 R LM WR. This is one explicitly evidenced sample.",
+    "scopeEvidence": "Nikola Krstic's caption lists FUJIFILM X-T5, 16 mm, F4.5, 1/1250 s, ISO 400. Rachel Claire’s adjacent caption lists the X-T50.",
     "rights": {
       "use": "link-only",
       "evidence": "The source photograph remains only on the manufacturer's website."
     },
     "status": "verified",
-    "lastChecked": "2026-10-28",
-    "lastVerified": "2026-10-28",
+    "lastChecked": "2026-12-26",
+    "lastVerified": "2026-12-26",
     "resolvedUrl": "https://www.fujifilm-x.com/global/products/lenses/xf16-50mmf28-48-r-lm-wr/",
-    "evidence": "A specific X-T5 sample and displayed exposure caption were read on the lens product page; no whole-page camera claim or original-file availability was established."
+    "evidence": "Read the captions on the lens product page. No file was downloaded or inspected. Neither embedded metadata nor original-file availability is established."
   },
-  "reviewStatus": "published"
+  "reviewStatus": "published",
+  "scopeNote": {
+    "en": "Find Nikola Krstic’s photograph. The caption names the X-T5 at 16 mm, f/4.5, 1/1250 s and ISO 400. Check the camera name again under the next photograph.",
+    "zh-cn": "找到 Nikola Krstic 的照片。图注写着 X-T5、16 mm、f/4.5、1/1250 秒、ISO 400。再读下一张的图注，看看机身是否相同。"
+  },
+  "exposureCaption": "yes"
 }

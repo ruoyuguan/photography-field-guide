@@ -40,6 +40,8 @@ sidebar:
   order: 1
 ---
 
+import LessonDiagram from '@components/learn/LessonDiagram.astro';
+
 **光圈控制通过镜头的光束有多宽。** 同一焦距下，F 值越小，开孔越大。
 
 **镜头写着 F2.8–4.8，为什么还能选 F8？** 以富士 XF16–50 为例，两个数字分别表示变焦两端能开到的最大光圈。调到 F8 就是把光圈收小。
@@ -61,23 +63,7 @@ sidebar:
 
 普通远距离拍摄时，用 **N = f ÷ D** 表示 F 值。焦距 f 和入瞳直径 D 都用毫米，N 没有单位。一支能开到 F2 的 50 mm 镜头，在 F2 时入瞳直径为 25 mm，在 F4 时为 12.5 mm。直径减半，面积只剩四分之一。
 
-<svg
-  viewBox="0 0 640 195"
-  role="img"
-  aria-label="F2 的开孔面积大于 F4 的示意图"
-  style="max-width:100%;height:auto;background:#171717;border-radius:16px"
->
-  <circle cx="160" cy="90" r="65" fill="#404040" />
-  <circle cx="160" cy="90" r="48" fill="#fbbf24" />
-  <circle cx="480" cy="90" r="65" fill="#404040" />
-  <circle cx="480" cy="90" r="24" fill="#fbbf24" />
-  <text x="160" y="179" text-anchor="middle" fill="white" font-size="28">
-    F2
-  </text>
-  <text x="480" y="179" text-anchor="middle" fill="white" font-size="28">
-    F4
-  </text>
-</svg>
+<LessonDiagram locale="zh-cn" kind="pupil" />
 
 圆形示意同一焦距下的入瞳面积。场景亮度、透光率和快门时间相同时，从 F2 收到 F4，理想模型下单位面积受光减少**两档**。F2.8 等标称数值经过取整，高倍率近摄还需考虑有效光圈。
 
@@ -114,11 +100,13 @@ sidebar:
 
 相同快门时间下，F8 的单位面积受光约为 F4 的四分之一。把曝光时间延长到四倍，正好补回这两档。光线不足时可一起调整两种快门时间，保持四倍关系。
 
+**光圈是固定的？** 用[这组光圈与快门数值](../../../tools/exposure-stops/?example=aperture)核对受光量，再做[杯子和卡片的前两步](../../sensor-lens/depth-of-field/#用三张照片分开验证)。这两步只能观察背景距离的影响，不能用来判断收小光圈的效果。
+
 ## 继续学习
 
 下一篇[快门速度](../shutter-speed/)解释改变曝光时间会怎样影响运动中的主体。
 
-阅读[景深与背景虚化](../../sensor-lens/depth-of-field/)和[分辨率与真实画质](../../image-quality/resolution-and-image-quality/)，分清景深、衍射、对焦与输出细节，再用[曝光档位工具](../../../tools/exposure-stops/)比较取舍。[XF16–50 器材指南](../../../gear/fujifilm-xf16-50/)展示如何读懂真实镜头名称。
+阅读[景深与背景虚化](../../sensor-lens/depth-of-field/)和[分辨率与真实画质](../../image-quality/resolution-and-image-quality/)，分清景深、衍射、对焦与输出细节，再用[曝光档位工具](../../../tools/exposure-stops/?example=aperture)比较取舍。[XF16–50 器材指南](../../../gear/fujifilm-xf16-50/)展示如何读懂真实镜头名称。
 
 ## 资料来源
 

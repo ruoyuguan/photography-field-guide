@@ -1,6 +1,6 @@
 # 重要网址与引用入口汇总
 
-整理日期：2026-10-29。数据来源为本仓库与用户原始需求；本轮没有批量访问外部网站，也没有刷新任何资源的 lastVerified。以下记录区分用途、原始候选和历史核查，不能当作当前可用性保证。C1、C2、C3 与 C4 分别重新打开了教程实际引用的资料，记录见第 3 节；这不改变其他资源的历史核查日期。
+更新于 2026-12-26。下列目录和课程记录来自正式项目。第 4 节保留原始候选，文末保留各批次当时的核查记录。每个日期仅适用于注明的检查范围。
 
 ## 1. 开发与项目入口
 
@@ -15,53 +15,49 @@
 
 唯一开发目录：/Users/ruoyu/photography-field-guide。项目工作状态见 [STATUS.md](STATUS.md)，原始完整需求见 [PROJECT_BRIEF.md](PROJECT_BRIEF.md)。
 
-历史 http://localhost:7100/ 和测试用 http://127.0.0.1:4328/ 只是临时预览地址，上次维护已关闭；不能当作生产站或永久可用书签。使用时由本轮实际服务输出确定地址与进程。GitHub Pages 的配置 origin/base 也不证明已经部署。
+[站点首页](https://ruoyuguan.github.io/photography-field-guide/)和[中文首页](https://ruoyuguan.github.io/photography-field-guide/zh-cn/)采用项目子路径。公开版本以上次发布记录为准。本地预览端口以启动信息为准，外地读者无法使用开发机上的 localhost。
 
-## 2. 已有资源记录（13条）
+## 2. 资源目录与复查队列
 
-下表只转录 resources 集合保存的记录。所有条目的 lastVerified 当前记录为2026-10-28；官方身份、用途说明与历史核查均不表示本轮重新核验，更不自动授予照片转载许可。
+截至 2026-12-26，13 条公开资料的页面身份、内容和用途已复查，另有 1 条在复查队列。记录中的 `verification` 保存最近尝试、最近成功日期、最终地址和证据。点击课程可查看对应的中文稿及其支持范围。
 
-| 资源                                                                                                                                                      | 提供者性质                    | 主要用途                                                | 记录核查日／ID                              |
-| --------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------- | ------------------------------------------------------- | ------------------------------------------- |
-| [JPEG 与 RAW 对比](https://www.adobe.com/creativecloud/file-types/image/comparison/jpeg-vs-raw.html)                                                      | Adobe／官方资料               | 比较面向传感器的 RAW 显影与已处理、压缩的 JPEG 交付。   | 2026-10-28；adobe-jpeg-raw                  |
-| [Lightroom Classic 元数据基础与操作](https://helpx.adobe.com/lightroom-classic/desktop/organize-photos-in-lightroom-classic/metadata-basics-actions.html) | Adobe／官方资料               | 学习查看和编辑元数据，并在分享时考虑 GPS 隐私。         | 2026-10-28；adobe-metadata                  |
-| [数码相机传感器教程](https://www.cambridgeincolour.com/tutorials/camera-sensors.htm)                                                                      | Cambridge in Colour／独立资料 | 了解感光单元、光子收集、色彩滤镜、转换与去马赛克。      | 2026-10-28；cambridge-camera-sensors        |
-| [景深教程](https://www.cambridgeincolour.com/tutorials/depth-of-field.htm)                                                                                | Cambridge in Colour／独立资料 | 了解可接受清晰度、容许弥散圆、观看条件与距离。          | 2026-10-28；cambridge-depth-of-field        |
-| [相机曝光教程](https://www.cambridgeincolour.com/tutorials/camera-exposure.htm)                                                                           | Cambridge in Colour／独立资料 | 学习光圈、快门时间、曝光取舍与档位比较。                | 2026-10-28；cambridge-exposure              |
-| [相机测光与曝光教程](https://www.cambridgeincolour.com/tutorials/camera-metering.htm)                                                                     | Cambridge in Colour／独立资料 | 理解反射式测光，以及为什么可能需要曝光补偿。            | 2026-10-28；cambridge-metering              |
-| [相机快门速度教程](https://www.cambridgeincolour.com/tutorials/camera-shutter-speed.htm)                                                                  | Cambridge in Colour／独立资料 | 理解曝光时长、主体运动、手持与追随拍摄。                | 2026-10-28；cambridge-shutter               |
-| [富士 X-T5 在线说明书](https://fujifilm-dsc.com/en/manual/x-t5/)                                                                                          | FUJIFILM／官方资料            | 查询相机控制、快门模式、防抖、文件选项和机型限制。      | 2026-10-28；fujifilm-x-t5-manual            |
-| [富士 X-T5 官方规格](https://fujifilm-x.com/global/products/cameras/x-t5/specifications/)                                                                 | FUJIFILM／官方资料            | 查询该机型的传感器尺寸及相机规格。                      | 2026-10-28；fujifilm-x-t5-specifications    |
-| [富士 XF16-50mmF2.8-4.8 R LM WR 官方样片](https://www.fujifilm-x.com/global/products/lenses/xf16-50mmf28-48-r-lm-wr/)                                     | FUJIFILM／官方资料            | 查看厂商发布的镜头实拍样片。                            | 2026-10-28；fujifilm-xf16-50-samples        |
-| [富士 XF16-50mmF2.8-4.8 R LM WR 官方规格](https://www.fujifilm-x.com/global/products/lenses/xf16-50mmf28-48-r-lm-wr/specifications/)                      | FUJIFILM／官方资料            | 核实实际焦距端点、全画幅等效范围和端点光圈规格。        | 2026-10-28；fujifilm-xf16-50-specifications |
-| [Nikon DX 与 FX 画幅说明](https://www.nikonusa.com/learn-and-explore/c/products-and-innovation/the-dx-and-fx-formats)                                     | Nikon／官方资料               | 比较 36 × 24 mm 全画幅与尼康 DX，并查看 1.5× 视角示例。 | 2026-10-28；nikon-dx-fx                     |
-| [什么是摄影中的 ISO？](https://photographylife.com/what-is-iso-in-photography)                                                                            | Photography Life／独立资料    | 了解 ISO 输出亮度、常见误区和相机设置示例。             | 2026-10-28；photography-life-iso            |
+| 原始资料                                                                                                                                                  | 用来回答的问题                                                  | 关联课程                                                                                                  | 核查记录                                                                    |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| [JPEG 与 RAW 对比](https://www.adobe.com/creativecloud/file-types/image/comparison/jpeg-vs-raw.html)                                                      | 比较方便分享的 JPEG 和可以多次显影的 RAW 文件。                 | [RAW、JPEG、HEIF 与 EXIF](../src/content/docs/zh-cn/learn/image-quality/raw-jpeg-exif.mdx)                | [2026-12-26](../src/content/resources/adobe-jpeg-raw.json)                  |
+| [Lightroom Classic 元数据基础与操作](https://helpx.adobe.com/lightroom-classic/desktop/organize-photos-in-lightroom-classic/metadata-basics-actions.html) | 分享前，先在 Lightroom Classic 里找到快门时间、ISO 和位置信息。 | [安全备份与导出：保留原片，分享副本](../src/content/docs/zh-cn/learn/workflow/backup-and-export.mdx)      | [2026-12-26](../src/content/resources/adobe-metadata.json)                  |
+| [数码相机传感器教程](https://cdn.cambridgeincolour.com/tutorials/camera-sensors.htm)                                                                      | 跟着一束光，看相机怎样生成彩色像素。                            | [数码相机如何工作？](../src/content/docs/zh-cn/learn/getting-started/digital-camera-works.mdx)            | [2026-12-26](../src/content/resources/cambridge-camera-sensors.json)        |
+| [景深教程](https://cdn.cambridgeincolour.com/tutorials/depth-of-field.htm)                                                                                | 看对焦距离和光圈怎样影响看起来清楚的范围。                      | [景深与背景虚化](../src/content/docs/zh-cn/learn/sensor-lens/depth-of-field.mdx)                          | [2026-12-26](../src/content/resources/cambridge-depth-of-field.json)        |
+| [相机曝光教程](https://cdn.cambridgeincolour.com/tutorials/camera-exposure.htm)                                                                           | 比较光圈和快门时间变化时，传感器收到的光。                      | [曝光三角](../src/content/docs/zh-cn/learn/exposure/exposure-triangle.mdx)                                | [2026-12-26](../src/content/resources/cambridge-exposure.json)              |
+| [相机测光与曝光教程](https://cdn.cambridgeincolour.com/tutorials/camera-metering.htm)                                                                     | 看明亮或暗色主体怎样影响相机的曝光建议。                        | [测光模式与自动 ISO](../src/content/docs/zh-cn/learn/exposure/metering-modes.mdx)                         | [2026-12-26](../src/content/resources/cambridge-metering.json)              |
+| [相机快门速度教程](https://cdn.cambridgeincolour.com/tutorials/camera-shutter-speed.htm)                                                                  | 比较主体运动、相机晃动和主动追随拍摄的效果。                    | [快门、运动与相机抖动](../src/content/docs/zh-cn/learn/exposure/shutter-speed.mdx)                        | [2026-12-26](../src/content/resources/cambridge-shutter.json)               |
+| [富士 X-T5 的自动 ISO](https://fujifilm-dsc.com/en/manual/x-t5/taking_photo/iso/)                                                                         | 找到自动 ISO 的上限和最低快门速度，再看光线不足时会怎样。       | [ISO、信号与画面亮度](../src/content/docs/zh-cn/learn/exposure/iso.mdx)                                   | [2026-12-26](../src/content/resources/fujifilm-x-t5-auto-iso.json)          |
+| [富士 X-T5 在线说明书](https://fujifilm-dsc.com/en/manual/x-t5/)                                                                                          | 查询 X-T5 的控制方式、快门类型、对焦设置与防抖。                | [P、A、S、M 拍摄模式](../src/content/docs/zh-cn/learn/exposure/pasm-modes.mdx)                            | [2026-12-26](../src/content/resources/fujifilm-x-t5-manual.json)            |
+| [富士 X-T5 官方规格](https://www.fujifilm-x.com/global/products/cameras/x-t5/specifications/)                                                             | 核对 X-T5 的传感器尺寸、卡口、照片文件格式和防抖规格。          | [全画幅、APS-C 与传感器画幅](../src/content/docs/zh-cn/learn/sensor-lens/sensor-formats.mdx)              | [2026-12-26](../src/content/resources/fujifilm-x-t5-specifications.json)    |
+| [富士 XF16-50mmF2.8-4.8 R LM WR 官方样片](https://www.fujifilm-x.com/global/products/lenses/xf16-50mmf28-48-r-lm-wr/)                                     | 挑一张样片，读图注，找出机身、焦距和曝光参数。                  | [照片筛选与复盘：从一组照片到下一次实验](../src/content/docs/zh-cn/learn/field-practice/photo-review.mdx) | [2026-12-26](../src/content/resources/fujifilm-xf16-50-samples.json)        |
+| [富士 XF16-50mmF2.8-4.8 R LM WR 官方规格](https://www.fujifilm-x.com/global/products/lenses/xf16-50mmf28-48-r-lm-wr/specifications/)                      | 分别找出实际焦距、等效视角和变焦两端的最大光圈。                | [光圈与 F 值](../src/content/docs/zh-cn/learn/exposure/aperture.mdx)                                      | [2026-12-26](../src/content/resources/fujifilm-xf16-50-specifications.json) |
+| [Nikon DX 与 FX 画幅说明](https://www.nikonusa.com/learn-and-explore/c/products-and-innovation/the-dx-and-fx-formats)                                     | 用尼康的 24 mm 例子比较 DX 和 FX 的取景范围。                   | [等效焦距与视角](../src/content/docs/zh-cn/learn/sensor-lens/equivalent-focal-length.mdx)                 | [2026-12-26](../src/content/resources/nikon-dx-fx.json)                     |
 
-## 3. 文章已有引用，但未必属于Resources集合
+[Photography Life 的 ISO 条目](../src/content/resources/photography-life-iso.json)于 2026-12-26 返回 403，保留 2026-10-28 的历史成功日期，标为待复查并从公开目录撤下。当前的自动 ISO 入口采用富士说明书，仅解释指定机型的操作。ISO 与光子的关系另看课程引用。
 
-以下按英文文章frontmatter去重提取。accessedOn表示原文章的来源记录日期；文章来源和公开资源目录是不同用途，不能因为正文曾引用就自动创建一个全面verified的资源条目。
+## 3. 教程引用与原文入口
 
-| 资料                                                                                                                                                                                        | 关联文章                                                                                                                                                                                                                                                             | 原记录日期 |
-| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
-| [Introduction to Portrait Lighting — Cambridge in Colour](https://www.cambridgeincolour.com/tutorials/portrait-lighting.htm)                                                                | [composition/understanding-light.mdx](../src/content/docs/learn/composition/understanding-light.mdx)；方向、表观光源大小与移近光源的联合影响；本轮重新打开相关章节                                                                                                   | 2026-10-29 |
-| [How to Eliminate Background Distractions in Photographs — Photography Life](https://photographylife.com/how-to-eliminate-background-distractions-in-photographs)                           | [composition/subject-and-background.mdx](../src/content/docs/learn/composition/subject-and-background.mdx)；机位与背景关系、简洁背景及环境叙事；已打开并阅读“Use Clean and Neutral Backgrounds”与“Use the Background to Tell a Story”                                | 2026-10-29 |
-| [Negative Space in Photography — Photography Life](https://photographylife.com/negative-space-in-photography)                                                                               | [composition/subject-and-background.mdx](../src/content/docs/learn/composition/subject-and-background.mdx)；留白围绕并突出主体，数量与位置是有意的构图选择；已打开并阅读“What is Negative Space?”与留白效果章节                                                      | 2026-10-29 |
-| [How to Tell Better Visual Stories with Travel Photography — Digital Photography School](https://digital-photography-school.com/how-to-tell-better-visual-stories-with-travel-photography/) | [field-practice/neighborhood-story.mdx](../src/content/docs/learn/field-practice/neighborhood-story.mdx)；环境／细节的信息角色及非强制规则；已打开并阅读“Establishing shot”“The detail shot”“Putting it all together”                                                | 2026-10-29 |
-| [Photo Stories — iPhotography](https://www.iphotography.com/blog/photo-stories/)                                                                                                            | [field-practice/neighborhood-story.mdx](../src/content/docs/learn/field-practice/neighborhood-story.mdx)；围绕共同主题变化景别、筛选与排序；已打开并阅读“How to Collage Photos Together”及 FAQ                                                                       | 2026-10-29 |
-| [How to Shoot Sequence Photos to Capture a Story — Digital Photography School](https://digital-photography-school.com/shoot-sequence-photos-capture-story/)                                 | [field-practice/neighborhood-story.mdx](../src/content/docs/learn/field-practice/neighborhood-story.mdx)；场景、主体与细节的互补信息，不绑定固定镜头；已打开并阅读相关示例                                                                                           | 2026-10-29 |
-| [How to browse and compare photos in Lightroom Classic — Adobe](https://helpx.adobe.com/lightroom-classic/desktop/viewing-photos/browse-compare-photos.html)                                | [field-practice/photo-review.mdx](../src/content/docs/learn/field-practice/photo-review.mdx)；Compare／Survey 的并排、多图比较与按需缩放；已打开并阅读相关章节                                                                                                       | 2026-10-29 |
-| [How to flag, label, and rate photos in Lightroom Classic — Adobe](https://helpx.adobe.com/lightroom-classic/desktop/organize-photos-in-lightroom-classic/flag-label-rate-photos.html)      | [field-practice/photo-review.mdx](../src/content/docs/learn/field-practice/photo-review.mdx)；pick、reject、unflag 作为可调整的整理标记，不同于永久删除；已打开并阅读相关章节                                                                                        | 2026-10-29 |
-| [How to Tell a Story With Your Camera — iPhotography](https://www.iphotography.com/blog/photo-stories/)                                                                                     | [field-practice/photo-review.mdx](../src/content/docs/learn/field-practice/photo-review.mdx)；围绕共同主题筛选与排序，不强制固定张数或顺序；已打开并阅读相关章节                                                                                                     | 2026-10-29 |
-| [IMAGE QUALITY SETTING (Still Photography) — FUJIFILM X-T5 Owner’s Manual](https://fujifilm-dsc.com/en/manual/x-t5/menu_shooting/image_quality_setting/)                                    | [image-quality/film-simulations.mdx](/Users/ruoyu/photography-field-guide/src/content/docs/learn/image-quality/film-simulations.mdx)；[image-quality/white-balance.mdx](/Users/ruoyu/photography-field-guide/src/content/docs/learn/image-quality/white-balance.mdx) | 2026-10-28 |
-| [The Playback Menu — FUJIFILM X-T5 Owner’s Manual](https://fujifilm-dsc.com/en/manual/x-t5/playback/menu_playback/)                                                                         | [image-quality/film-simulations.mdx](/Users/ruoyu/photography-field-guide/src/content/docs/learn/image-quality/film-simulations.mdx)                                                                                                                                 | 2026-10-28 |
-| [Autofocus — FUJIFILM X-T5 Owner’s Manual](https://fujifilm-dsc.com/en/manual/x-t5/taking_photo/autofocus/)                                                                                 | [image-quality/autofocus.mdx](/Users/ruoyu/photography-field-guide/src/content/docs/learn/image-quality/autofocus.mdx)                                                                                                                                               | 2026-10-28 |
-| [Exposure Compensation — FUJIFILM X-T5 Owner’s Manual](https://fujifilm-dsc.com/en/manual/x-t5/taking_photo/exposure/)                                                                      | [exposure/exposure-compensation.mdx](/Users/ruoyu/photography-field-guide/src/content/docs/learn/exposure/exposure-compensation.mdx)                                                                                                                                 | 2026-10-28 |
-| [P, S, A, and M Modes — FUJIFILM X-T5 Owner’s Manual](https://fujifilm-dsc.com/en/manual/x-t5/taking_photo/shooting_mode/)                                                                  | [exposure/pasm-modes.mdx](/Users/ruoyu/photography-field-guide/src/content/docs/learn/exposure/pasm-modes.mdx)                                                                                                                                                       | 2026-10-28 |
-| [Fujifilm X-Trans V Recipes — Fuji X Weekly](https://fujixweekly.com/fujifilm-x-trans-v-recipes/)                                                                                           | [image-quality/film-simulations.mdx](/Users/ruoyu/photography-field-guide/src/content/docs/learn/image-quality/film-simulations.mdx)                                                                                                                                 | 2026-10-28 |
-| [Export color lookup tables in Photoshop — Adobe](https://helpx.adobe.com/photoshop/desktop/save-and-export/export-files-to-different-formats/export-color-lookup-tables.html)              | [image-quality/film-simulations.mdx](/Users/ruoyu/photography-field-guide/src/content/docs/learn/image-quality/film-simulations.mdx)                                                                                                                                 | 2026-10-28 |
-| [Nikon reference manual — White Balance](https://onlinemanual.nikonimglib.com/z7_z6/en-nsg/05_basic_settings_02.html)                                                                       | [image-quality/white-balance.mdx](/Users/ruoyu/photography-field-guide/src/content/docs/learn/image-quality/white-balance.mdx)                                                                                                                                       | 2026-10-28 |
+两种语言各有 26 篇主题课。每种语言引用 113 次，双语合计 226 次，去重后共 74 个网址，导览不计入。完整记录位于每篇稿件开头的 `sources`，包含标题、支持的具体内容和 `accessedOn`，读者可从正文打开资料。以下按常见问题定位，便于复查。链接的维护状态与资源目录分开记录。
 
-Photography Life 的 **How to Choose Between Similar Versions of a Photo** 在搜索结果中返回了相关正文摘录，但 C4 资料核查时直接访问返回 403；未列入上表，也未作为 C4 已直接核查的发布来源。搜索摘要不能代替直接核查。
+- [曝光时间与位移](../src/content/docs/zh-cn/learn/exposure/shutter-speed.mdx) · [手持抖动](https://cdn.cambridgeincolour.com/tutorials/camera-shake.htm)、[防抖原理](https://www.nikon.com/company/technology/technology_fields/software_and_systems/image_stabilization/)、[逐行与全局曝光](https://docs.baslerweb.com/electronic-shutter-types)。本站以固定画面速度计算位移，示意条不是厂商实拍结果。
+- [自动对焦](../src/content/docs/zh-cn/learn/image-quality/autofocus.mdx) · [区域与模式](https://fujifilm-dsc.com/en/manual/x-t5/taking_photo/autofocus/)、[区域选择与检测](https://fujifilm-dsc.com/en/manual/x-t5/menu_shooting/af_mf_setting/)、[手动对焦辅助](https://fujifilm-dsc.com/en/manual/x-t5/taking_photo/manual-focus/)。具体控制方式限 X-T5。
+- [拍摄模式](../src/content/docs/zh-cn/learn/exposure/pasm-modes.mdx) · [X-T5 的 P、S、A、M](https://fujifilm-dsc.com/en/manual/x-t5/taking_photo/shooting_mode/)、[曝光补偿](https://fujifilm-dsc.com/en/manual/x-t5/taking_photo/exposure/)、[EOS R5 手动曝光](https://cam.start.canon/en/C003/manual/html/UG-02_ShootingMode_0080.html)。分别核对 Auto ISO 的适用条件。
+- [ISO 与信号](../src/content/docs/zh-cn/learn/exposure/iso.mdx) · [曝光和提亮](https://www.dpreview.com/articles/8148042898/exposure-vs-brightening/)、[电子噪声](https://www.dpreview.com/articles/0388507676/sources-of-noise-part-two-electronic-noise/)、[光子统计与其他噪声](https://homes.psd.uchicago.edu/~ejmartin/pix/20d/tests/noise/noise.html)。例题只算光子散粒噪声，不能据此预测一台相机的总噪声。
+- [文件与图注](../src/content/docs/zh-cn/learn/image-quality/raw-jpeg-exif.mdx) · 对照 [X-T5 回放菜单](https://fujifilm-dsc.com/en/manual/x-t5/playback/menu_playback/) 与 [GFX100RF 回放菜单](https://fujifilm-dsc.com/en/manual/gfx100rf/playback/menu_playback/) 的 RAW CONVERSION 项。机内转换支持的 TIFF 与拍摄时的存储选项分开记录。
+- [主体与背景](../src/content/docs/zh-cn/learn/composition/subject-and-background.mdx) · [尼康构图示例](https://www.nikonusa.com/learn-and-explore/c/tips-and-techniques/composing-photographs)与 [Adobe 留白说明](https://www.adobe.com/creativecloud/photography/type/negative-space-photography.html)。原来两篇 Photography Life 资料直连受限，已替换。构图选择按意图解释。
+- [城市散步](../src/content/docs/zh-cn/learn/field-practice/neighborhood-story.mdx)和[照片复盘](../src/content/docs/zh-cn/learn/field-practice/photo-review.mdx) · [iPhotography](https://www.iphotography.com/blog/photo-stories/) 的 How to Collage Photos Together 和 Frequently Asked Questions，结合 [Adobe 并排比较](https://helpx.adobe.com/lightroom-classic/desktop/viewing-photos/browse-compare-photos.html)、[可撤销标记](https://helpx.adobe.com/lightroom-classic/desktop/organize-photos-in-lightroom-classic/flag-label-rate-photos.html)。三张照片是练习限制。
+- [白平衡](../src/content/docs/zh-cn/learn/image-quality/white-balance.mdx) · [尼康示例](https://onlinemanual.nikonimglib.com/z7_z6/en-nsg/05_basic_settings_02.html)、[Cambridge 白平衡](https://cdn.cambridgeincolour.com/tutorials/white-balance.htm)与[美国能源部 LED 资料第 1、3、4 页](https://www.energy.gov/sites/default/files/2016/08/f33/led-color-characteristics-factsheet.pdf)。区分光源变化和相机补偿方向。同一相关色温的光源不保证光谱和物体显色相同。
+- [模拟与配方](../src/content/docs/zh-cn/learn/image-quality/film-simulations.mdx) · [X-T5 图像质量菜单](https://fujifilm-dsc.com/en/manual/x-t5/menu_shooting/image_quality_setting/)、[回放转换](https://fujifilm-dsc.com/en/manual/x-t5/playback/menu_playback/)、[第三方配方](https://fujixweekly.com/fujifilm-x-trans-v-recipes/)、[Lightroom 预设](https://helpx.adobe.com/lightroom-classic/desktop/process-and-develop-photos/apply-presets.html)与 [Photoshop 查找表](https://helpx.adobe.com/photoshop/desktop/save-and-export/export-files-to-different-formats/export-color-lookup-tables.html)。图中的配色只表示比较条件，没有重现任何厂商的实际效果。
+- [备份与导出](../src/content/docs/zh-cn/learn/workflow/backup-and-export.mdx)和[轻量后期](../src/content/docs/zh-cn/learn/workflow/lightweight-editing.mdx) · [Adobe 像素、尺寸与重采样](https://helpx.adobe.com/photoshop/desktop/crop-resize-transform/resize-adjust-resolution/image-size-resolution-and-resampling.html)、[导出与元数据选项](https://helpx.adobe.com/lightroom-classic/desktop/export-photos/export-files-disk-or-cd.html)、[色温与色调](https://helpx.adobe.com/lightroom-classic/desktop/process-and-develop-photos/image-tone-color.html)。300 PPI 是本例店家的条件。Lightroom Classic 的移除位置信息选项有格式限制，须检查实际分享副本。
+- 完整目录见[英文导览](../src/content/docs/learn/index.mdx)和[中文导览](../src/content/docs/zh-cn/learn/index.mdx)。早期核查过的其他学习资料仍保留各自的访问日期。构建比对来源与成品中可点的正文链接，不连接外网。
+
+2026-12-26 复查了本地 26 对主题课列出的 74 个不同网址，范围限教程所引的章节、图注与例子。项目使用的[搜索元数据](https://pagefind.app/docs/metadata/)另计，检索效果以本地构建后的实际查询为准。
+
+访问方式会影响结果。DPReview 上述两篇文章能通过网页阅读工具读取，直接请求返回 403。iPhotography 和 Cambridge 的[第二篇直方图](https://cdn.cambridgeincolour.com/tutorials/histograms2.htm)、[分辨率](https://cdn.cambridgeincolour.com/tutorials/lens-quality-mtf-resolution.htm)在一种访问方式下没有返回正文，改用原网址普通 HTTP 请求读到相应章节。访问限制不证明资料消失。没有刷新未逐条重新审定的历史日期，也不据此保证所有读者均可访问。
 
 ## 4. 用户最初提供的种子入口
 
@@ -87,17 +83,15 @@ Photography Life 的 **How to Choose Between Similar Versions of a Photo** 在�
 
 后续还可按实际选题调查 Photography Life 的其他文章、OpticalLimits、LensTip、CameraLabs、PhotoPills。原始要求只给了部分名称，不在这里猜测具体文章URL。
 
-## 5. 当前三条画廊范围记录
+## 5. 三种样片范围共用同一来源
 
-三条记录都引用同一个资源 fujifilm-xf16-50-samples，即 [镜头官方产品页](https://www.fujifilm-x.com/global/products/lenses/xf16-50mmf28-48-r-lm-wr/)。它们表达三种对象范围，不是三个独立画廊来源。
+2026-12-26 阅读[富士 XF16-50mmF2.8-4.8 R LM WR 产品页](https://www.fujifilm-x.com/global/products/lenses/xf16-50mmf28-48-r-lm-wr/)的图注。同一页可以支持下面三个不同问题。
 
-| 记录ID                         | 范围                         | 限制                       |
-| ------------------------------ | ---------------------------- | -------------------------- |
-| fujifilm-xf16-50-official      | 镜头                         | 不推断全部照片来自X-T5     |
-| fujifilm-x-t5-official-caption | 明确标注X-T5的具体样片       | 不把整个镜头页归为X-T5画廊 |
-| fujifilm-x-t5-xf16-50-official | 有具体标注证据的机身镜头组合 | 不扩大为所有照片的组合保证 |
+- [机身](../src/content/galleries/fujifilm-x-t5-official-caption.json) · 找到 Nikola Krstic 的照片。图注写着 X-T5、16 mm、f/4.5、1/1250 秒、ISO 400。再读下一张的图注，看看机身是否相同。
+- [机身与镜头组合](../src/content/galleries/fujifilm-x-t5-xf16-50-official.json) · 找到 Shiho Kawahara 的照片。同一条图注明确列出 X-T5 和 XF16-50mmF2.8-4.8 R LM WR，使用 50 mm、f/4.8、1/125 秒、ISO 400。
+- [镜头](../src/content/galleries/fujifilm-xf16-50-official.json) · 对照 XF16-50mmF2.8-4.8 R LM WR 在 16 mm 和 50 mm 的图注。两张照片可用不同机身拍摄，取景范围还受拍摄位置影响。
 
-这些记录中的hasExif=yes目前主要依据页面展示的拍摄参数；未来展示前应明确“页面参数”与“下载文件实际EXIF”是两个核查维度。hasOriginalFiles=unknown不能被文案改成可下载RAW。此索引不修改原始数据状态。
+同页 Rachel Claire 的一张图注列出 X-T50、50 mm、f/4.8、1/1250 秒、ISO 100，说明不能把全页照片都算到 X-T5 名下。三条均为 `exposureCaption=yes`、`hasExif=unknown`、`hasOriginalFiles=unknown`。本次只核对页面文字，没有下载照片、检查文件或取得转载权。
 
 ## 6. 后续维护规则
 
@@ -123,7 +117,7 @@ Photography Life 的 **How to Choose Between Similar Versions of a Photo** 在�
 
 审查中还实际打开 Cambridge 光线、C4 两篇 Adobe、C3 两篇 DPS。C2 的 Photography Life 直接访问受限（402），iPhotography 返回 403；CISA 的候选 PDF 403，未纳入 C5 引用。这些失败不当作新的已验证记录。来源访问不等于对读者文件完成检查，具体引用范围见文章与本轮审查记录。
 
-## 6. C6 与分享方案的本轮核对（2026-10-29）
+## 8. C6 与分享方案的本轮核对（2026-10-29）
 
 本轮直接打开并读取 Adobe 的 [Develop 模块](https://helpx.adobe.com/lightroom-classic/desktop/help/applying-adjustments-develop-module-basic.html)、[影调与色彩](https://helpx.adobe.com/lightroom-classic/desktop/process-and-develop-photos/image-tone-color.html)、[裁切与拉直](https://helpx.adobe.com/lightroom-classic/desktop/help/crop-rotate-straighten.html)。分别支持 Lightroom Classic 保存编辑指令而不改原文件、呈现亮度与白平衡的操作区别，以及裁切边界／比例与旋转属于不同控制。软件专属行为未扩展为所有编辑器的保证；概念图不是实测变换或恢复效果承诺。
 
@@ -177,7 +171,7 @@ Photography Life 的 **How to Choose Between Similar Versions of a Photo** 在�
 
 ## 画幅、等效焦距、光圈与景深核查（2026-12-26）
 
-以下十个链接按具体段落复核。两种语言共用证据。尺寸来自规格，估算及示意图由本站按公开条件计算或绘制，未复制第三方照片。资源目录中其他记录的核查日保持原样。
+以下十个链接按具体段落复核。两种语言共用证据。尺寸来自规格，估算及示意图由本站按公开条件计算或绘制，未复制第三方照片。此处记录光学批次的复查范围，之后的资源目录复查见第 2 节。
 
 - [富士 X-T5](https://www.fujifilm-x.com/global/products/cameras/x-t5/specifications/) 的 Image Sensor 列出 23.5 × 15.7 mm。[富士 XF16–50](https://www.fujifilm-x.com/global/products/lenses/xf16-50mmf28-48-r-lm-wr/specifications/) 的 Focal length、Max. aperture、Min. aperture 支持 16–50 mm、标注等效 24–76 mm、两端最大光圈 F2.8／F4.8 和最小光圈 F22。未推断厂商取整过程或中间焦段曲线。
 - [尼康 DX 和 FX](https://www.nikonusa.com/learn-and-explore/c/products-and-innovation/the-dx-and-fx-formats) 用约 24 × 16 mm 和 36 × 24 mm 解释 1.5 倍视角换算。此近似值不通用于所有 APS-C。

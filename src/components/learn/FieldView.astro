@@ -1,0 +1,302 @@
+---
+import { getCopy } from '@/copy';
+import { localePath, type MarketingLocale } from '@utils/locale';
+import { findFormat } from '@utils/photography/format-comparison';
+
+interface Props {
+  locale: MarketingLocale;
+}
+const { locale } = Astro.props;
+const { sensor: copy, hero } = getCopy(locale).home;
+// Both centered rectangles use 10 drawing units per millimeter. The scene is
+// a diagram of a single projection, without resizing the recorded area.
+const full = findFormat('full-frame');
+const crop = findFormat('aps-c');
+if (!full || !crop) throw new Error('Missing full frame or X-T5 preset.');
+const width = 10 * full.widthMm,
+  height = 10 * full.heightMm;
+const innerWidth = 10 * crop.widthMm,
+  innerHeight = 10 * crop.heightMm;
+const x = (width - innerWidth) / 2,
+  y = (height - innerHeight) / 2;
+const sizes = [
+  { item: full, title: copy.fullFrame },
+  { item: crop, title: copy.apsc + ' · X-T5' },
+];
+---
+
+<figure
+  data-field-view
+  class="field-view min-w-0 rounded-3xl border border-neutral-300 bg-white p-4 text-neutral-900 shadow-xl shadow-neutral-900/5 sm:p-6 dark:border-neutral-700 dark:bg-neutral-950 dark:text-neutral-100"
+>
+  <h2 class="text-xl font-bold tracking-tight sm:text-2xl">{copy.title}</h2>
+  <p
+    class="mt-1 text-base leading-6 text-neutral-700 dark:text-neutral-300"
+    id="field-prompt"
+  >
+    {copy.caption}
+  </p>
+  <fieldset
+    class="mt-2 mb-2 min-w-0 flex-wrap gap-x-4 gap-y-1"
+    aria-describedby="field-prompt"
+  >
+    <legend class="sr-only">{copy.switchLabel}</legend>
+    <label>
+      <input type="radio" name="field-view" value="both" checked />
+      {copy.both}
+    </label>
+    <label>
+      <input type="radio" name="field-view" value="crop" />
+      {copy.only}
+    </label>
+  </fieldset>
+  <svg
+    viewBox={`-4 -4 ${width + 8} ${height + 8}`}
+    role="img"
+    aria-label={copy.description}
+    data-sensor-diagram={`${full.widthMm}x${full.heightMm}:${crop.widthMm}x${crop.heightMm}`}
+    class="block h-auto w-full rounded-lg bg-[#132532]"
+  >
+    <title>{copy.description}</title>
+    <defs>
+      <linearGradient id="field-sky" x2="0" y2="1">
+        <stop stop-color="#457994" />
+        <stop offset=".47" stop-color="#f5bd93" />
+        <stop offset=".9" stop-color="#ffe5a8" />
+      </linearGradient>
+      <linearGradient id="field-water" x2="0" y2="1">
+        <stop stop-color="#78b5bb" />
+        <stop offset="1" stop-color="#16495e" />
+      </linearGradient>
+      <linearGradient id="field-glint" x2="0" y2="1">
+        <stop stop-color="#fff1b5" />
+        <stop offset="1" stop-color="#ffb66d" stop-opacity=".15" />
+      </linearGradient>
+    </defs>
+    <rect width="360" height="126" fill="url(#field-sky)" />
+    <circle cx="250" cy="71" r="21" fill="#ffefb2" />
+    <g fill="none" stroke="#fff1ce" stroke-linecap="round" opacity=".7">
+      <path d="M56 50h33m-18-4h54m-26 4h7m140-24h37m-29 5h51M225 81h51M11 59h25" />
+    </g>
+    <path
+      fill="#a58986"
+      d="M0 79 22 81 59 65 91 82 124 62 145 75 158 70 194 94 243 81 263 91 302 68 343 80 360 70V129H0Z"
+    />
+    <path
+      fill="#f2c49c"
+      d="m97 79 27-17 21 13-22-7-9 9 1-5Zm190 0 15-11 27 8-24-3-5 4 2-5Z"
+    />
+    <path
+      fill="#6b7885"
+      d="M0 81 25 99 68 88 96 94 118 84 146 91 153 98 172 99 211 110 255 94 285 101 334 74 360 79V128H0Z"
+    />
+    <path
+      fill="#36576a"
+      d="M0 88 52 102 75 99 104 104 114 109 140 111 161 118 178 120 260 112 291 99 304 100 360 73V131H0Z"
+    />
+    <rect y="124" width="360" height="116" fill="url(#field-water)" />
+    <path
+      fill="url(#field-glint)"
+      d="M238 125h30l-18 4 20 3-39 3 27 2-12 2 20 2-28 2 29 3-25 1 23 3-21 2 28 3-41 3 33 1-6 3 20 2-22 2 31 2-58 4 24 2-31 3 49 3-42 3 75 3-81 6 31 3-41 5 22 4-49 3Z"
+    />
+    <g stroke-linecap="round" fill="none" stroke="#c6e3d9" opacity=".64">
+      <path d="M29 155h33m-12 6h33m32-12h31m11-12h14m-47-7h49m-53 24h6m6 11h25m-63 15h15m-40 11h55m41 13h21m87-50h31m-11 7h6m-23 12h34m-183 44h62m45-90h34M10 170h40" />
+    </g>
+    <path
+      fill="#233f50"
+      d="M360 85 333 109 313 111 302 118 255 123 282 127 326 128 360 136Z"
+    />
+    <g data-landmark="lighthouse">
+      <path fill="#fff0cc" d="M26 124 30 81H41L46 124Z" />
+      <path fill="#de6243" d="M29 92H42L43.5 103H28Z" />
+      <path fill="#bb7958" opacity=".8" d="M26 124 30 81H34L32 124Z" />
+      <path
+        fill="#183343"
+        d="M26 80H45V84H26ZM29 71H42V80H29ZM34 115H39V124H34ZM35 87H38V90H35Z"
+      />
+      <path fill="#ffcb59" d="M31 73H40V79H31Z" />
+      <path fill="#a63728" d="M25 72 35.5 64 46 72Z" />
+      <path stroke="#1a3545" d="M35.5 66V61M35.5 73V79" />
+    </g>
+    <path
+      fill="#193547"
+      d="M0 115 11 117 19 122 45 121 56 127 73 129 95 140 55 138 42 143 13 139 0 143Z"
+    />
+    <g data-landmark="boat">
+      <path fill="#192e3c" d="M182 161H224L216 166H190Z" />
+      <path fill="#be542d" d="m190 166 26 0-3 2h-19Z" />
+      <path stroke="#162e3c" stroke-width="1.5" d="M204 161V119" />
+      <path fill="#fff5d8" d="M201 123V158H180Q195 141 201 123Z" />
+      <path fill="#ffbc6e" d="M207 132 221 158H207Z" />
+      <path fill="#c64526" d="M204 119 213 122 204 124Z" />
+    </g>
+    <path
+      fill="#b2d7d4"
+      d="M166 166h24l-3 1Zm18 6 33-1-6 2Zm7 3h16l-4 1Zm6 5 17-1-4 2Zm-25 6 28-1-8 2Z"
+    />
+    <path
+      fill="none"
+      stroke="#203949"
+      stroke-linecap="round"
+      stroke-width="1.4"
+      d="M155 56q5-1 8 4 3-6 9-5m3 9q4-1 6 2 1-4 6-4m-57-12q3 0 6 3 3-4 7-4"
+    />
+    <path
+      fill="#142c38"
+      d="M0 181 18 187 25 200 55 209 65 220 93 225 129 240H0ZM360 150 333 166 323 183 288 191 265 204 248 206 214 228 178 240H360Z"
+    />
+    <g fill="#102731">
+      {[
+        [343, 176, 84],
+        [320, 198, 65],
+        [302, 201, 41],
+        [281, 219, 52],
+        [256, 227, 26],
+        [15, 205, 43],
+        [52, 222, 26],
+        [71, 238, 21],
+      ].map(([tx, ty, s]) => (
+        <path
+          transform={`translate(${tx} ${ty}) scale(${s / 60})`}
+          d="M-1 2V-13L-15-9L-7-25L-13-22L-5-37L-9-35L0-60L9-35L5-37L13-22L7-25L15-9L1-13V2Z"
+        />
+      ))}
+    </g>
+    <path
+      data-field-mask
+      fill="#10202b"
+      fill-rule="evenodd"
+      d={`M0 0H${width}V${height}H0Z M${x} ${y}h${innerWidth}v${innerHeight}h-${innerWidth}Z`}
+    />
+    <rect
+      data-sensor="full-frame"
+      x="0"
+      y="0"
+      width={width}
+      height={height}
+      fill="none"
+      stroke="#fbbf24"
+      stroke-width="2.2"
+    />
+    <rect
+      x={x}
+      y={y}
+      width={innerWidth}
+      height={innerHeight}
+      fill="none"
+      stroke="#10202b"
+      stroke-width="4.6"
+    />
+    <rect
+      data-sensor="aps-c"
+      x={x}
+      y={y}
+      width={innerWidth}
+      height={innerHeight}
+      fill="none"
+      stroke="#83e9ff"
+      stroke-width="2.6"
+      stroke-dasharray="7 4"
+    />
+  </svg>
+  <div class="mt-3 grid gap-2 frame-key">
+    {sizes.map(({ item, title }) => (
+      <div>
+        <strong class="flex items-center gap-2">{title}</strong>
+        <span class="text-neutral-700 dark:text-neutral-300">
+          {item.widthMm} × {item.heightMm} mm
+        </span>
+      </div>
+    ))}
+  </div>
+  <figcaption class="mt-3 text-base leading-6 text-neutral-700 dark:text-neutral-300">
+    {copy.note}
+  </figcaption>
+  <div class="mt-2 flex flex-wrap gap-x-5 text-base font-semibold text-amber-800 dark:text-amber-300">
+    <a href={localePath(locale, '/learn/sensor-lens/sensor-formats/')}>
+      {copy.learn}
+    </a>
+    <a href={localePath(locale, '/tools/format-comparison/')}>
+      {hero.secondaryBtn}
+      <span aria-hidden="true"> →</span>
+    </a>
+  </div>
+</figure>
+
+<style>
+  .field-view {
+    width: 100%;
+    max-width: 36rem;
+    margin-inline: auto;
+  }
+  fieldset,
+  [data-field-mask] {
+    display: none;
+  }
+  @supports selector(:has(input:checked)) {
+    fieldset {
+      display: flex;
+    }
+    .field-view:has(input[value='crop']:checked) [data-field-mask] {
+      display: block;
+    }
+    .field-view:has(input[value='crop']:checked) [data-sensor='full-frame'] {
+      visibility: hidden;
+    }
+  }
+  label,
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    gap: 0.45rem;
+    line-height: 1.5;
+    cursor: pointer;
+  }
+  label {
+    font-size: 1rem;
+    font-weight: 600;
+  }
+  input {
+    width: 1.125rem;
+    height: 1.125rem;
+    color: #92400e;
+    accent-color: #92400e;
+  }
+  :global(html.dark) input {
+    color: #fbbf24;
+    accent-color: #fbbf24;
+    color-scheme: dark;
+  }
+  label:has(:focus-visible),
+  a:focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+    border-radius: 0.25rem;
+  }
+  a {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  a:hover {
+    text-decoration-thickness: 0.14em;
+  }
+  .frame-key {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+    font-size: 0.95rem;
+  }
+  .frame-key strong::before {
+    content: '';
+    width: 1.25rem;
+    border-top: 3px solid #b45309;
+  }
+  .frame-key div + div strong::before {
+    border-top: 3px dashed #036995;
+  }
+  :global(html.dark) .frame-key strong::before {
+    border-color: #fbbf24;
+  }
+  :global(html.dark) .frame-key div + div strong::before {
+    border-color: #83e9ff;
+  }
+</style>

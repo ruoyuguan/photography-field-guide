@@ -1,7 +1,13 @@
 {
   "id": "aperture",
-  "term": { "en": "Aperture", "zh-cn": "光圈" },
-  "aliases": { "en": ["lens opening", "iris"], "zh-cn": ["镜头开孔", "光孔"] },
+  "term": {
+    "en": "Aperture",
+    "zh-cn": "光圈"
+  },
+  "aliases": {
+    "en": ["lens opening", "iris"],
+    "zh-cn": ["镜头开孔", "光孔"]
+  },
   "shortDefinition": {
     "en": "The adjustable lens opening that influences light per unit sensor area and depth of field.",
     "zh-cn": "镜头中可调节的开孔，影响单位传感器面积进光与景深。"
@@ -18,10 +24,10 @@
   "relatedTerms": ["f-number", "depth-of-field", "exposure"],
   "sources": [
     {
-      "url": "https://www.cambridgeincolour.com/tutorials/camera-exposure.htm",
+      "url": "https://cdn.cambridgeincolour.com/tutorials/camera-exposure.htm",
       "title": "Camera Exposure — Cambridge in Colour",
       "locator": "Aperture",
-      "accessedOn": "2026-10-28",
+      "accessedOn": "2026-12-26",
       "supports": "Aperture's role in exposure and lens light transmission."
     }
   ],

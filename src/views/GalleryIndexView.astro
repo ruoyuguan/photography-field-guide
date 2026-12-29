@@ -43,22 +43,34 @@ const scopeOptions = options(
   items.map(item => item.scope.type),
   t.galleries.scopes
 );
+const topics: Record<string, string> = t.galleries.topics;
 const filters = [
   { key: 'scope', label: t.galleries.scope, options: scopeOptions },
+];
+const extraFilters = [
   {
     key: 'camera',
     label: t.galleries.camera,
-    options: options(items.map(item => item.camera?.id ?? '').filter(Boolean)),
+    options: options(
+      items.map(item => item.camera?.id ?? '').filter(Boolean),
+      Object.fromEntries(cameras.map(item => [item.id, item.data.model]))
+    ),
   },
   {
     key: 'lens',
     label: t.galleries.lens,
-    options: options(items.map(item => item.lens?.id ?? '').filter(Boolean)),
+    options: options(
+      items.map(item => item.lens?.id ?? '').filter(Boolean),
+      Object.fromEntries(lenses.map(item => [item.id, item.data.model]))
+    ),
   },
   {
     key: 'subject',
     label: t.galleries.subject,
-    options: options(items.flatMap(item => item.gallery.data.subjectTags)),
+    options: options(
+      items.flatMap(item => item.gallery.data.subjectTags),
+      topics
+    ),
   },
   {
     key: 'provider',
@@ -67,6 +79,11 @@ const filters = [
       items.map(item => item.resource.data.providerType),
       t.common
     ),
+  },
+  {
+    key: 'caption',
+    label: t.galleries.caption,
+    options: options(['yes', 'no', 'unknown'], t.common),
   },
   {
     key: 'exif',
@@ -92,11 +109,22 @@ const filters = [
       title={t.galleries.title}
       intro={t.galleries.intro}
     />
-    <div class="mt-10">
+    <p class="mt-5 max-w-3xl text-sm leading-6 text-neutral-700 dark:text-neutral-300">
+      {t.galleries.check}{' '}
+      <a
+        data-exif-lesson
+        href={localePath(locale, '/glossary/#exif')}
+        class="font-semibold underline underline-offset-4"
+      >
+        {t.galleries.learn}
+      </a>
+    </p>
+    <div class="mt-7">
       <FilterBar
         queryLabel={t.galleries.query}
         queryPlaceholder={t.galleries.placeholder}
         filters={filters}
+        extraFilters={{ label: t.galleries.more, filters: extraFilters }}
         allLabel={t.common.all}
         resetLabel={t.common.reset}
         showingTemplate={t.galleries.showing}
@@ -107,7 +135,10 @@ const filters = [
           {items.map(({ gallery, resource, scope, camera, lens }) => (
             <article
               data-filter-item
-              data-search={`${resource.data.title.en} ${resource.data.title['zh-cn']} ${gallery.data.subjectTags.join(' ')}`}
+              id={gallery.id}
+              tabindex="-1"
+              data-caption={gallery.data.exposureCaption}
+              data-search={`${resource.data.title.en} ${resource.data.title['zh-cn']} ${resource.data.provider} ${camera?.data.model ?? ''} ${lens?.data.model ?? ''} ${gallery.data.subjectTags.map(tag => tag + ' ' + (topics[tag] ?? '')).join(' ')} ${gallery.data.scopeNote.en} ${gallery.data.scopeNote['zh-cn']} ${t.galleries.scopes[scope.type]}`}
               data-scope={scope.type}
               data-camera={camera?.id ?? ''}
               data-lens={lens?.id ?? ''}
@@ -115,13 +146,13 @@ const filters = [
               data-provider={resource.data.providerType}
               data-exif={gallery.data.hasExif}
               data-originals={gallery.data.hasOriginalFiles}
-              class="rounded-2xl border border-neutral-300 bg-neutral-50 p-6 dark:border-neutral-700 dark:bg-neutral-900/60"
+              class="min-w-0 scroll-mt-28 rounded-2xl border border-neutral-300 bg-neutral-50 p-6 dark:border-neutral-700 dark:bg-neutral-900/60"
             >
               <p class="text-xs font-bold tracking-wide text-amber-700 uppercase dark:text-amber-300">
                 {t.galleries.scopes[scope.type]} · {resource.data.provider}
               </p>
               <h2 class="mt-3 text-xl font-bold">
-                {resource.data.title[locale]}
+                {t.galleries.questions[scope.type]}
               </h2>
               <p class="mt-3 text-sm font-semibold text-neutral-700 dark:text-neutral-300">
                 {[camera?.data.model, lens?.data.model]
@@ -129,22 +160,35 @@ const filters = [
                   .join(' + ') || resource.data.provider}
               </p>
               <p class="mt-4 text-sm leading-6 text-neutral-600 dark:text-neutral-400">
-                {resource.data.editorialNote[locale]}
+                <strong>{t.galleries.evidence}</strong> ·{' '}
+                {gallery.data.scopeNote[locale]}
               </p>
-              {scope.type !== 'lens' && (
+              {(scope.type === 'camera' || scope.type === 'combination') && (
                 <p class="mt-4 rounded-xl bg-amber-50 p-4 text-xs leading-5 text-neutral-700 dark:bg-amber-400/10 dark:text-neutral-300">
                   {t.galleries.limitedScope}
                 </p>
               )}
-              <dl class="mt-5 grid grid-cols-2 gap-3 text-xs">
+              <dl class="mt-5 grid grid-cols-1 gap-3 text-sm min-[380px]:grid-cols-3">
                 <div>
-                  <dt class="text-neutral-500">{t.galleries.exif}</dt>
+                  <dt class="text-neutral-600 dark:text-neutral-400">
+                    {t.galleries.caption}
+                  </dt>
+                  <dd class="mt-1 font-bold">
+                    {t.common[gallery.data.exposureCaption]}
+                  </dd>
+                </div>
+                <div>
+                  <dt class="text-neutral-600 dark:text-neutral-400">
+                    {t.galleries.exif}
+                  </dt>
                   <dd class="mt-1 font-bold">
                     {t.common[gallery.data.hasExif]}
                   </dd>
                 </div>
                 <div>
-                  <dt class="text-neutral-500">{t.galleries.originals}</dt>
+                  <dt class="text-neutral-600 dark:text-neutral-400">
+                    {t.galleries.originals}
+                  </dt>
                   <dd class="mt-1 font-bold">
                     {t.common[gallery.data.hasOriginalFiles]}
                   </dd>
@@ -152,12 +196,12 @@ const filters = [
               </dl>
               <details class="mt-5 text-sm">
                 <summary class="cursor-pointer font-semibold">
-                  {t.common.sources}
+                  {t.galleries.rights}
                 </summary>
                 <p class="mt-3 leading-6 text-neutral-600 dark:text-neutral-400">
-                  {gallery.data.verification.scopeEvidence}
+                  {resource.data.title[locale]}
                 </p>
-                <p class="mt-3 text-xs leading-5 text-neutral-500">
+                <p class="mt-3 text-xs leading-5 text-neutral-600 dark:text-neutral-400">
                   {gallery.data.imageRightsNote[locale]} {t.common.checked}:{' '}
                   {gallery.data.verification.lastChecked}
                 </p>
@@ -169,8 +213,9 @@ const filters = [
                   rel="noopener noreferrer"
                   class="text-amber-700 hover:underline dark:text-amber-300"
                 >
-                  {t.galleries.visit} ↗
-                  <span class="sr-only"> ({t.common.external})</span>
+                  {t.galleries.visit}{' '}
+                  <span class="sr-only">{t.galleries.scopes[scope.type]}</span>{' '}
+                  ↗<span class="sr-only"> ({t.common.external})</span>
                 </a>
                 {camera && (
                   <a

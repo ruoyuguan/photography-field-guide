@@ -9,20 +9,20 @@
     "zh-cn": ["富士配方", "胶片配方"]
   },
   "shortDefinition": {
-    "en": "A third-party collection of suggested camera settings centered on a Film Simulation and complementary image-rendering controls.",
-    "zh-cn": "第三方围绕胶片模拟及互补图像呈现控制提出的一组相机设置建议。"
+    "en": "A suggested group of camera settings built around a Film Simulation.",
+    "zh-cn": "以胶片模拟为基础，搭配白平衡、影调等选项的一组相机设置建议。"
   },
   "misconceptions": {
     "en": [
-      "A recipe name is not a guarantee of film equivalence or compatibility with every camera generation; the complete settings and intended camera matter."
+      "Check the model, required menu options and any substitutions. A film name cannot guarantee a match."
     ],
     "zh-cn": [
-      "配方名称不保证与胶片等效，也不保证兼容所有相机代际；完整设置和适用机型很重要。"
+      "先查机型、所需的菜单选项和替代条件。名字里有胶片型号，也不能保证效果相同。"
     ]
   },
   "example": {
-    "en": "A recipe may combine Film Simulation, white-balance shift, tone curve, color, and grain; verify each option on the intended camera.",
-    "zh-cn": "配方可能组合胶片模拟、白平衡偏移、影调曲线、色彩和颗粒；应在适用机型上核查每项。"
+    "en": "Check WB shift as well as Film Simulation when comparing a recipe with your base look.",
+    "zh-cn": "用配方和原有风格对照时，除了胶片模拟，还要核对白平衡偏移。"
   },
   "articleKey": "film-simulations",
   "relatedTerms": ["film-simulation", "white-balance", "raw", "jpeg"],
@@ -30,9 +30,16 @@
     {
       "url": "https://fujixweekly.com/fujifilm-x-trans-v-recipes/",
       "title": "Fujifilm X-Trans V Recipes — Fuji X Weekly",
-      "locator": "Compatibility statement and community recipe directory",
-      "accessedOn": "2026-10-28",
-      "supports": "Third-party recipes organized by stated camera generation and model, not universal interchangeability."
+      "locator": "Camera list and exceptions in the introduction",
+      "accessedOn": "2026-12-26",
+      "supports": "Third-party scope for this directory, including the X-T5 and adjustments for some earlier recipes."
+    },
+    {
+      "url": "https://fujifilm-dsc.com/en/manual/x-t5/menu_shooting/image_quality_setting/",
+      "title": "Film Simulation — FUJIFILM X-T5 Owner’s Manual",
+      "locator": "Film Simulation, Grain Effect, White Balance, Tone Curve, Color and Sharpness",
+      "accessedOn": "2026-12-26",
+      "supports": "Built-in PROVIA/STANDARD and ASTIA/SOFT options and separate image-quality settings."
     }
   ],
   "reviewStatus": "published"

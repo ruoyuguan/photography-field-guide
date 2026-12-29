@@ -1,6 +1,6 @@
 ---
 title: RAW, JPEG, HEIF, and EXIF
-description: Separate sensor-oriented data, rendered image formats, and editable metadata when choosing and sharing files.
+description: Choose a file for editing or sharing. Compare two files from one exposure, read a sample caption and check the metadata on a local export.
 translationKey: raw-jpeg-exif
 category: image-quality
 difficulty: beginner
@@ -9,76 +9,106 @@ draft: false
 prerequisites: [digital-camera-works]
 relatedConcepts: [raw, jpeg, exif, iso]
 relatedTools: []
-lastReviewed: '2026-12-24'
+lastReviewed: '2026-12-26'
 sources:
   - url: 'https://www.adobe.com/creativecloud/file-types/image/comparison/jpeg-vs-raw.html'
     title: 'JPEG vs. RAW — Adobe'
-    locator: 'Compression, editing, and file-use comparison'
-    accessedOn: '2026-12-24'
-    supports: 'RAW workflows preserve data for later development, while JPEG provides a processed, broadly usable image with different compression and editing trade-offs.'
+    locator: 'Editing, file size and sharing'
+    accessedOn: '2026-12-26'
+    supports: 'JPEG and RAW differ in editing options, storage and compatibility. For camera-specific RAW compression options, see the X-T5 manual.'
   - url: 'https://helpx.adobe.com/lightroom-classic/desktop/organize-photos-in-lightroom-classic/metadata-basics-actions.html'
     title: 'Metadata basics and actions — Adobe Lightroom Classic'
-    locator: 'Metadata editing; EXIF; GPS'
-    accessedOn: '2026-12-24'
-    supports: 'Metadata can be inspected and edited, and location metadata has privacy implications when sharing.'
-  - url: 'https://fujifilm-x.com/global/products/cameras/x-t5/specifications/'
-    title: 'FUJIFILM X-T5 Specifications — FUJIFILM'
-    locator: 'File Format Of Still Image'
-    accessedOn: '2026-12-24'
-    supports: 'The official X-T5 specification lists JPEG, HEIF, RAW, and TIFF as still-image formats, with TIFF limited to in-camera RAW conversion.'
+    locator: 'Metadata panel, EXIF and GPS'
+    accessedOn: '2026-12-26'
+    supports: 'The panel shows camera settings and may include location. Metadata can be edited or removed.'
+  - url: 'https://fujifilm-dsc.com/en/manual/x-t5/menu_shooting/image_quality_setting/'
+    title: 'Image Quality Setting (Still Photography) — FUJIFILM X-T5 Owner’s Manual'
+    locator: 'IMAGE QUALITY, RAW RECORDING, SELECT JPEG/HEIF'
+    accessedOn: '2026-12-26'
+    supports: 'Paired RAW and rendered capture, JPEG and HEIF options, and uncompressed, lossless and lossy RAW modes on this model.'
+  - url: 'https://www.fujifilm-x.com/global/products/cameras/x-t5/specifications/'
+    title: 'FUJIFILM X-T5 Specifications'
+    locator: 'File Format of Still Image'
+    accessedOn: '2026-12-26'
+    supports: 'The specifications list TIFF under in-camera RAW conversion. The playback manual also documents a HEIF route.'
+  - url: 'https://fujifilm-dsc.com/en/manual/x-t5/playback/menu_playback/'
+    title: 'The Playback Menu — FUJIFILM X-T5 Owner’s Manual'
+    locator: 'RAW CONVERSION, HEIF TO JPEG/TIFF CONVERSION'
+    accessedOn: '2026-12-26'
+    supports: 'Playback can produce a new copy from RAW. The separate HEIF conversion menu also offers 8-bit and 16-bit TIFF.'
+  - url: 'https://www.fujifilm-x.com/global/products/lenses/xf16-50mmf28-48-r-lm-wr/'
+    title: 'XF16-50mmF2.8-4.8 R LM WR — FUJIFILM'
+    locator: 'Caption for Shiho Kawahara’s 50 mm photograph'
+    accessedOn: '2026-12-26'
+    supports: 'This caption identifies the body and lens and lists the settings. Embedded metadata and original files have not been inspected.'
 sidebar:
   order: 1
+head:
+  - tag: meta
+    attrs:
+      data-pagefind-meta: search_aliases[content]
+      content: RAW JPEG HEIF EXIF metadata TIFF caption file formats RAW conversion original photo export
 ---
 
-A camera menu may offer RAW, JPEG, HEIF, or other outputs, while photo software talks about EXIF. These are related but not interchangeable.
+**Want to send a photo today and edit it later?** If your camera, software and card space allow it, try RAW + JPEG. Share a checked JPEG copy. Keep the RAW file for editing and back up both before reusing the card.
 
-**Short answer:** RAW preserves sensor-oriented data for development; JPEG and HEIF are rendered image files with their own compression features; EXIF is metadata about a file, not an image format.
+## What did the camera save?
 
-## Four different questions
+Press the shutter once on a still scene. At **f/4, 1/125 s and ISO 400**, saving RAW + JPEG gives you two files from the same exposure. Open them side by side. Different colours or shadows can come from the processing.
 
-| Term | What it answers                                                    | What it does not guarantee                               |
-| ---- | ------------------------------------------------------------------ | -------------------------------------------------------- |
-| RAW  | What sensor-oriented data is available for development?            | A universally viewable, unchanging, or finished image    |
-| JPEG | How is a rendered, widely supported image encoded?                 | All original capture information or unlimited re-editing |
-| HEIF | How can a rendered image be stored with HEIF-family features?      | Identical support in every app or website                |
-| EXIF | What settings, timestamps, identifiers, or locations are recorded? | Accuracy, completeness, authenticity, or privacy         |
+- **RAW** keeps camera data for development. A compatible editor lets you try a different white balance and tone curve. A preview may already look finished.
+- **JPEG** gives you a processed picture that opens almost everywhere. It normally uses lossy compression. Keep your source so you can export a fresh copy instead of repeatedly resaving a JPEG.
+- **HEIF** is another way to store a processed photo. Before relying on it, try one copy in the app or on the device that will receive it.
+- **EXIF** travels with a file when retained. It can describe settings, date, camera or location. Two files from one exposure can carry different fields.
 
-RAW is a family of camera-specific formats, not one universal file type. It often needs conversion before sharing. JPEG applies processed color and tone plus lossy compression; repeated edits and saves can accumulate losses. HEIF support and features depend on the producing camera and receiving software.
+## When is RAW worth keeping?
 
-## One exposure, different kinds of information
+If you expect to adjust the white balance or recover subtle tones, RAW usually gives you more room. Detail lost at capture may be gone in every version. Check the [highlight warnings and histogram](../../exposure/dynamic-range-histograms/). For a quick handoff with limited storage, JPEG alone can be a reasonable choice.
 
-Suppose the camera used **F4, 1/125 s, ISO 400**. Saving RAW plus JPEG does not create two different incoming-light exposures. The RAW development and in-camera JPEG rendering can later diverge in white balance, contrast, sharpening, and noise reduction. EXIF may record those nominal settings alongside both files, but fields can be missing, changed, or stripped.
+<details data-clarity-note="file-options">
+<summary>Why can’t I choose TIFF when I press the shutter on an X-T5?</summary>
 
-**Nominal camera settings are not a complete physical measurement.** They do not establish subject distance, exact light spectrum, focus accuracy, or whether a published gallery image was edited.
+Look at **when** the camera creates the file. The X-T5 shooting menu offers JPEG or HEIF, with an option to save RAW alongside it. RAW itself can be uncompressed, losslessly compressed or compressed with some data loss.
 
-## Why keep RAW?
+The [specification sheet](https://www.fujifilm-x.com/global/products/cameras/x-t5/specifications/) lists TIFF under in-camera RAW conversion. The [playback menu](https://fujifilm-dsc.com/en/manual/x-t5/playback/menu_playback/) also describes turning an existing HEIF into an 8-bit or 16-bit TIFF. Both routes create a copy **after** capture. Converting a processed HEIF cannot recover discarded RAW data. Check the menu for your model and firmware.
 
-RAW can provide more freedom for later white balance and tonal development, depending on the capture and software. It usually requires more storage and a processing step. JPEG may be preferable when immediate delivery, small files, and compatibility matter. Choose the workflow rather than assuming one format is universally superior.
+</details>
 
-The X-T5's specification lists JPEG, HEIF, RAW, and TIFF as still-image formats, with TIFF limited to in-camera RAW conversion. That list does not imply each format stores the same information or behaves identically.
+## What does the caption prove?
 
-## EXIF, learning, and privacy
+Look at [the camera and lens under one sample](../../../galleries/#fujifilm-x-t5-xf16-50-official). The publisher credits Shiho Kawahara and lists **50 mm, f/4.8, 1/125 s, ISO 400**. You have read the page, without opening a photo file. What can you report?
 
-EXIF can help you review aperture, exposure time, ISO, and lens identity. Treat it as useful evidence with limits: it can be edited, software can remove it, and gallery captions may be manually supplied. An entry saying “EXIF shown” does not mean downloadable original files are offered.
+<details name="caption-check" data-clarity-choice="caption-file">
+<summary>The file contains EXIF, and the original is available</summary>
 
-Before sharing, inspect location fields, serial numbers, and other identifying metadata. Remove location data where privacy requires it, using a tool whose behavior you have checked.
+Check one step earlier. The settings are printed on the page. A caption can be typed by hand, and an exported copy can lose metadata. Look for evidence for each claim separately. Try the other answer.
 
-## Common misconceptions
+</details>
 
-- **RAW already contains a finished JPEG with the same editing latitude.** Embedded previews and RAW sensor data serve different purposes.
-- **EXIF proves every gallery caption.** It is evidence, not cryptographic proof, and may not survive export.
-- **JPEG and RAW are just different filename extensions.** Their data and processing workflows differ fundamentally.
+<details name="caption-check" data-clarity-choice="caption-only">
+<summary>The publisher lists these settings for this photo</summary>
 
-## Practice: compare the workflow, not just the file size
+Yes. The caption identifies one photo. Embedded EXIF and access to the original both remain unknown. Even an EXIF field in a file can be edited.
 
-Use a static scene and one example exposure to save RAW plus JPEG. Open both in software you trust, make a modest white-balance adjustment, and export separate copies. Record which file was edited and what metadata survived. Do not upload private originals to an unknown website just to inspect EXIF.
+</details>
 
-## Continue
+## Check the copy you plan to send
 
-Continue with [Dynamic Range and Histograms](../../exposure/dynamic-range-histograms/) to compare tonal evidence in the source and rendered file, then explore [Resolution and Real Image Quality](../resolution-and-image-quality/), [White Balance and Color Temperature](../white-balance/), and [Film Simulations, Recipes, and RAW Development](../film-simulations/). Review [How a Digital Camera Works](../../getting-started/digital-camera-works/) and [ISO](../../exposure/iso/) to separate capture from rendering. For clearly labeled external samples, use the [gallery directory](../../../galleries/); it distinguishes displayed exposure details from original-file availability.
+1. Pick a non-sensitive picture you own. If you have a RAW and JPEG pair, try a small [white balance change](../white-balance/) on each. A single JPEG is enough for the next two steps.
+2. Keep the source intact. Export a separate sharing copy. Open that exact file locally and compare it with the source at the intended viewing size.
+3. Inspect the copy’s metadata for camera settings, location and identifying details. If you see something private, adjust the export options and check the new file again. A viewer may hide fields. If you are unsure, keep the file private.
+
+No upload is needed. Decide which file you would share and name one thing you checked. Then try [backup and export](../../../practice/backup-and-export/) or [a small edit](../../workflow/lightweight-editing/).
+
+## Keep exploring
+
+If the two pictures look different, check [detail at the same size](../resolution-and-image-quality/) and [camera colour settings](../film-simulations/). To trace the capture itself, revisit [how the camera works](../../getting-started/digital-camera-works/) and [ISO](../../exposure/iso/).
 
 ## Sources
 
-- [Adobe: JPEG vs. RAW](https://www.adobe.com/creativecloud/file-types/image/comparison/jpeg-vs-raw.html)
-- [Adobe Lightroom Classic: Metadata basics and actions](https://helpx.adobe.com/lightroom-classic/desktop/organize-photos-in-lightroom-classic/metadata-basics-actions.html)
-- [FUJIFILM: X-T5 Specifications](https://fujifilm-x.com/global/products/cameras/x-t5/specifications/), especially File Format Of Still Image and the TIFF limitation. Accessed 2026-12-24.
+- [JPEG vs. RAW — Adobe](https://www.adobe.com/creativecloud/file-types/image/comparison/jpeg-vs-raw.html)
+- [Metadata basics and actions — Adobe Lightroom Classic](https://helpx.adobe.com/lightroom-classic/desktop/organize-photos-in-lightroom-classic/metadata-basics-actions.html)
+- [Image Quality Setting (Still Photography) — FUJIFILM X-T5 Owner’s Manual](https://fujifilm-dsc.com/en/manual/x-t5/menu_shooting/image_quality_setting/)
+- [FUJIFILM X-T5 Specifications](https://www.fujifilm-x.com/global/products/cameras/x-t5/specifications/)
+- [The Playback Menu — FUJIFILM X-T5 Owner’s Manual](https://fujifilm-dsc.com/en/manual/x-t5/playback/menu_playback/)
+- [XF16-50mmF2.8-4.8 R LM WR — FUJIFILM](https://www.fujifilm-x.com/global/products/lenses/xf16-50mmf28-48-r-lm-wr/)

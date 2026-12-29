@@ -11,22 +11,23 @@
   "languages": ["en"],
   "audience": ["beginner", "intermediate"],
   "purpose": {
-    "en": "Learn to inspect and edit metadata, and consider GPS privacy when sharing.",
-    "zh-cn": "学习查看和编辑元数据，并在分享时考虑 GPS 隐私。"
+    "en": "Find shutter time, ISO and location in Lightroom Classic before sharing a copy.",
+    "zh-cn": "分享前，先在 Lightroom Classic 里找到快门时间、ISO 和位置信息。"
   },
   "editorialNote": {
-    "en": "Editable metadata is evidence with limitations, not cryptographic proof of shooting conditions.",
-    "zh-cn": "可编辑的元数据是有局限的证据，不是拍摄条件的密码学证明。"
+    "en": "The Metadata panel shows fields present in the file. Check the exported copy separately, especially for GPS coordinates.",
+    "zh-cn": "“元数据”面板能显示文件中已有的字段。另行检查导出的副本，尤其留意 GPS 坐标。"
   },
   "tags": ["exif", "metadata", "privacy", "gps"],
   "verification": {
     "availability": "accessible",
     "identity": "confirmed",
     "status": "verified",
-    "lastChecked": "2026-10-28",
-    "lastVerified": "2026-10-28",
+    "lastChecked": "2026-12-26",
+    "lastVerified": "2026-12-26",
     "resolvedUrl": "https://helpx.adobe.com/lightroom-classic/desktop/organize-photos-in-lightroom-classic/metadata-basics-actions.html",
-    "evidence": "The documentation covers metadata inspection and editing and location-data privacy considerations."
+    "evidence": "Library metadata panel, EXIF, Location, and Edit-Only mode explain how to inspect available fields, including GPS coordinates."
   },
-  "reviewStatus": "published"
+  "reviewStatus": "published",
+  "articleKey": "backup-and-export"
 }

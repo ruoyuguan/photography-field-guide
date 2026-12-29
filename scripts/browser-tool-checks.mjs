@@ -297,6 +297,10 @@ export async function checkTools({
         ],
         lessons: [
           'exposure/exposure-stops',
+          'exposure/iso',
+          'exposure/exposure-triangle',
+          'exposure/shutter-speed',
+          'exposure/aperture',
           'exposure/metering-modes',
           'exposure/dynamic-range-histograms',
         ],

@@ -11,12 +11,12 @@
   "languages": ["en"],
   "audience": ["beginner", "intermediate"],
   "purpose": {
-    "en": "View manufacturer-published photographs taken with this lens.",
-    "zh-cn": "查看厂商发布的镜头实拍样片。"
+    "en": "Find a photograph, read its caption and identify the camera, focal length and exposure settings.",
+    "zh-cn": "挑一张样片，读图注，找出机身、焦距和曝光参数。"
   },
   "editorialNote": {
-    "en": "These are selected official samples, not a controlled comparison or a promise of individual results.",
-    "zh-cn": "这些是厂商精选样片，不是受控对比测试，也不代表每张照片都能获得相同效果。"
+    "en": "Several bodies appear on this page. A caption describes its own photograph. The pictures were selected by the publisher.",
+    "zh-cn": "这里有多款机身。厂商精选的样片中，每条图注只对应它标注的那一张。"
   },
   "tags": ["lens", "samples", "fujifilm-xf16-50"],
   "verification": {
@@ -28,10 +28,11 @@
       "evidence": "The guide links to the manufacturer page and does not copy its photographs."
     },
     "status": "verified",
-    "lastChecked": "2026-10-28",
-    "lastVerified": "2026-10-28",
+    "lastChecked": "2026-12-26",
+    "lastVerified": "2026-12-26",
     "resolvedUrl": "https://www.fujifilm-x.com/global/products/lenses/xf16-50mmf28-48-r-lm-wr/",
-    "evidence": "The official product page contains lens samples, including an X-T5 caption with exposure details."
+    "evidence": "The official lens page names the XF16-50mmF2.8-4.8 R LM WR under captions identifying both X-T5 and X-T50 bodies."
   },
-  "reviewStatus": "published"
+  "reviewStatus": "published",
+  "articleKey": "photo-review"
 }

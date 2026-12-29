@@ -80,7 +80,7 @@ export async function checkTaxonomy({
   await navigate('/cameras/');
   console.log('START taxonomy browser checks: overview loaded');
   const themes = await evaluate(
-    `Object.fromEntries(['hs_theme', 'starlight-theme'].map(key => [key, localStorage.getItem(key)]))`
+    `Object.fromEntries(['hs_theme', 'starlight-theme', 'photography-field-guide:theme:v1'].map(key => [key, localStorage.getItem(key)]))`
   );
 
   async function key(selector, key, code, virtualKey, typedText) {
@@ -1884,7 +1884,9 @@ export async function checkTaxonomy({
       'OK actual Pagefind abbreviation, Chinese concept and optical-guide queries reach corresponding pages'
     );
 
-    await evaluate(`localStorage.setItem('hs_theme', 'light')`);
+    await evaluate(
+      `localStorage.setItem('photography-field-guide:theme:v1', 'light')`
+    );
     for (const prefix of ['', '/zh-cn']) {
       await navigate(`${prefix}/tools/format-comparison/`);
       await until(
@@ -1958,7 +1960,7 @@ export async function checkTaxonomy({
     if (
       !(await evaluate(`document.documentElement.classList.contains('dark')`))
     )
-      await click('[data-hs-theme-click-value="dark"]');
+      await click('[data-pfg-theme="dark"]');
     await until(`document.documentElement.classList.contains('dark')`);
     if (await evaluate(`document.querySelector('[data-main-menu]').open`))
       await click('[data-main-menu] > summary');

@@ -1,6 +1,6 @@
 ---
 title: P, A, S, and M Shooting Modes
-description: Choose which exposure decisions to keep and which to delegate without treating manual mode as a quality score.
+description: Pick what stays fixed, read the camera’s next move and compare three frames at home.
 translationKey: pasm-modes
 category: exposure
 difficulty: beginner
@@ -10,161 +10,103 @@ prerequisites: [exposure-stops]
 relatedConcepts:
   [exposure-mode, exposure, aperture, shutter-speed, iso, exposure-compensation]
 relatedTools: [exposure-stops]
-lastReviewed: '2026-10-28'
+lastReviewed: '2026-12-26'
 sources:
   - url: 'https://fujifilm-dsc.com/en/manual/x-t5/taking_photo/shooting_mode/'
     title: 'P, S, A, and M Modes — FUJIFILM X-T5 Owner’s Manual'
-    locator: 'Mode P; Mode S; Mode A; Mode M'
-    accessedOn: '2026-10-28'
-    supports: 'The division of aperture and shutter-speed control in each mode, program shift, and X-T5 dial setup.'
-  - url: 'https://www.cambridgeincolour.com/tutorials/camera-exposure.htm'
+    locator: 'Still photography, program shift and red values in S and A'
+    accessedOn: '2026-12-26'
+    supports: 'Control positions, exposure limits and program shift restrictions on the X-T5.'
+  - url: 'https://fujifilm-dsc.com/en/manual/x-t5/taking_photo/iso/'
+    title: 'Sensitivity — FUJIFILM X-T5 Owner’s Manual'
+    locator: 'AUTO and MIN. SHUTTER SPEED'
+    accessedOn: '2026-12-26'
+    supports: 'On this camera Auto ISO may allow a slower shutter after reaching the selected ISO limit.'
+  - url: 'https://cdn.cambridgeincolour.com/tutorials/camera-exposure.htm'
     title: 'Camera Exposure — Cambridge in Colour'
-    locator: 'Camera exposure modes'
-    accessedOn: '2026-10-28'
-    supports: 'The general distinction between automatic, priority, and manual exposure modes, including the separate role of ISO.'
+    locator: 'Shutter Speed and Aperture Setting, By the Numbers'
+    accessedOn: '2026-12-26'
+    supports: 'Doubling time doubles exposure for fixed light and aperture. F-number and light vary by an inverse square. The gain model is separate.'
+  - url: 'https://www.dpreview.com/articles/8148042898/exposure-vs-brightening/'
+    title: 'Exposure vs. Brightening — DPReview contributor gollywop'
+    locator: 'Background and definitions'
+    accessedOn: '2026-12-26'
+    supports: 'Physical exposure per unit area, gain and processing, and the distinction between sensor saturation and rendered clipping.'
 sidebar:
   order: 5
+head:
+  - tag: meta
+    attrs:
+      data-pagefind-meta: search_aliases[content]
+      content: PASM PSAM exposure modes program aperture priority Av shutter priority Tv manual exposure
 ---
 
-Which mode should you use: aperture priority for portraits, shutter priority for sports, or manual mode once you are “serious”? Those shortcuts miss the real decision: **which variable do you most need to control right now?**
+import ExposureDecisions from '@components/learn/ExposureDecisions.astro';
 
-**Short answer:** P delegates aperture and shutter selection, A keeps aperture under your control, S keeps shutter speed under your control, and M gives you direct control of both. ISO remains a separate choice. No mode is inherently more professional or produces better photographs.
+**Short answer.** To keep an aperture, choose A (Av). To keep a shutter speed, choose S (Tv). Use M to keep both, or P to let the camera suggest a pair. Then check whether ISO is automatic.
 
-## Start with the decision, not the letter
+## Which setting must stay put?
 
-| Mode                      | You choose directly                                                | With fixed ISO, the camera adjusts | Useful when your priority is                         |
-| ------------------------- | ------------------------------------------------------------------ | ---------------------------------- | ---------------------------------------------------- |
-| **P — Program AE**        | Neither aperture nor shutter; program shift may offer alternatives | Aperture and shutter combination   | A quick start with optional intervention             |
-| **A — Aperture Priority** | Aperture                                                           | Shutter speed                      | Depth of field and aperture-dependent rendering      |
-| **S — Shutter Priority**  | Shutter speed                                                      | Aperture                           | Motion blur or camera-shake control                  |
-| **M — Manual Exposure**   | Aperture and shutter speed                                         | Neither                            | Consistent settings or deliberate exposure decisions |
+Imagine a friend walking past a shop window. If you want a particular amount of motion blur, start with the shutter speed. If your friend stops and you want the sign behind them to stay legible, start with aperture, then check focus and distance.
 
-Some cameras label shutter priority **Tv** and aperture priority **Av**. The idea is the same, but button layout and automation are model-specific.
+<ExposureDecisions locale="en" show="controls" />
 
-<svg
-  viewBox="0 0 720 190"
-  role="img"
-  aria-label="The four exposure modes divide control of aperture and shutter speed differently"
-  style="max-width:100%;height:auto;background:#171717;border-radius:16px"
->
-  <text x="28" y="34" fill="#d4d4d4" font-size="17">
-    Direct control of aperture + shutter
-  </text>
-  <g font-size="20" text-anchor="middle">
-    <rect
-      x="28"
-      y="58"
-      width="145"
-      height="94"
-      rx="12"
-      fill="#292929"
-      stroke="#737373"
-    />
-    <text x="100" y="96" fill="#fbbf24">
-      P
-    </text>
-    <text x="100" y="128" fill="white" font-size="16">
-      camera + camera
-    </text>
-    <rect
-      x="198"
-      y="58"
-      width="145"
-      height="94"
-      rx="12"
-      fill="#292929"
-      stroke="#737373"
-    />
-    <text x="270" y="96" fill="#fbbf24">
-      A
-    </text>
-    <text x="270" y="128" fill="white" font-size="16">
-      you + camera
-    </text>
-    <rect
-      x="368"
-      y="58"
-      width="145"
-      height="94"
-      rx="12"
-      fill="#292929"
-      stroke="#737373"
-    />
-    <text x="440" y="96" fill="#fbbf24">
-      S
-    </text>
-    <text x="440" y="128" fill="white" font-size="16">
-      camera + you
-    </text>
-    <rect
-      x="538"
-      y="58"
-      width="145"
-      height="94"
-      rx="12"
-      fill="#292929"
-      stroke="#737373"
-    />
-    <text x="610" y="96" fill="#fbbf24">
-      M
-    </text>
-    <text x="610" y="128" fill="white" font-size="16">
-      you + you
-    </text>
-  </g>
-</svg>
+**Try it now.** In steady light, turn off flash and Auto ISO. In A, try F4, then F5.6 if available. Half-press after each change. Does the shutter time roughly double? Compare [the two settings in stops](../exposure-stops/). If the time stays put, check for an exposure lock or a limit.
 
-This is a control map, not a camera display. It assumes fixed ISO so that the aperture–shutter division is visible.
+## When M still leaves something automatic
 
-## ISO is a separate automation decision
+In M at F4 and 1/250 s, you choose both settings. If the light fades, fixed ISO can leave you with a darker picture. Auto ISO may raise ISO until it reaches a limit. Raising ISO alone does not restore the light lost when the scene grew dimmer.
 
-Manual exposure means direct control of aperture and shutter speed; it does not necessarily mean every setting is manual. Auto ISO can add another automatic variable, depending on the camera and configuration. Likewise, choosing A or S does not force ISO to be automatic.
+In A or P, check the shutter speed even if you selected an Auto ISO minimum. On the X-T5 the camera can use a slower speed at its ISO ceiling. See [metering and Auto ISO](../metering-modes/) for a test.
 
-Before judging a mode, check all three settings: aperture, shutter speed, and ISO. The [exposure-stops lesson](../exposure-stops/) explains why compensating one with another can preserve brightness while changing motion, depth of field, or noise.
+## Pick a starting point
 
-## Worked shooting decisions
+- **P for a quick first frame.** If program shift is available, try another aperture and shutter combination at the same exposure target. Watch both readouts.
+- **A when you care about depth of field.** Try a smaller opening for a row of objects, then check the near and far edges. [Aperture](../aperture/) alone cannot choose your focus point.
+- **S for a moving subject.** Try a [shorter time](../shutter-speed/#motion-lab) for less motion blur. Check whether your lens can open far enough.
+- **M for repeatable frames.** Fix ISO too when comparing two reflector positions. Changes in lighting will then be easier to see.
 
-- **Static architecture in changing light:** choose A and an aperture that suits the scene. Watch the shutter speed the camera proposes; depth of field does not protect against camera shake.
-- **A walking subject:** choose S and a shutter time that gives the motion rendering you want. Watch whether the lens can open wide enough. A fast shutter does not guarantee accurate focus.
-- **Consistent studio or repeated product frames:** M can keep aperture and shutter fixed as you adjust one light or reflector at a time.
-- **An unplanned first frame:** P gets an automatic starting combination. Program shift, when available, can select a different combination with a similar automatic exposure target.
+## Find these modes on an X-T5
 
-These are example decisions, not universal recommended settings. Inspect the actual proposal and its limits.
+For stills, set automatic or manual control of **each** variable. A on the shutter dial means automatic shutter speed. Set aperture to automatic as well for P. Choose an aperture instead for A. If you choose a shutter speed, an automatic aperture gives S and a manually chosen aperture gives M.
 
-## X-T5 example: modes come from control positions
+Check the letter in the display. Lens controls vary. A red aperture in S or a red shutter speed in A warns that the camera cannot reach its target. In P, some settings, including TTL flash, disable program shift.
 
-The X-T5 does not use the common single PASM mode dial described for some other cameras. For still photography, the official manual establishes the mode through shutter-speed and aperture controls:
+## Predict what happens in shade
 
-1. **P:** set shutter speed and lens aperture to **A** (auto).
-2. **S:** choose a shutter speed and set lens aperture to **A**.
-3. **A:** set shutter speed to **A** and choose the aperture.
-4. **M:** choose both shutter speed and aperture.
+You need to keep 1/500 s as a runner moves into shade. ISO is fixed, flash is off and the camera has room to adjust. Which mode lets the camera help while holding that time?
 
-With the XF16–50mm, use its aperture ring. Other lenses and customized controls can change the exact procedure. A red value or another warning means the automatic system cannot reach its target within the available range; changing the compensation number alone does not remove that physical limit.
+<details name="mode-choice" data-clarity-choice="mode-a">
+<summary>A, because the first frame already used 1/500 s</summary>
 
-## Common misconceptions
+In A you fixed the aperture. The camera can lengthen the time in shade. Try the other choice, then check which value you can set directly.
 
-- **“Manual mode always gives the best exposure.”** It gives responsibility, not automatic correctness. Metering, highlights, and intent still need attention.
-- **“Aperture priority controls focus.”** It controls aperture selection; autofocus and depth of field are related but separate decisions.
-- **“The camera can always compensate.”** Lens aperture limits, shutter range, ISO range, flash, and scene light can make a requested combination impossible.
-- **“Auto ISO means the sensor receives more light.”** It changes the ISO setting and its output mapping; aperture and shutter still determine the optical exposure.
+</details>
 
-## Practice: observe the delegated variable
+<details name="mode-choice" data-clarity-choice="mode-s">
+<summary>S, with 1/500 s selected</summary>
 
-Use a safe, static scene with steady light and fixed ISO. Start at exposure compensation zero.
+The camera can open the lens while keeping 1/500 s. At maximum aperture the frame may still be dark. Check the result before changing ISO or accepting a longer time.
 
-1. In A, select a middle aperture available on your lens. Make one frame near a window and one facing a darker part of the room without changing your aperture.
-2. Record the shutter speeds and compare brightness. Explain why the shutter changed.
-3. In S, choose a shutter speed appropriate for a stationary subject. Repeat the same change of direction and record the aperture values.
-4. Repeat in M with both settings fixed. This time, observe what no longer compensates automatically.
+</details>
 
-Return any altered controls to a known state afterward. The goal is to predict behavior, not collect a supposedly perfect set of numbers.
+## Compare three frames at home
+
+**No mode dial or manual controls?** Try the runner question above. To keep 1/500 s, what could change instead? Pick an answer and read the explanation. With automatic settings you can compare a moving and a still subject. The look of a photo alone cannot identify the mode used.
+
+1. Place a stationary object under a steady lamp. Turn flash and Auto ISO off and set compensation to zero. In A, choose an available aperture. Record the time the camera selects.
+2. In S, select that time. Keep the framing and light steady. Does the camera choose a similar aperture?
+3. In M, set the original pair and the same ISO. Take a third frame. Now move the lamp farther away and watch the meter. Which values stay fixed?
+
+Restore your usual settings. If a frame is soft, [check focus](../../image-quality/autofocus/#focus-test) as well as motion.
 
 ## Continue
 
-Start with [Exposure Compensation](../exposure-compensation/) to set a brighter or darker target. Then use [Metering Modes and Auto ISO](../metering-modes/) to work out where the camera measured light and which setting changed. Compare your settings in the [exposure-stops tool](../../../tools/exposure-stops/) or explore subject selection in [Autofocus](../../image-quality/autofocus/).
+Try [exposure compensation](../exposure-compensation/) for a brighter or darker automatic result. Compare the recorded numbers in the [exposure stops tool](../../../tools/exposure-stops/), then [choose one thing to change](../../field-practice/photo-review/).
 
 ## Sources
 
-- [FUJIFILM X-T5 Owner’s Manual: P, S, A, and M Modes](https://fujifilm-dsc.com/en/manual/x-t5/taking_photo/shooting_mode/)
-- [Cambridge in Colour: Camera Exposure](https://www.cambridgeincolour.com/tutorials/camera-exposure.htm)
+- [P, S, A, and M Modes — FUJIFILM X-T5 Owner’s Manual](https://fujifilm-dsc.com/en/manual/x-t5/taking_photo/shooting_mode/)
+- [Sensitivity — FUJIFILM X-T5 Owner’s Manual](https://fujifilm-dsc.com/en/manual/x-t5/taking_photo/iso/)
+- [Camera Exposure — Cambridge in Colour](https://cdn.cambridgeincolour.com/tutorials/camera-exposure.htm)
+- [Exposure vs. Brightening — DPReview contributor gollywop](https://www.dpreview.com/articles/8148042898/exposure-vs-brightening/)

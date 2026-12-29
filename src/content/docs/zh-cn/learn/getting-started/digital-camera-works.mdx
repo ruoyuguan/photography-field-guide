@@ -1,6 +1,6 @@
 ---
 title: 数码相机如何工作？
-description: 跟随光线穿过镜头、传感器、信号处理，直到生成一张照片。
+description: 跟着光走到传感器，看看为什么一次曝光能得到两种不同的照片。
 translationKey: digital-camera-works
 category: getting-started
 difficulty: beginner
@@ -9,65 +9,103 @@ draft: false
 prerequisites: [what-is-photography]
 relatedConcepts: [sensor, exposure, raw, iso]
 relatedTools: []
-lastReviewed: '2026-10-28'
+lastReviewed: '2026-12-26'
 sources:
-  - url: 'https://www.cambridgeincolour.com/tutorials/camera-sensors.htm'
-    title: 'Digital Camera Sensors — Cambridge in Colour'
-    locator: 'Sensor operation; photons; color filters; demosaicing'
-    accessedOn: '2026-10-28'
-    supports: 'Sensors sample light at photosites, convert the signal, and use color-filter information during image reconstruction.'
+  - url: 'https://cdn.cambridgeincolour.com/tutorials/camera-sensors.htm'
+    title: 'Understanding Digital Camera Sensors — Cambridge in Colour'
+    locator: 'Photosites, color filter arrays and Bayer demosaicing'
+    accessedOn: '2026-12-26'
+    supports: '感光单元的测量、滤色阵列，以及去马赛克如何利用相邻读数重建颜色。'
+  - url: 'https://fujifilm-dsc.com/en/manual/x-t5/menu_shooting/image_quality_setting/'
+    title: 'Image Quality Setting — FUJIFILM X-T5 Owner’s Manual'
+    locator: 'IMAGE QUALITY, SELECT JPEG/HEIF and FILM SIMULATION'
+    accessedOn: '2026-12-26'
+    supports: '双格式记录、JPEG 或 HEIF 选择及 ACROS 和 MONOCHROME 黑白选项。'
+  - url: 'https://fujifilm-dsc.com/en/manual/x-t5/playback/menu_playback/'
+    title: 'The Playback Menu — FUJIFILM X-T5 Owner’s Manual'
+    locator: 'RAW CONVERSION and FILM SIMULATION'
+    accessedOn: '2026-12-26'
+    supports: '在机内转换 RAW 时可选择胶片模拟，另存副本。'
+  - url: 'https://www.dpreview.com/articles/0388507676/sources-of-noise-part-two-electronic-noise/'
+    title: 'Sources of camera noise part two: Electronic Noise — DPReview'
+    locator: 'At low ISOs and At high ISOs'
+    accessedOn: '2026-12-26'
+    supports: '读出噪声、增益、随相机变化的影响及高光取舍。'
+  - url: 'https://docs.baslerweb.com/electronic-shutter-types'
+    title: 'Electronic Shutter Types — Basler'
+    locator: 'Rolling shutter, possible image distortion'
+    accessedOn: '2026-12-26'
+    supports: '逐行曝光的时间差可能让移动物体在照片里变形。'
+  - url: 'https://fujifilm-dsc.com/en/manual/x-t5/menu_shooting/shooting_setting/'
+    title: 'Shooting Setting (Still Photography) — FUJIFILM X-T5 Owner’s Manual'
+    locator: 'SHUTTER TYPE, electronic shutter cautions'
+    accessedOn: '2026-12-26'
+    supports: '电子快门拍摄运动时的变形、闪烁光源下的条带风险。'
 sidebar:
   order: 2
 ---
 
-按下快门时，相机并不是简单地“保存镜头看到的画面”，而是完成一连串光学、机械、电子和计算步骤。
+import RecordingPath from '@components/learn/RecordingPath.astro';
 
-<strong>简短回答：</strong>
-镜头投射光线，传感器采样，电子系统读出并转换信号，处理后得到 RAW
-数据或已呈现的图像。
+<strong>简短回答：</strong>按一次快门，能同时得到彩色版和黑白版吗？相机如果支持
+RAW
+加机内成片，就可以试试。镜头成像，传感器测量光，相机可以把测得的数据和处理好的照片分别保存。即使机内选了黑白风格，普通彩色相机的
+RAW 仍可用于显影出彩色版。
 
-## 一张照片的路径
+<RecordingPath locale="zh-cn" />
 
-```text
-场景光线 → 镜头光圈 → 快门 → 传感器感光单元
-        → 读出与模数转换
-        → RAW 数据 → 去马赛克与图像处理 → JPEG／HEIF／TIFF
-```
+## 顺着杯口看一遍
 
-传感器上有许多感光位置，常称 photosites。典型彩色相机会利用色彩滤镜信息，通过去马赛克重建彩色图像。在所有处理语境下，感光单元并不天然等于最终图像的一个像素。
+把[对焦点](../../image-quality/autofocus/#focus-test)放在杯沿。场景和镜头不变，[光圈](../../exposure/aperture/)和[曝光时间](../../exposure/shutter-speed/)控制单位面积收集到的光量。[传感器画幅](../../sensor-lens/sensor-formats/)影响能把镜头投射的画面记录下多大一块。
 
-## 每一步控制什么？
+假设你选了 F2.8、1/250 秒、ISO 800。光线和构图不变，只调 ISO，传感器收到的光量不变，成片却可能更亮或更暗。具体相机上，[ISO](../../exposure/iso/)可能影响信号放大，也可能影响后续处理。
 
-- **光圈与快门时间**影响快门开放期间到达传感器的曝光。
-- **对焦**决定投射图像的哪些部分能在传感器平面上清晰成像。
-- **传感器尺寸**决定记录范围；使用同一镜头和机位时，它会影响视角。
-- **读出与转换**把捕获信号变成数字数据。
-- **ISO 相关处理和输出显影**影响信号呈现。ISO 不会创造更多入射光。
+<details data-clarity-note="demosaic">
+<summary>一个感光单元测到的信号，怎么变成彩色像素？</summary>
 
-## 跟着一组示例设置走一遍
+许多彩色传感器表面有一层排列成图案的小滤镜。每个感光单元只能测到一部分波段的光。处理器会参考周围的读数，估算这个位置缺少的颜色信息，这一步叫去马赛克。感光单元是测量的位置，导出照片里的像素还会受到裁切、缩放等处理的影响。
 
-以 **F2.8、1/250 秒、ISO 800** 为例。光圈与 1/250 秒曝光作用于光线收集之前或期间；ISO 800 属于后续捕获／输出链路，具体实现因相机和模式而异。同一曝光可以产生 RAW 与 JPEG，但两者处理不同。EXIF 记录文件及设置相关信息，不是第二张图像，也不能证明全部实际条件。
+这里用单次曝光举例，没有画出多帧合成或其他记录色彩的方式。
 
-## 机械快门与电子快门
+</details>
 
-机械快门用活动部件控制光线何时到达传感器。电子快门控制传感器何时收集光线。某些电子快门让各行在不同时刻开始和结束曝光，快速运动可能因此变形，闪烁光源也可能形成条带。[快门时序图](../../../cameras/shutter/#shutter-timing)标出了各行何时曝光。
+## 同一次曝光，为什么颜色不同？
 
-## 常见误区
+在常见彩色相机上选择黑白风格，机内 JPEG 可能就是黑白的。同一次曝光保存的 RAW 仍可保留颜色信息。有些软件一开始显示黑白预览，先用兼容的显影工具试试彩色配置，再判断颜色还能不能调回来。
 
-- <strong>传感器像人眼一样直接看到颜色。</strong>
-  它采样经过滤镜的信号，还需重建与呈现。
-- <strong>RAW 是已经可以直接用于所有用途的原图。</strong>
-  它保存面向传感器的数据，通常仍需显影，并非通用的成品图像格式。
-- <strong>ISO 让传感器收集更多光子。</strong>它不改变曝光期间已经到达的光线。
+<details name="capture-choice" data-clarity-choice="file-capture">
+<summary>存了 RAW＋JPEG，是不是曝光了两次？</summary>
 
-## 练习：分开拍摄与显影
+这个单张拍摄的例子只曝光了一次，两个文件来自同一次拍摄。颜色或反差不同，本身不能说明传感器收到了不同的光。
 
-使用静止主体和能得到正常画面的示例设置；如果相机支持，保存 RAW＋JPEG。保持同一曝光，再更改机内照片风格拍摄一张 JPEG。比较这些文件：场景和入射光没有改变，输出处理却不同。
+</details>
+
+<details name="capture-choice" data-clarity-choice="file-jpeg">
+<summary>如果只存了黑白 JPEG 呢？</summary>
+
+仍然可以在副本上调整明暗。真正只剩黑白的文件无法告诉你原来的颜色。后来重新上色，得到的是对颜色的推测。
+
+</details>
+
+## 移动的物体为什么会变斜？
+
+机械快门可以用帘幕控制光何时到达传感器。电子快门由传感器控制记录时间。使用滚动快门时，各行可能在不同时间开始曝光。即使每一行的曝光时间很短，移动中的直边也可能倾斜。灯光闪烁还可能造成条带。可以对照[快门时序图](../../../cameras/shutter/#shutter-timing)看。
+
+## 不用再拍，比较两个版本
+
+1. 保留原片。如果用 X-T5 拍了合适的 RAW，回放时打开 RAW CONVERSION（RAW 转换），先存一份彩色版。再从同一个 RAW 开始，选择黑白胶片模拟，其他设置保持不变。
+2. 如果手上只有手机或 JPEG，就复制一张彩色照片。把其中一份调成黑白，再与彩色版比较。这个办法能比较外观，能重新处理的原始数据则更少。
+3. 看两张照片中同一段杯沿或边缘。位置有没有变？反差呢？可以留下两份做[照片复盘](../../field-practice/photo-review/)，不用上传。
 
 ## 继续学习
 
-了解[传感器画幅](../../sensor-lens/sensor-formats/)为何改变记录范围，再分别学习[光圈](../../exposure/aperture/)、[快门](../../exposure/shutter-speed/)和 [ISO](../../exposure/iso/)。最后阅读 [RAW、JPEG 与 EXIF](../../image-quality/raw-jpeg-exif/)。
+到 [RAW、JPEG、HEIF 与 EXIF](../../image-quality/raw-jpeg-exif/) 了解照片文件里还有哪些信息。接着看看[传感器画幅](../../sensor-lens/sensor-formats/)怎样影响取景。
 
 ## 资料来源
 
-- [Cambridge in Colour：数码相机传感器（英文）](https://www.cambridgeincolour.com/tutorials/camera-sensors.htm)
+- [Cambridge in Colour · 感光与色彩采样（英文）](https://cdn.cambridgeincolour.com/tutorials/camera-sensors.htm)
+- [富士 X-T5 说明书 · 记录格式与胶片模拟（英文）](https://fujifilm-dsc.com/en/manual/x-t5/menu_shooting/image_quality_setting/)
+- [富士 X-T5 说明书 · 回放与 RAW 转换（英文）](https://fujifilm-dsc.com/en/manual/x-t5/playback/menu_playback/)
+- [DPReview · 信号读出与电子噪声（英文）](https://www.dpreview.com/articles/0388507676/sources-of-noise-part-two-electronic-noise/)
+- [Basler · 电子快门的时序（英文）](https://docs.baslerweb.com/electronic-shutter-types)
+- [富士 X-T5 说明书 · 快门类型（英文）](https://fujifilm-dsc.com/en/manual/x-t5/menu_shooting/shooting_setting/)

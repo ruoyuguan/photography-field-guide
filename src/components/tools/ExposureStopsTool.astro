@@ -1,4 +1,10 @@
 ---
+import {
+  exposureExamples,
+  exampleResult,
+} from '@utils/photography/exposure-examples';
+import type { ExposureSettings } from '@utils/photography/exposure-stops';
+import { formatShutter, signed } from './tool-dom';
 import NumberField from './NumberField.astro';
 import { toolsCopy } from '@copy/tools';
 import type { MarketingLocale } from '@utils/locale';
@@ -10,7 +16,16 @@ interface Props {
 }
 const { locale, instanceId = `exposure-${locale}` } = Astro.props;
 const t = toolsCopy[locale].exposure;
-const common = toolsCopy[locale].common;
+const defaultExample = exposureExamples[0];
+const en = locale === 'en';
+const describe = (settings: ExposureSettings) =>
+  'F' +
+  settings.fNumber +
+  ' · ' +
+  formatShutter(settings.shutterSeconds) +
+  (en ? ' s · ISO ' : ' 秒 · ISO ') +
+  settings.iso;
+
 const apertureRange = {
   min: Math.log2(limits.fNumber.min),
   max: Math.log2(limits.fNumber.max),
@@ -41,10 +56,54 @@ const isoRange = {
     hidden
     class="mt-4 grid items-start gap-5 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]"
   >
+    <div
+      class="min-w-0 scroll-mt-28 lg:col-span-2"
+      id={instanceId + '-settings'}
+      tabindex="-1"
+    >
+      <fieldset class="min-w-0">
+        <legend class="text-sm font-semibold text-neutral-700 dark:text-neutral-300">
+          {t.tryExample}
+        </legend>
+        <div class="mt-2 flex min-w-0 flex-wrap items-center gap-x-5 gap-y-2">
+          <div class="flex min-w-0 flex-wrap gap-2">
+            {exposureExamples.map(sample => (
+              <button
+                type="button"
+                data-exposure-example={sample.id}
+                aria-pressed={sample.id === 'iso' ? 'true' : 'false'}
+                class="min-h-11 rounded-xl border border-neutral-400 px-3 py-2 text-sm font-semibold text-neutral-800 hover:border-amber-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600 aria-pressed:border-amber-700 aria-pressed:bg-amber-100 aria-pressed:text-amber-950 aria-pressed:underline aria-pressed:underline-offset-4 dark:border-neutral-600 dark:text-neutral-100 dark:aria-pressed:border-amber-300 dark:aria-pressed:bg-amber-400/15 dark:aria-pressed:text-amber-200"
+              >
+                {t.examples[sample.id].title}
+              </button>
+            ))}
+          </div>
+          <p
+            class="min-w-0 flex-1 basis-72 text-sm leading-6 text-neutral-700 dark:text-neutral-300"
+            data-exposure-prompt
+            aria-live="polite"
+          >
+            {t.examples.iso.hint}
+          </p>
+        </div>
+      </fieldset>
+    </div>
     <form data-tool-form class="min-w-0">
+      <div
+        class="mb-4 rounded-xl border border-neutral-300 bg-white px-4 py-2 text-sm font-semibold text-neutral-800 tabular-nums lg:hidden dark:border-neutral-600 dark:bg-neutral-900 dark:text-neutral-100"
+        data-quick-results
+        aria-hidden="true"
+      >
+        {(['sensor', 'output'] as const).map(track => (
+          <p class="flex flex-wrap items-center justify-between gap-x-2 py-1">
+            <span>{track === 'sensor' ? t.sensorTrack : t.outputTrack}</span>
+            <span data-quick-track={track}></span>
+          </p>
+        ))}
+      </div>
       <div class="grid gap-4 sm:grid-cols-2">
         {(['before', 'after'] as const).map(group => (
-          <fieldset class="min-w-0 space-y-4 rounded-2xl border border-neutral-300 bg-neutral-50 p-4 dark:border-neutral-700 dark:bg-neutral-900/60">
+          <fieldset class="min-w-0 space-y-3 rounded-2xl border border-neutral-300 bg-neutral-50 p-4 dark:border-neutral-700 dark:bg-neutral-900/60">
             <legend class="rounded-full bg-neutral-900 px-4 py-1.5 text-sm font-bold text-white dark:bg-neutral-100 dark:text-neutral-900">
               {t[group]}
             </legend>
@@ -52,10 +111,10 @@ const isoRange = {
               idPrefix={instanceId}
               name={`${group}.fNumber`}
               label={t.aperture}
-              value="2.8"
+              value={String(defaultExample[group].fNumber)}
               min={limits.fNumber.min}
               max={limits.fNumber.max}
-              rangeValue={Math.log2(2.8)}
+              rangeValue={Math.log2(defaultExample[group].fNumber)}
               rangeMin={apertureRange.min}
               rangeMax={apertureRange.max}
               rangeStep={1 / 6}
@@ -66,10 +125,10 @@ const isoRange = {
               idPrefix={instanceId}
               name={`${group}.shutterSeconds`}
               label={t.shutter}
-              value="1/125"
+              value={formatShutter(defaultExample[group].shutterSeconds)}
               min={limits.shutterSeconds.min}
               max={limits.shutterSeconds.max}
-              rangeValue={Math.log2(1 / 125)}
+              rangeValue={Math.log2(defaultExample[group].shutterSeconds)}
               rangeMin={shutterRange.min}
               rangeMax={shutterRange.max}
               rangeStep={1 / 3}
@@ -82,10 +141,10 @@ const isoRange = {
               idPrefix={instanceId}
               name={`${group}.iso`}
               label={t.iso}
-              value={group === 'before' ? '400' : '800'}
+              value={String(defaultExample[group].iso)}
               min={limits.iso.min}
               max={limits.iso.max}
-              rangeValue={group === 'before' ? Math.log2(400) : Math.log2(800)}
+              rangeValue={Math.log2(defaultExample[group].iso)}
               rangeMin={isoRange.min}
               rangeMax={isoRange.max}
               rangeStep={1 / 3}
@@ -94,15 +153,25 @@ const isoRange = {
           </fieldset>
         ))}
       </div>
-      <div class="mt-5 flex flex-wrap items-center gap-4">
+      <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
         <button
           type="button"
           data-reset
-          class="rounded-lg border border-neutral-400 px-4 py-2 text-sm font-semibold text-neutral-800 transition hover:border-amber-500 hover:text-amber-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500 dark:border-neutral-500 dark:text-neutral-200 dark:hover:text-amber-300"
+          class="min-h-11 rounded-lg border border-neutral-400 px-4 py-2 text-sm font-semibold text-neutral-800 transition hover:border-amber-500 hover:text-amber-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500 dark:text-neutral-200 dark:hover:text-amber-300"
         >
-          {common.reset}
+          {t.restore}
         </button>
+        <a
+          data-go-results
+          href={'#' + instanceId + '-results'}
+          class="inline-flex min-h-11 items-center font-semibold text-amber-800 underline underline-offset-4 lg:hidden dark:text-amber-300"
+        >
+          {t.jumpResults}
+        </a>
       </div>
+      <p class="mt-3 text-sm leading-6 text-neutral-700 dark:text-neutral-300">
+        {t.keyboard}
+      </p>
       <p
         data-error-summary
         hidden
@@ -114,26 +183,40 @@ const isoRange = {
     <div
       data-results
       hidden
-      class="min-w-0 space-y-4 lg:sticky lg:top-24"
+      tabindex="-1"
+      id={instanceId + '-results'}
+      class="min-w-0 scroll-mt-28 space-y-4 self-start lg:sticky lg:top-24"
       aria-live="polite"
       aria-atomic="true"
     >
-      <h3 class="text-base font-bold text-neutral-900 dark:text-neutral-100">
-        {t.results}
-      </h3>
+      <div class="flex flex-wrap items-center justify-between gap-x-3">
+        <h3 class="text-base font-bold text-neutral-900 dark:text-neutral-100">
+          {t.results}
+        </h3>
+        <a
+          href={'#' + instanceId + '-settings'}
+          class="inline-flex min-h-11 items-center text-sm font-semibold text-amber-800 underline underline-offset-4 lg:hidden dark:text-amber-300"
+        >
+          {t.backToSettings}
+        </a>
+      </div>
+      <p
+        data-exposure-reading
+        class="text-sm leading-6 text-neutral-700 dark:text-neutral-300"
+      ></p>
       <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
         <section class="rounded-2xl border border-neutral-300 bg-white p-4 dark:border-neutral-700 dark:bg-neutral-900/60">
           <h4 class="text-sm font-semibold text-neutral-700 dark:text-neutral-300">
             {t.sensorExposure}
           </h4>
-          <p class="mt-3 text-4xl font-bold text-neutral-900 dark:text-neutral-100">
+          <p class="mt-3 text-3xl font-bold text-neutral-900 dark:text-neutral-100">
             <span data-result="sensor-stops"></span>{' '}
             <span class="text-lg font-medium">{t.stops}</span>
           </p>
           <p class="mt-2 text-sm text-neutral-600 dark:text-neutral-400">
             {t.ratio}: <strong data-result="sensor-ratio"></strong>
           </p>
-          <p class="mt-3 text-xs leading-5 text-neutral-600 dark:text-neutral-400">
+          <p class="mt-3 text-sm leading-6 text-neutral-600 dark:text-neutral-400">
             {t.sensorExposureNote}
           </p>
         </section>
@@ -141,25 +224,25 @@ const isoRange = {
           <h4 class="text-sm font-semibold text-neutral-300">
             {t.nominalOutput}
           </h4>
-          <p class="mt-3 text-4xl font-bold">
+          <p class="mt-3 text-3xl font-bold">
             <span data-result="output-stops"></span>{' '}
             <span class="text-lg font-medium">{t.stops}</span>
           </p>
           <p class="mt-2 text-sm text-neutral-300">
             {t.ratio}: <strong data-result="output-ratio"></strong>
           </p>
-          <p class="mt-3 text-xs leading-5 text-neutral-400">
+          <p class="mt-3 text-sm leading-6 text-neutral-400">
             {t.nominalOutputNote}
           </p>
         </section>
       </div>
       <details class="rounded-2xl border border-neutral-300 bg-neutral-50 p-4 dark:border-neutral-700 dark:bg-neutral-900/60">
-        <summary class="cursor-pointer text-sm font-semibold text-neutral-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-500 dark:text-neutral-200">
-          {common.moreResults}
+        <summary class="min-h-11 cursor-pointer py-2 text-sm font-semibold text-neutral-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-500 dark:text-neutral-200">
+          {t.stopsDetail}
         </summary>
-        <dl class="mt-5 grid gap-3 rounded-2xl border border-neutral-300 bg-neutral-50 p-5 sm:grid-cols-3 dark:border-neutral-700 dark:bg-neutral-900/60">
+        <dl class="mt-3 grid gap-3 sm:grid-cols-3">
           <div>
-            <dt class="text-xs text-neutral-500 dark:text-neutral-400">
+            <dt class="text-sm text-neutral-700 dark:text-neutral-300">
               {t.apertureChange}
             </dt>
             <dd class="mt-1 font-semibold text-neutral-900 dark:text-neutral-100">
@@ -167,7 +250,7 @@ const isoRange = {
             </dd>
           </div>
           <div>
-            <dt class="text-xs text-neutral-500 dark:text-neutral-400">
+            <dt class="text-sm text-neutral-700 dark:text-neutral-300">
               {t.shutterChange}
             </dt>
             <dd class="mt-1 font-semibold text-neutral-900 dark:text-neutral-100">
@@ -175,7 +258,7 @@ const isoRange = {
             </dd>
           </div>
           <div>
-            <dt class="text-xs text-neutral-500 dark:text-neutral-400">
+            <dt class="text-sm text-neutral-700 dark:text-neutral-300">
               {t.isoMapping}
             </dt>
             <dd class="mt-1 font-semibold text-neutral-900 dark:text-neutral-100">
@@ -187,127 +270,96 @@ const isoRange = {
           {t.isoTruth}
         </p>
 
-        <figure class="mt-6 min-w-0 rounded-2xl border border-neutral-300 bg-white p-4 text-neutral-700 dark:border-neutral-700 dark:bg-neutral-900/60 dark:text-neutral-300">
+        <figure
+          data-exposure-visual
+          class="mt-5 min-w-0 text-sm text-neutral-700 dark:text-neutral-300"
+        >
           <figcaption class="text-sm font-semibold text-neutral-900 dark:text-neutral-100">
             {t.scale}
           </figcaption>
-          <p class="mt-1 text-xs leading-5 text-neutral-500 dark:text-neutral-400">
+          {(['sensor', 'output'] as const).map(track => (
+            <div class="mt-4">
+              <div class="flex flex-wrap justify-between gap-2 font-medium">
+                <span>
+                  {track === 'sensor' ? t.sensorTrack : t.outputTrack}
+                </span>
+                <span
+                  class="font-bold tabular-nums"
+                  data-marker-label={track}
+                ></span>
+              </div>
+              <div
+                aria-hidden="true"
+                data-scale-axis
+                class="relative mx-2 my-3 h-2 rounded-full bg-neutral-300 dark:bg-neutral-600"
+              >
+                <span class="absolute top-1/2 left-1/2 h-5 w-0.5 -translate-x-1/2 -translate-y-1/2 bg-neutral-700 dark:bg-neutral-300"></span>
+                <span
+                  data-marker={track}
+                  class="absolute top-1/2 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-amber-700 ring-1 ring-amber-800 dark:border-neutral-900 dark:bg-amber-400 dark:ring-amber-300"
+                ></span>
+              </div>
+              <div
+                aria-hidden="true"
+                class="grid grid-cols-3 text-xs tabular-nums"
+              >
+                <span>−4</span>
+                <span class="text-center">0</span>
+                <span class="text-right">+4</span>
+              </div>
+            </div>
+          ))}
+          <p class="mt-3 text-sm leading-6 text-neutral-700 dark:text-neutral-300">
             {t.scaleNote}
           </p>
-          <svg
-            data-exposure-visual
-            viewBox="0 0 760 210"
-            role="img"
-            aria-labelledby={`${instanceId}-scale-title ${instanceId}-scale-desc`}
-            class="mt-3 h-auto w-full"
-          >
-            <title id={`${instanceId}-scale-title`}>{t.scale}</title>
-            <desc id={`${instanceId}-scale-desc`} data-exposure-desc>
-              {t.scaleNote}
-            </desc>
-            <text x="24" y="80" fill="currentColor" font-size="14">
-              {t.sensorTrack}
-            </text>
-            <text x="24" y="155" fill="currentColor" font-size="14">
-              {t.outputTrack}
-            </text>
-            {[75, 150].map(y => (
-              <g>
-                <line
-                  x1="170"
-                  y1={y}
-                  x2="690"
-                  y2={y}
-                  stroke="#a8a29e"
-                  stroke-width="2"
-                />
-                <line
-                  x1="430"
-                  y1={y - 14}
-                  x2="430"
-                  y2={y + 14}
-                  stroke="#78716c"
-                />
-                <text
-                  x="170"
-                  y={y + 31}
-                  text-anchor="middle"
-                  fill="currentColor"
-                  font-size="11"
-                >
-                  −4
-                </text>
-                <text
-                  x="430"
-                  y={y + 31}
-                  text-anchor="middle"
-                  fill="currentColor"
-                  font-size="11"
-                >
-                  0
-                </text>
-                <text
-                  x="690"
-                  y={y + 31}
-                  text-anchor="middle"
-                  fill="currentColor"
-                  font-size="11"
-                >
-                  +4
-                </text>
-              </g>
-            ))}
-            <g data-sensor-marker transform="translate(430 75)">
-              <text
-                data-sensor-marker-text
-                x="0"
-                y="-22"
-                text-anchor="middle"
-                fill="currentColor"
-                font-size="13"
-                font-weight="700"
-              ></text>
-              <line
-                x1="0"
-                y1="-15"
-                x2="0"
-                y2="15"
-                stroke="#d97706"
-                stroke-width="3"
-              />
-              <circle r="6" fill="#d97706" />
-            </g>
-            <g data-output-marker transform="translate(495 150)">
-              <text
-                data-output-marker-text
-                x="0"
-                y="-22"
-                text-anchor="middle"
-                fill="currentColor"
-                font-size="13"
-                font-weight="700"
-              ></text>
-              <line
-                x1="0"
-                y1="-15"
-                x2="0"
-                y2="15"
-                stroke="#d97706"
-                stroke-width="3"
-              />
-              <circle r="6" fill="#d97706" />
-            </g>
-          </svg>
         </figure>
       </details>
     </div>
   </div>
-  <noscript>
-    <p class="mt-5 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm leading-6 text-amber-950 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-100">
+  <div data-exposure-fallback class="mt-4 space-y-4">
+    <p class="text-sm leading-6 text-neutral-700 dark:text-neutral-300">
       {t.noScript}
     </p>
-  </noscript>
+    {exposureExamples.map(example => {
+      const result = exampleResult(example);
+      return (
+        <section
+          id={instanceId + '-' + example.id}
+          data-example-fallback={example.id}
+          class="scroll-mt-32 rounded-xl border border-neutral-300 bg-white p-4 text-sm leading-6 dark:border-neutral-600 dark:bg-neutral-900"
+        >
+          <h3 class="text-base font-semibold">
+            {t.examples[example.id].title}
+          </h3>
+          <p>
+            {t.before} · {describe(example.before)}
+          </p>
+          <p>
+            {t.after} · {describe(example.after)}
+          </p>
+          <p class="font-semibold">
+            {t.sensorTrack} {signed(result.sensorExposureStops)} {t.stops} ·{' '}
+            {t.outputTrack} {signed(result.nominalOutputStops)} {t.stops}
+          </p>
+          <p>{t.examples[example.id].hint}</p>
+        </section>
+      );
+    })}
+  </div>
 </section>
+
+<style>
+  @media (max-width: 63.99rem) and (min-height: 38rem) {
+    [data-quick-results] {
+      position: sticky;
+      top: 5.75rem;
+      z-index: 10;
+    }
+    form :is(input, button) {
+      scroll-margin-top: 12rem;
+    }
+  }
+</style>
 
 <script>
   import { initializeExposureStopsTools } from './exposure-stops-controller';

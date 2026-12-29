@@ -1,13 +1,16 @@
 {
   "id": "af-s",
-  "term": { "en": "Single Autofocus", "zh-cn": "单次自动对焦" },
+  "term": {
+    "en": "Single Autofocus",
+    "zh-cn": "单次自动对焦"
+  },
   "aliases": {
     "en": ["AF-S", "single AF", "one-shot AF"],
     "zh-cn": ["AF-S", "单次对焦", "单次 AF"]
   },
   "shortDefinition": {
     "en": "On an X-T5 with normal half-press operation, autofocus locks while the shutter button is held halfway.",
-    "zh-cn": "在 X-T5 正常半按快门操作时，自动对焦在半按保持期间锁定。"
+    "zh-cn": "在 X-T5 的常规设置下，半按快门合焦后，只要保持半按，焦点就会锁定。"
   },
   "misconceptions": {
     "en": [
@@ -26,7 +29,7 @@
       "url": "https://fujifilm-dsc.com/en/manual/x-t5/taking_photo/autofocus/",
       "title": "Autofocus — FUJIFILM X-T5 Owner’s Manual",
       "locator": "Focus Mode S (AF-S)",
-      "accessedOn": "2026-10-28",
+      "accessedOn": "2026-12-26",
       "supports": "Single-AF focus locking and its intended use for stationary subjects."
     }
   ],

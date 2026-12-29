@@ -1,23 +1,28 @@
 {
   "id": "exposure-compensation",
-  "term": { "en": "Exposure Compensation", "zh-cn": "曝光补偿" },
+  "term": {
+    "en": "Exposure Compensation",
+    "zh-cn": "曝光补偿"
+  },
   "aliases": {
     "en": ["EC", "exposure bias", "plus minus EV"],
     "zh-cn": ["曝光偏移", "补偿曝光", "EV 补偿"]
   },
   "shortDefinition": {
-    "en": "An offset that asks an automatic exposure system for a brighter or darker target than its unmodified proposal.",
-    "zh-cn": "要求自动曝光系统采用比原始建议更亮或更暗目标的偏移量。"
+    "en": "A request for an automatic result brighter or darker than the meter’s starting point.",
+    "zh-cn": "在测光给出的起点上，告诉相机想让画面亮一些还是暗一些。"
   },
   "misconceptions": {
     "en": [
-      "Positive compensation does not always add light; the result depends on which settings remain automatic."
+      "A positive offset can change just ISO. Check the recorded aperture and time before concluding that the sensor received more light."
     ],
-    "zh-cn": ["正补偿不一定增加进光；结果取决于哪些设置仍处于自动状态。"]
+    "zh-cn": [
+      "加补偿可能只改变 ISO。先看实际光圈和快门，才能判断传感器有没有多收到光。"
+    ]
   },
   "example": {
-    "en": "In aperture priority with fixed ISO, +1 EV commonly produces a longer shutter time for a brighter target.",
-    "zh-cn": "在固定 ISO 的光圈优先模式下，+1 EV 通常会通过更长快门时间实现更亮目标。"
+    "en": "In A with fixed ISO and room to adjust, +1 EV can change 1/250 s to 1/125 s.",
+    "zh-cn": "用 A 并固定 ISO，快门有余量时，加 1 EV 可让 1/250 秒变成 1/125 秒。"
   },
   "articleKey": "exposure-compensation",
   "relatedTerms": [
@@ -29,18 +34,25 @@
   ],
   "sources": [
     {
-      "url": "https://www.cambridgeincolour.com/tutorials/camera-metering.htm",
-      "title": "Camera Metering — Cambridge in Colour",
-      "locator": "Exposure compensation",
-      "accessedOn": "2026-10-28",
-      "supports": "Exposure compensation as an offset to the automatic exposure target."
+      "url": "https://cdn.cambridgeincolour.com/tutorials/camera-metering.htm",
+      "title": "Camera Metering and Exposure — Cambridge in Colour",
+      "locator": "Reflected light, subject reflectance and Exposure Compensation",
+      "accessedOn": "2026-12-26",
+      "supports": "Subject reflectance can influence the reading. Compensation offsets an automatic target."
     },
     {
-      "url": "https://fujifilm-dsc.com/en/manual/x-t5/taking_photo/exposure/",
-      "title": "Exposure Compensation — FUJIFILM X-T5 Owner’s Manual",
-      "locator": "Exposure compensation",
-      "accessedOn": "2026-10-28",
-      "supports": "X-T5 exposure-compensation control and mode-dependent limits."
+      "url": "https://cam.start.canon/en/C003/manual/html/UG-02_ShootingMode_0080.html",
+      "title": "M: Manual Exposure — Canon EOS R5 Product Manual",
+      "locator": "Exposure Compensation with ISO Auto, including the caution about flash",
+      "accessedOn": "2026-12-26",
+      "supports": "On this model, compensation in M with Auto ISO can change ISO. The manual excludes ISO Auto flash photography."
+    },
+    {
+      "url": "https://cdn.cambridgeincolour.com/tutorials/camera-exposure.htm",
+      "title": "Camera Exposure — Cambridge in Colour",
+      "locator": "Shutter Speed and Aperture Setting, By the Numbers",
+      "accessedOn": "2026-12-26",
+      "supports": "Doubling time doubles exposure for fixed light and aperture. F-number and light vary by an inverse square. The gain model is separate."
     }
   ],
   "reviewStatus": "published"

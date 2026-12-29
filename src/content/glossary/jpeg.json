@@ -1,20 +1,28 @@
 {
   "id": "jpeg",
-  "term": { "en": "JPEG", "zh-cn": "JPEG 图像" },
-  "aliases": { "en": ["JPG", "JPEG image"], "zh-cn": ["JPG", "JPEG 格式"] },
+  "term": {
+    "en": "JPEG",
+    "zh-cn": "JPEG 图像"
+  },
+  "aliases": {
+    "en": ["JPG", "JPEG image"],
+    "zh-cn": ["JPG", "JPEG 格式"]
+  },
   "shortDefinition": {
-    "en": "A widely supported rendered-image format that normally uses lossy compression and processed color and tone.",
-    "zh-cn": "广泛支持的已呈现图像格式，通常使用有损压缩和已处理的色彩与影调。"
+    "en": "A widely supported way to save a processed photo, usually with lossy compression to reduce file size.",
+    "zh-cn": "一种常用的照片保存格式，照片已经过处理，通常使用有损压缩来减小文件。"
   },
   "misconceptions": {
     "en": [
-      "JPEG is not merely a different extension for the same data as RAW."
+      "Changing a file extension cannot recover the original RAW data. Repeated lossy encoding can discard more detail."
     ],
-    "zh-cn": ["JPEG 不是仅把 RAW 数据换了一个扩展名。"]
+    "zh-cn": [
+      "修改扩展名无法找回原来的 RAW 数据，反复有损压缩还可能继续丢失细节。"
+    ]
   },
   "example": {
-    "en": "In-camera JPEG processing can choose a picture style, sharpening, and noise reduction before delivery.",
-    "zh-cn": "机内 JPEG 处理可在交付前选择照片风格、锐化与降噪。"
+    "en": "For sharing, export a JPEG copy at the size you need. Open the copy to check fine detail and metadata, and keep your source file.",
+    "zh-cn": "分享时，按需要的尺寸导出 JPEG 副本。打开副本检查细节和元数据，保留源文件。"
   },
   "articleKey": "raw-jpeg-exif",
   "relatedTerms": ["raw", "exif"],
@@ -22,9 +30,16 @@
     {
       "url": "https://www.adobe.com/creativecloud/file-types/image/comparison/jpeg-vs-raw.html",
       "title": "JPEG vs. RAW — Adobe",
-      "locator": "JPEG compression and use",
-      "accessedOn": "2026-10-28",
-      "supports": "JPEG's rendered-image workflow and lossy-compression trade-offs."
+      "locator": "Editing, file size and sharing",
+      "accessedOn": "2026-12-26",
+      "supports": "JPEG and RAW differ in editing options, storage and compatibility. For camera-specific RAW compression options, see the X-T5 manual."
+    },
+    {
+      "url": "https://helpx.adobe.com/lightroom-classic/desktop/organize-photos-in-lightroom-classic/metadata-basics-actions.html",
+      "title": "Metadata basics and actions — Adobe Lightroom Classic",
+      "locator": "Metadata panel, EXIF and GPS",
+      "accessedOn": "2026-12-26",
+      "supports": "The panel shows camera settings and may include location. Metadata can be edited or removed."
     }
   ],
   "reviewStatus": "published"

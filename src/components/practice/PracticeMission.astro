@@ -57,8 +57,8 @@ const readLesson =
         {t.goal}
       </p>
     </div>
-    <details class="mt-3 rounded-xl border border-neutral-300 bg-neutral-50 px-4 py-3 dark:border-neutral-700 dark:bg-neutral-900/60">
-      <summary class="cursor-pointer text-sm font-semibold text-neutral-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-500 dark:text-neutral-200">
+    <details class="mt-3 rounded-xl border border-neutral-300 bg-neutral-50 px-4 open:pb-3 dark:border-neutral-700 dark:bg-neutral-900/60">
+      <summary class="min-h-11 py-3 cursor-pointer text-sm font-semibold text-neutral-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-500 dark:text-neutral-200">
         {ui.equipment} · {ui.prerequisites}
       </summary>
       <ul class="mt-3 list-disc space-y-2 ps-5 text-sm leading-6 text-neutral-600 dark:text-neutral-400">
@@ -71,7 +71,11 @@ const readLesson =
       </p>
     </details>
     <div class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
-      <p class="font-semibold text-neutral-700 dark:text-neutral-300">
+      <p
+        data-practice-interactive
+        hidden
+        class="font-semibold text-neutral-700 dark:text-neutral-300"
+      >
         {ui.status}: <span data-mission-status>{ui.notStarted}</span>
       </p>
       <a
@@ -83,6 +87,8 @@ const readLesson =
     </div>
     <p
       data-storage-notice
+      data-practice-interactive
+      hidden
       class="mt-2 text-xs leading-5 text-neutral-500 dark:text-neutral-400"
     ></p>
   </header>
@@ -145,7 +151,7 @@ const readLesson =
           <button
             type="submit"
             data-check-answer
-            class="rounded-lg bg-neutral-900 px-4 py-2.5 text-sm font-bold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500 dark:bg-amber-400 dark:text-neutral-950"
+            class="min-h-11 rounded-lg bg-neutral-900 px-4 py-2.5 text-sm font-bold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500 dark:bg-amber-400 dark:text-neutral-950"
           >
             {ui.checkAnswer}
           </button>
@@ -153,22 +159,22 @@ const readLesson =
             type="button"
             data-retry-answer
             hidden
-            class="rounded-lg border border-neutral-400 px-4 py-2.5 text-sm font-semibold text-neutral-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500 dark:border-neutral-500 dark:text-neutral-200"
+            class="min-h-11 rounded-lg border border-neutral-400 px-4 py-2.5 text-sm font-semibold text-neutral-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500 dark:border-neutral-500 dark:text-neutral-200"
           >
             {ui.retry}
           </button>
           <button
             type="button"
             data-show-answer
-            class="rounded-lg border border-neutral-400 px-4 py-2.5 text-sm font-semibold text-neutral-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500 dark:border-neutral-500 dark:text-neutral-200"
+            class="min-h-11 rounded-lg border border-neutral-400 px-4 py-2.5 text-sm font-semibold text-neutral-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500 dark:border-neutral-500 dark:text-neutral-200"
           >
             {ui.showAnswer}
           </button>
         </div>
       </form>
       <div class="mt-4 grid gap-3 sm:grid-cols-2">
-        <details class="rounded-xl bg-neutral-100 p-3 dark:bg-neutral-800/70">
-          <summary class="cursor-pointer text-sm font-semibold text-neutral-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-500 dark:text-neutral-200">
+        <details class="rounded-xl bg-neutral-100 px-3 open:pb-3 dark:bg-neutral-800/70">
+          <summary class="min-h-11 py-3 cursor-pointer text-sm font-semibold text-neutral-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-500 dark:text-neutral-200">
             {ui.hint}
           </summary>
           <p class="mt-2 text-sm leading-6 text-neutral-600 dark:text-neutral-400">
@@ -177,9 +183,9 @@ const readLesson =
         </details>
         <details
           data-answer-details
-          class="rounded-xl bg-neutral-100 p-3 dark:bg-neutral-800/70"
+          class="rounded-xl bg-neutral-100 px-3 open:pb-3 dark:bg-neutral-800/70"
         >
-          <summary class="cursor-pointer text-sm font-semibold text-neutral-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-500 dark:text-neutral-200">
+          <summary class="min-h-11 py-3 cursor-pointer text-sm font-semibold text-neutral-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-500 dark:text-neutral-200">
             {ui.answerTitle}
           </summary>
           <p class="mt-2 text-sm leading-6 text-neutral-600 dark:text-neutral-400">
@@ -295,20 +301,42 @@ const readLesson =
     <div class="mt-4 grid gap-4 lg:grid-cols-3">
       {t.observation.steps.map((step, index) => (
         <section class="rounded-2xl border border-neutral-300 bg-neutral-50 p-4 dark:border-neutral-700 dark:bg-neutral-900/60">
-          <h3 class="text-sm font-bold text-neutral-900 dark:text-neutral-100">
+          <h3
+            id={step.followUp?.anchor}
+            tabindex={step.followUp ? -1 : undefined}
+            class="scroll-mt-32 text-sm font-bold text-neutral-900 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-600 dark:text-neutral-100"
+          >
             {index + 1}. {step.title}
           </h3>
           <p class="mt-2 text-sm leading-6 text-neutral-600 dark:text-neutral-400">
             {step.detail}
           </p>
+          {step.autoTip && (
+            <p
+              data-auto-tip
+              class="mt-3 border-s-2 border-amber-600 ps-3 text-sm leading-6 text-neutral-700 dark:text-neutral-300"
+            >
+              <strong>{ui.autoLabel}</strong> {step.autoTip}
+            </p>
+          )}
+          {step.followUp && (
+            <a
+              data-step-follow-up
+              href={localePath(locale, step.followUp.path)}
+              class="mt-2 inline-flex min-h-11 items-center text-sm font-semibold text-amber-800 underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600 dark:text-amber-300"
+            >
+              {step.followUp.label}
+            </a>
+          )}
           <label
             data-practice-interactive
             hidden
-            class="-mx-2 mt-3 flex min-h-11 cursor-pointer items-start gap-2 rounded-lg px-2 py-2 text-xs font-semibold text-neutral-700 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-amber-500 dark:text-neutral-300"
+            class="-mx-2 mt-3 flex min-h-11 cursor-pointer items-start gap-2 rounded-lg px-2 py-2 text-sm font-semibold text-neutral-700 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-amber-500 dark:text-neutral-300"
           >
             <input
               type="checkbox"
               data-observation-step={step.id}
+              aria-label={`${ui.markStep} · ${index + 1}. ${step.title}`}
               class="mt-0.5"
             />
             <span>{ui.markStep}</span>
@@ -376,14 +404,14 @@ const readLesson =
         <button
           type="button"
           data-complete-mission
-          class="rounded-lg bg-neutral-900 px-4 py-2.5 text-sm font-bold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500 disabled:cursor-not-allowed disabled:opacity-60 dark:bg-amber-400 dark:text-neutral-950"
+          class="min-h-11 rounded-lg bg-neutral-900 px-4 py-2.5 text-sm font-bold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500 disabled:cursor-not-allowed disabled:opacity-60 dark:bg-amber-400 dark:text-neutral-950"
         >
           {ui.complete}
         </button>
         <button
           type="button"
           data-reset-mission
-          class="rounded-lg border border-neutral-400 px-4 py-2.5 text-sm font-semibold text-neutral-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500 dark:border-neutral-500 dark:text-neutral-200"
+          class="min-h-11 rounded-lg border border-neutral-400 px-4 py-2.5 text-sm font-semibold text-neutral-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500 dark:border-neutral-500 dark:text-neutral-200"
         >
           {ui.reset}
         </button>

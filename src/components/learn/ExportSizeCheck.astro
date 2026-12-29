@@ -1,0 +1,250 @@
+---
+import { localePath, type MarketingLocale } from '@utils/locale';
+
+interface Props {
+  locale: MarketingLocale;
+}
+const { locale } = Astro.props;
+const zh = locale === 'zh-cn';
+// A fixed 3:2 example. Both destinations describe file requirements, not display sizes.
+const crop = [2400, 1600];
+const web = crop.map(side => side / 2);
+const inches = [6, 4];
+const ppi = 300;
+const lab = inches.map(length => length * ppi);
+const effective = web[0] / inches[0];
+const pair = (values: number[]) => values.join(' × ');
+const rows = [
+  { id: 'source', label: zh ? '裁切后可用' : 'After the crop', px: crop },
+  { id: 'web', label: zh ? '网页预览' : 'Web preview', px: web },
+  { id: 'print', label: zh ? '冲印文件' : 'Print file', px: lab },
+];
+const copy = zh
+  ? {
+      question: '一张网页预览图，能直接拿去冲印吗？',
+      scenario:
+        '假设裁切后还剩 ' +
+        pair(crop) +
+        ' 像素。网页要一张 ' +
+        pair(web) +
+        ' 像素的预览图。冲印店则要按 ' +
+        ppi +
+        ' PPI 印一张 ' +
+        pair(inches) +
+        ' 英寸的照片，要求不放大补像素。这是两份示例要求。',
+      rule: 'PPI 表示每英寸的图像像素数。冲印所需的像素数，长边和短边要分开算。',
+      axis: '横条按长边像素数绘制。三幅画面的长宽比都是 3:2。',
+      goal: '哪种做法能满足这家店的要求？选一项看理由。',
+      tag: '把预览图的标签改成 ' + ppi + ' PPI',
+      tagReason:
+        '只改标签、不重采样，文件仍是 ' +
+        pair(web) +
+        ' 像素。印到 ' +
+        pair(inches) +
+        ' 英寸，长边每英寸只有 ' +
+        web[0] +
+        ' ÷ ' +
+        inches[0] +
+        ' = ' +
+        effective +
+        ' 个像素。放大插值可以增加像素数，却无法找回预览图丢失的原始细节。回到裁切后的大图再试。',
+      original: '回到裁切后的大图，另导出一份',
+      reason:
+        '两条边的像素都够。从裁切后的大图缩小到 ' +
+        pair(lab) +
+        ' 像素，就能满足这次的尺寸要求。另存后重新打开，确认实际尺寸和裁切，检查重要细节。其他冲印店可能有不同要求。',
+      returnBackup: '回到备份练习的导出步骤',
+      returnEdit: '回到轻量后期的成片检查',
+    }
+  : {
+      question: 'Can the web preview go straight to the print lab?',
+      scenario:
+        'Suppose the crop leaves ' +
+        pair(crop) +
+        ' pixels. A website asks for a ' +
+        pair(web) +
+        ' pixel preview. A lab wants a ' +
+        pair(inches) +
+        ' inch print at ' +
+        ppi +
+        ' PPI without upsampling. These are example requests.',
+      rule: 'PPI means image pixels per inch of print. Work out the pixels needed for each side separately.',
+      axis: 'Each bar compares the long edge in pixels. All three images have the same 3:2 aspect ratio.',
+      goal: 'Which choice meets this lab’s request? Choose one to check.',
+      tag: 'Change the preview’s label to ' + ppi + ' PPI',
+      tagReason:
+        'Changing the label with resampling off leaves ' +
+        pair(web) +
+        ' pixels. At ' +
+        pair(inches) +
+        ' inches, the long edge gives only ' +
+        web[0] +
+        ' ÷ ' +
+        inches[0] +
+        ' = ' +
+        effective +
+        ' pixels per inch. Interpolation can add pixels, but it cannot recover original detail lost in the preview. Try starting from the larger crop.',
+      original: 'Export a second copy from the larger crop',
+      reason:
+        'Both sides have enough pixels. Reduce the larger crop to ' +
+        pair(lab) +
+        ' pixels for this request. Reopen the new copy and check its actual dimensions, crop and important detail. Other labs may ask for something different.',
+      returnBackup: 'Back to the export step in backup practice',
+      returnEdit: 'Back to the final check in editing practice',
+    };
+---
+
+<section
+  class="not-content export-size"
+  data-export-size
+  aria-labelledby="export-size"
+>
+  <h3 id="export-size" tabindex="-1" data-learn-target>
+    {copy.question}
+  </h3>
+  <p>{copy.scenario}</p>
+  <p>{copy.rule}</p>
+  <div class="equations">
+    {inches.map((length, i) => (
+      <strong data-print-side={i}>
+        {length} × {ppi} = {lab[i]} px
+      </strong>
+    ))}
+  </div>
+  <figure>
+    {rows.map(({ id, label, px }) => (
+      <div data-pixels={id}>
+        <div class="dimensions">
+          <span>{label}</span>
+          <strong>{pair(px)} px</strong>
+        </div>
+        <div class="scale" aria-hidden="true">
+          <div style={{ width: (px[0] / crop[0]) * 100 + '%' }}></div>
+        </div>
+      </div>
+    ))}
+    <figcaption>{copy.axis}</figcaption>
+  </figure>
+  <p>
+    <strong>{copy.goal}</strong>
+  </p>
+  <details data-clarity-choice="print-tag">
+    <summary>{copy.tag}</summary>
+    <p>{copy.tagReason}</p>
+  </details>
+  <details data-clarity-choice="print-file">
+    <summary>{copy.original}</summary>
+    <p>{copy.reason}</p>
+  </details>
+  <div class="steps">
+    <a
+      href={localePath(
+        locale,
+        '/practice/backup-and-export/#backup-export-step'
+      )}
+    >
+      {copy.returnBackup}
+    </a>
+    <a
+      href={localePath(
+        locale,
+        '/practice/lightweight-editing/#editing-export-step'
+      )}
+    >
+      {copy.returnEdit}
+    </a>
+  </div>
+</section>
+
+<style>
+  .export-size {
+    margin-block: 1.5rem;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 1rem;
+    padding: clamp(0.875rem, 3vw, 1.5rem);
+    color: var(--sl-color-text);
+    overflow-wrap: anywhere;
+    line-height: 1.65;
+  }
+  h3 {
+    font-size: 1.25rem;
+    margin: 0;
+    line-height: 1.4;
+  }
+  h3,
+  strong {
+    font-weight: 700;
+    color: var(--sl-color-white);
+  }
+  p,
+  figure,
+  .equations,
+  .steps {
+    margin: 0.875rem 0 0;
+  }
+  .equations,
+  .dimensions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.125rem 0.875rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .equations strong {
+    color: var(--sl-color-text-accent);
+  }
+  figure {
+    display: grid;
+    gap: 0.75rem;
+  }
+  .dimensions {
+    justify-content: space-between;
+  }
+  .scale {
+    background: var(--sl-color-gray-6);
+    border-radius: 1rem;
+    margin-top: 0.3rem;
+    overflow: hidden;
+  }
+  .scale div {
+    height: 0.625rem;
+    background: var(--sl-color-text-accent);
+    border-radius: inherit;
+  }
+  [data-pixels='source'] .scale div {
+    background: var(--sl-color-gray-2);
+  }
+  figcaption {
+    font-size: 0.9375rem;
+  }
+  details {
+    margin-top: 0.5rem;
+    border-top: 1px solid var(--sl-color-gray-5);
+  }
+  summary,
+  a {
+    color: var(--sl-color-text-accent);
+  }
+  details p {
+    margin: 0 0 0.75rem;
+  }
+  .steps {
+    display: grid;
+    justify-items: start;
+    border-top: 1px solid var(--sl-color-gray-5);
+    padding-top: 0.5rem;
+  }
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    line-height: 1.5;
+    padding-block: 0.25rem;
+  }
+  a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+</style>

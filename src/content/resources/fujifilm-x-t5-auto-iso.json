@@ -1,0 +1,33 @@
+{
+  "id": "fujifilm-x-t5-auto-iso",
+  "title": {
+    "en": "Auto ISO on the FUJIFILM X-T5",
+    "zh-cn": "富士 X-T5 的自动 ISO"
+  },
+  "provider": "FUJIFILM",
+  "providerType": "official",
+  "category": "manual",
+  "url": "https://fujifilm-dsc.com/en/manual/x-t5/taking_photo/iso/",
+  "languages": ["en"],
+  "audience": ["beginner", "intermediate"],
+  "purpose": {
+    "en": "Find the Auto ISO limits and the minimum shutter speed. Check what can happen in low light.",
+    "zh-cn": "找到自动 ISO 的上限和最低快门速度，再看光线不足时会怎样。"
+  },
+  "editorialNote": {
+    "en": "On the X-T5, the camera can use a slower shutter after reaching the ISO limit. Check your model separately.",
+    "zh-cn": "X-T5 达到 ISO 上限后，如果画面仍会欠曝，相机可能再放慢快门。其他机型请查对应说明书。"
+  },
+  "tags": ["ISO", "auto-iso", "shutter-speed", "sensitivity", "感光度", "快门"],
+  "articleKey": "iso",
+  "verification": {
+    "lastChecked": "2026-12-26",
+    "lastVerified": "2026-12-26",
+    "resolvedUrl": "https://fujifilm-dsc.com/en/manual/x-t5/taking_photo/iso/",
+    "status": "verified",
+    "availability": "accessible",
+    "identity": "confirmed",
+    "evidence": "Read AUTO and MIN. SHUTTER SPEED on the X-T5 Sensitivity page, including the exception when the maximum sensitivity would leave the shot underexposed."
+  },
+  "reviewStatus": "published"
+}

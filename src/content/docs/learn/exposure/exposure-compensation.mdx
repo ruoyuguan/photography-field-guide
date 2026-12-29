@@ -1,6 +1,6 @@
 ---
 title: Exposure Compensation Without Guesswork
-description: Adjust an automatic exposure target while keeping metering, parameter coupling, and physical limits visible.
+description: Predict how a one-stop request changes shutter, aperture or ISO, then inspect the details you want to keep.
 translationKey: exposure-compensation
 category: exposure
 difficulty: beginner
@@ -9,114 +9,100 @@ draft: false
 prerequisites: [pasm-modes]
 relatedConcepts: [exposure-compensation, metering, exposure, exposure-stop]
 relatedTools: [exposure-stops]
-lastReviewed: '2026-10-28'
+lastReviewed: '2026-12-26'
 sources:
-  - url: 'https://www.cambridgeincolour.com/tutorials/camera-metering.htm'
-    title: 'Camera Metering — Cambridge in Colour'
-    locator: 'Incident vs. reflected light; exposure compensation'
-    accessedOn: '2026-10-28'
-    supports: 'Reflected-light metering, subject reflectance, and compensation as a change to the metered exposure target.'
+  - url: 'https://cdn.cambridgeincolour.com/tutorials/camera-metering.htm'
+    title: 'Camera Metering and Exposure — Cambridge in Colour'
+    locator: 'Reflected light, subject reflectance and Exposure Compensation'
+    accessedOn: '2026-12-26'
+    supports: 'Subject reflectance can influence the reading. Compensation offsets an automatic target.'
+  - url: 'https://cdn.cambridgeincolour.com/tutorials/camera-exposure.htm'
+    title: 'Camera Exposure — Cambridge in Colour'
+    locator: 'Shutter Speed and Aperture Setting, By the Numbers'
+    accessedOn: '2026-12-26'
+    supports: 'Doubling time doubles exposure for fixed light and aperture. F-number and light vary by an inverse square. The gain model is separate.'
+  - url: 'https://www.dpreview.com/articles/8148042898/exposure-vs-brightening/'
+    title: 'Exposure vs. Brightening — DPReview contributor gollywop'
+    locator: 'Background and definitions'
+    accessedOn: '2026-12-26'
+    supports: 'Physical exposure per unit area, gain and processing, and the distinction between sensor saturation and rendered clipping.'
   - url: 'https://fujifilm-dsc.com/en/manual/x-t5/taking_photo/exposure/'
     title: 'Exposure Compensation — FUJIFILM X-T5 Owner’s Manual'
-    locator: 'Exposure compensation; C (Custom)'
-    accessedOn: '2026-10-28'
-    supports: 'X-T5 exposure-compensation controls, mode-dependent range, and preview limitations.'
+    locator: 'Exposure Compensation and C (Custom)'
+    accessedOn: '2026-12-26'
+    supports: 'The dial, mode-dependent limits and conditions under which the shooting preview can be misleading.'
+  - url: 'https://cam.start.canon/en/C003/manual/html/UG-02_ShootingMode_0080.html'
+    title: 'M: Manual Exposure — Canon EOS R5 Product Manual'
+    locator: 'Exposure Compensation with ISO Auto, including the caution about flash'
+    accessedOn: '2026-12-26'
+    supports: 'On this model, compensation in M with Auto ISO can change ISO. The manual excludes ISO Auto flash photography.'
 sidebar:
   order: 6
 ---
 
-Why does a snow scene sometimes come out gray, or a backlit person become too dark? The camera measures reflected light, but it does not know which tones and details matter to you.
+import ExposureDecisions from '@components/learn/ExposureDecisions.astro';
 
-**Short answer:** exposure compensation asks an automatic exposure system for a brighter or darker target. Positive values request a brighter result; negative values request a darker one. It does not always change the same parameter, and it cannot override lens, shutter, ISO, or lighting limits.
+**Short answer.** If a light wall looks dull, try positive exposure compensation. If a dark coat looks washed out, try negative compensation. Start at zero and compare the parts of the picture that matter. There is no single correct number for a subject.
 
-## Compensation changes a target, not one fixed dial
+## What does +1 EV ask the camera to do?
 
-An in-camera reflected-light meter evaluates light coming back from the scene. Subject reflectance, the framing, and the metering algorithm all influence its proposal. A white object can reflect much more light than a dark object under the same illumination; the camera cannot infer your intended tone from brightness alone.
+The meter reads reflected light. It cannot tell whether you want a pale wall to look white or grey. **0 EV** means you have applied no offset. **+1 EV** asks for one stop more than that automatic target. **−1 EV** asks for one stop less.
 
-Exposure compensation offsets the automatic target. **+1 EV** requests one stop more exposure or nominal output than the unmodified automatic target; **−1 EV** requests one stop less. What changes physically depends on which variables are still automatic.
+Picture one stationary scene in steady light with flash off. The meter initially proposes the settings below. Assume the lens and shutter have room to move, and only the last row uses Auto ISO. Each row starts from the same point.
 
-| Situation                               | A typical response to +1 EV                               | What to watch                                  |
-| --------------------------------------- | --------------------------------------------------------- | ---------------------------------------------- |
-| P with fixed ISO                        | A different aperture–shutter combination                  | Motion and depth of field                      |
-| A with fixed ISO                        | Longer shutter time                                       | Camera shake and subject motion                |
-| S with fixed ISO                        | Wider aperture                                            | Available aperture and depth of field          |
-| M with fixed aperture, shutter, and ISO | No automatic variable remains; adjust settings directly   | Meter indication and intended result           |
-| Any mode with Auto ISO                  | ISO may participate, depending on model and configuration | Noise, highlight headroom, and actual settings |
+<ExposureDecisions locale="en" show="compensation" />
 
-The table describes common behavior, not a universal camera specification. Check the settings your own camera actually changes.
+Doubling shutter time at fixed aperture and ISO doubles light per unit area. Doubling ISO alone leaves that light unchanged. Neither result guarantees that the finished JPEG or screen looks twice as bright. [Compare a change in ISO alone](../../../tools/exposure-stops/?example=iso).
 
-<svg
-  viewBox="0 0 720 190"
-  role="img"
-  aria-label="Negative, zero, and positive exposure compensation request darker, unchanged, and brighter automatic targets"
-  style="max-width:100%;height:auto;background:#171717;border-radius:16px"
->
-  <g text-anchor="middle" font-size="18">
-    <rect x="38" y="42" width="180" height="86" rx="12" fill="#404040" />
-    <text x="128" y="79" fill="white">
-      −1 EV
-    </text>
-    <text x="128" y="108" fill="#d4d4d4" font-size="16">
-      darker target
-    </text>
-    <rect x="270" y="42" width="180" height="86" rx="12" fill="#737373" />
-    <text x="360" y="79" fill="white">
-      0 EV
-    </text>
-    <text x="360" y="108" fill="white" font-size="16">
-      metered target
-    </text>
-    <rect x="502" y="42" width="180" height="86" rx="12" fill="#d4d4d4" />
-    <text x="592" y="79" fill="#171717">
-      +1 EV
-    </text>
-    <text x="592" y="108" fill="#171717" font-size="16">
-      brighter target
-    </text>
-  </g>
-  <text x="360" y="165" fill="#d4d4d4" font-size="16" text-anchor="middle">
-    Conceptual targets—not predicted pixel values
-  </text>
-</svg>
+## Which detail matters most?
 
-## Use it for a reason
+- **White wall or snow.** If the whites look too dark, try a small positive step. Check the texture before going further.
+- **Dark coat.** If the camera made it look grey, try a negative step. Can you still see the folds?
+- **Person in front of a bright window.** Positive compensation may help the face and lose the view outside. If you want both, try a different position or add light to the face.
 
-- **Snow or a white wall:** if automatic exposure renders important whites darker than intended, try positive compensation and inspect highlight detail.
-- **A dark subject filling much of the frame:** if the automatic result is brighter than intended, try negative compensation rather than assuming every frame should be mid-gray.
-- **A backlit person:** positive compensation may brighten the person, but it may also sacrifice background highlights. A different metering area, light, position, or exposure decision may be better.
-- **Deliberately low-key or high-key rendering:** use compensation to support the intended interpretation, not merely to “correct” the camera toward average brightness.
+Choose the [metering area](../metering-modes/) before you compare. Changing that area or reframing halfway can change the starting target too.
 
-There is no universal snow or portrait compensation number. Start with a controlled comparison and inspect the important parts of the image.
+## Check what your camera supports
 
-## X-T5 example and preview limits
+**Fujifilm X-T5.** In stills mode, use the compensation dial. At C, the front command dial offers −5 to +5 EV, subject to mode limits. Beyond ±3 EV, or with certain dynamic range settings such as DR200 or DR400, the preview may be misleading. Half-press the shutter and inspect the recorded frame as well.
 
-Rotate the dedicated exposure-compensation dial. When it is set to **C**, the front command dial can select **−5 to +5 EV**; the available amount depends on the shooting mode. The manual also warns that the shooting display may not accurately show the effect beyond **±3 EV** or with certain dynamic-range settings. Treat the preview as information, not a guarantee of the final file.
+**Canon EOS R5.** With M and Auto ISO, this model supports exposure compensation by changing ISO. Its manual excludes flash photography with Auto ISO. Check your own manual before relying on that behavior. In M with all three settings fixed, change one directly if you want a different result.
 
-Manual mode with fixed aperture, shutter, and ISO is different: no automatic exposure variable remains to pursue a compensated target. With Auto ISO or customized controls, verify the model-specific behavior instead of assuming that M always enables or always disables compensation.
+## Did the sensor collect more light?
 
-## Common misconceptions
+Your camera supports compensation in M with Auto ISO. The light and framing stay constant. You see F4 and 1/250 s in both frames, and ISO goes from 400 to 800. Flash is off.
 
-- **“+1 EV always adds twice as many photons.”** With scene lighting unchanged, compensation increases optical exposure only when it changes aperture or shutter. If automation changes only ISO, photon collection does not double.
-- **“Zero compensation is the correct exposure.”** It is the unmodified automatic target, which may or may not match your subject and intent.
-- **“Negative compensation is only a darker JPEG.”** It can change capture settings and therefore sensor exposure, motion, focus range, or noise.
-- **“Compensation removes all clipping.”** It cannot preserve highlights that the scene and available settings cannot accommodate.
+<details name="comp-choice" data-clarity-choice="comp-more">
+<summary>Twice as much, because I asked for +1 EV</summary>
 
-## Practice: make a three-frame comparison
+Check which value changed. Doubling the time to 1/125 s would double the light here. In your two frames the shutter stayed at 1/250 s. Try again using just the aperture and time.
 
-Choose a static scene with both bright and dark details. Use A with fixed ISO, keep focus and framing fixed, and begin with a middle aperture.
+</details>
 
-1. Photograph at **−1 EV, 0 EV, and +1 EV**.
-2. Record the actual aperture, shutter speed, and ISO for all three frames.
-3. Compare important highlights, shadows, and overall appearance. Identify which setting the camera changed.
-4. Repeat with a pale subject and then a dark subject. Do not assume the same compensation is right for both.
+<details name="comp-choice" data-clarity-choice="comp-iso">
+<summary>The same amount, because only ISO changed</summary>
 
-Reflect: did the change help the subject, or merely make the average frame brighter? What trade-off appeared outside overall brightness?
+Yes. The nominal output doubles in our model. The scene, aperture and time stayed the same, so the light per unit area did too. Check the brightest detail in the rendered file.
+
+</details>
+
+## Make three frames and reset
+
+**No EV scale?** If your camera app has a brightness slider for the shot, take a photo, then move the slider a little brighter and repeat. Check texture on a pale object. Return the slider to its starting position. Without a readout, the number of stops is unknown. No slider? Try the two-frame question above.
+
+1. Choose a stationary subject with a light textured area. Keep the light, framing, focus and metering area fixed. Turn off flash and Auto ISO. Use A mode and support the camera.
+2. Take frames at 0, −1 and +1 EV. Record aperture, shutter speed and ISO each time. A starting time of 1/250 s would ideally change to 1/500 s and 1/125 s.
+3. Compare the texture, the shadows and the [RGB histogram](../dynamic-range-histograms/). If a setting reached a limit, record that too.
+4. Return compensation to zero and restore your usual settings. [Pick one frame and explain your choice](../../field-practice/photo-review/).
 
 ## Continue
 
-Review [P, A, S, and M modes](../pasm-modes/) to predict the automatic variable, and read [Metering Modes and Auto ISO](../metering-modes/) to choose the measurement regions and understand automatic-range limits. Use [Exposure Stops](../exposure-stops/) and the [exposure-stops tool](../../../tools/exposure-stops/) to distinguish optical exposure from nominal ISO output. Continue with [Dynamic Range and Histograms](../dynamic-range-histograms/) to inspect which important highlights and shadows survive the change.
+Use [P, A, S and M](../pasm-modes/) to identify the automatic control. Read [exposure stops](../exposure-stops/) and put your actual pair into the [calculator](../../../tools/exposure-stops/).
 
 ## Sources
 
-- [Cambridge in Colour: Camera Metering](https://www.cambridgeincolour.com/tutorials/camera-metering.htm)
-- [FUJIFILM X-T5 Owner’s Manual: Exposure Compensation](https://fujifilm-dsc.com/en/manual/x-t5/taking_photo/exposure/)
+- [Camera Metering and Exposure — Cambridge in Colour](https://cdn.cambridgeincolour.com/tutorials/camera-metering.htm)
+- [Camera Exposure — Cambridge in Colour](https://cdn.cambridgeincolour.com/tutorials/camera-exposure.htm)
+- [Exposure vs. Brightening — DPReview contributor gollywop](https://www.dpreview.com/articles/8148042898/exposure-vs-brightening/)
+- [Exposure Compensation — FUJIFILM X-T5 Owner’s Manual](https://fujifilm-dsc.com/en/manual/x-t5/taking_photo/exposure/)
+- [M: Manual Exposure — Canon EOS R5 Product Manual](https://cam.start.canon/en/C003/manual/html/UG-02_ShootingMode_0080.html)

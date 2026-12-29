@@ -80,29 +80,43 @@ export const zhCN: Copy = {
       subTitle: '学习影响每一张照片的相机基础知识。',
       btn: '开始学习',
     },
-    eyebrow: '为摄影新手准备的中英双语实用指南',
+    eyebrow: '给摄影新手的中英双语指南',
     hero: {
       title:
-        '理解你的相机。<br /><span class="text-amber-500 dark:text-amber-400">看见光线。</span>',
+        '理解你的相机。<br /><span class="text-amber-700 dark:text-amber-400">看见光线。</span>',
       subTitle:
-        '用清晰的讲解和视觉实验，把传感器画幅、焦距、光圈、快门与 ISO 联系起来，不再被术语吓退。',
+        '拍两张照片，只改一个设置。看看明暗、运动的痕迹或背景有什么变化。',
       primaryBtn: '开始学习',
-      secondaryBtn: '比较传感器画幅',
+      secondaryBtn: '比较其他画幅',
+    },
+    questions: {
+      heading: '从照片里的问题开始',
+      blur: '照片拍糊了？',
+      brightness: '太暗或太亮？',
+      colour: '颜色偏了？',
+      background: '背景太清楚？',
     },
     sensor: {
-      title: '同一支镜头，不同的视角。',
-      caption: '同一支镜头与拍摄位置下，按真实尺寸比例展示的裁切范围',
+      title: '左边的灯塔拍得进来吗？',
+      caption: '同一支镜头，焦距和机位不变。切换画框，留意左边缘。',
       fullFrame: '全画幅',
       apsc: 'APS-C',
-      fullFrameSize: '36 × 24 mm',
-      apscSize: '23.5 × 15.7 mm（富士 X-T5）',
-      note: '图示按比例绘制：10 个 SVG 单位代表 1 mm。APS-C 矩形采用 X-T5 的尺寸示例，并非所有 APS-C 的统一规格；此图比较传感器范围，不改变镜头焦距。',
+      switchLabel: '选择要显示的记录范围',
+      both: '叠加画框',
+      only: '只看 X-T5',
+      description:
+        '湖景示意图。外侧实线框里有左边的灯塔和靠近中央的帆船，内侧虚线框只留住了帆船。',
+      note: 'X-T5 只记录中央较小的一块区域。帆船还在，灯塔落到了画面外，镜头的焦距没有变。',
+      learn: '了解画幅与视角',
     },
+    directoryHeading: '按栏目浏览',
+    camerasIntro:
+      '无反相机也可以是全画幅吗？看懂每个名称描述的是相机的哪一面。',
     cta: {
-      title: '先建立理解，再考虑添置器材。',
+      title: '试拍第一组对照照片',
       subTitle:
-        '从一篇简短的导览开始，再用中文或 English 按自己的节奏探索摄影基础。',
-      button: '阅读入门导览',
+        '把杯子放在窗边，后面立一本书。先拍一张，再向旁边挪一步重拍。书的边缘移到哪里了？',
+      button: '开始窗边练习',
     },
   },
 };

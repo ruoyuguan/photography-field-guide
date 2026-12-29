@@ -49,7 +49,7 @@ const copy = {
 <div
   id={`${prefix}-review-model`}
   data-review-model
-  class="mt-4 grid gap-4 lg:grid-cols-3"
+  class="not-content mt-4 grid grid-cols-[repeat(auto-fit,minmax(min(100%,18rem),1fr))] gap-4"
 >
   <section
     data-review-group="environment"
@@ -127,14 +127,14 @@ const copy = {
                 />
               </>
             )}
-            <text x="8" y="115" font-size="10" font-weight="700" fill="#44403c">
-              {variant === 'a' ? 'A1' : 'A2'}
-            </text>
           </svg>
+          <figcaption class="mt-1 text-center text-sm font-bold text-neutral-800 dark:text-neutral-200">
+            {variant === 'a' ? 'A1' : 'A2'}
+          </figcaption>
         </figure>
       ))}
     </div>
-    <p class="mt-2 text-xs leading-5 text-neutral-600 dark:text-neutral-400">
+    <p class="mt-2 text-sm leading-6 text-neutral-600 dark:text-neutral-400">
       {copy.edge}
     </p>
   </section>
@@ -169,14 +169,14 @@ const copy = {
               <circle cx="129" cy="87" r="25" />
               <path d="m58 87 27-43 21 43H58l37-28 34 28M85 44H66m40 0-7-17h20" />
             </g>
-            <text x="8" y="115" font-size="10" font-weight="700" fill="#44403c">
-              {variant === 'a' ? 'B1' : 'B2'}
-            </text>
           </svg>
+          <figcaption class="mt-1 text-center text-sm font-bold text-neutral-800 dark:text-neutral-200">
+            {variant === 'a' ? 'B1' : 'B2'}
+          </figcaption>
         </figure>
       ))}
     </div>
-    <p class="mt-2 text-xs leading-5 text-neutral-600 dark:text-neutral-400">
+    <p class="mt-2 text-sm leading-6 text-neutral-600 dark:text-neutral-400">
       {copy.alignment}
     </p>
   </section>
@@ -223,20 +223,20 @@ const copy = {
               stroke="#57534e"
               stroke-width="2"
             />
-            <text x="8" y="115" font-size="10" font-weight="700" fill="#44403c">
-              {variant === 'a' ? 'C1' : 'C2'}
-            </text>
           </svg>
+          <figcaption class="mt-1 text-center text-sm font-bold text-neutral-800 dark:text-neutral-200">
+            {variant === 'a' ? 'C1' : 'C2'}
+          </figcaption>
         </figure>
       ))}
     </div>
-    <p class="mt-2 text-xs leading-5 text-neutral-600 dark:text-neutral-400">
+    <p class="mt-2 text-sm leading-6 text-neutral-600 dark:text-neutral-400">
       {copy.crop}
     </p>
   </section>
 </div>
 
-<div class="mt-4 grid gap-3 md:grid-cols-3">
+<div class="not-content mt-4 grid grid-cols-[repeat(auto-fit,minmax(min(100%,14rem),1fr))] gap-3">
   {[
     [copy.group, copy.groupText],
     [copy.compare, copy.compareText],
@@ -246,7 +246,7 @@ const copy = {
       <h4 class="text-sm font-bold text-neutral-900 dark:text-neutral-100">
         {title}
       </h4>
-      <p class="mt-1 text-xs leading-5 text-neutral-600 dark:text-neutral-400">
+      <p class="mt-1 text-sm leading-6 text-neutral-600 dark:text-neutral-400">
         {detail}
       </p>
     </section>

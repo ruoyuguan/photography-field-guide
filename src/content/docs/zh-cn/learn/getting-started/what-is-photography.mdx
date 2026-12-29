@@ -1,6 +1,6 @@
 ---
 title: 摄影到底是什么？
-description: 从光线、时间、取景和观察开始，而不是背下一组相机参数。
+description: 在窗边拍两张，比较取景、焦点和动作，再决定要调哪个参数。
 translationKey: what-is-photography
 category: getting-started
 difficulty: beginner
@@ -8,61 +8,92 @@ reviewStatus: published
 draft: false
 prerequisites: []
 relatedConcepts: [exposure, focal-length, field-of-view]
-relatedTools: []
-lastReviewed: '2026-12-24'
+relatedTools: [exposure-stops]
+lastReviewed: '2026-12-26'
 sources:
-  - url: 'https://www.cambridgeincolour.com/tutorials/camera-exposure.htm'
+  - url: 'https://www.nikonusa.com/learn-and-explore/c/tips-and-techniques/composing-photographs'
+    title: 'Composing Photographs — Nikon'
+    locator: 'Opening marsh grass example and background comparison'
+    accessedOn: '2026-12-26'
+    supports: '拍摄芦草的例子说明改变拍摄角度可以减少背景干扰。'
+  - url: 'https://cdn.cambridgeincolour.com/tutorials/camera-lenses.htm'
+    title: 'Understanding Camera Lenses — Cambridge in Colour'
+    locator: 'Influence of Lens Focal Length'
+    accessedOn: '2026-12-26'
+    supports: '改变机位来调整构图会改变透视。单独改变焦距不会移动视点。'
+  - url: 'https://cdn.cambridgeincolour.com/tutorials/camera-exposure.htm'
     title: 'Camera Exposure — Cambridge in Colour'
-    locator: 'Aperture and shutter speed'
-    accessedOn: '2026-12-24'
-    supports: 'The camera controls exposure through the light admitted by the lens and the duration of the exposure.'
+    locator: 'Shutter Speed and Aperture Setting, By the Numbers'
+    accessedOn: '2026-12-26'
+    supports: '光线和光圈固定时，曝光时间加倍，受光量加倍。F 值与受光量呈平方反比。ISO 另行建模。'
+  - url: 'https://www.dpreview.com/articles/8148042898/exposure-vs-brightening/'
+    title: 'Exposure vs. Brightening — DPReview contributor gollywop'
+    locator: 'Background and definitions'
+    accessedOn: '2026-12-26'
+    supports: '单位面积曝光、增益与处理，以及感光单元饱和与输出截断的区别。'
 sidebar:
   order: 1
 ---
 
-新相机有几十个选项，很容易让人想找一组“最佳参数”。但这个问题遗漏了主体、光线和你想要的画面。
+import WindowPair from '@components/learn/WindowPair.astro';
 
 <strong>简短回答：</strong>
-摄影是有意识地记录一段时间内的光。更有用的问题不是“哪个数字最好”，而是“哪些内容应该清晰、明亮、进入画面或得到强调？”
+摄影是在一段时间里记录光。拍第一张之前，想想希望别人先看到什么，再看看四条边，决定哪里需要清楚。用手机或相机的自动模式就能开始。
 
-## 一帧画面的四个基本决定
+<WindowPair locale="zh-cn" />
 
-| 决定 | 可以问自己的问题           | 对应的相机环节           |
-| ---- | -------------------------- | ------------------------ |
-| 光线 | 有多少光到达传感器？       | 光圈与快门时间           |
-| 时间 | 运动应该凝固还是拖出模糊？ | 快门速度                 |
-| 取景 | 哪些内容应该进入画面？     | 机位、焦距、传感器       |
-| 呈现 | 捕获的信号怎样变成图像？   | ISO、RAW 显影、JPEG 处理 |
+## 到窗边拍两张
 
-对焦是另一项独立选择，高速快门不保证对焦正确。构图也不是更昂贵的相机能替你完成的公式。
+1. 把一个杯子放在窗边，在稍远的地方竖一本书。选定一个镜头或变焦位置，对着杯子前沿对焦，拍一张。
+2. 书边看起来像从杯口长出来吗？向旁边挪一小步，镜头仍对着同一个杯子，重新对焦，再拍一张。
+3. 用相同大小看两张照片。书边和杯口还重叠吗？画面边缘有没有多出别的东西？留下更能说明你想法的那张。
 
-## 示例：阴影中行走的人
+手边没相机也能试。比较上面的杯子，再看[主体与背景](../../composition/subject-and-background/)里的两幅图，把竖杆想成书边，把人物想成杯子。
 
-假设示例设置是 **50 mm、F4、1/125 秒、ISO 400**。它只是一个起点，不是通用建议。行走动作可能基本凝固，但经过的自行车仍可能模糊。光圈影响可接受清晰范围；ISO 影响输出映射，并不增加进入相机的光子。
+## 你刚才改了什么？
 
-如果画面太暗，先决定能接受哪种取舍：更长的曝光时间、更大的可用光圈，或更亮的输出呈现。如果人物发虚是因为自动对焦偏了，提高 ISO 并不能解决。
+| 决定 | 先看哪里                         | 可以怎么试               |
+| ---- | -------------------------------- | ------------------------ |
+| 取景 | 两条边是不是碰到了一起？         | 挪动机位，重新取景。     |
+| 对焦 | 书比杯口更清楚吗？               | 把对焦点放在杯口。       |
+| 时间 | 杯子清楚，伸过来的手却有拖影吗？ | 试着缩短曝光时间。       |
+| 光线 | 杯子亮的一侧还有纹理吗？         | 试着降低曝光，比较细节。 |
 
-## 最有用的习惯：一次只改一件事
+**自己只改一项，再检查相机还改了什么。** 自动模式下，重新取景可能让几个参数一起变。这两张用来观察位置关系。即使两张亮度不同，也不能仅凭它们判断原因。想比较光线，先把相机固定，再试试[只移动一盏灯](../../composition/understanding-light/)。
 
-拍一张，只改一个控制项，再作比较。保持机位和主体不变，观察亮度之外的变化：背景呈现、运动、噪点还是取景？受控比较比背“晴天参数口诀”更有帮助。
+## 换成走动的人，先看什么？
 
-## 常见误区
+假设你在阴影里拍一个走路的人，用了 **50 mm、F4、1/125 秒、ISO 400**。路牌很清楚，摆动的手留下了拖影。你想让拖影短一点，快门和 ISO 都还能调。
 
-- <strong>好相机会自动拍出好照片。</strong>
-  器材能扩展选择，但不会替你选择主体和时机。
-- <strong>只有一个正确曝光。</strong>
-  同一场景可以有多种合理呈现。应检查重要高光和阴影，而不是把测光读数当成裁决。
-- <strong>只有手动模式才专业。</strong>
-  理解相机会替你改变什么之后，半自动模式也可以是有意识的选择。
+<details name="first-shot" data-clarity-choice="first-iso">
+<summary>保持 1/125 秒，只调高 ISO</summary>
 
-## 练习：同一场景，三个意图
+画面可能变亮，但手在曝光期间移动的时间没变。再试另一个选项，看看能否缩短这段时间。
 
-在窗边拍摄一个静止物体：一张带入房间环境，一张靠近拍摄，一张突出小细节。先改变机位，再考虑换镜头。记录哪个决定最重要。练习指定的是意图，不是固定曝光参数。
+</details>
+
+<details name="first-shot" data-clarity-choice="first-time">
+<summary>试试 1/500 秒，再看手的边缘</summary>
+
+如果手在画面中的移动速度相同，曝光期间移动的距离约为原来的四分之一。光线和 F4 不变，传感器单位面积的受光量也减到四分之一。如果原来就对错了焦，快门再快也补救不了。
+
+</details>
+
+可以[比较拖影的长度](../../exposure/shutter-speed/#motion-lab)，也可以[看看这时用 ISO 1600 会怎样](../../../tools/exposure-stops/?example=motion)。这组参数只用来说明取舍。实际要用多快的快门，还得看动作、距离和照片最终展示的大小。
+
+## 你会留下哪一张？
+
+挑一张，试着把“我留下这张，因为能看清……，虽然……”补成一句具体的话。 有时你就是想让人看出动作。要不要留一点拖影，由你决定。
+
+还可以拍第三张，只突出一个细节。试试[用三张照片讲一个地方](../../field-practice/neighborhood-story/)。已有照片也可以直接[开始复盘](../../../practice/photo-review/)，文件留在你手里。
 
 ## 继续学习
 
-接下来阅读[数码相机如何工作](../digital-camera-works/)，了解信号的旅程。分别学会光圈、快门和 ISO 后，再用[曝光三角](../../exposure/exposure-triangle/)复习三者的关系。遇到生词可查[术语词典](../../../glossary/)。
+跟着一次曝光看看[数码相机如何工作](../digital-camera-works/)。遇到生词查[术语词典](../../../glossary/)。分别熟悉三个参数后，再用[曝光三角](../../exposure/exposure-triangle/)把它们联系起来。
 
 ## 资料来源
 
-- [Cambridge in Colour：相机曝光（英文）](https://www.cambridgeincolour.com/tutorials/camera-exposure.htm)
+- [尼康 · 构图与拍摄角度（英文）](https://www.nikonusa.com/learn-and-explore/c/tips-and-techniques/composing-photographs)
+- [Cambridge in Colour · 机位与焦距（英文）](https://cdn.cambridgeincolour.com/tutorials/camera-lenses.htm)
+- [Cambridge in Colour · 曝光（英文）](https://cdn.cambridgeincolour.com/tutorials/camera-exposure.htm)
+- [DPReview 投稿 · 受光与提亮（英文）](https://www.dpreview.com/articles/8148042898/exposure-vs-brightening/)

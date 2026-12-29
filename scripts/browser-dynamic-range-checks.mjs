@@ -8,10 +8,10 @@ const ZH_PATH = `/zh-cn${EN_PATH}`;
 const EXAMPLES = ['dark-dominant', 'broad-tonal', 'light-dominant'];
 const CHECKS = ['right-edge', 'shadow-recovery'];
 const SOURCES = [
-  'https://www.cambridgeincolour.com/tutorials/histograms1.htm',
-  'https://www.cambridgeincolour.com/tutorials/histograms2.htm',
-  'https://www.cambridgeincolour.com/tutorials/dynamic-range.htm',
-  'https://www.cambridgeincolour.com/tutorials/digital-exposure-techniques.htm',
+  'https://cdn.cambridgeincolour.com/tutorials/histograms1.htm',
+  'https://cdn.cambridgeincolour.com/tutorials/histograms2.htm',
+  'https://cdn.cambridgeincolour.com/tutorials/dynamic-range.htm',
+  'https://cdn.cambridgeincolour.com/tutorials/digital-exposure-techniques.htm',
   'https://fujifilm-dsc.com/en/manual/x-t5/about_this_camera/display/',
   'https://fujifilm-dsc.com/en/manual/x-t5/menu_shooting/image_quality_setting/',
 ];

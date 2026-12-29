@@ -1,29 +1,33 @@
 {
   "id": "cambridge-camera-sensors",
-  "title": { "en": "Digital Camera Sensors", "zh-cn": "数码相机传感器教程" },
+  "title": {
+    "en": "Digital Camera Sensors",
+    "zh-cn": "数码相机传感器教程"
+  },
   "provider": "Cambridge in Colour",
   "providerType": "independent",
   "category": "tutorial",
-  "url": "https://www.cambridgeincolour.com/tutorials/camera-sensors.htm",
+  "url": "https://cdn.cambridgeincolour.com/tutorials/camera-sensors.htm",
   "languages": ["en"],
   "audience": ["beginner", "technical"],
   "purpose": {
-    "en": "Explore photosites, photon collection, color filters, conversion, and demosaicing.",
-    "zh-cn": "了解感光单元、光子收集、色彩滤镜、转换与去马赛克。"
+    "en": "Follow the path from collected light to a color pixel.",
+    "zh-cn": "跟着一束光，看相机怎样生成彩色像素。"
   },
   "editorialNote": {
-    "en": "Use the physical capture explanation without assuming every sensor shares one design or performance level.",
-    "zh-cn": "可用来理解物理捕获，但不能据此假定所有传感器设计和性能相同。"
+    "en": "The color-filter diagram uses a Bayer array. Other sensor designs arrange or record color differently.",
+    "zh-cn": "彩色滤镜图用的是拜耳阵列。其他传感器可能用不同的方法记录颜色。"
   },
   "tags": ["sensor", "photons", "raw", "demosaic"],
   "verification": {
     "availability": "accessible",
     "identity": "confirmed",
     "status": "verified",
-    "lastChecked": "2026-10-28",
-    "lastVerified": "2026-10-28",
-    "resolvedUrl": "https://www.cambridgeincolour.com/tutorials/camera-sensors.htm",
-    "evidence": "The tutorial covers photons, photosites, analog-to-digital conversion, color filters, and demosaicing."
+    "lastChecked": "2026-12-26",
+    "lastVerified": "2026-12-26",
+    "resolvedUrl": "https://cdn.cambridgeincolour.com/tutorials/camera-sensors.htm",
+    "evidence": "Photosites and Bayer Demosaicing explain light collection, filtering, conversion and color reconstruction."
   },
-  "reviewStatus": "published"
+  "reviewStatus": "published",
+  "articleKey": "digital-camera-works"
 }

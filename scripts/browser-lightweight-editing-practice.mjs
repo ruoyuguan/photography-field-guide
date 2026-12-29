@@ -7,12 +7,10 @@ import { resolve } from 'node:path';
 
 /** Full standalone C6 browser checks. Build the root site first. */
 const ROOT = resolve(new URL('../', import.meta.url).pathname);
+// Keep previous review evidence intact when running the standalone check.
 const OUTPUT = process.env.PFG_EVIDENCE_DIR
   ? resolve(process.env.PFG_EVIDENCE_DIR, 'practice')
-  : resolve(
-      ROOT,
-      'docs/audit-evidence/2026-10-29-lightweight-editing-practice'
-    );
+  : await mkdtemp(resolve(tmpdir(), 'pfg-editing-practice-evidence-'));
 const KEY = 'photography-field-guide:practice:lightweight-editing:v1';
 const SHARED_KEY = 'photography-field-guide:practice:v1';
 const CHROME =
@@ -20,6 +18,7 @@ const CHROME =
   '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 const passed = [];
+const screenshots = [];
 const errors = [];
 let profile;
 let profileCreation;
@@ -121,6 +120,7 @@ process.on('SIGTERM', onTerminate);
 
 try {
   await mkdir(OUTPUT, { recursive: true });
+  console.log('Evidence directory:', OUTPUT);
   const port = await freePort();
   const origin = `http://127.0.0.1:${port}`;
   profileCreation = mkdtemp(resolve(tmpdir(), 'pfg-editing-practice-'));
@@ -312,10 +312,33 @@ try {
       format: 'png',
       captureBeyondViewport: false,
     });
+    assert(!screenshots.includes(name), 'Duplicate screenshot: ' + name);
     await writeFile(resolve(OUTPUT, name), Buffer.from(data, 'base64'));
+    screenshots.push(name);
   }
   const click = selector =>
     evaluate(`document.querySelector(${JSON.stringify(selector)}).click()`);
+  async function followGuidance(selector) {
+    await call('Page.bringToFront', {});
+    await call('Emulation.setFocusEmulationEnabled', { enabled: true });
+    const guidance = '[data-next-check]';
+    assert.equal(
+      await evaluate(`document.querySelector('${guidance}').checkVisibility()`),
+      true
+    );
+    await evaluate(`document.querySelector('${guidance}').focus()`);
+    await key(' ', 'Space', 32);
+    await until(`document.activeElement.matches('${selector}')`);
+    assert.equal(
+      await evaluate(`(()=>{
+      const node=document.activeElement;
+      const r=node.getBoundingClientRect();
+      return r.top>=0 && r.bottom<=innerHeight && node.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2));
+    })()`),
+      true,
+      selector + ' must receive visible focus'
+    );
+  }
   const pass = message => {
     passed.push(message);
     console.log(`OK ${message}`);
@@ -355,6 +378,7 @@ try {
     ),
     true
   );
+  await followGuidance('[data-prediction-heading]');
   await click('[data-check-answer]');
   assert.match(
     await evaluate(
@@ -414,6 +438,7 @@ try {
       ),
       true
     );
+    await followGuidance(selector);
     await click(selector);
   }
   assert.equal(
@@ -421,6 +446,40 @@ try {
       `document.querySelector('[data-complete-mission]').disabled`
     ),
     false
+  );
+  // A changed, unsubmitted answer must not borrow the previous correct answer.
+  const readyRecord = await evaluate(
+    `localStorage.getItem(${JSON.stringify(KEY)})`
+  );
+  await click('[data-prediction-choice][value="brighter-adds-captured-light"]');
+  const unsubmitted = await evaluate(`({
+    disabled:document.querySelector('[data-complete-mission]').disabled,
+    feedback:document.querySelector('[data-completion-feedback]').textContent,
+    selected:document.querySelector('[data-prediction-choice]:checked').value,
+    submitted:JSON.parse(localStorage.getItem(${JSON.stringify(KEY)})).prediction.choiceId
+  })`);
+  console.log('Changed prediction before submission', unsubmitted);
+  assert.equal(
+    unsubmitted.disabled,
+    true,
+    'Pending choice must be checked before completing'
+  );
+  assert.equal(unsubmitted.selected, 'brighter-adds-captured-light');
+  assert.equal(unsubmitted.submitted, 'compare-without-assuming-recovery');
+  assert.match(unsubmitted.feedback, /check.*prediction/i);
+  await followGuidance('[data-check-answer]');
+  await evaluate(`document.querySelector('[data-complete-mission]').click()`);
+  assert.equal(
+    await evaluate(`localStorage.getItem(${JSON.stringify(KEY)})`),
+    readyRecord
+  );
+  await click(
+    '[data-prediction-choice][value="compare-without-assuming-recovery"]'
+  );
+  await click('[data-check-answer]');
+  await until(`!document.querySelector('[data-complete-mission]').disabled`);
+  pass(
+    'Unsubmitted choice stays local and cannot complete the review on the strength of a previous answer'
   );
   await click('[data-complete-mission]');
   await until(
@@ -482,6 +541,60 @@ try {
   );
   pass(
     'Refresh and English ↔ Chinese navigation preserve one shared C6 progress record'
+  );
+  await viewport(390, 844);
+  const missing = '[data-observation-step="compare-and-undo-separately"]';
+  await click(missing);
+  assert.equal(
+    await evaluate(
+      `document.querySelector('[data-complete-mission]').disabled`
+    ),
+    true
+  );
+  assert.match(
+    await evaluate(
+      `document.querySelector('[data-completion-feedback]').innerText`
+    ),
+    /第 2 步/
+  );
+  await screenshot('c6-next-zh-390x844.png', '[data-completion-feedback]');
+  await followGuidance(missing);
+  await key(' ', 'Space', 32);
+  await until(`!document.querySelector('[data-complete-mission]').disabled`);
+  assert.equal(
+    await evaluate(`document.querySelector('[data-next-check]').hidden`),
+    true
+  );
+  assert.equal(
+    await evaluate(`document.querySelector('[data-mission-status]').innerText`),
+    '进行中'
+  );
+  await click('[data-complete-mission]');
+  await click('[data-prediction-choice][value="brighter-adds-captured-light"]');
+  assert.match(
+    await evaluate(`document.querySelector('[data-mission-status]').innerText`),
+    /待检查/
+  );
+  assert.equal(
+    await evaluate(
+      `JSON.parse(localStorage.getItem(${JSON.stringify(KEY)})).status`
+    ),
+    'completed'
+  );
+  await followGuidance('[data-check-answer]');
+  await key(' ', 'Space', 32);
+  await until(
+    `document.querySelector('[data-mission-status]').innerText==='进行中'`
+  );
+  assert.equal(
+    await evaluate(
+      `document.querySelector('[data-complete-mission]').disabled`
+    ),
+    true
+  );
+  await viewport(1366, 768);
+  pass(
+    'Actionable keyboard guidance for all steps, a missing check and a changed prediction, with visible focus in English and Chinese'
   );
 
   await evaluate(`window.confirm = () => true`);
@@ -693,12 +806,7 @@ try {
         browser: 'headless Google Chrome via CDP',
         passed,
         pageExceptions: errors,
-        screenshots: [
-          'c6-en-complete-1366x768.png',
-          'c6-en-review-1366x768.png',
-          'c6-zh-dark-390x844.png',
-          'c6-zh-model-dark-390x844.png',
-        ],
+        screenshots,
         limitations: [
           'No real photograph or third-party editor was accessed.',
           'No human reader study or comprehensive WCAG audit was performed.',

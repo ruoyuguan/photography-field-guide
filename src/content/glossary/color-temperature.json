@@ -1,33 +1,43 @@
 {
   "id": "color-temperature",
-  "term": { "en": "Color Temperature", "zh-cn": "色温" },
+  "term": {
+    "en": "Color Temperature",
+    "zh-cn": "色温"
+  },
   "aliases": {
     "en": ["kelvin", "Kelvin setting", "K value"],
     "zh-cn": ["开尔文", "K 值", "色温值"]
   },
   "shortDefinition": {
-    "en": "A kelvin-scale description of a light source's color, distinct from the result of compensating for an assumed source in a camera.",
-    "zh-cn": "以开尔文表示的光源颜色属性，与相机根据假设光源进行补偿后的画面结果不同。"
+    "en": "A description of light color in kelvin. For many white lights the quoted value is a correlated color temperature.",
+    "zh-cn": "用开尔文（K）描述光色。常见白光灯具标出的数值通常是相关色温。"
   },
   "misconceptions": {
     "en": [
-      "Increasing the camera's Kelvin setting does not universally mean the resulting image becomes warmer; distinguish source color from compensation."
+      "Two lamps marked 4500 K can make the same material look different."
     ],
-    "zh-cn": ["相机 K 值调高不总是意味着画面更暖；应区分光源颜色与相机的补偿。"]
+    "zh-cn": ["两盏灯都标 4500 K，同一块布料在两盏灯下仍可能显出不同颜色。"]
   },
   "example": {
-    "en": "The X-T5's white-balance menu provides 2500–10000 K selection; this is a documented camera setting range, not a definition of every possible light source.",
-    "zh-cn": "X-T5 白平衡菜单提供 2500–10000 K 选择；这是该机设置范围，不是所有光源可能色温的定义。"
+    "en": "A higher lamp rating generally means bluer white light. Raising the manual WB number under fixed light usually makes a photo warmer.",
+    "zh-cn": "白光的色温越高，通常越偏蓝。光线固定时，调高相机手动白平衡的 K 值，照片通常变暖。"
   },
   "articleKey": "white-balance",
   "relatedTerms": ["white-balance", "raw", "jpeg"],
   "sources": [
     {
-      "url": "https://fujifilm-dsc.com/en/manual/x-t5/menu_shooting/image_quality_setting/",
-      "title": "IMAGE QUALITY SETTING (Still Photography) — FUJIFILM X-T5 Owner’s Manual",
-      "locator": "Color Temperature",
-      "accessedOn": "2026-10-28",
-      "supports": "Kelvin source-color descriptions, the X-T5 setting range, and white-balance adjustment."
+      "url": "https://onlinemanual.nikonimglib.com/z7_z6/en-nsg/05_basic_settings_02.html",
+      "title": "White Balance — Nikon Z 7 / Z 6 Reference Manual",
+      "locator": "Choosing a Color Temperature",
+      "accessedOn": "2026-12-26",
+      "supports": "At fixed lighting, raising manual WB temperature usually warms the picture and lowering it cools the picture."
+    },
+    {
+      "url": "https://www.energy.gov/sites/default/files/2016/08/f33/led-color-characteristics-factsheet.pdf",
+      "title": "LED Color Characteristics — US Department of Energy",
+      "locator": "Pages 1, 3 and 4, spectral power distributions, CCT and color rendering",
+      "accessedOn": "2026-12-26",
+      "supports": "White lights at the same correlated color temperature can have different spectra and render objects differently."
     }
   ],
   "reviewStatus": "published"
