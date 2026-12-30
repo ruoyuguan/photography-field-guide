@@ -66,10 +66,10 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-要明确指定主机或端口：
+开发服务仅限本机使用。当前锁定的 Vite 8.3.4 受[开发服务器对外开放时的安全问题](https://github.com/advisories/GHSA-p4f5-76q4-ffq7)影响。给他人预览请分享已发布的网站。如需指定本机端口，可运行下面的命令。
 
 ```bash
-pnpm dev -- --host 0.0.0.0 --port 4321
+pnpm dev --host 127.0.0.1 --port 4321
 ```
 
 如果未全局安装 pnpm，以下经过验证的等效命令会使用锁定版本，且不会更改项目依赖：

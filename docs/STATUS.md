@@ -4,10 +4,17 @@
 
 ## 恢复开发时从这里开始
 
-- **先确认版本。** 最近一次改变网站行为的提交是 [`c02cba1`](https://github.com/ruoyuguan/photography-field-guide/commit/c02cba12e7f7fbded8346831858223f77d563a37)，已由 [Pages #17](https://github.com/ruoyuguan/photography-field-guide/actions/runs/52510105655) 验证。此后的 `ce788a3` 和本次交接仅修改文档。查[发布历史](https://github.com/ruoyuguan/photography-field-guide/actions/workflows/pages.yml)中最近一次成功的 `deploy` 及其提交。推送到 `main` 会运行 CI，发布需单独触发。
+- **先确认版本。** 最近一次改变网站行为的提交是 [`c02cba1`](https://github.com/ruoyuguan/photography-field-guide/commit/c02cba12e7f7fbded8346831858223f77d563a37)，已由 [Pages #17](https://github.com/ruoyuguan/photography-field-guide/actions/runs/52510105655) 验证。之后仅修改文档。[Pages #18](https://github.com/ruoyuguan/photography-field-guide/actions/runs/52690171193) 已发布交接提交 `0e0638c`，线上 152 份 HTML 与 213 份资源逐项匹配。随后在中英 README 中将开发服务示例限定到本机。查[发布历史](https://github.com/ruoyuguan/photography-field-guide/actions/workflows/pages.yml)中最近一次成功的 `deploy` 及其提交。推送到 `main` 会运行 CI，发布需单独触发。
 - **再核对工作区。** 在下方正式目录运行 `git status -sb`、`git log -3 --oneline`、`git stash list` 和 `git ls-remote origin refs/heads/main`。以当时实际版本为准，保留本地改动。旧副本已归档，历史 stash 仅供按需恢复。按[本地开发说明](../README.zh-CN.md#本地开发)安装锁定依赖，按[检查步骤](../README.zh-CN.md#检查)验证根路径和项目子路径。
 - **走通一条读者路径。** 在[中文导览](https://ruoyuguan.github.io/photography-field-guide/zh-cn/learn/)搜索“手机拍照”，打开入门课并切到英文。用 `phone camera` 找到同一课。再从[光线侦探](https://ruoyuguan.github.io/photography-field-guide/zh-cn/practice/light-direction/)尝试答错、看提示、修改答案，刷新并切换语言核对进度。确认从教程返回练习后能用键盘接着操作。使用独立浏览器配置，保留原有练习进度。
 - **先处理影响读者的问题。** 有真机时用默认相机比较两张只改变灯位的照片，用读屏软件检查灯位变化、错误反馈和缺项提示。浏览器检查范围见[实拍与操作顺序](PRACTICE_ORDER_REVIEW.md)。真实读者试用暂缓。其余画幅、器材、进阶物理和 Phase 4 工具按[路线图](ROADMAP.md)保留，不自动开工。
+
+### 暂停期间与恢复维护时的注意事项
+
+请让开发服务只监听 `127.0.0.1`，对外分享使用 [Pages 站点](https://ruoyuguan.github.io/photography-field-guide/)。本次修改启动示例，未升级依赖。恢复维护时先执行 `pnpm audit` 并检查锁文件。2026-12-30 的审计报告有 1 项严重和 4 项高风险提示，均需结合实际使用方式判断。
+
+- [Vite 公告](https://github.com/advisories/GHSA-p4f5-76q4-ffq7)涉及可从网络访问的开发服务器。当前锁定 8.3.4，8.3 分支的修复版本为 8.3.7。优先更新到兼容且已修复的版本，核对实际解析的依赖，再做双路径回归。静态 Pages 部署只上传 `dist/`，不运行开发服务器。
+- 高风险提示涉及 `domutils` 和 `html-minifier-terser`。[构建脚本](../process-html.mjs)会处理本站生成的 HTML。复查上游修复或替代方案，并保持构建输入可信。依赖审计的计数不能直接推断线上受影响的页面数。
 
 交接时有五个[依赖更新提案](https://github.com/ruoyuguan/photography-field-guide/pulls)（#6–#10）。恢复维护时先复查告警和 Actions 运行环境，再逐项评估更新，在当时的主分支上重新验证。此前访问受阻的 [Photography Life ISO 资料](../src/content/resources/photography-life-iso.json)继续留在待复查列表，确认原文后再决定是否重新公开。
 

@@ -66,10 +66,10 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-To select a host or port explicitly:
+Keep the development server on this computer. The lockfile currently resolves Vite 8.3.4, which is affected by a [security advisory for network-exposed development servers](https://github.com/advisories/GHSA-p4f5-76q4-ffq7). Use the published site for sharing. The following command selects a local port.
 
 ```bash
-pnpm dev -- --host 0.0.0.0 --port 4321
+pnpm dev --host 127.0.0.1 --port 4321
 ```
 
 If pnpm is not installed globally, this verified equivalent runs the pinned version without changing project dependencies:
