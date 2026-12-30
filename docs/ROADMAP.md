@@ -1,6 +1,8 @@
 # Photography Field Guide — 开发路线与验收门槛
 
-原规划于 2026-10-28，本次更新于 2026-12-29（Asia/Shanghai）。开发目录为 `/Users/ruoyu/photography-field-guide`。当前 [GitHub Pages 网站](https://ruoyuguan.github.io/photography-field-guide/)由 [Pages #17](https://github.com/ruoyuguan/photography-field-guide/actions/runs/52510105655) 从 `c02cba1` 发布。版本沿革与验收范围见[发布记录](STATUS.md)。`95f19f4` 为早期交接点，`e6087c5` 保存了首版 MVP。
+原规划于 2026-10-28，本次更新于 2026-12-30（Asia/Shanghai）。开发目录为 `/Users/ruoyu/photography-field-guide`。[GitHub Pages 网站](https://ruoyuguan.github.io/photography-field-guide/)继续开放。最近一次功能更新为 `c02cba1`。最新部署与功能更新的提交可能因文档维护而不同，见[交接说明和发布记录](STATUS.md)。`95f19f4` 为早期交接点，`e6087c5` 保存了首版 MVP。
+
+**阶段暂停。** 从入门到复拍、筛选、备份和轻量后期的双语路径已交付。待恢复开发后，先确认现有路径在手机和辅助技术下是否好用。已有内容的科学性、可读性和操作问题优先于新增条目。读者试用及 Phase 4 保留待定。
 
 [当前项目状态](STATUS.md) 记录版本、内容库存和验收状态。[相机分类与摄影基础覆盖计划](CAMERA_TAXONOMY_PLAN.md) 记录新增专题的全部范围和缺口，第 6 节给出施工次序，第 8 节给出内容维护规则。
 

@@ -1,6 +1,15 @@
 # 当前项目状态
 
-更新于 2026-12-29（Asia/Shanghai）。[英文首页](https://ruoyuguan.github.io/photography-field-guide/)和[中文首页](https://ruoyuguan.github.io/photography-field-guide/zh-cn/)已发布。当前网站代码为 [`c02cba1`](https://github.com/ruoyuguan/photography-field-guide/commit/c02cba12e7f7fbded8346831858223f77d563a37)，对应 [Pages #17](https://github.com/ruoyuguan/photography-field-guide/actions/runs/52510105655)。仅更新文档不会触发发布。
+更新于 2026-12-30（Asia/Shanghai）。**本阶段交付完成，暂停新增功能与内容。** [英文首页](https://ruoyuguan.github.io/photography-field-guide/)和[中文首页](https://ruoyuguan.github.io/photography-field-guide/zh-cn/)继续开放。静态站点由 GitHub Pages 托管，关闭本地预览不影响访问。
+
+## 恢复开发时从这里开始
+
+- **先确认版本。** 最近一次改变网站行为的提交是 [`c02cba1`](https://github.com/ruoyuguan/photography-field-guide/commit/c02cba12e7f7fbded8346831858223f77d563a37)，已由 [Pages #17](https://github.com/ruoyuguan/photography-field-guide/actions/runs/52510105655) 验证。此后的 `ce788a3` 和本次交接仅修改文档。查[发布历史](https://github.com/ruoyuguan/photography-field-guide/actions/workflows/pages.yml)中最近一次成功的 `deploy` 及其提交。推送到 `main` 会运行 CI，发布需单独触发。
+- **再核对工作区。** 在下方正式目录运行 `git status -sb`、`git log -3 --oneline`、`git stash list` 和 `git ls-remote origin refs/heads/main`。以当时实际版本为准，保留本地改动。旧副本已归档，历史 stash 仅供按需恢复。按[本地开发说明](../README.zh-CN.md#本地开发)安装锁定依赖，按[检查步骤](../README.zh-CN.md#检查)验证根路径和项目子路径。
+- **走通一条读者路径。** 在[中文导览](https://ruoyuguan.github.io/photography-field-guide/zh-cn/learn/)搜索“手机拍照”，打开入门课并切到英文。用 `phone camera` 找到同一课。再从[光线侦探](https://ruoyuguan.github.io/photography-field-guide/zh-cn/practice/light-direction/)尝试答错、看提示、修改答案，刷新并切换语言核对进度。确认从教程返回练习后能用键盘接着操作。使用独立浏览器配置，保留原有练习进度。
+- **先处理影响读者的问题。** 有真机时用默认相机比较两张只改变灯位的照片，用读屏软件检查灯位变化、错误反馈和缺项提示。浏览器检查范围见[实拍与操作顺序](PRACTICE_ORDER_REVIEW.md)。真实读者试用暂缓。其余画幅、器材、进阶物理和 Phase 4 工具按[路线图](ROADMAP.md)保留，不自动开工。
+
+交接时有五个[依赖更新提案](https://github.com/ruoyuguan/photography-field-guide/pulls)（#6–#10）。恢复维护时先复查告警和 Actions 运行环境，再逐项评估更新，在当时的主分支上重新验证。此前访问受阻的 [Photography Life ISO 资料](../src/content/resources/photography-life-iso.json)继续留在待复查列表，确认原文后再决定是否重新公开。
 
 ## 自动模式实拍与辅助操作顺序（2026-12-29，已发布）
 

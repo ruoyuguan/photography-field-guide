@@ -54,6 +54,8 @@ AI 助手为本项目的开发提供支持。项目负责人主导工作，并�
 
 ## 本地开发
 
+2026 年 12 月 30 日起暂停新功能开发，已发布的指南仍可使用。恢复开发时先看[交接说明](docs/STATUS.md)和最近一次成功的 [Pages 发布](https://github.com/ruoyuguan/photography-field-guide/actions/workflows/pages.yml)。
+
 约定的本地检出目录为 `/Users/ruoyu/photography-field-guide`。请在此目录运行开发命令和检查。
 
 使用 Node.js **22.23.4 或更高版本**以及 pnpm **10.34.9**。对于支持 `.node-version` 的版本管理器，该文件会选择 Node 24.22.1。

@@ -54,6 +54,8 @@ Of 80 structured records, 79 are public and one reference is awaiting review. Th
 
 ## Local development
 
+Feature development is paused as of 30 December 2026. The published guide remains available. Before resuming, check the [handoff notes in Chinese](docs/STATUS.md) and the latest successful [Pages deployment](https://github.com/ruoyuguan/photography-field-guide/actions/workflows/pages.yml).
+
 The canonical local checkout is `/Users/ruoyu/photography-field-guide`. Run development and checks from this directory.
 
 Use Node.js **22.23.4 or newer** and pnpm **10.34.9**. `.node-version` selects Node 24.22.1 for version managers that support it.
